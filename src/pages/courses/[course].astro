@@ -15,7 +15,7 @@ const n = Object.keys(courses).indexOf(id) + 1;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const first = Object.values(course.units)[0];
 const focus: Record<string, [string, string]> = {
-  html: ["HTML 簡報", "HTML slides"],
+  html: ["研究簡報表達力", "with AI"],
   literature: ["三個工具", "three tools"],
   assistant: ["研究 AI Agent", "AI agent with dot"],
   obsidian: ["研究筆記課", "Obsidian"],
@@ -39,6 +39,7 @@ const local = (url: string) => url.startsWith("https:") ? url : base + url;
           </dl>
           <div class="guide-actions">
             <a class="btn btn-primary" href={base+first.path} data-resume><Words text={["開始上課 →","Start lesson →"]}/></a>
+            {id==="html" && <a hidden data-new-talk data-open="slides" href={base+first.path}><Words text={["開啟 38 頁新課","Open the new 38-slide lesson"]}/></a>}
             <a href="#resources"><Words text={["教材下載","Downloads"]}/></a>
             <a href="#project"><Words text={["我的專案","My project"]}/></a>
           </div>
@@ -112,7 +113,7 @@ const local = (url: string) => url.startsWith("https:") ? url : base + url;
           {id==="html" ? <>
             <h3 data-work-title><Words text={["打開作品夾，寫下第一句","Open your workspace and write the first line"]}/></h3>
             <p data-work-summary></p>
-            <a class="btn btn-quiet" href={base+first.path+"?page=23"} data-open="slides" data-page="23"><Words text={["編輯四頁簡報 →","Edit four slides →"]}/></a>
+            <a class="btn btn-quiet" href={base+first.path+"?page=34"} data-open="slides" data-page="34"><Words text={["編輯五頁研究簡報 →","Edit five slides →"]}/></a>
           </> : course.project.fields.map((f,k) =>
             <label><strong>0{k+1}　<Words text={f.label}/></strong><textarea data-answer={k} rows="3" maxlength="1400" placeholder={f.hint[0]} data-placeholder={f.hint[1]} autocomplete="off"></textarea></label>
           )}
