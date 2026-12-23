@@ -101,7 +101,7 @@ mean(replace(months, is.na(months), 0))  # 2.4`;
     level.ariaLabel=level.dataset.rank+" "+L("查看升級裝備","View equipment");
     const content=view(i);
     root.className="frame slide-"+(i+1);
-    root.innerHTML=i?`<div class="screen"><div class="meta"><button data-px="gear">LV.${pad(stage+1)}　${levels[stage][0]} · ${levels[stage][1]}</button><span>${time(s)}</span>${s.refs.length?command("sources",L("來源","Sources")):""}</div>
+    root.innerHTML=i?`<div class="screen"><div class="meta"><button data-px="gear">LV.${pad(stage+1)}　<i>${levels[stage][0]} · </i>${levels[stage][1]}</button><span>${time(s)}</span>${s.refs.length?command("sources",L("來源","Sources")):""}</div>
       <h2 tabindex="-1">${s.title}</h2><p class="lead">${s.lead}</p><div class="play">${content}</div></div>`:content;
     if(i)root.querySelector(".meta").dataset.number=pad(i+1)+" / "+slides.length;
     if(i===13 && state.reply!=null && $("[data-reply]"))$("[data-reply]").value=state.reply;

@@ -70,6 +70,7 @@ html.pixel {
   #shell .meta button:not(.hoverbot){font:inherit;padding:0;border:0;background:none;box-shadow:none;color:var(--mint);min-height:1.45em}
   #shell .meta button:last-child:not(:first-child){margin-left:auto;color:var(--sub);font:.75em var(--sans);text-decoration:underline;text-underline-offset:.3em}
   #shell .meta button:not(.hoverbot):hover{color:var(--gold)}
+  .meta i{font-style:normal}
   h2{font:400 2.25em/1.1 var(--mono);text-wrap:balance;color:var(--text);text-shadow:0 .055em #553d87}
   .lead{font-weight:500;color:#d4d5ff;font-size:1.03em;margin-top:.5em;line-height:1.45;text-wrap:pretty}
   .play{margin-top:1.05em}
@@ -238,6 +239,9 @@ html.pixel:lang(en) {
     .screen{width:90vw;padding:1.35em 0 1.65em}
     .meta{gap:.65em;font-size:1em}
     #shell .meta button:not(.hoverbot){min-height:42px}
+    .meta>:not(:first-child){flex:none;white-space:nowrap}
+    #shell .meta button:first-child{text-align:left;word-break:keep-all}
+    .meta i{display:none}
     body #view h2{font-size:1.95em}
     .play{margin-top:1.15em}
     .story,.evidence,.methods,.search-lab{grid-template-columns:1fr;gap:1.6em}
