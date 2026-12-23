@@ -100,6 +100,8 @@ async function practice(page,root) {
   assert.equal((await stats("assistant")).n,5);
   await go("backpack/");
   await click("[data-course=assistant] [data-resume]");
+  await page.waitForURL(url => url.pathname.endsWith("/class/dot-lab-en.html"),{waitUntil:"load"});
+  await page.waitForSelector("#tcu-position");
   assert.equal(await page.evaluate(()=>TCU.page),18);
   assert.equal(await page.evaluate(()=>TCU.unit),"robot");
   await go("class/dot-lab-en.html?page=42");
@@ -183,6 +185,32 @@ async function practice(page,root) {
 }
 
 
+async function storageTest(browser,root) {
+  const page = await browser.newPage({reducedMotion:"reduce"});
+  const errors = [];
+  page.on("pageerror", e => errors.push(e.message));
+  await page.route("https://**",route=>route.abort());
+  await page.addInitScript(() => {
+    for (const name of ["localStorage","sessionStorage"]) {
+      Object.defineProperty(window,name,{get() { throw new DOMException("Storage unavailable","SecurityError"); }});
+    }
+  });
+  await page.goto(root+"courses/literature/?lang=en#project");
+  assert.match(await page.locator("[data-storage-note]").innerText(),/Storage unavailable/);
+  const sample = "A local draft <example>";
+  await page.locator("[data-answer]").first().fill(sample);
+  assert.match(await page.locator("[data-work-status]").innerText(),/Temporary only/);
+  await project(page,"literature","A local draft");
+  page.once("dialog", dialog => dialog.dismiss());
+  await page.locator("[data-tcu-lang]").first().click();
+  assert.equal(await page.locator("[data-answer]").first().inputValue(),sample);
+  await page.reload();
+  assert.equal(await page.locator("[data-answer]").first().inputValue(),"");
+  assert.deepEqual(errors,[]);
+  await page.close();
+  console.log("✓ Blocked storage, unsaved changes warning and temporary project downloads");
+}
+
 async function offlineTest(browser) {
   for (const [key,u] of Object.entries(units)) {
     if (!u.pages) continue;
@@ -215,9 +243,17 @@ async function offlineTest(browser) {
       if (key === "slides") {
         await page.evaluate(()=>TcuClass.go(18));
         await page.locator("#pyImg").evaluate(e=>e.decode());
+        await page.evaluate(()=>TcuClass.go(21));
+        await page.frameLocator("#book .room iframe").locator("body").waitFor({state:"attached"});
         await page.evaluate(()=>TcuClass.go(27));
         const pdf=await PDFDocument.load(await download(page,"#pdfWork"));
         assert.equal(pdf.getPageCount(),4);
+      }
+      if (key === "robot" || key === "independent") {
+        await page.evaluate(n=>TcuClass.go(n),key === "robot" ? 17 : 52);
+        await page.locator("[data-map3d]").click();
+        const map = page.frameLocator(".map3d iframe");
+        await map.getByText(lang === "zh" ? "Save" : "收文獻",{exact:true}).first().waitFor();
       }
       const broken = await page.evaluate(()=>[...document.images].filter(i=>i.complete&&!i.naturalWidth).length);
       assert.equal(broken,0,name);
@@ -239,6 +275,7 @@ withSite(async (browser,root) => {
     await allFiles(page,root);
     await practice(page,root);
     assert.deepEqual(issues,[]);
+    await storageTest(browser,root);
   }
   await page.close();
   await offlineTest(browser);
