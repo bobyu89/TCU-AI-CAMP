@@ -45,7 +45,9 @@ withSite(async (browser, root) => {
   await ctx.route("https://**", route => route.abort());
   const problems = [];
 
-  for (const rel of pages) {
+  // 一次開四頁。逐頁慢慢捲動的步驟不變。
+  const queue = pages.slice();
+  const inspect = async (rel) => {
     const page = await ctx.newPage();
     const errs = [];
     page.on("pageerror", (e) => errs.push(e.message));
@@ -90,7 +92,8 @@ withSite(async (browser, root) => {
     console.log(`${issues.length ? "✗" : "✓"} /${rel}${issues.length ? "\n    " + issues.join("\n    ") : ""}`);
     if (issues.length) problems.push(rel);
     await page.close();
-  }
+  };
+  await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) await inspect(queue.shift()); }));
 
   await ctx.close();
   console.log(`\n手機直式檢查：${pages.length} 頁，${problems.length} 頁有問題。截圖在 ${OUT}/`);

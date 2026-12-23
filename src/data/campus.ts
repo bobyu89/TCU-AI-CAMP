@@ -14,6 +14,8 @@ type Mission = {
   task: Text;
   unit: string;
   page: number;
+  // 同一個任務在自學版的位置。最近讀的是自學版時，學習地圖改用這一組。
+  self?: { page: number; task: Text };
   auto?: "layout" | "interaction" | "ready" | "graduate" | "markdown" | "workshop" | "advanced" | "agent0" | "agent1" | "myline" | "chk" | "agent3";
 };
 export type Course = {
@@ -28,7 +30,8 @@ export type Course = {
   units: Record<string, Material>;
   missions: Mission[];
   badge: Text;
-  project: { title: Text; brief: Text; fields: { label: Text; hint: Text }[] };
+  // review：按「完成專案」之前，學員自己確認的事。
+  project: { title: Text; brief: Text; fields: { label: Text; hint: Text }[]; review?: Text[] };
 };
 const zotero = { title: ["安裝 Zotero 並匯入一篇公開文獻", "Install Zotero and import a public paper"] as Text, url: "https://www.zotero.org/download/" };
 const zotmax = { title: ["下載 ZotMax 外掛（.xpi）", "Download the ZotMax extension (.xpi)"] as Text, url: "https://github.com/bobyu89/ZotMax/releases/latest" };
@@ -99,6 +102,11 @@ export const courses: Record<string, Course> = {
         { label: ["找回原文的關鍵字", "Search term"], hint: ["例如「瑜伽」或 yoga", "For example, yoga"] },
         { label: ["我的解讀與限制", "My interpretation and its limits"], hint: ["這句話能支持什麼？還不能推論什麼？", "What does the passage support? What remains unknown?"] },
       ],
+      review: [
+        ["我回原文對過，這句話和頁碼都一致", "I checked the paper. The sentence and page number match"],
+        ["我用自己的關鍵字，從筆記找回同一句", "I searched my notes with my own keyword and found the same sentence"],
+        ["解讀是我自己寫的，也寫了還不能推論什麼", "I wrote the interpretation myself and noted what it cannot support"],
+      ],
     },
   },
   assistant: {
@@ -122,12 +130,12 @@ export const courses: Record<string, Course> = {
       map: { label: ["三層地圖", "Three-layer map"], path: "class/research-map.html" },
     },
     missions: [
-      { unit: "robot", page: 5, title: ["用三篇示範筆記測試", "Test three demo notes"], task: ["請助理回答兩個問題，確認它會說「筆記裡沒有」。", "Ask both questions. Check that it says when an answer is missing."] },
-      { unit: "robot", page: 8, auto: "agent0", title: ["定義研究範圍", "Set a research scope"], task: ["設定研究者檔案，請助理重述範圍，在課堂版驗收。", "Build a profile, ask the assistant to restate its scope and check it in class."] },
-      { unit: "robot", page: 16, auto: "myline", title: ["把文章變成自己的筆記", "Make the notes your own"], task: ["在 Zotero 畫線、同步，並在第 18 頁親自寫一句解讀。", "Highlight and sync a passage, then add your own line on page 18."] },
-      { unit: "robot", page: 19, auto: "agent1", title: ["讓助理列出來源", "Ask for a source list"], task: ["附上三篇筆記，確認助理列得出三個檔名。", "Attach three notes. Check that the assistant can name all three files."] },
-      { unit: "robot", page: 22, auto: "chk", title: ["逐句查核", "Check three claims"], task: ["抽查三句，每句選擇原文與回答的吻合程度。", "Choose three claims and record how each compares with the source."] },
-      { unit: "robot", page: 27, auto: "agent3", title: ["驗收研究助理", "Review your assistant"], task: ["測試筆記沒有提到的問題，確認它願意說不知道，整理週報。", "Test an unsupported question, check that it acknowledges the gap, then prepare your brief."] },
+      { unit: "robot", page: 5, title: ["用三篇示範筆記測試", "Test three demo notes"], task: ["請助理回答兩個問題，確認它會說「筆記裡沒有」。", "Ask both questions. Check that it says when an answer is missing."], self: { page: 53, task: ["下載三份示範筆記交給助理，問兩個問題，確認它會說「筆記裡沒有」。", "Give the three demo notes to your assistant and ask two questions. Check that it says when an answer is missing."] } },
+      { unit: "robot", page: 8, auto: "agent0", title: ["定義研究範圍", "Set a research scope"], task: ["設定研究者檔案，請助理重述範圍，在課堂版驗收。", "Build a profile, ask the assistant to restate its scope and check it in class."], self: { page: 19, task: ["寫好研究範圍，請助理重述一次，再到第 88 頁打勾。", "Write your research scope and ask the assistant to restate it. Then tick it on page 88."] } },
+      { unit: "robot", page: 16, auto: "myline", title: ["把文章變成自己的筆記", "Make the notes your own"], task: ["在 Zotero 畫線、同步，並在第 18 頁親自寫一句解讀。", "Highlight and sync a passage, then add your own line on page 18."], self: { page: 51, task: ["在第 51、52 頁畫線、同步，再到第 53 頁寫一句自己的解讀。", "Highlight and sync on pages 51 and 52, then write your own interpretation on page 53."] } },
+      { unit: "robot", page: 19, auto: "agent1", title: ["讓助理列出來源", "Ask for a source list"], task: ["附上三篇筆記，確認助理列得出三個檔名。", "Attach three notes. Check that the assistant can name all three files."], self: { page: 53, task: ["附上三篇筆記，確認助理列得出三個檔名，再到第 88 頁打勾。", "Attach three notes and check that the assistant names all three files. Then tick it on page 88."] } },
+      { unit: "robot", page: 22, auto: "chk", title: ["逐句查核", "Check three claims"], task: ["抽查三句，每句選擇原文與回答的吻合程度。", "Choose three claims and record how each compares with the source."], self: { page: 88, task: ["從回答挑三句，點回原文對過，再打勾。", "Choose three claims, check each against the source, then tick the box."] } },
+      { unit: "robot", page: 27, auto: "agent3", title: ["驗收研究助理", "Review your assistant"], task: ["測試筆記沒有提到的問題，確認它願意說不知道，整理週報。", "Test an unsupported question, check that it acknowledges the gap, then prepare your brief."], self: { page: 88, task: ["問一件筆記裡沒有的事，確認它說不知道，再打勾，整理週報。", "Ask about something not in your notes and check that it says so. Tick the box, then prepare your brief."] } },
     ],
     badge: ["研究助理訓練師", "Research assistant coach"],
     project: { title: ["第一份文獻週報", "My first research brief"], brief: ["先完成課堂中的五項成果檢查，再把三篇筆記能支持的結論整理成週報。自行核對後再分享。", "Review the five class outcomes, then summarize what the three notes support. Verify the brief before sharing."],
@@ -136,6 +144,11 @@ export const courses: Record<string, Course> = {
         { label: ["三篇文獻", "Three sources"], hint: ["每行一篇，記下作者、年份與 DOI 或 PMID", "One per line, with author, year and DOI or PMID"] },
         { label: ["查核後的發現", "Verified findings"], hint: ["列出三句，逐句註明出處及核對結果", "Three claims, each with its source and verification result"] },
         { label: ["下週要追蹤什麼", "Next week"], hint: ["仍缺的證據、下一步、要和老師討論的事", "Missing evidence, one next action and a question for your instructor"] },
+      ],
+      review: [
+        ["三篇文獻的作者、年份、DOI 或 PMID 都對過", "I checked the author, year and DOI or PMID of all three papers"],
+        ["三句發現都回原文核對過，也寫了出處", "I checked all three findings against the papers and cited each one"],
+        ["裡面沒有病人資料、個資或金鑰", "It contains no patient data, personal details or keys"],
       ],
     },
   },

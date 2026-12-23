@@ -46,7 +46,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:locale" content="zh_TW" />
     <script is:inline>
       document.documentElement.classList.add("js");
+      // 英文版先藏住文字，translate.js 換好再顯示，才不會先閃過中文。最多等 4 秒。
+      try {
+        const root = document.documentElement;
+        const chosen = new URLSearchParams(location.search).get("lang") || root.dataset.offline || localStorage.getItem("bob-forest-lang");
+        if (chosen === "en") {
+          root.classList.add("tcu-wait");
+          setTimeout(() => root.classList.remove("tcu-wait"), 4000);
+        }
+      } catch {}
     </script>
+    <style is:inline>.tcu-wait body > * { visibility: hidden; }</style>
   </head>
   <body class:list={{ studio }}>
     <a class="skip-link" href="#main">跳到主要內容</a>

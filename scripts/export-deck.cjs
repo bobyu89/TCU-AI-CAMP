@@ -16,7 +16,7 @@ const only = process.argv[2];
 const printStyle = `
   @page { size:1440px 810px; margin:0 }
   *, *::before, *::after { transition:none!important; animation:none!important; print-color-adjust:exact }
-  #tcu-tools,.hud,.nav,#school .mast,#shell header,#shell footer,#school #trail { display:none!important }
+  #tcu-tools,#tcu-note,.hud,.nav,#school .mast,#shell header,#shell footer,#school #trail { display:none!important }
   #school,#shell { min-height:100vh; height:100vh }
   #school { display:flex; flex-direction:column }
   #school #book { flex:1 }

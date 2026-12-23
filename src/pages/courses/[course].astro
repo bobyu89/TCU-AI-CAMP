@@ -75,13 +75,14 @@ const local = (url: string) => url.startsWith("https:") ? url : base + url;
         </div>
         <p class="guide-note"><Words text={["點任務名稱回到教材。手動打勾的項目請親自試做，其他項目會跟著課堂紀錄更新。","Select a title to open the lesson. Tick tasks you have tried. Activities with a live count update from your classwork."]}/></p>
         {id==="obsidian" && <p class="guide-note"><a href={base+"workshop/obsidian/#short-agenda"}><Words text={["線上課 90 分鐘，另有 80 分鐘參考大綱","90-minute online class and optional 80-minute outline"]}/></a></p>}
+        {course.missions.some(m => m.self) && <p class="guide-note" data-self-note hidden><Words text={["你最近讀的是自學版，下面的任務會連到自學版的頁面。兩個版本的成果都算。","You last read the self-study version, so these links open its pages. Work in either version counts."]}/></p>}
         <ol>
           {course.missions.map((m,k) => <li data-mission={k}>
             <b class="step-no">0{k+1}</b>
             <div>
               <h3><a data-open={m.unit} data-page={m.page} href={base+course.units[m.unit].path}><Words text={m.title}/> ↗</a></h3>
               <div class="next-mission"><Words text={["下一個任務","Next mission"]} /></div>
-              <p><Words text={m.task}/></p>
+              <p data-task-text><Words text={m.task}/></p>
               <div class="mission-tools">
                 {m.auto ? <span data-auto={m.auto}></span> :
                   <label><input type="checkbox" data-checkoff={k} /><Words text={["我做到了","I did this"]}/></label>}
@@ -115,6 +116,10 @@ const local = (url: string) => url.startsWith("https:") ? url : base + url;
           </> : course.project.fields.map((f,k) =>
             <label><strong>0{k+1}　<Words text={f.label}/></strong><textarea data-answer={k} rows="3" maxlength="1400" placeholder={f.hint[0]} data-placeholder={f.hint[1]} autocomplete="off"></textarea></label>
           )}
+          {course.project.review && <fieldset class="review">
+            <legend><Words text={["交出去之前，自己先查一次","Check it yourself before you finish"]}/></legend>
+            {course.project.review.map((text,k) => <label><input type="checkbox" data-review={k} /><Words text={text}/></label>)}
+          </fieldset>}
           <p role="status" class="guide-note" data-work-status></p>
           <div class="guide-actions">
             {id!=="html" && <button type="button" class="btn btn-primary" data-finish><Words text={["完成專案","Finish project"]}/></button>}

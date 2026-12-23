@@ -13,7 +13,7 @@ async function inspect({key,width}) {
   const count = TCU.material.pages;
   if (!native && slides.length !== count) problems.push("page count " + slides.length);
   const rect = node => node.getBoundingClientRect();
-  const shown = node => node && rect(node).width && getComputedStyle(node).visibility !== "hidden";
+  const shown = node => node && rect(node).width && node.checkVisibility({visibilityProperty:true});
   const overlap = (a,b) => a.left < b.right - 1 && a.top < b.bottom - 1 && a.right > b.left + 1 && a.bottom > b.top + 1;
   const edge = node => {
     const b = rect(node);
