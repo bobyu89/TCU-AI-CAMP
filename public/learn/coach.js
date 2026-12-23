@@ -6,6 +6,22 @@
   if (!app) return;
   const {id, unit, t, word, units, site, openUnit, files, course, stats, offline} = app;
   const hints = {
+    message: [
+      ["先選一位聽眾，寫出希望對方記住的一句話。","Choose a listener. Write one sentence for them to remember."],
+      ["我有三個重點，怎麼決定先說哪一個？","I have three points. Which should come first?"]
+    ],
+    choose: [
+      ["想想你要照順序講，還是讓聽眾改數字試算。","Decide whether to present in sequence or let someone change a number."],
+      ["我的報告需要現場操作嗎？用哪種格式合適？","Does my talk need live input? Which format suits it?"]
+    ],
+    explain: [
+      ["先辨認分母和分子，再挑選適合聽眾的圖。","Identify the denominator and numerator before choosing a chart."],
+      ["怎麼讓聽眾看懂追蹤率和衛教成效的差別？","How can I distinguish follow-up from intervention outcomes?"]
+    ],
+    research: [
+      ["第 34 頁寫五個段落，第 35 頁加互動，第 37 頁試講並打勾。","Write five parts on slide 34. Add interaction on 35 and rehearse on 37."],
+      ["我的五頁有沒有回答研究問題？上台前還缺哪個檢查？","Do my slides answer the question? Which preflight check am I missing?"]
+    ],
     file: [
       ["先用純文字存成 first.html，確認檔名最後沒有多一個 .txt，再用瀏覽器開啟。","Save plain text as first.html. Verify there is no .txt at the end, then open the file in your browser."],
       ["我看到的是程式碼。可以示範怎麼檢查副檔名，再用瀏覽器開一次嗎？","I see code on screen. Could you show me how to check the extension and reopen the file?"]
@@ -100,7 +116,8 @@
     ]
   };
   const ranges = {
-    slides: [[6,"file"],[11,"layers"],[22,"gallery"],[25,"story"],[29,"review"]],
+    slides: [[12,"message"],[19,"choose"],[22,"layers"],[24,"file"],[33,"explain"],[38,"research"]],
+    studio: [[6,"file"],[11,"layers"],[22,"gallery"],[25,"story"],[29,"review"]],
     talk: [[4,"paper"],[6,"sync"],[8,"retrieve"],[12,"verify"],[14,"retrieve"],[17,"plugin"]],
     tools: [[1,"paper"]],
     robot: [[6,"scope"],[7,"attach"],[16,"scope"],[17,"search"],[18,"attach"],[23,"verify"],[26,"report"],[28,"attach"]],
@@ -209,7 +226,8 @@
     const last = app.resume(id);
     const key = active?.unit || (app.material ? unit : last?.unit || course.missions[0].unit);
     const page = active?.page || (app.material ? app.page : last?.page || 1);
-    const [check, ask] = hints[ranges[key]?.find(([end]) => page <= end)?.[1] || "verify"];
+    const pageHelp = key === unit && page === app.page && !selected && window.TcuClass?.help;
+    const [check, ask] = pageHelp || hints[ranges[key]?.find(([end]) => page <= end)?.[1] || "verify"];
     const name = active ? word(active.title) : titleHere(key,page);
     const context = [word(units[key].label), app.locationText(key,page), name].filter(Boolean).join(" · ");
     const body = dialog(t("我跟不上","Help me catch up"));

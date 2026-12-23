@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "node scripts/sync-slides.mjs",
     "build": "astro build && node scripts/offline.mjs",
     "preview": "astro preview",
     "export:decks": "node scripts/export-deck.cjs",

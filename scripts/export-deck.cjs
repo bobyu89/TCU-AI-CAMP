@@ -37,6 +37,46 @@ const printStyle = `
   #school .sheet textarea#promptDraft { font-size:16px; line-height:1.33; padding:10px }
 `;
 
+// Static copies use an empty browser and deliberately chosen *fictional* examples.
+// Online reading, student projects and the downloadable interactive deck stay independent.
+const researchPrint = `
+  #tcu-note,#tcu-tools,#trail #next,#trail #prev,#trail #missions,#contents svg,.mast .right,
+  #book :is(#prompt,#importDraft,#exportDraft,#deleteDraft,#workHTML,#workPDF,#missions,[data-manual]),
+  #book label:has([data-manual]) {display:none!important}
+  #book .demo8 .clay{max-height:16em}
+  .mast::after{content:"AI 時代的研究簡報表達力";font-size:1.24em;font-weight:700;color:#4330b3}
+  :lang(en) .mast::after{content:"Presenting your research with AI"}
+  #book .pen-note{font-size:1.39em;color:#4431b0;line-height:1.5;margin-top:.95em}
+  #trail #contents{padding:0}
+  #trail .row::before{content:"靜態講義　·　互動請開 HTML";font-weight:500;font-size:.88em}
+  :lang(en) #trail .row::before{content:"Static copy　·　Open HTML to interact"}
+  #book .practice .clock{line-height:1.05}
+  *{animation:none!important;transition:none!important}
+`;
+function prepareResearchCopy(page){
+ const en=window.TCU.en;
+ const examples={2:"ch1",5:"ch2",6:"skill2",7:"ch0",12:"model",15:"ten",17:"use2",18:"angle4",19:"ch0",20:"approach1",22:"layer2",25:"compare1",26:"moreRatio",27:"month2",28:"flow1",29:"choice2",33:"ch1",34:"fill",36:"defense"};
+ const click=id=>document.getElementById(id).click();
+ if(examples[page])click(examples[page]);
+ if(page===23&&document.querySelector("#expand").textContent.match(/補上|Add details/))click("expand");
+ if(page===26)click("moreRatio");
+ if(page===22){click("reveal");click("ch1");}
+ if(page===32){
+  const input=document.querySelector("#seek");input.value=6;input.dispatchEvent(new Event("input"));
+ }
+ if(page===34)click("field3");
+ document.activeElement?.blur();
+ if(page===38){
+  const actions=document.querySelectorAll(".closing .cta");
+  actions.forEach(row=>row.remove());
+  const note=document.createElement("p");
+  note.className="pen-note";
+  note.textContent=en?"Review the quizzes on 22 and 33, your slides on 34 and your checks on 37. Save both HTML and PDF.":"核對第 22、33 頁測驗，第 34 頁內容和第 37 頁檢查。完成驗收，下載 HTML 與 PDF。";
+  document.querySelector(".closing>div+div p").replaceWith(note);
+ }
+}
+
+
 async function settle(page) {
   await page.evaluate(async () => {
     await document.fonts.ready;
@@ -73,7 +113,7 @@ async function deck(page, key, unit, title, pptx) {
   await page.emulateMedia({media:"screen"});
   if (key === "robot") {
     await page.evaluate(() => document.documentElement.classList.add("exporting"));
-  } else await page.addStyleTag({content:printStyle});
+  } else await page.addStyleTag({content:key==="slides"?researchPrint:printStyle});
   for (let n = 1; n <= unit.pages; n++) {
     await page.evaluate(n => {
       if (window.TcuClass) {
@@ -82,6 +122,7 @@ async function deck(page, key, unit, title, pptx) {
       } else if (n > 1) document.querySelector("[data-next]").click();
     },n);
     if(key==="robot")await page.evaluate(require("./dot-static.cjs"),n);
+    if (key==="slides") await page.evaluate(prepareResearchCopy,n);
     await settle(page);
     const current = await page.evaluate(() => ({
       number: TCU.page,
@@ -91,7 +132,7 @@ async function deck(page, key, unit, title, pptx) {
       clipped: [...document.querySelectorAll("textarea,.paper")].some(e => e.clientHeight && e.scrollHeight > e.clientHeight+3),
       notes: window.TcuClass?.pixel
         ? TcuClass.pixel.slideNotes(TCU.page-1)
-        : document.querySelector(".slide.on")?.innerText.trim().replace(/\n{3,}/g,"\n\n"),
+        : window.TcuClass?.notes || document.querySelector(".slide.on")?.innerText.trim().replace(/\n{3,}/g,"\n\n"),
     }));
     if (current.number !== n || current.overflow > 1 || current.clipped) {
       throw new Error(title + " #" + n + " " + JSON.stringify(current));
@@ -119,7 +160,7 @@ async function deck(page, key, unit, title, pptx) {
 
 withSite(async (browser, root) => {
   for (const [key, unit] of Object.entries(units)) {
-    if (!unit.pdf || (only && key !== only && !unit.path.includes(only))) continue;
+    if (!unit.pdf || (only && key !== only && (Object.hasOwn(units, only) || !unit.path.includes(only)))) continue;
     const samples=[];
     for (const en of [false,true]) {
       const out = path.join("public",unit.pdf + (en ? "-en" : ""));

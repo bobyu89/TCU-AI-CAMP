@@ -326,7 +326,7 @@ const stages={
 basePages.forEach((p,i)=>{legacyAt.push(pages.length);p.legacy=i;pages.push(p);for(const [lab,title,body] of stages[i]||[])pages.push({c:p.c,u:p.u,lab,title,body,links:[],kind:'lab'})})
 // ---- 課堂版：從自學版挑頁，再加上只有課堂版才有的頁。數字是自學版的頁碼（從 1 開始）。
 const SRCDOC=location.href==='about:srcdoc',EN=document.documentElement.lang==='en',thisFile=SRCDOC?(EN?'dot-lab-en.html':'dot-lab.html'):location.pathname.split('/').pop()||'dot-lab.html'
-const classURL=thisFile+'?class=1',selfURL=thisFile,slidesURL=(EN?'slides-en.html':'slides.html')+'?page=5'
+const classURL=thisFile+'?class=1',selfURL=thisFile,slidesURL=(EN?'slide-studio-en.html':'slide-studio.html')+'?page=5'
 const newLab=(lab,title,body)=>({lab,title,body,links:[],kind:'lab'})
 if(CLASS){
  const plan=[
