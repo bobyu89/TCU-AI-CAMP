@@ -4,7 +4,8 @@ window.dotSprite = function (stage, small=false) {
   const light=["#66ffe1","#72e9ff","#ffcf54","#ff95bb","#50ffd1","#ffe76c"][stage];
   const box=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
   const path=(d,c)=>`<path fill="${c}" d="${d}"/>`;
-  const group=(c,svg)=>`<g class="${c}">${svg}</g>`;
+  // Leave the eyes visible on paper and in standalone SVG. The live class animates the lids.
+  const group=(c,svg)=>`<g class="${c}"${c==="blink"?' opacity="0"':""}>${svg}</g>`;
   // A stepped outline stays sharp on a small projector.
   const bevel=(x,y,w,h,c,cut=2)=>path(`M${x+cut} ${y}h${w-2*cut}v1h${cut-1}v${cut-1}h1v${h-2*cut}h-1v${cut-1}h-${cut-1}v1h-${w-2*cut}v-1h-${cut-1}v-${cut-1}h-1v-${h-2*cut}h1v-${cut-1}h${cut-1}Z`,c);
   const pod=x=>bevel(x,17,7,11,ink)+bevel(x+1,18,5,9,"#6981d6")+box(x+2,19,3,6,light)+box(x+2,19,1,3,snow);

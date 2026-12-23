@@ -77,7 +77,10 @@ npm run export:decks -- handout
 npm run export:decks -- robot
 npm run build
 npm run check:dot
+npm run package:dot
 ```
+
+最後一行會在 `dist/downloads/dot-workshop-60.zip` 產生完整教師包。解壓縮後開啟 `index.html` 即可切換兩種語言、預覽六個等級並開啟講稿、投影片和講義。
 
 ## 在自己電腦打開
 
