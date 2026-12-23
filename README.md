@@ -17,8 +17,16 @@ Bob 在慈濟大學的教材，從 [個人網站](https://bobyu89.github.io/pers
 | 課後進階 | `/workshop/obsidian/next/` | `src/data/obsidian-course/next.ts` |
 | 個人 AI 助理星系圖 | `/files/obsidian-course/ai-agents/` | `public/files/obsidian-course/ai-agents/index.html` |
 | **12/25 教師交流**：一篇文獻，三個工具 | `/nursing-lab/tcu/` | `public/nursing-lab/tcu/` |
+| **從零開始做 HTML 簡報** | `/class/slides.html`，英文 `/class/slides-en.html` | `public/class/slides.html`、`slides-en.html` |
+| HTML 簡報課的附頁：立體教室、四種語言 | `/class/seats-3d.html`、`/class/four-languages.html` | `public/class/` 同名檔案 |
+| **從零打造自己的研究機器人** | `/class/dot-lab.html?class=1`，英文 `/class/dot-lab-en.html?class=1` | `public/class/dot-lab.html`、`dot-lab-en.html` |
+| 研究機器人的附頁：三層地圖 | `/class/research-map.html` | `public/class/research-map.html` |
+| 研究機器人講義 | `/class/dot-handout.html`，英文 `/class/dot-handout-en.html` | `public/class/dot-handout*.html`、`dot-handout.css` |
+| 三堂課海報 | `/class/index.html` | `public/class/index.html` |
 
 - 投影的 PDF 和 PPT 在 `public/files/obsidian-course/`，教師交流的在 `public/nursing-lab/tcu/`。
+- `public/class/` 是和個人網站相同的成品：一個 HTML 檔就是一整堂課，樣式和程式都寫在裡面，有些檔案快 1 MB。中文版和英文版是分開的檔案，改一邊記得改另一邊。
+- 海報上的 QR code 和連結都指向個人網站。
 - 課後參考的 17 堂簡報沒有放進來，頁面上的連結連到[原本的網站](https://bobyu89.github.io/obsidian-research-notes/)。
 
 ## 在自己電腦打開

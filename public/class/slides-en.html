@@ -1,0 +1,910 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make HTML slides from zero | Bob's Learning Forest</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#193e37;font:16px/1.55 "PingFang TC","Microsoft JhengHei",system-ui,sans-serif}button,input,select,textarea{font:inherit;color:inherit}button,select,summary{cursor:pointer}button,a,select{touch-action:manipulation}button{border:none;background:none;padding:8px 12px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;transition:.18s}button:hover{background:#e6ede6}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e08e25;outline-offset:3px}button svg,.ic{width:18px;height:18px;flex:none}a{color:#177360}h1,h2,h3,p{margin:0}header,.flex,.bar,.tabs,.controls,.tools,.heading,.row,.theme{display:flex;align-items:center;gap:10px}header,.bar,.heading{justify-content:space-between}header{padding:14px max(4vw,(100% - 1480px)/2);background:#fffefa;border-bottom:1px solid #dce3da;gap:14px}.mark{font-weight:750;font-size:19px;letter-spacing:.035em;white-space:nowrap}.mark svg{width:43px}.mark small{font-weight:500;font-size:14px;border-left:1px solid #cfdbd5;color:#557169;margin-left:8px;padding-left:18px}.solid{background:#174f43;color:#fff;padding:11px 18px}.solid:hover{background:#28695b}.line{background:#fff;border:1px solid #cfd9d1}.small,small{font-size:13px;color:#547169}main{display:grid;grid-template-columns:230px minmax(0,1fr);max-width:1480px;width:92%;margin:30px auto 52px;gap:clamp(24px,3vw,54px)}aside{padding-right:18px;border-right:1px solid #dce3da}h1{font-size:29px;letter-spacing:.04em;margin-bottom:6px}.eyebrow{font:600 11px/1.6 ui-monospace,monospace;letter-spacing:.14em;color:#6c8078}aside>p{font-size:14px;color:#5c746e;margin:5px 0 25px}.group{font-size:12px;font-weight:600;color:#688379;margin:21px 0 6px;letter-spacing:.08em}.group span{display:inline-block;width:25px;color:#9b7541}.group:first-child{margin-top:0}#menu button{width:100%;justify-content:start;gap:11px;margin:2px 0;padding:9px 10px;text-align:left;line-height:1.3;font-size:15px}#menu button small{font-size:12px;display:block;margin-top:3px;font-weight:400;color:#65827a}#menu button[aria-pressed=true]{background:#dfeae0;color:#153e35}#menu button[aria-pressed=true] .badge{background:#1c5748;color:#fff;border-color:transparent}.badge{font:600 14px ui-monospace,monospace;display:grid;place-items:center;color:#426a60;background:#fffefa;border:1px solid #d8e2da;border-radius:9px;width:35px;height:35px;flex:none}.heading{margin-bottom:14px;flex-wrap:wrap}.heading h2{font-size:20px;line-height:1.2}.theme{gap:6px}.theme button{font-size:13px;gap:7px;padding:7px 10px;border:1px solid transparent;color:#46655e}.theme button[aria-pressed=true]{background:white;border-color:#a9bdb3;box-shadow:0 1px 4px #173e3310;color:#0f4137}.sw{border-radius:50%;width:17px;height:17px;box-shadow:inset 0 0 0 1px #0001}.viewer{border-radius:17px;background:#fff;box-shadow:0 7px 27px #1e403008,0 0 0 1px #17342c14;overflow:hidden}.stage{container-type:inline-size;position:relative;isolation:isolate;min-height:300px;aspect-ratio: 2.02;display:flex;flex-direction:column;justify-content:center;overflow:hidden;color:var(--txt);background:var(--bg)}.paper{--bg:#fbf4de;--txt:#142f29;--accent:#aa3a1b;--muted:#496458;--sky:#f0d99e;--soft:#26473414;--on:#fff}.night{--bg:#091b37;--txt:#f7f6ee;--accent:#ffd78d;--muted:#c7dcf0;--sky:#136797;--soft:#ccdcff21;--on:#172642}.blue{--bg:#193fcd;--txt:#fff;--accent:#ceff67;--muted:#dce6ff;--sky:#506aff;--soft:#cfe7ff2e;--on:#153793}.mint{--bg:#dceede;--txt:#103e36;--accent:#9a3925;--muted:#3d6354;--sky:#99cfab;--soft:#21563719;--on:white}.stage h3{font-family:"Songti TC","Noto Serif CJK TC","PMingLiU",serif;font-size:4.45cqw;line-height:1.32;font-weight:700;letter-spacing:.02em;text-wrap:balance}.stage.blue h3,.stage.mint h3{font-family:inherit;font-weight:800}.stage.blue h3{letter-spacing:-.04em}.stage.mint .content h3{letter-spacing:.065em}.sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.content{position:relative;padding:6cqw 6.5cqw;display:grid;grid-template-columns:1.06fr 1fr;gap:2cqw;align-items:center;animation:fadein .36s ease}.stage .tag{font:600 clamp(12px,1.4cqw,21px)/1.7 ui-monospace,monospace;letter-spacing:.12em;color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:1.9cqw}.tag:before{content:"";width:3.2cqw;height:1.5px;background:currentColor}.stage p{font-size:clamp(14px,1.8cqw,30px);color:var(--muted);line-height:1.7;margin-top:1.7cqw;text-wrap:pretty}.stage b{color:var(--accent)}.stage .foot{position:absolute;left:6.5%;bottom:4%;font:500 clamp(9px,1.12cqw,19px)/1.45 ui-monospace,monospace;letter-spacing:.11em;color:var(--muted)}.figure{display:grid;place-items:center;min-width:0;position:relative;text-align:center}.figure svg,.figure canvas{width:100%;display:block;overflow:visible}.ring{width:94%;max-height:42cqw}.figure .value{position:absolute;inset:0;display:grid;place-content:center}.value strong,.big{display:block;font:500 7.7cqw/1.1 Georgia,serif;color:var(--accent);letter-spacing:-.04em}.blue .value strong,.blue .big{font-family:system-ui;font-weight:800}.value span,.figcap{font-size:clamp(12px,1.5cqw,25px);color:var(--muted);letter-spacing:.05em}.stage button{font-size:clamp(14px,1.7cqw,23px);padding:.85em 1.1em;color:var(--txt);background:var(--soft);border:1px solid color-mix(in srgb,var(--txt) 32%,transparent);border-radius:10px}.stage button:hover,.stage button.selected{background:var(--accent);color:var(--on)}.figure .panel{width:95%;display:grid;gap:1.2cqw}.stage input[type=range]{width:100%;accent-color:var(--accent)}.stage .split{background:var(--soft);padding:2.4cqw;border-top:2px solid var(--accent);font-size:clamp(15px,2cqw,34px)}.stage .answer{min-height:4em;font-size:clamp(14px,1.65cqw,26px);margin-top:1cqw}.stage .vlabel{color:var(--muted);font-weight:500;font-size:clamp(13px,1.5cqw,26px)}.stage .vtext{font-size:2.2cqw}.bars{display:flex;flex-direction:column;gap:1.3cqw;align-items:start;width:100%;text-align:left}.bars i{height:3cqw;background:var(--accent);border-radius:3px;animation:grow .5s;transform-origin:left}.bars i:first-of-type{background:var(--muted)}.seats{width:100%;aspect-ratio:1.55;transform-style:preserve-3d;transform:perspective(640px) rotateX(48deg) rotateZ(-24deg);display:grid;gap:1.3cqw;justify-content:center;align-content:center;margin:2cqw auto}.seats i{aspect-ratio:1;background:var(--accent);border-radius:23%;width:100%;box-shadow:0 .55cqw #0004}.seats i.off{background:var(--soft);border:1px dashed var(--muted)}.reveal{font-size:clamp(19px,3.2cqw,55px);font-weight:bold;letter-spacing:.02em}.zoom{transition:transform .6s ease}.zoom.focus{transform:scale(1.12)}.bar{padding:10px 17px;gap:6px}.bar .minor,.tools .minor{font-size:13px;color:#4a655f}.arr{background:#f4f7f4;border:1px solid #e0e8e2;padding:8px 12px}.controls{gap:12px}#dots{display:flex;gap:5px;align-items:center}#dots button{padding:10px 2px}#dots button:before{content:"";width:7px;height:7px;background:#cddbd4;border-radius:7px}#dots button[aria-current=true]:before{width:24px;background:#1c584a}.under{display:flex;justify-content:space-between;gap:14px;align-items:center;margin:12px 0 20px;font-size:13px;color:#536e66}.under span{overflow-wrap:anywhere}.under a{white-space:nowrap}.learn{background:#fffefa;border:1px solid #dce4dc;border-radius:16px;padding:10px 22px 20px}.tabs{gap:20px;border-bottom:1px solid #dee4dd;overflow:auto}.tabs button{border-radius:0;color:#597269;white-space:nowrap;padding:10px 0 13px;border-bottom:3px solid transparent}.tabs button.active{color:#154e40;border-color:#1c604d}.learn h3{margin:18px 0 7px;font-size:18px}.field{display:grid;gap:6px;font-size:14px}.form{display:grid;grid-template-columns:2fr 1fr 1fr;gap:15px;margin:18px 0 12px}.field input,textarea,select{width:100%;border-radius:8px;background:white;border:1px solid #c8d5cd;padding:10px 12px}.learn textarea{resize:vertical;min-height:145px;margin-top:12px;line-height:1.75}.row{flex-wrap:wrap;margin-top:14px}.learn p,.learn label{font-size:15px;color:#405c54}.item{display:block;margin:10px 0;cursor:pointer}.item input{width:17px;height:17px;accent-color:#215749;margin-right:9px;vertical-align:middle}pre{background:#102822;color:#d8f5de;padding:18px;border-radius:12px;overflow:auto;max-height:410px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 Consolas,monospace}#msg{font-size:14px;color:#964528;min-height:1.4em}.mobile,[hidden]{display:none!important}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);color:white;background:#123d35;border:1px solid #cbe1d2;padding:10px 23px;border-radius:10px;z-index:12}.present header,.present aside,.present .heading,.present .under,.present .learn{display:none}.present main{display:block;width:100%;margin:0;max-width:none}.present .viewer{position:fixed;inset:0;border-radius:0;z-index:5;background:#081324;display:flex;flex-direction:column;justify-content:center;align-items:center}.present .stage{width:min(100vw,calc((100dvh - 65px)*1.82));aspect-ratio:1.82;min-height:0}.present .bar{background:white;width:100%;min-height:58px}.present .viewer .bar{position:absolute;bottom:0}.present .stage{margin-bottom:60px}.present .mobile{display:none!important}.present #exit{display:inline-flex!important}.present #play{display:none}.solo #exit{display:none!important}.solo .bar{justify-content:space-evenly}.solo .stage{width:min(100vw,calc((100dvh - 60px)*1.81))}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}}@keyframes grow{from{transform:scaleX(0)}}@media(max-width:1060px){main{grid-template-columns:183px minmax(0,1fr);gap:20px;width:95%}aside{padding-right:8px}#menu button{font-size:14px;padding:8px 4px}.theme button{padding:7px}.tools .minor{display:none}.stage .content{padding-block:5cqw}.bar{padding:9px 11px}.stage{aspect-ratio:auto;min-height:360px}.stage .ring{max-height:none}}
+@media(max-width:850px){main{display:block;width:94%;margin-top:16px}aside{display:none}header{padding:11px 3vw}.mobile{display:flex!important;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}.mobile select{flex:1;width:0;max-width:70%;font-size:15px;font-weight:600}.heading h2,.desk{display:none}.theme{width:100%;justify-content:space-between;gap:0}.theme button{font-size:14px}.learn{padding:8px 15px 17px}.tabs{gap:19px}.bar .barlabel{display:none}.bar{gap:2px}.controls{gap:6px}.mark small{display:none}.mark{font-size:16px}.mark svg{width:34px}.solid{padding:10px 14px}.present .stage,.solo .stage{aspect-ratio:auto;flex:1;overflow-y:auto;justify-content:safe center;width:100%}.content{padding:6cqw}.under{font-size:13px}.learn .form{grid-template-columns:1fr 1fr}.form label:first-child{grid-column:1/-1}.present .content{margin-block:auto}.stage .foot{font-size:10px}.present .foot{display:none}}
+@media(max-width:590px) and (orientation:portrait){.theme button{font-size:12px;padding:7px 6px;gap:5px}.sw{width:13px;height:13px}.stage .content{grid-template-columns:1fr;gap:18px;padding:23px 7% 32px}.stage h3{font-size:clamp(26px,7.45cqw,42px)}.stage .tag{font-size:11px;margin-bottom:9px}.stage p{font-size:15px;line-height:1.58;margin-top:9px}.stage .foot{bottom:9px;left:7%;font-size:9px}.figure{width:min(100%,350px);margin:auto}.ring{width:62%!important}.figure canvas{width:64%}.value strong,.big{font-size:43px}.bars{gap:8px}.stage .panel{gap:9px}.stage .answer{min-height:3.1em}.figure .seats{max-width:210px}.bar{padding:8px}.arr{padding:8px}.controls{gap:5px}.bar .minor{font-size:12px}.tabs button{font-size:13px}.tabs{gap:16px}.stage .reveal{font-size:25px}.stage .split{padding:18px}.learn p,.learn label{font-size:14px}.stage .sky{object-fit:cover}.under{align-items:start}.under a{font-size:12px}.row button{font-size:13px}.heading{margin-bottom:10px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(min-width:591px){.figure canvas{width:75%}.figure .ring{width:89%}.content{padding-block:5cqw}}
+.bar button,#page{white-space:nowrap}
+@media(max-width:420px){.bar .flex{gap:4px}.bar button#play,.bar button#exit{padding-inline:5px}.bar #page{font-size:11px}.bar .controls{gap:0}.bar .arr{width:32px}.under{align-items:flex-start}.under a{flex-shrink:0}}
+@media(max-width:345px){#dots{display:none}.tabs{gap:10px}}
+[hidden],body:not(.studio):not(.solo)>header,body:not(.studio):not(.solo)>main,.studio #school,.solo #school{display:none!important}
+html{color-scheme:light}body{background:#faf9f3}body.studio{background:#f3f6f1}body.studio>header{padding:12px 2.7vw}body.studio:not(.present) main{width:95%;max-width:1860px;grid-template-columns:clamp(202px,16vw,277px) minmax(0,1fr);gap:2.5vw;margin-top:22px}
+body.studio button:not(.stage button),.tabs button,.learn p,.learn label,.under,.learn pre,.learn textarea{font-size:17px;min-height:42px}.learn h3,.heading h2{font-size:24px}.learn textarea{min-height:225px}.learn pre{white-space:pre-wrap;overflow-wrap:anywhere}#menu button small,.group{font-size:15px}.stage p{font-size:clamp(17px,1.93cqw,33px)}.stage .tag{overflow-wrap:anywhere}.stage .vlabel,.stage .figcap{font-size:clamp(15px,1.6cqw,24px)}.bar .arr{min-height:42px}.stage .answer{font-size:clamp(16px,1.7cqw,28px)}.toast{max-width:90vw;width:max-content}.stage .foot{font-weight:bold;text-shadow:0 0 4px var(--bg)}
+.stage.mint .foot{color:#153931;background:#e2f0dedb;padding:2px 6px}.stage .zoom.focus{animation:zoomit .52s ease-out}
+@keyframes zoomit{from{transform:scale(.77)}}
+@media(max-width:1060px){.studio .controls .minor{display:none}.studio .heading h2{font-size:19px}.studio .theme button{padding-inline:5px}.studio #menu button{font-size:15px!important}}
+@media(max-width:850px){.studio .mobile{display:flex!important}.studio.present .mobile{display:none!important}.studio header .desk{display:none}.studio .heading{display:block}.studio:not(.present) main{display:block}.studio header{gap:4px}.studio #reset{display:inline-block;font-size:14px;padding:3px}.studio .tools{gap:4px}.studio .tabs{gap:clamp(8px,3vw,16px)}body.studio button:not(.stage button){font-size:15px}body.studio button.solid,body.studio #backLesson{padding:8px 10px}body.studio .under{font-size:14px}.stage .tag{font-size:13px}.stage .panel button{font-size:16px}.stage .figure .answer{min-height:3.5em}.studio .stage,.solo .stage{overflow-y:auto;justify-content:safe center}.stage .content{flex-shrink:0}.studio .stage .foot,.solo .stage .foot{display:none}.learn .row{flex-wrap:wrap}.studio .learn{padding:9px 12px}.studio .bar #play,.studio .bar #exit{font-size:14px}}
+@media(max-width:370px){.studio .tabs button{font-size:14px!important}.studio .theme button{font-size:13px!important}.studio .tools svg{display:none}}
+@media(max-height:490px) and (orientation:landscape){.present .stage{width:100%;aspect-ratio:auto;flex:1;overflow:auto;justify-content:safe center}.present .stage .foot{display:none}.present .content{flex-shrink:0}}
+#school{--ink:#113f39;--pine:#105646;--mut:#456560;--rule:#d5ddd4;--gold:#f8c982;--serif:'Songti TC','Noto Serif CJK TC','PMingLiU',serif;--sans:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--pad:clamp(28px,5.7vw,120px);--size:clamp(19px,1.53vw,27px);font:var(--size)/1.72 var(--sans);color:var(--ink);display:grid;grid-template-rows:auto 1fr auto;min-height:100vh;min-height:100dvh;position:relative;isolation:isolate;overflow-wrap:anywhere}
+#school button{font-size:max(16px,.87em);line-height:1.45;min-height:45px;border-radius:10px;padding:9px 16px}#school button:hover{background:#dbeae1}#school button:focus-visible{outline-offset:1px}
+#school .mast,#trail,.spread,.lineup,.spreadTop,.partnav,.right,.ruler,.exampleHead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#school .mast{padding:12px 4.6vw;border-bottom:1px solid var(--rule);position:relative;z-index:2}#school .brand{font-size:clamp(18px,1.52vw,26px);letter-spacing:.025em;padding:0;gap:11px;font-weight:750}#school .brand svg{width:43px;height:41px}.right{gap:5px}#school #contents{border:1px solid #7f9b905e;margin-left:6px}#school #wide,#school #font{padding:8px 10px}#school #font[aria-pressed=true]{background:#145b4e;color:white}#school #wide svg{width:22px;height:22px}
+#school .leadbtn,#school .cta{font-weight:700;color:#fff;background:var(--pine);padding:14px 24px;gap:16px;font-size:max(17px,.95em)}#school .leadbtn:hover,#school .cta:hover{background:#197665}
+#school .outline{border:1px solid #9db3a9;background:#fffefa;color:var(--ink)}
+#school .leadbtn{border-radius:12px}#school .cta{background:var(--gold);color:#143732;padding:16px 29px;font-size:max(19px,1.03em)}#school .cta:hover{background:#ffda9e}
+#school #book{display:flex;flex-direction:column;justify-content:center;outline:0;min-width:0}
+#school.cover{color:#faf8ed;background:#082b35;--rule:#ffffff26;--ink:#fffefa;--mut:#c5dfdb}
+#school.cover .mast{border:0}#school.cover .brand svg path:nth-child(3){fill:#f3f5df}#school.cover .brand svg path:last-child{stroke:#2c5b51}
+#school.cover button:not(.cta):hover{background:#effff31a}#school.cover #contents{border-color:#ffffff55}
+#school.cover .heroArt{position:absolute;inset:0 0 0 0;width:100%;height:100%;z-index:-2;pointer-events:none;overflow:hidden}
+#school.cover .heroArt svg{width:100%;height:100%;display:block}
+#school.cover:after{content:'';inset:0;position:absolute;background:linear-gradient(90deg,#031e2acc 0%,#05233182 37%,transparent 65%),linear-gradient(#051e2f66,transparent 25%,transparent 78%,#062729cf);z-index:-1}
+.heroCopy{padding:5vh 6.6vw 8vh;position:relative}.heroCopy h1{font:700 clamp(56px,5.8vw,116px)/1.23 var(--serif);margin:3vh 0;letter-spacing:.02em}.heroCopy h1 span{color:#ffdb97;font-family:Georgia,var(--serif);font-size:1.12em;letter-spacing:.015em}.heroCopy p{font-size:clamp(19px,1.65vw,30px);letter-spacing:.015em;line-height:1.8;color:#e3f1ed;margin:0 0 4.3vh}.heroCopy .buttons{gap:18px}.cap{font:650 max(14px,.77em)/1.6 var(--sans);letter-spacing:.115em;color:#267662;display:flex;gap:12px;align-items:center}.cap:before{content:'';height:2px;width:36px;background:currentColor}.cover .cap{color:#aee8ce}.buttons{display:flex;align-items:center;flex-wrap:wrap;gap:10px}#school.cover .jump{color:#f8fcf6;font-size:.93em;text-decoration:underline;text-underline-offset:8px;text-decoration-color:#c3e8e685}
+#trail{padding:14px 4.6vw;border-top:1px solid var(--rule);background:#faf9f3;position:sticky;bottom:0;z-index:3;gap:20px}#trail:before{content:'';position:absolute;top:-2px;left:0;width:var(--progress,0%);height:3px;background:#2d927c;transition:.28s}#school.cover #trail{position:relative;background:#062929b5;backdrop-filter:blur(6px)}#school.cover #trail:before{display:none}
+#school .partnav{width:100%;gap:0}#school .partnav button{font-size:.9em;gap:18px;padding:10px 1.7vw;width:33%;justify-content:flex-start;border-radius:0}#school .partnav button+button{border-left:1px solid #d2ecdc35}.partnav i{font:italic 1.36em Georgia,serif;color:var(--gold)}.partnav b{font-weight:550}.partnav small{font:500 .8em var(--sans);color:#b3d0ca;margin-left:auto}
+#school .pagecount{font:600 16px/1.5 ui-monospace,monospace;color:var(--mut);letter-spacing:.06em}.trackTitle{display:flex;align-items:center;gap:18px;min-width:0}.trackTitle strong{font-size:.88em}#school #trail .leadbtn{padding:11px 22px}#school .forward .arrw{font-size:1.35em;line-height:1}
+.sheet{margin:auto;width:min(100%,1920px);padding:clamp(26px,4.5vh,66px) var(--pad);animation:arrive .3s ease-out}.spread{display:grid;grid-template-columns:1fr 1.02fr;align-items:center;gap:5vw}.spread>*{min-width:0}.sheet h2{font-family:var(--serif);font-size:clamp(37px,3.58vw,70px);line-height:1.31;letter-spacing:.02em;text-wrap:balance;margin:.42em 0}.sheet h2 em{font-style:normal;color:#197565}#school .desc{font-size:1.07em;line-height:1.78;color:#294e48;text-wrap:pretty}.sheet p+p{margin-top:.7em}#school .hint{color:var(--mut);font-size:.9em;line-height:1.7;margin-top:1.1em}.sheet .task{border-left:3px solid #ca8f3e;padding:0 0 0 1em;margin:1.35em 0 0;line-height:1.68}.task b{display:block;font-size:.8em;letter-spacing:.09em;color:#925a1f;margin-bottom:.28em}.sheet .buttons{margin-top:1.3em}
+.figbox{padding:clamp(22px,2.65vw,52px);background:#e7efe8;border-radius:22px;position:relative;min-width:0}.figbox.white{background:#fff;border:1px solid #d1dcd4;box-shadow:0 16px 45px #264e3d09}.figbox.dark{color:#f8f5dc;background:linear-gradient(135deg,#113e44,#092938)}.figbox h3,#popup h3{font:700 1.24em/1.45 var(--sans);margin-bottom:.6em}.figbox .over,.over{font-size:max(.73em,14px);font-weight:700;letter-spacing:.09em;margin-bottom:.82em;color:#486c62}.dark .over{color:#a6dbca}.figbox p,.figbox li{font-size:.96em}.figbox :last-child{margin-bottom:0}.figbox .leadbtn{margin-top:14px}
+#school input:not([type=range]):not([type=checkbox]),#school textarea,#school select{border:1px solid #afc7bb;border-radius:8px;background:white;padding:.6em .8em;width:100%;min-width:0;color:#163f36;font-size:1em;margin:5px 0 12px;line-height:1.6}#school input[type=range]{width:100%;min-height:36px;accent-color:#176b58}#school label{display:block;font-size:max(17px,.9em);font-weight:600}#school textarea{resize:vertical;font-size:max(17px,.93em);font-weight:400}#school pre,.mono{font:500 max(16px,.85em)/1.7 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#dcf5ea;background:#103738;padding:1.1em;border-radius:12px;margin:.8em 0}#school pre mark{background:#ffdf99;color:#103837;padding:2px 3px}#school pre code{font:inherit}
+#school .sample{display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 75% 100%,#206b74,transparent 71%),#0a263d;color:#fffefa;border-radius:13px;min-height:clamp(140px,15vw,270px);padding:1.15em;font-size:1.12em;overflow-wrap:anywhere}.sample h3{margin:0;font-size:1.45em}.sample strong{color:#ffdb93;font:500 2.5em/1.28 Georgia,var(--serif)}#school .sample button{border:1px solid #ffffff99;margin:12px auto 0;color:#fef5d6}#school .sample button:hover{background:#fff2}.swatches{display:flex;gap:9px;flex-wrap:wrap}#school .swatches button{border:2px solid transparent;background:#fff;font-size:max(15px,.8em);padding:7px 11px}#school .swatches button[aria-pressed=true]{border-color:#1c6856;box-shadow:0 2px 4px #102e3322}
+.rows{display:grid;gap:0}.rows>div{display:grid;grid-template-columns:2.2em 1fr;align-items:baseline;gap:10px;padding:.85em 0;border-bottom:1px solid #c8d9cf}.rows>div:last-child{border:0;padding-bottom:0}.rows div:first-child{padding-top:0}.rows i{color:#306f5e;font:italic 1.18em Georgia,serif}.rows span{display:block;color:#466359;font-size:.89em;margin-top:3px}.rows b{font-size:1.05em}.checklist label{display:flex!important;align-items:flex-start;gap:12px;padding:.66em 0;border-bottom:1px solid #cddbd2;cursor:pointer}.checklist input{width:23px;height:23px;flex:none;margin:.16em 0;accent-color:var(--pine)}#school .answers{display:grid;gap:10px}#school .answers button{background:white;text-align:left;border:1px solid #a8c1b4;padding:14px 16px;justify-content:flex-start;font-size:.99em;font-weight:550;gap:16px}#school .answers button[aria-pressed=true]{border:2px solid var(--pine);background:#d8eadf}#school .answers button b{color:#146150}#school .feedback{font-size:.93em;font-weight:600;margin-top:16px;min-height:3.3em}
+@keyframes arrive{from{transform:translateY(5px);opacity:.6}}
+.techbox{min-width:0}#book .stage{border-radius:20px;min-height:0;aspect-ratio:1.38;padding:4cqw 3%;overflow:visible;overflow:clip;display:grid;align-items:center}#book .stage .figure{width:83%;margin:auto}#book .stage .ring{max-height:59cqw;width:78%}#book .figure .big,#book .value strong{font-size:12cqw}#book .stage .vlabel,#book .stage .figcap,#book .stage .value span{font-size:max(16px,3.3cqw)}#book .stage button{font-size:max(16px,3.2cqw);padding:10px 14px}#book .figure canvas{width:65%}#book .stage .panel{gap:2cqw}#book .stage .bars{gap:2.35cqw}#book .stage .split{font-size:4cqw}#book .stage .reveal{font-size:6cqw}#book .stage input[type=range]{accent-color:var(--accent)}#book .stage .seats{width:70%;gap:1.8cqw}#book .stage .seats i{transform:scale(1.22)}#book .techbox .buttons{margin-top:12px}#book .techbox .hint{margin-top:10px;font-size:max(15px,.77em)}#book .techbox .swatches{margin:12px 0}
+#school dialog{width:min(810px,95vw);padding:0 30px 30px;border:0;border-radius:18px;color:#103c35;background:#fcfbf6;max-height:90dvh;font-size:.95em}#school dialog::backdrop{background:#011c23a8;backdrop-filter:blur(5px)}#school .spreadTop{position:sticky;top:0;z-index:1;background:#fcfbf6;padding:18px 0 16px;border-bottom:1px solid var(--rule);margin-bottom:20px}#school .spreadTop h2{font-size:1.25em}#school .spreadTop button{font-size:1.1em}#school #map{margin:auto 0 auto auto;max-height:100dvh;height:100dvh;width:min(510px,100vw);border-radius:0}#map h3{color:#9b5e21;font-size:.9em;margin:1.1em 0 .3em}#school #map button[data-go]{width:100%;text-align:left;justify-content:start;padding:10px 8px;border-bottom:1px solid #16312812;border-radius:5px;gap:16px}#map button span{font:500 .87em monospace;color:#557669}#school #map [aria-current=true]{background:#dcf0e6}#school #popup p{margin:.7em 0}#school #popup .buttons{margin-top:15px}#school #popup a{font-weight:650}#school .editor label{font-size:max(16px,.85em)}#school .editor input,#school .editor textarea{padding:.48em .65em!important;margin:3px 0 9px!important}#school .editor .buttons{margin:9px 0 0}#school .editor .sample{min-height:230px;text-align:left;place-content:center start}#school .editor .sample b{color:#ffde98}#school .editor .sample h3{margin-bottom:10px;line-height:1.4}.editor .sample p{font-size:.89em}.darkText{color:#163f36!important}.darkText b{color:#923715!important}.sheet .mini{font-size:.82em;color:var(--mut)}#school #popup .sample{min-height:42vh}
+#school.large{--size:clamp(23px,1.84vw,34px)}#school.large h2{font-size:clamp(41px,4.1vw,82px)}#school.large #book p{font-size:1.06em}#school.large .heroCopy h1{font-size:clamp(66px,6.6vw,130px)}#school.large .spread{gap:3vw}
+@media(max-width:1050px){#school{--pad:4vw}.spread{gap:3.6vw}.sheet h2{font-size:clamp(32px,3.65vw,40px)}.partnav small{display:none}#school .partnav button{gap:10px;justify-content:center}.sheet .buttons{gap:9px}#school .swatches{gap:4px}#school .swatches button{padding:5px 7px;gap:5px}.sheet .cap{letter-spacing:.06em}#book .stage{aspect-ratio:auto;min-height:295px;padding:16px 0}#school .desc{font-size:1em}.figbox{padding:22px}.heroCopy{padding-left:5vw}.heroCopy h1{font-size:5.9vw}.heroCopy p{max-width:56vw}}
+@media(max-width:800px){#school{--pad:6vw;--size:18px;display:flex;flex-direction:column}#school #book{flex:auto}.spread{display:flex;flex-direction:column;align-items:stretch;gap:26px}.sheet{padding-block:26px 38px}.sheet h2{font-size:clamp(31px,6.5vw,42px);line-height:1.36;margin:.42em 0}.sheet h2 br{display:none}#school .mast{padding:9px 4vw;gap:5px}#school .right{gap:0}#school .brand{gap:5px;font-size:17px}#school .brand svg{width:33px}#school #visit,#school #contents,#school #wide,#school #font{font-size:15px;padding:6px 9px}#school #contents{margin:0;gap:5px}.sheet .task,.sheet .hint,.sheet .buttons{margin-top:16px}.sheet .hint{font-size:16px}#school .leadbtn{padding:12px 16px}#trail{padding:9px 4vw;gap:5px;box-shadow:0 -2px 13px #18382c0a}#trail .trackTitle strong{display:none}#trail .buttons{gap:3px}#school #trail button{padding:8px 12px;font-size:16px}#school .pagecount{font-size:14px;letter-spacing:0}#book .stage{aspect-ratio:auto;min-height:245px}#book .stage .figure{width:85%;max-width:400px}#book .stage .figure canvas{width:64%}#book .stage .figure .ring{max-height:290px}#school #map,#school #popup{padding:0 18px 22px}#school.large{--size:22px}#school.large .sheet h2{font-size:38px}.heroCopy h1{font-size:clamp(43px,7vw,56px)}.heroCopy p{max-width:62vw;font-size:19px}.cover #trail{padding:8px 1vw}#school #trail .partnav button{font-size:15px;flex-direction:column;gap:2px;padding:6px 1px}.partnav i{font-size:18px}.cap{font-size:14px}#school .editor .sample{min-height:180px}}
+@media(max-width:610px){#school .brand{font-size:16px;letter-spacing:0}#school #wide{display:none}#school #contents svg{width:16px}#school #visit{padding:6px 8px}#school .mast{padding:7px 3.5vw}#school.cover #book{justify-content:start}.heroCopy{padding:clamp(23px,4.9vh,60px) 6vw 32vh}.heroCopy h1,#school.large .heroCopy h1{font-size:clamp(39px,10.5vw,62px);line-height:1.29;margin:1.7vh 0 1.9vh}.heroCopy p{font-size:18px;line-height:1.7;max-width:100%;margin-bottom:2.65vh}.heroCopy .buttons{gap:8px}#school .cta{padding:12px 17px;font-size:17px;gap:10px}#school.cover .jump{font-size:16px;padding:9px}.cover .cap{font-size:13px}#school.cover .heroArt{top:auto;height:62%;bottom:0;mask-image:linear-gradient(transparent,#000 31%)}#school.cover .heroArt svg{width:186%;margin-left:-66%}#school.cover:after{background:linear-gradient(180deg,#061c30 0%,#103346aa 40%,transparent 65%,#061c3055 100%)}#school .figbox{padding:19px}#school .partnav{gap:0}#school #book .swatches{justify-content:space-between;gap:2px}#school .swatches button{font-size:14px;min-height:40px;padding-inline:7px}.techbox .buttons button{flex:1}#book .stage .split{font-size:17px}#school .sheet .buttons .outline{padding-inline:11px}#school #trail .partnav button{font-size:14px}#school.large .heroCopy{padding-bottom:35vh}}
+@media(max-width:370px){#school .brand svg{width:25px}#school .brand{font-size:15px}#school #visit,#school #contents,#school #font{font-size:14px;padding:5px}#school #contents svg{display:none}#school .pagecount{font-size:13px}#school #trail button{padding-inline:8px}#school .cta{font-size:16px;padding:12px}#school .swatches button{font-size:13px;padding-inline:4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+#book .stage{grid-template-columns:minmax(0,1fr);padding:14px 0;min-height:min(36vw,420px);aspect-ratio:auto}
+#book .stage .figure{width:85%;padding:12px 0}#book .stage .figure .ring{width:75%!important;max-height:60cqw}
+#book .stage .value strong{font-size:10.5cqw}#book .stage .figure canvas{width:58%}
+#book .stage .figure .panel{gap:2.4cqw}#book .techbox .stage .panel button{font-size:max(16px,3.2cqw)}
+#book .stage .figure .vlabel,#book .stage .figure .figcap,#book .stage .figure .value span{font-size:max(15px,3.25cqw)}
+#book .stage .figure .seats{width:62%;max-width:100%;gap:2.2cqw}#book .stage .figure .seats i{transform:scale(1.1)}
+#school.large .spreadTop h2{font-size:1.23em}#school #popup:has(iframe){width:min(1240px,97vw)}
+#school #popup:has(iframe) .spreadTop{margin-bottom:10px;padding:6px 0}
+#school #popup:has(iframe) .buttons{margin-top:6px}#school #popup:has(iframe){padding-bottom:12px}
+#book .stage .figure .bars{padding:0 4%}#book .stage .figure .bars .big{font-size:10cqw}
+#school .techbox{width:100%}#school #map h3{line-height:1.5}
+#school .heroCopy h1{text-wrap:balance}#school #pageDemo{padding:12px}#school #pageDemo h3{margin-bottom:6px}
+#school .sheet h2 em{display:inline-block}
+#school #popup .ruler button{padding:10px}
+@media(max-width:800px){#book .stage{min-height:265px}#book .stage .figure .ring{max-height:min(310px,62cqw)}#book .stage .figure .value span{font-size:max(13px,3.25cqw)}#school .sheet h2 em{display:block;margin-top:5px}#school .sheet .cap{letter-spacing:.05em}}
+@media(max-width:610px){#school.cover .heroArt{height:min(61%,126vw)}#school.cover .heroArt svg{width:195%;margin-left:-72%}#school .heroCopy h1,#school.large .heroCopy h1{font-size:10.4vw}#school .heroCopy p{font-size:clamp(16px,4.55vw,20px)}#school.large .heroCopy p{font-size:19px}#school .heroCopy{padding:4vh 5.5vw min(32vh,72vw)}#school .sheet h2{line-height:1.38}#school .editor .sample{min-height:180px}#school .sheet .figbox .sample h3{text-wrap:balance}}
+@media(max-width:350px){#school .heroCopy p{font-size:15px}#school .heroCopy .buttons{gap:5px}#school .heroCopy h1{font-size:10.3vw}#school .heroCopy .jump{font-size:15px;padding-inline:6px}#school #trail .partnav button{font-size:13px}}
+@media(min-width:801px) and (max-height:800px){#school .mast{padding-block:7px}#school .sheet{padding-block:22px}#school #trail{padding-block:9px}#school .sheet.editor .figbox{padding:18px 24px}#school .heroCopy{padding-block:3vh 5vh}#school .sheet .figbox{padding:18px 24px}#school .sheet textarea{min-height:100px}#school .sheet .buttons{margin-top:.8em}}
+
+ 
+#school .draftCover{border-radius:16px;background:radial-gradient(ellipse at 82% 90%,#265e72,transparent 65%),#102d42;padding:24px 28px;color:#fffaf0}
+#school .draftCover small{color:#b6e5db;font-size:16px}
+#school .draftCover h3{font:700 1.6em/1.4 var(--serif);color:#ffde9b;margin:.42em 0}
+#school .draftCover span{color:#fff;font-size:.89em}
+#school #popup .buttons+h3,#school #popup #fileMessage+h3{margin-top:1.2em}
+#school .stepsV3{display:grid;gap:6px;margin:1em 0}
+#school .stepsV3 button{background:transparent;border-radius:0;border:none;border-bottom:1px solid #c9d9d1;justify-content:space-between;text-align:left;padding:8px 2px}
+#school .stepsV3 button:after{content:'↗';color:#217055;font-size:20px}
+#school .stepsV3 button:hover{background:#e9f0e9}
+#school #homeForest{border:1px solid #9cb4ad}
+#school #draftBtn{white-space:nowrap}
+#school .right{flex-wrap:wrap;justify-content:end}
+#school #map .leadbtn{margin-bottom:8px}
+@media(max-width:980px){#school .mast{padding-inline:3vw}#school .right button{padding-inline:9px}}
+@media(max-width:740px){#school #wide,#school #visit{display:none}#school .right{gap:3px}#school .right button{font-size:15px;padding:6px}#school #contents svg{display:none}#school .brand{font-size:0}#school .brand svg{width:36px}#school #contents{padding-inline:8px}#school .mast{gap:0}#school .heroCopy .buttons{gap:8px}#school #draftBtn,#school #homeForest{font-size:15px}}
+@media(max-width:420px){#school .brand svg{width:29px}#school .right button,#school #draftBtn,#school #homeForest{font-size:14px;padding-inline:5px}#school .right{gap:2px}}
+
+/* 答對、答錯 */
+#school .answers button.right[aria-pressed=true]{border-color:#1c7a4c;background:#dcf1e3}
+#school .answers button.retry[aria-pressed=true]{border-color:#c9701a;background:#fff0dd}
+#school .answers button.retry b{color:#8a4300}
+#school .feedback.right,#school .feedback.retry{padding:.6em .85em;border-left:5px solid;border-radius:8px}
+#school .feedback.right{background:#dcf1e3;color:#0f4a2c;border-color:#1c7a4c}
+#school .feedback.retry{background:#fff0dd;color:#6b3200;border-color:#c9701a}
+.stage .panel button.selected.right,.stage .answer.right{background:#dcf1e3;color:#0f4a2c;border-color:#1c7a4c}
+.stage .panel button.selected.retry,.stage .answer.retry{background:#fff0dd;color:#6b3200;border-color:#c9701a}
+.stage .answer.right,.stage .answer.retry{padding:.4em .7em;border-radius:8px}
+
+/* 標題旁的標籤、分頁按鈕 */
+#school .runTag{display:inline-block;vertical-align:middle;margin-left:.7em;padding:.22em .75em;border:2px solid #c9701a;border-radius:99px;background:#fff0dd;color:#6b3200;font:700 max(16px,.4em)/1.4 var(--sans);letter-spacing:.04em;white-space:nowrap}
+#school .runTag.live{border-color:#1c7a4c;background:#dcf1e3;color:#0f4a2c}
+#school .gate{display:table;margin-bottom:.6em;padding:.2em .8em;border-radius:99px;background:#1c5d4e;color:#fff;font:700 max(16px,.4em)/1.5 var(--sans);letter-spacing:.06em}
+#school .segment{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:.8em}
+#school .segment button{border:1px solid #9db3a9;background:#fffefa}
+#school .segment button[aria-pressed=true]{border-color:#105646;background:#105646;color:#fff}
+#school .picker{margin-top:1.1em}
+#school .picker b{display:block;margin-bottom:.4em;font-size:.9em}
+#school #tallNote:empty{display:none}
+#school #tallNote{padding:.5em .8em;border-left:5px solid #c9701a;border-radius:8px;background:#fff0dd;color:#6b3200}
+#school .warnbtn{border:1px solid #a33b1c;background:#fff;color:#8b2c10}
+.howto{white-space:pre-line}
+#school .task+[data-panel]{margin-top:.8em}
+#school .figbox .buttons .leadbtn{margin-top:0}
+
+/* 手機直式：先看到能操作的地方，再看說明 */
+@media(max-width:800px){
+  #school .spread{gap:14px}
+  #school .spread>div:first-child{display:contents}
+  #school .spread>div:first-child>*{order:4}
+  #school .spread>div:first-child>.cap{order:0}
+  #school .spread>div:first-child>h2{order:1;margin:0}
+  #school .spread>div:first-child>.desc{order:2}
+  #school .spread>div:last-child{order:3}
+  #school .handsOn>div:first-child>.desc{order:5}
+  #school .spread>div:first-child>.picker{order:2;margin:0}
+  #school .spread>div:first-child>:is(.task,.hint,.buttons){margin-top:4px}
+  #school .sheet h2 br{display:inline}
+}
+
+/* 展示館最小字 16px */
+.studio .eyebrow,.studio aside p,body.studio>header button,body.studio>header #backLesson.line,body.studio>header .solid.solid,.studio main .theme button,.studio .tabs button,.studio .learn button,.studio .badge,.studio .learn .item,#menu button small,.group,.studio .small,.studio small,.studio .bar button,.studio #page,.solo #page,.studio .under,.studio .under a,.studio .stage .tag,.studio .stage .foot,.solo .stage .tag,.solo .stage .foot,.studio .field,.studio pre,.studio #msg{font-size:16px!important}
+.present #page{font-size:max(16px,1.1vw)!important}
+
+/* A＋ 放大字以後，收掉多餘的留白，讓按鈕留在底部列上方 */
+@media(min-width:801px){
+  #school .editor textarea{min-height:0}
+  #school.large{--pad:3vw;--size:min(clamp(22px,1.72vw,33px),3.06vh)}
+  #school.large .mast,#school.large #trail{padding-block:7px}
+  #school.large .sheet{padding-block:14px}
+  #school.large .spread{gap:2.6vw}
+  #school.large .sheet h2{margin:.25em 0;font-size:min(3.2vw,5.6vh);line-height:1.25}
+  #school.large :is(.desc,.task,.hint,.figbox p,.figbox li,.rows span){line-height:1.55}
+  #school.large .sheet :is(.task,.hint,.buttons){margin-top:.7em}
+  #school.large #book p{font-size:1em}
+  #school.large #book .hint{font-size:.9em}
+  #school.large #book button{padding-block:7px}
+  #school.large .sheet .figbox{padding:16px 24px}
+  #school.large .rows>div{padding:.5em 0}
+  #school.large .checklist label{padding:.45em 0}
+  #school.large #book .stage{min-height:min(36vw,42vh);padding:8px 0}
+  #school.large #book .stage .figure:has(.value) .ring{width:auto!important;height:min(52cqw,46vh)}
+  #school.large #book .stage .figure canvas{width:min(58%,42vh)}
+  #school.large .picker{margin-top:.7em}
+}
+.studio .eyebrow{letter-spacing:.02em}
+html[lang="en"] body{font-family:'Segoe UI','Helvetica Neue',Arial,'Liberation Sans','Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif}html[lang="en"] #school{--sans:'Segoe UI','Helvetica Neue',Arial,'Liberation Sans','Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif;--serif:Georgia,'Times New Roman','Liberation Serif','Noto Serif CJK TC','Songti TC','PMingLiU',serif}html[lang="en"] .stage h3{font-family:Georgia,'Times New Roman','Liberation Serif','Noto Serif CJK TC','Songti TC','PMingLiU',serif}
+.studio #backLesson{flex:none;white-space:nowrap}
+.stage.still *{animation:none!important}
+.studio #menu button{font-size:16px!important}
+.stage .figure .value span,.stage .figure .vlabel,.stage .figure .figcap{font-size:max(16px,1.6cqw)}
+@media(max-width:850px){
+  body.studio>header{flex-wrap:wrap}
+  html[lang="en"] .studio .tabs{flex-wrap:wrap;overflow:visible;row-gap:0}
+  .studio .tools{flex-wrap:nowrap;justify-content:flex-end;margin-left:auto}
+  .studio .tools svg{display:none}
+  .studio .tools button{padding-inline:7px!important;text-wrap:balance}
+  .studio .theme button{padding-inline:3px}
+}
+
+/* Three.js 教室：iframe 準備好之前，底下是 CSS 立體示意 */
+.stage .room{position:relative;width:100%;display:grid;align-items:center;justify-items:center}
+.stage .room iframe{position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden}
+.stage .room.live{height:clamp(200px,44cqw,60vh)}
+.stage .content .room.live{height:clamp(200px,34cqw,60vh)}
+.stage .room.live iframe{visibility:visible}
+.stage .room.live .seats{visibility:hidden;position:absolute}
+#book .stage .figure:has(.room.live){width:94%;max-width:none}
+
+/* Python 畫的圖 */
+#school .pyChart img{display:block;width:auto;max-width:100%;height:min(36vw,420px);margin:auto;border-radius:16px;object-fit:contain}
+#school .pyChart .hint b{color:#0f4a2c}
+@media(max-width:800px){#school .pyChart img{width:100%;height:auto}}
+@media(min-width:801px){#book [data-py] .stage{min-height:min(33vw,400px,48vh)}}
+@media(min-width:801px){#school.large .pyChart img{height:min(36vw,42vh)}}
+#school .siteLink{font-weight:700;color:#105646;text-underline-offset:4px}
+.under .links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 18px}
+.studio .under .links a{white-space:normal}
+@media(max-width:850px){.studio .under{flex-wrap:wrap}.studio .under .links{justify-content:flex-start}}
+</style></head><body>
+<div id="school">
+<div class="mast"><button class="brand" data-go="0" aria-label="Back to cover"><svg viewBox="0 0 46 42" aria-hidden="true"><circle cx="35" cy="9" r="7" fill="#edb551"/><path d="M10 13 1 29h6l-5 8h19L12 22h4z" fill="#8da88c"/><path d="M21 2 11 21h5L7 35h29l-9-14h5z" fill="#215547"/><path d="M21 17v24m0-10-6-6m6 2 6-6" stroke="#f1ead5" stroke-width="2" fill="none"/></svg>Bob's Learning Forest</button><input type="file" hidden id="draftFile" accept=".json,application/json"><div class="right"><button id="homeForest" hidden>Backpack</button><button id="draftBtn">My work</button><button id="lang"></button><button id="font" aria-label="Larger text" aria-pressed="false">A+</button><button id="wide" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button><button data-lab="last" id="visit">Gallery</button><button id="contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h20M2 12h20M2 19h20"/></svg>Contents</button></div></div>
+<div id="book" role="main" tabindex="-1"></div><div id="trail" role="navigation" aria-label="Turn pages"></div>
+<dialog id="map" aria-label="Course contents"></dialog><dialog id="popup" aria-label="View course material"></dialog>
+</div>
+<header><button id="backLesson" class="line">← Back to course</button><b class="desk">Slide Gallery</b><div class="tools"><button id="reset" class="minor">Reset example</button><button id="saveDeck" class="solid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>Download offline version</button><button id="srcDeck" class="line">Download source code</button></div></header>
+<main><aside><div class="eyebrow">SLIDE STUDIO / 01</div><h1>Slide tools</h1><p>One example, shown in different ways.</p><nav id="menu" aria-label="Choose a slide tool"></nav></aside>
+<section style="min-width:0"><div class="mobile"><b>Slide Gallery</b><select id="choose" aria-label="Choose a slide tool"></select></div><div class="heading"><h2 id="name"></h2><div class="theme" id="themes" aria-label="Visual style"></div></div>
+<div class="viewer"><div class="stage" id="stage" aria-label="Slide preview"></div><div class="bar"><div class="flex"><button id="prev" class="arr" aria-label="Back">←</button><div id="dots"></div><button id="next" class="arr" aria-label="Next">→</button></div><span id="page" class="small" aria-live="polite"></span><div class="controls"><button id="play"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3v14l11-7z"/></svg>Play</button><button id="exit" hidden>Exit</button></div></div></div>
+<div class="under"><span id="desc"></span><div class="links"><a id="doc" target="_blank" rel="noopener">Tool guide ↗</a><span id="four"></span></div></div>
+<div class="learn"><div class="tabs" id="tabs"></div><div id="work"></div></div></section></main><div class="toast" role="status" hidden></div>
+<script>
+const FACTORY={t:0,f:0,n:24,a:18,title:'Nursing teaching workshop',solo:false};
+const $=s=>document.querySelector(s),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),colors=[['night','Night sky','#13294a','#ffda94'],['paper','Paper','#f8eccb','#b63e1e'],['blue','Blueprint','#213dc5','#cbff6d'],['mint','Forest','#dceede','#135544']],methods=[
+['HTML + CSS','Infographic','◌','Structure and layout make one rate the main thing people see.','https://developer.mozilla.org/en-US/docs/Web/CSS','html','Download the source code, then open it in a browser.'],
+['Marp','Notes to slides','M','Markdown page breaks turn your Obsidian notes into slides.','https://marp.app/','md','Open the .md file in the preview of Marp for VS Code, or export it with Marp CLI.'],
+['Reveal.js','Step-by-step reveal','R','People guess first. Then you show the numerator, the denominator, and the answer one by one.','https://revealjs.com/fragments/','html','Go online and open the HTML file. Press the right arrow key to reveal each step.'],
+['impress.js','Zoom view','i','The overview and the details share one canvas, so people can see where the number comes from.','https://impress.js.org/','html','Go online and open the HTML file. Press the space bar to move between the data and the answer.'],
+['Slidev','Live calculation','V','Change the number attended with a slider and see how the rate changes.','https://sli.dev/guide/component','md','1. Install Node.js 22.22 or later (the latest LTS version is best).\n2. Open a terminal and run npm init slidev@latest. It asks three things: install create-slidev, the project name, and install and start now. Press Enter each time. The browser opens a sample deck.\n3. Go to the new project folder (named slidev by default). Replace slides.md with the file you downloaded, and name it slides.md. The browser switches to your slides.\n4. Next time, run npm run dev in the project folder.'],
+['Python + Quarto','Bar chart','Py','The program calculates the rate from two numbers and draws the chart. When the data change, make the slides again.','https://quarto.org/docs/computations/python.html','qmd','Install Quarto, Python, Jupyter, and matplotlib. Run quarto render lesson.qmd. You get one lesson.html file. Before you hand it in, move it to another folder and open it again.'],
+['R + Quarto','Statistical chart','R','A dot plot shows the rate and keeps the notes about the denominator, the numerator, and the sample.','https://quarto.org/docs/computations/r.html','qmd','Install Quarto, R, knitr, and rmarkdown. Run quarto render lesson.qmd. You get one lesson.html file. Before you hand it in, move it to another folder and open it again.'],
+['Canvas','Star animation','✦','One star is one person. The people who attended light up, so you can see the rate.','https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations','html','Open this single file in a browser. It also works offline.'],
+['Three.js','3D classroom','3D','Turn the model of the seats. Compare the colored seats with the empty seats.','https://threejs.org/','html','Go online, then open the file in Chrome or Edge. Drag the model to turn it. You need a local server only if you later load your own model or image files.']
+],groups=['Basic layout','Interactive stories','Research charts','Visual creation'];
+let D={...FACTORY},p=0,tab=0,step=0,selected=-1,shift=0,played=0,timer,okChecks=[false,false,false],ppt=false;
+const ratio=(a=D.a,n=D.n)=>Number((100*a/n).toFixed(1))+'%', f=()=>colors[D.f], m=()=>methods[D.t], v=()=>ratio(),cx=()=>getComputedStyle($('#stage')).getPropertyValue('--accent').trim(),reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function toast(x){let el=$('.toast');el.textContent=x;el.hidden=false;clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,2400)}
+function background(){
+let a='',seed=385;const r=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+if(D.f===0||D.f===3){
+a='<defs><radialGradient id="a"><stop stop-color="var(--sky)" stop-opacity=".85"/><stop offset="1" stop-color="var(--sky)" stop-opacity="0"/></radialGradient></defs><ellipse cx="778" cy="245" rx="550" ry="450" fill="url(#a)"/>';
+for(let j=0;j<250;j++){let x=r()*1000,y=r()*445,z=r()**4*1.3+.32;a+='<circle cx="'+x+'" cy="'+y+'" r="'+z+'" fill="currentColor" opacity="'+(x>430?r()*.65:r()*.25)+'"/>'}
+for(let k=0;k<4;k++){let d='M0 500';for(let x=0;x<1020;x+=10)d+='L'+x+' '+(432+k*24+22*Math.cos(.016*x+k*2)+12*Math.sin(.04*x-k)-r()*12-25*(x/1000));a+='<path fill="'+(D.f===0?['#35587c','#1e4064','#152f51','#081c36']:['#a7ceae','#85b397','#61987e','#336c58'])[k]+'" opacity=".76" d="'+d+'V510H0Z"/>'}
+for(let k=0;k<60;k++){let x=r()*1000,size=(.3+Math.abs(x-470)/510)*(.4+r());a+='<path transform="translate('+x+' 503)scale('+size+')" fill="'+(D.f===0?'#06162a':'#265b4a')+'" d="M0 0h-14l8-15h-5l7-13h-4l8-21 8 21H4l7 13H6l8 15Z"/>'}
+}else if(D.f===1){a='<path d="M38 0V500M0 36H1000M0 462H1000" fill="none" stroke="currentColor" opacity=".25"/><circle cx="885" cy="82" r="170" fill="var(--sky)" opacity=".35"/>';for(let j=0;j<180;j++)a+='<circle cx="'+r()*1000+'" cy="'+r()*500+'" r=".75" opacity=".2"/>'}
+else a='<defs><pattern id="b" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" stroke="#ffffff27" stroke-width=".7" fill="none"/></pattern></defs><rect width="100%" height="100%" fill="url(#b)"/><path d="M560 500 960 0h20L580 500z" fill="#ffffff09"/>';
+return '<svg class="sky" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">'+a+'</svg>'}
+const svg=(a,b='0 0 360 360')=>'<svg viewBox="'+b+'" class="ring" aria-hidden="true">'+a+'</svg>',label=(s)=>'<span class="figcap">'+s+'</span>';
+function dial(){
+let a='<circle cx="180" cy="180" r="131" fill="var(--soft)" stroke="var(--muted)" opacity=".45"/><circle cx="180" cy="180" r="114" fill="none" stroke="var(--muted)" opacity=".32" stroke-dasharray="1 5"/><ellipse rx="183" ry="76" cx="180" cy="180" transform="rotate(-35 180 180)" stroke="var(--muted)" opacity=".44" fill="none"/><circle cx="180" cy="180" r="131" fill="none" stroke="var(--accent)" stroke-width="3" pathLength="100" stroke-dasharray="'+(D.a*100/D.n)+' 100" transform="rotate(-90 180 180)"/>';
+for(let j=0;j<D.n;j++){let x=180+153*Math.sin(j*Math.PI*2/D.n),y=180-153*Math.cos(j*Math.PI*2/D.n),z=Math.min(7,255/D.n);a+='<g transform="translate('+x+' '+y+')"><circle r="'+z+'" fill="'+(j<D.a?'var(--accent)':'none')+'" stroke="'+(j<D.a?'var(--accent)':'var(--muted)')+'"/>'+(j<D.a&&D.f===0?'<circle r="'+z*1.8+'" fill="var(--accent)" opacity=".13"/>':'')+'</g>'}
+return svg(a)+'<div class="value"><strong>'+v()+'</strong><span>'+D.a+' / '+D.n+' attended</span></div>'}
+function seats(){let k=Math.ceil(Math.sqrt(D.n*1.5));return '<div class="panel"><div class="room"><div class="seats" style="grid-template-columns:repeat('+k+', min(3.7cqw,'+(228/k)+'px))">'+Array.from({length:D.n},(_,j)=>'<i class="'+(j<D.a?'':'off')+'"></i>').join('')+'</div></div><label class="vlabel">Turn the classroom · Filled: '+D.a+' / '+D.n+'<input id="angle" type="range" min="-48" max="48" value="-24"></label></div>'}
+function stars(){
+let canvas=$('#lights');if(!canvas)return;let g=canvas.getContext('2d'),k=Math.ceil(Math.sqrt(D.n)),rows=Math.ceil(D.n/k),gap=480/k,a=D.a,fg=cx(),grey=getComputedStyle($('#stage')).getPropertyValue('--muted'),t=performance.now();function frame(now){if(!canvas.isConnected)return;
+g.clearRect(0,0,600,600);for(let j=0;j<D.n;j++){let x=300+(j%k-(k-1)*.5)*gap,y=300+(Math.floor(j/k)-(rows-1)*.5)*gap,z=gap*.35,lit=j<a&&(reduced()||now-t>j*920/D.n);g.fillStyle=g.strokeStyle=lit?fg:grey;g.lineWidth=2;g.shadowBlur=lit?19:0;g.shadowColor=fg;g.beginPath();for(let h=0;h<8;h++){let b=h*Math.PI/4;let rr=z*(h%2?.32:1);g.lineTo(x+rr*Math.cos(b),y+rr*Math.sin(b))}g.closePath();if(lit)g.fill();else g.stroke()}if(!reduced()&&now-t<1020)requestAnimationFrame(frame)}requestAnimationFrame(frame)}
+function visual(){
+let {a,n,t}=D;
+switch(t){
+case 0:return dial();
+case 1:return '<div class="panel"><div class="split">Registered: <b>'+n+'</b></div><div class="split">Attended: <b>'+a+'</b></div><div class="big">'+v()+'</div></div>';
+case 2:return '<div class="panel"><div class="reveal">'+(step?a:'?')+' ÷ '+n+'</div><div class="big">'+(step>1?v():'?')+'</div><button id="unfold">'+['Reveal number attended','Work out the rate','Guess again'][step]+'</button></div>';
+case 3:return '<div class="panel"><div class="zoom '+(shift?'focus':'')+'"><div class="big">'+(shift?v():n+' ')+'</div>'+label(shift?a+' attended, out of everyone registered':'Everyone who registered')+'</div><button id="focus">'+(shift?'Show everyone':'Show who attended')+'</button></div>';
+case 4:return '<div class="panel"><div class="big" id="rate">'+v()+'</div><label class="vlabel">Change the number attended: <span id="live">'+a+'</span> / '+n+'<input aria-label="Try a number attended" id="range" type="range" min="0" max="'+n+'" value="'+a+'"></label><span class="figcap">This does not change the original data</span></div>';
+case 5:return '<div class="bars">'+label('Registered: '+n+' ')+'<i style="width:100%"></i>'+label('Attended: '+a+' ')+'<i style="width:'+v()+'"></i><div class="big">'+v()+'</div></div>';
+case 6:return '<div class="panel"><div class="big">'+v()+'</div>'+svg('<path d="M20 35H340" stroke="currentColor"/><path d="M20 35H'+(20+320*a/n)+'" stroke="var(--accent)" stroke-width="3"/><circle cx="'+(20+320*a/n)+'" cy="35" r="10" fill="var(--accent)"/><g fill="currentColor" font-size="15"><text x="20" y="65">0%</text><text x="180" y="65" text-anchor="middle">50%</text><text x="340" y="65" text-anchor="end">100%</text></g>','0 0 360 76')+label('Numerator: '+a+' / Denominator: '+n)+'</div>';
+case 7:return '<canvas width="600" height="600" id="lights" aria-label="'+n+' registered, one star each, and '+a+' lit up"></canvas><button id="replay">Replay · '+v()+'</button>';
+case 8:return seats()}}
+function show(){
+let el=$('#stage'),{n,a,t}=D;if(!D.solo&&el.closest('#book')&&recolorRoom(el))return;if(el.closest('#book')){el.className='stage '+f()[0];el.innerHTML=background()+'<div class="figure">'+visual()+'</div>';stars();if(!D.solo)openRoom(el);return}el.className='stage '+f()[0];let h=['Does the attendance rate<br>show learning?','First, know what<br>the denominator is.','How would you<br>report this result?','What else do we need<br>to check learning?'][p];
+let body=['Number registered: <b>'+n+'</b>. '+(t===2?'First, guess how many attended.':'Number attended: <b>'+a+'</b>. What can these numbers prove?'),'The question is how many of the registered people attended. So the denominator is everyone who registered.','You only have records of who registered and who attended. Choose the statement that these data support.','Give each learner a new task to do alone. Explain the scoring criteria first. Then collect the results.'][p];
+let art=p===0?visual():p===1?'<div class="panel"><div class="reveal">'+a+' ÷ '+n+'</div><div class="big">'+v()+'</div>'+label('Number attended ÷ number registered')+'</div>':p===2?'<div class="panel">'+[v()+' of registered people learned the skill',v()+' of registered people attended','All absent people were on shift'].map((x,i)=>'<button data-answer="'+i+'" class="'+(selected===i?'selected '+(i===1?'right':'retry'):'')+'">'+'ABC'[i]+' '+x+'</button>').join('')+'<p role="status" class="answer '+(selected<0?'':selected===1?'right':'retry')+'">'+(selected<0?'Think first, then choose an answer.':['Think again. The data only record attendance. They do not measure learning.','✓ Correct. It uses the right denominator, and it only talks about attendance, which is what we measured.','Think again. We have no data on why people were absent.'][selected])+'</p></div>':'<div class="panel"><div class="split">Known: <b>attendance rate '+v()+'</b></div><div class="split">Still needed: <b>results from a task done alone</b></div></div>';
+el.innerHTML=background()+'<div class="content"><div><div class="tag">'+esc(D.title)+'</div><h3>'+h+'</h3><p>'+body+'</p></div><div class="figure">'+art+'</div></div><div class="foot">BOB / Fictional data for teaching &nbsp; '+String(p+1).padStart(2,'0')+' · 04</div>';
+el.scrollTop=0;stars();if(!D.solo)openRoom(el);$('#prev').disabled=!p;$('#next').textContent=p===3?'↺':'→';$('#next').ariaLabel=p===3?'Back to first slide':'Next';$('#page').textContent=['01 Question','02 Rate','03 Quiz','04 Think'][p]+' / 04';$('#dots').innerHTML=Array.from({length:4},(_,i)=>'<button data-page="'+i+'" aria-current="'+(p===i)+'" aria-label="Slide '+(i+1)+'"></button>').join('')}
+function navigate(to){p=(to+4)%4;step=shift=0;show()}
+document.addEventListener('input',e=>{let b=e.target;if(b.id==='range'){$('#rate').textContent=ratio(+b.value);$('#live').textContent=b.value}if(b.id==='angle'){b.closest('.panel').querySelector('.seats').style.transform='perspective(640px) rotateX(48deg) rotateZ('+b.value+'deg)';if(!D.solo)sayRoom({angle:+b.value})}});
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let k=b.id,d=b.dataset;
+if(k==='next')navigate(p+1);if(k==='prev'&&p)navigate(p-1);if(d.page!=null)navigate(+d.page);
+if(d.answer!=null){selected=+d.answer;show();$('#stage').classList.add('still');$('[data-answer="'+selected+'"]').focus({preventScroll:true})}
+if(k==='unfold'){step=(step+1)%3;show();$('#unfold').focus({preventScroll:true})}
+if(k==='focus'){shift=1-shift;show();$('#focus').focus({preventScroll:true})}if(k==='replay')stars();
+if(k==='play'||k==='exit')present(k==='play')
+});
+let ownFull=false;
+function present(a){document.body.classList.toggle('present',a);ppt=a;if(a)$('#next').focus({preventScroll:true});else $('#play').focus({preventScroll:true});fullStage(a)}
+// 播放時試著進全螢幕。瀏覽器不允許時，照樣放大在視窗裡。
+function fullStage(on){
+  if(D.solo)return;
+  const root=document.documentElement;
+  if(on&&!document.fullscreenElement&&root.requestFullscreen){
+    root.requestFullscreen().then(()=>{
+      if(ppt)ownFull=true;
+      else document.exitFullscreen().catch(()=>{});
+    }).catch(()=>{});
+  }
+  if(!on&&ownFull){
+    ownFull=false;
+    if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  }
+}
+document.addEventListener('fullscreenchange',()=>{
+  if(!ownFull||document.fullscreenElement)return;
+  ownFull=false;
+  if(ppt)present(false);
+});
+// 正在打字或選選單時不翻頁。滑桿例外：簡報筆的 PageDown、PageUp 照樣翻頁，左右鍵留給滑桿。
+const typing=e=>{
+  const box=e.target.closest('input,select,textarea,summary');
+  return !!box&&!(box.type==='range'&&['PageDown','PageUp'].includes(e.key));
+};
+// 播放時焦點常停在翻頁按鈕上，這時空白鍵也算翻頁。作答、揭曉這類按鈕保留自己的空白鍵。
+const spaceTurns=e=>e.key===' '&&(D.solo||ppt)&&(!!e.target.closest('#next,#prev,[data-page]')||!e.target.closest('button,a,input,select,textarea,summary'));
+// 有些瀏覽器放開空白鍵才按下按鈕，這裡一起擋掉，免得翻兩次。
+document.addEventListener('keyup',e=>{if(spaceTurns(e))e.preventDefault()});
+document.addEventListener('keydown',e=>{if(!D.solo&&!document.body.classList.contains('studio'))return;if(e.altKey||e.ctrlKey||e.metaKey||typing(e))return;if(e.key==='Escape'&&ppt&&!D.solo)present(false);
+if(spaceTurns(e)){e.preventDefault();if(!e.shiftKey)navigate(p+1);else if(p)navigate(p-1);return}
+if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();navigate(p+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();if(p)navigate(p-1)}});
+if(D.solo){document.body.classList.add('solo');present(true);document.title=D.title;show()}
+function saveFile(filename,body){
+const owner=bridge?window.parent.document:document;let a=owner.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:filename.endsWith('.html')?'text/html;charset=utf-8':'text/plain;charset=utf-8'}));a.download=filename;owner.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function standalone(){
+const code=$('script').textContent.split('function saveFile(')[0].replace(/^\s*const FACTORY=.*?;\n/,'const FACTORY='+JSON.stringify({...D,solo:true}).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('$','$$$$')+';\n');
+return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(D.title)+'</title><style>'+$('style').textContent+'</style></head><body><main><section><div class="viewer"><div id="stage" class="stage"></div>'+$('.bar').outerHTML+'</div></section></main><script>'+code+'<\/script></body></html>'}
+// Three.js 教室放在另一個檔案 seats-3d.html，用 iframe 嵌入。
+// 收到 ready 才換上；畫不出來或四秒沒回應，就留著 CSS 立體示意。
+let room=null;
+const roomLive=()=>!!room&&room.live&&room.frame.isConnected&&D.t===8;
+function sayRoom(data){if(roomLive())room.frame.contentWindow.postMessage({type:'seats-3d',...data},'*')}
+const roomColors=el=>({accent:f()[3],ink:getComputedStyle(el).color});
+function tagRoom(){
+  if($('#roomTag'))$('#roomTag').innerHTML=runTag(8);
+  if($('#roomDrag'))$('#roomDrag').hidden=!roomLive();
+  if($('#roomMode'))$('#roomMode').textContent=roomMode();
+  if(D.t===8)$('#desc').textContent=roomMode()+' · '+m()[3];
+}
+const roomMode=()=>roomLive()?'Really running: drag the 3D classroom':'Web simulation: 3D drawing made with CSS';
+function closeRoom(){
+  if(!room)return;
+  clearTimeout(room.timer);
+  room.frame.remove();
+  room.box.classList.remove('live');
+  room=null;
+  tagRoom();
+}
+function openRoom(el){
+  if(room){clearTimeout(room.timer);room=null}
+  const box=D.t===8&&el.querySelector('.room');
+  if(!box){tagRoom();return}
+  const frame=document.createElement('iframe');
+  frame.title='3D classroom seats';
+  frame.tabIndex=-1;
+  frame.src='seats-3d.html?'+new URLSearchParams({embed:1,lang:pageLang(),n:D.n,a:D.a,...roomColors(el)});
+  room={frame,box,live:false,timer:setTimeout(closeRoom,4000)};
+  box.append(frame);
+  tagRoom();
+}
+// 換配色時不重開 iframe，只換背景和顏色。
+function recolorRoom(el){
+  if(!roomLive()||!el.contains(room.frame))return false;
+  el.className='stage '+f()[0];
+  el.querySelector('.sky').outerHTML=background();
+  sayRoom(roomColors(el));
+  return true;
+}
+function hearRoom(e){
+  if(!room||e.source!==room.frame.contentWindow||e.data?.type!=='seats-3d')return;
+  const {state,angle}=e.data,slider=room.box.parentElement.querySelector('#angle');
+  if(state==='failed')closeRoom();
+  if(state==='ready'&&!room.live){
+    clearTimeout(room.timer);
+    room.live=true;
+    room.box.classList.add('live');
+    Object.assign(slider,{min:-180,max:180});
+    sayRoom({angle:+slider.value});
+    tagRoom();
+  }
+  if(state==='turn'&&Number.isFinite(angle))slider.value=angle;
+  // 拖完把焦點還給課程，左右鍵才能繼續翻頁。
+  if(state==='done')(document.body.classList.contains('studio')?$('#next'):book).focus({preventScroll:true});
+}
+const pageLang=()=>document.documentElement.lang.startsWith('en')?'en':'zh';
+// 單獨下載的檔案旁邊沒有這一頁，所以寫明要在網站上開。
+const fourLink=()=>'<a class="siteLink" href="four-languages.html?lang='+pageLang()+'" target="_blank" rel="noopener">One question, four programming languages'+(location.protocol==='file:'?', opens only on the website':'')+'&nbsp;↗</a>';
+// 字數上限，草稿檢查和所有輸入框共用。
+const LIMITS={activity:40,first:60,heading:80,choice:120,note:300};
+const longFields=['lead','detail','why','summary'],choiceFields=['question','right','wrong'];
+const maxOf=k=>longFields.includes(k)?LIMITS.note:choiceFields.includes(k)?LIMITS.choice:LIMITS.heading;
+function source(){
+let {a,n,t,title}=D,bg=f()[2],fg=D.f===3?'#123e38':D.f===1?'#332b23':'#f4f6fe',accent=f()[3],tx=esc(title),desc=a+' / '+n+' = '+v(),end='Attendance records only show who took part. To judge learning, also collect results from a task that each person does alone.';
+const pre='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+tx+'</title>',style='body{background:'+bg+';color:'+fg+';font:clamp(18px,3vw,38px)/1.55 system-ui;text-align:center;margin:0} b{color:'+accent+'}',finish='<\/script></body></html>';
+if(t===0)return pre+'\n<style>'+style+' html{scroll-snap-type:y proximity} section{min-height:100vh;display:grid;align-content:center;scroll-snap-align:start;padding:0 8%}strong{font:15vw Georgia;color:'+accent+'}</style>\n<body>\n<section><h2>'+tx+'</h2><strong>'+v()+'</strong><p>Attended: '+a+', registered: '+n+'</p>↓</section>\n<section><h2>What is the denominator?</h2><b>'+desc+'</b></section>\n<section><h2>Can we tell how many people learned?</h2></section>\n<section>'+end+'</section></body></html>';
+if(t===1)return '---\nmarp: true\ntheme: default\npaginate: true\nstyle: |\n  section { background: '+bg+'; color: '+fg+'; }\n  h1, strong { color: '+accent+'; }\n---\n\n# '+title+'\n\nRegistered: '+n+', attended: '+a+'.\n\n---\n\n# Attendance rate\n\n**'+desc+'**\n\n---\n\n# Question\n\nCan we judge learning from the attendance rate?\n\n---\n\n# Reflection\n\n'+end;
+if(t===2)return pre+'\n<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css"><style>'+style+' .reveal-viewport{background:'+bg+';color:'+fg+'} .reveal{font-size:42px} .reveal .controls{color:'+fg+'}</style>\n<body><div class="reveal"><div class="slides">\n<section><h1>'+tx+'</h1><p>Registered: '+n+'</p><p class="fragment">Attended: '+a+'</p><b class="fragment">'+v()+'</b></section>\n<section>'+desc+'</section>\n<section>Can we judge learning from this?</section>\n<section>'+end+'</section>\n</div></div><script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"><\/script>\n<script>Reveal.initialize({hash:true});'+finish;
+if(t===3)return pre+'<style>'+style+' .step{width:840px;font-size:42px} .past,.future{opacity:.15}</style>\n<body><div id="impress">\n<div class="step" data-x="0" data-y="0"><h1>'+tx+'</h1>Registered: '+n+'</div>\n<div class="step" data-x="60" data-y="175" data-scale=".28">Attended: '+a+'</div>\n<div class="step" data-x="400" data-y="90" data-scale=".33"><b>'+desc+'</b></div>\n<div class="step" data-x="1100" data-y="100">'+end+'</div>\n</div><script src="https://cdn.jsdelivr.net/gh/impress/impress.js@2.0.0/js/impress.js"><\/script><script>impress().init();'+finish;
+if(t===4)return '---\ntheme: default\n---\n\n# '+title+'\n\n<script setup>\nimport { ref } from "vue"\nconst n = '+n+'\nconst a = ref('+a+')\n<\/script>\n\n<div style="background:'+bg+';color:'+fg+';padding:32px">\n  <label>Attended: {{ a }} / {{ n }} <input type="range" min="0" :max="n" v-model.number="a"></label>\n  <h2 style="color:'+accent+'">{{ +(100*a/n).toFixed(1) }}%</h2>\n</div>\n\n---\n\n# Attendance rate\n\n'+desc+'\n\n---\n\n# Can we judge learning from this?\n\n---\n\n'+end;
+if(t===5||t===6){
+let code=t===5?'import matplotlib.pyplot as plt\nn, a = '+n+', '+a+'\nfig, ax = plt.subplots(figsize=(7,3))\nax.barh(["Registered", "Attended"], [n, a], color=["'+fg+'","'+accent+'"])\nax.invert_yaxis()\nfig.patch.set_facecolor("'+bg+'")\nax.set_facecolor("'+bg+'")\nax.tick_params(colors="'+fg+'")\nax.set_title(f"{100*a/n:.1f}%", color="'+fg+'")\nplt.show()':'n <- '+n+'\na <- '+a+'\npar(bg="'+bg+'", fg="'+fg+'", col.axis="'+fg+'", col.main="'+fg+'")\nplot(100*a/n, 1, xlim=c(0,100), ylim=c(.8,1.2), yaxt="n", pch=19, cex=3, col="'+accent+'", xlab="", ylab="", main=sprintf("%.1f%%  (%d/%d)",100*a/n,a,n))';
+return '---\ntitle: '+JSON.stringify(title)+'\nformat:\n  revealjs:\n    embed-resources: true\n'+(t===5?'jupyter: python3\n':'')+'execute:\n  echo: false\n---\n\n## Registered and attended\n\n```{'+(t===5?'python':'r')+'}\n'+code+'\n```\n\n## Can we judge learning from this?\n\n## Next step\n\n'+end}
+if(t===7)return pre+'<style>'+style+' h2,p{margin:.4em 5vw} canvas{width:min(90vw,48vh);display:block;margin:auto}</style><body>\n<h2>'+tx+'</h2><canvas width="600" height="600" id="lights" aria-label="'+desc+'"></canvas><div>'+desc+'</div><p>'+end+'</p>\n<script>const $=q=>document.querySelector(q),D={a:'+a+',n:'+n+'},cx=()=>"'+accent+'",reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;\n'+stars.toString().replace("getComputedStyle($('#stage')).getPropertyValue('--muted')",JSON.stringify(fg))+'\nstars();'+finish;
+return pre+'<style>'+style+' h2,p{margin:.4em 5vw} canvas{display:block;margin:auto;width:min(480px,96vw,50vh)!important;height:auto!important;touch-action:none}</style><body><h2>'+tx+'</h2>Drag to turn. '+desc+'<div id="scene"></div><p>'+end+'</p>\n<script type="module">\nimport * as T from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";\nconst scene=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.1,100),renderer=new T.WebGLRenderer({alpha:true,antialias:true});\nrenderer.setSize(480,480);document.querySelector("#scene").append(renderer.domElement);\nconst n='+n+',a='+a+',cols=Math.ceil(Math.sqrt(n*1.4)),rows=Math.ceil(n/cols);\nfor(let k=0;k<n;k++){let seat=new T.Mesh(new T.BoxGeometry(.77,.54,.76),new T.MeshStandardMaterial({color:k<a?"'+accent+'":"'+fg+'",wireframe:k>=a}));seat.position.set(k%cols-cols/2+.5,0,Math.floor(k/cols)-rows/2+.5);scene.add(seat)}\nscene.add(new T.HemisphereLight(0xffffff,0x888888,2));const far=Math.hypot(cols,rows)*1.45;cam.position.set(0,far*.7,far*.7);cam.lookAt(0,0,0);\nfunction draw(){renderer.render(scene,cam)}draw();\nlet x=null;renderer.domElement.onpointerdown=e=>{x=e.clientX;e.target.setPointerCapture(e.pointerId)};renderer.domElement.onpointermove=e=>{if(x!==null){scene.rotation.y+=(e.clientX-x)*.01;x=e.clientX;draw()}};renderer.domElement.onpointerup=renderer.domElement.onpointercancel=()=>x=null;\n'+finish
+}
+function promptText(){return 'You are a slide designer for nursing education workshops. Use '+m()[0]+' to make a four-slide deck in English called "'+D.title+'". Use the '+f()[1]+' style (background '+f()[2]+', accent color '+f()[3]+').\nThe fictional data are: '+D.n+' registered, '+D.a+' attended. Use the "'+m()[1]+'" format to show the attendance rate.\nSlide 1 asks learners to guess first. Slide 2 shows the numerator, the denominator, and the calculation. Slide 3 has one multiple-choice question with reasons. Slide 4 explains what evidence is still missing to judge learning. Do not make up satisfaction data or scores.\nGive me the complete source code that I can edit, how to run it, and the packages it needs. Mark the parts that need an internet connection. When someone holds a phone upright, change to scrolling down page by page, and make the text large enough. Support the left and right arrow keys, PageDown, and PageUp. Also make sure there is good contrast and support reduced motion. Please check the percentage for '+D.a+' ÷ '+D.n+'. Keep at most one decimal place.'}
+async function copy(x){try{await navigator.clipboard.writeText(x);toast('Copied')}catch{let t=document.createElement('textarea');t.value=x;$('#work').append(t);t.focus();t.select();toast('Text selected. Copy it yourself.')}}
+function galleryWork(){
+$('#tabs').innerHTML=['Create with AI','Change content','Check result','View source code'].map((s,i)=>'<button aria-pressed="'+(tab===i)+'" data-tab="'+i+'" class="'+(tab===i?'active':'')+'">'+s+'</button>').join('');
+let html;
+if(!tab)html='<h3>Start / Ask AI for a first version</h3><p>First, try different tools and styles. The prompt changes with them. Copy the prompt and paste it into the AI tool you usually use. This page does not send it for you.</p><textarea aria-label="Prompt" id="prompt">'+esc(promptText())+'</textarea><div class="row"><button class="solid" id="copy">Copy prompt</button><button data-tab="1" class="line">Change it myself →</button></div>';
+if(tab===1)html='<h3>Practice / Calculate again with new numbers</h3><p>Change the data below. Click "Apply" to update the four slides and the code example. Use only fictional data. Do not enter names or personal data.</p><form id="edit"><div class="form"><label class="field">Activity title<input maxlength="'+LIMITS.activity+'" name="title" required value="'+esc(D.title)+'"></label><label class="field">Number registered (1 to 60)<input type="number" name="n" required min="1" max="60" value="'+D.n+'"></label><label class="field">Number attended<input type="number" name="a" required min="0" max="60" value="'+D.a+'"></label></div><div role="alert" id="msg"></div><div class="row"><button type="submit" class="solid">Apply, go to slide 1</button><button type="button" class="line" data-tab="2">Start checking →</button></div></form>';
+if(tab===2)html='<h3>Check / Is this deck ready for class?</h3><p>The correct number is '+D.a+' ÷ '+D.n+' = '+v()+'. Play the slides, check them one by one, then tick each item that is true.</p>'+['The data show the attendance rate of people who registered. They do not claim to show how many people learned.','All three choices on slide 3 give feedback. After a wrong answer, people can try again.','All content is readable on a phone. The left and right arrow keys and a slide clicker also move through the four slides.'].map((x,i)=>'<label class="item"><input type="checkbox" data-ck="'+i+'" '+(okChecks[i]?'checked':'')+'>'+x+'</label>').join('')+'<div class="row"><b id="result">'+okChecks.filter(Boolean).length+' / 3 checked</b><button class="line" id="play2">Play and check</button><button id="save2" class="solid">Download offline version</button></div>';
+if(tab===3)html='<h3>Advanced / '+m()[0]+': core example</h3><p>This source code shows the main effect. If you do not want to install anything, or you just want to play the four slides, click "Download offline version" above.</p><p class="howto">'+m()[6]+'</p><div class="row"><button id="copy" class="solid">Copy source code</button><button id="src" class="line">Download lesson.'+m()[5]+'</button></div><pre tabindex="0"><code>'+esc(source())+'</code></pre>';
+$('#work').innerHTML=html;
+if($('#edit'))$('#edit').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),n=+f.get('n'),a=+f.get('a'),title=f.get('title').trim();if(!title||/[<>{}`\\\[\]#$*_&~|%!]/.test(title)||title.startsWith('---')){$('#msg').textContent='Use a short activity title in plain text. Do not use symbols such as & % # * or !';return}if(a>n){$('#msg').textContent='The number attended cannot be higher than the number registered. Please check again.';return}Object.assign(D,{n,a,title});selected=-1;okChecks.fill(false);navigate(0);$('#msg').textContent='Applied. The attendance rate is '+v()+'.';$('#stage').scrollIntoView({block:'nearest'})}}
+function refresh(){
+let nav='',sel='';methods.forEach((l,i)=>{let j=[0,2,5,7].indexOf(i);if(j>=0)nav+='<div class="group"><span>0'+(j+1)+'</span>'+groups[j]+'</div>';nav+='<button data-tech="'+i+'" aria-pressed="'+(D.t===i)+'"><span class="badge">'+l[2]+'</span><span>'+l[0]+'<small>'+l[1]+'</small></span></button>';sel+='<option value="'+i+'">'+l[0]+' · '+l[1]+'</option>'});$('#menu').innerHTML=nav;$('#choose').innerHTML=sel;$('#choose').value=D.t;
+$('#name').textContent=m()[0]+' / '+m()[1];$('#srcDeck').textContent='Download '+m()[0]+' source code';$('#themes').innerHTML=colors.map((l,i)=>'<button data-color="'+i+'" aria-pressed="'+(D.f===i)+'"><i class="sw" style="background:linear-gradient(130deg,'+l[2]+' 57%,'+l[3]+' 58%)"></i>'+l[1]+'</button>').join('');
+$('#desc').textContent=(D.t===7?'Plain Canvas':D.t===0?'HTML + CSS and SVG':D.t===8?roomMode():'Web simulation')+' · '+m()[3];$('#four').innerHTML=fourLink();$('#doc').href=m()[4];show();galleryWork()}
+function change(t){D.t=t;step=shift=selected=0;selected=-1;p=0;okChecks.fill(false);refresh()}
+$('#choose').onchange=e=>change(+e.target.value);
+document.addEventListener('change',e=>{let x=e.target.dataset.ck;if(x!=null){okChecks[+x]=e.target.checked;$('#result').textContent=okChecks.filter(Boolean).length+' / 3 checked'}});
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset,k=b.id;
+if(d.tech!=null)change(+d.tech);
+if(d.color!=null){D.f=+d.color;okChecks.fill(false);refresh()}
+if(d.tab!=null){tab=+d.tab;galleryWork()}
+if(k==='play2')present(true);
+if(k==='copy')copy(tab===3?source():$('#prompt').value);
+if(k==='reset'){D={...FACTORY};tab=0;change(0)}
+if(k==='saveDeck'||k==='save2')saveFile('Slides_'+D.title+'_'+f()[1]+'.html',standalone());
+if(k==='src'||k==='srcDeck')saveFile('lesson.'+m()[5],source())});
+refresh();
+
+// 課程與展示館共用視覺元件，下載範例時只帶入放映程式。
+const school=$('#school'),book=$('#book'),trail=$('#trail'),mapBox=$('#map'),pop=$('#popup');
+function nightfall(){
+let seed=612,c=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),i=x=>Math.round(x),s='',fir='';
+for(let a=1;a<17;a++){let y=a*6,w=(2.5+a*1.55)*(.77+.4*c());fir+='M0 '+(y-10)+'l-'+w+' 21 6 -3 -2 4 '+(w-4)+' -7 '+(w-3)+' 6 -4 -6 7 4z'}
+s+='<svg viewBox="0 0 1600 970" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="heaven" x2="0" y2="1"><stop stop-color="#07192e"/><stop offset=".32" stop-color="#104367"/><stop offset=".55" stop-color="#468a94"/><stop offset=".73" stop-color="#ffcc89"/><stop offset="1" stop-color="#07373a"/></linearGradient><radialGradient id="halo"><stop stop-color="#ffeab0" stop-opacity=".72"/><stop offset=".33" stop-color="#ffe5a7" stop-opacity=".23"/><stop offset="1" stop-color="#ffedcd" stop-opacity="0"/></radialGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#9bbab0"/><stop offset="1" stop-color="#0a4353"/></linearGradient><g id="tree"><path d="'+fir+'M-1 25h2l2 93h-6z" fill="currentColor"/></g><path id="spark" d="M0 -10Q.9 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10" fill="#fff4cb"/></defs><path fill="url(#heaven)" d="M0 0h1600v970H0z"/>';
+for(let j=0;j<680;j++){let x=i(c()*1600),y=i(c()*575),r=c()**5;s+='<circle cx="'+x+'" cy="'+y+'" r="'+(.42+r*1.43).toFixed(1)+'" opacity="'+(.11+.82*c()).toFixed(2)+'" fill="#f8edcf"/>';if(j%37===0)s+='<use href="#spark" transform="translate('+x+' '+y+')scale('+(.5+r)+')"/>'}
+s+='<circle cx="1220" cy="341" r="321" fill="url(#halo)"/><circle cx="1220" cy="341" r="95" fill="#ffe5ac"/><g fill="none" stroke="#fff3c5" stroke-width="1"><circle cx="1220" cy="341" r="109" opacity=".4"/><circle cx="1220" cy="341" r="160" opacity=".29" stroke-dasharray="3 10"/><path d="M725 495Q1046 -45 1610 285M844 520Q1168 150 1530 118" opacity=".25"/><path d="M826 256 899 216 942 277 1020 243 1068 165" opacity=".5"/></g>';
+for(let [x,y] of [[826,256],[899,216],[942,277],[1020,243],[1068,165],[1450,285],[1393,151],[1166,114],[802,390]])s+='<use href="#spark" x="'+x+'" y="'+y+'"/><circle cx="'+x+'" cy="'+y+'" r="19" fill="url(#halo)"/>';
+for(let j=0;j<19;j++){let x=i(c()*1660),y=394+i(c()*204),w=40+i(c()*230);s+='<path d="M'+x+' '+y+'q'+w/2+' -18 '+w+' -5l-'+w+' 8Z" fill="#ffdeb0" opacity=".12"/>'}
+for(let [k,col] of ['#416986','#285770','#164859'].entries()){let path='M0 900',r=0;for(let x=0;x<=1600;x+=8){r=r*.82+(c()-.5)*15;let y=i(539+63*k+Math.cos(x*.015+1.3*k)*38-Math.abs(926-x)*.085+r+16*Math.cos(x*.035));path+='L'+x+' '+y}s+='<path d="'+path+'V900Z" fill="'+col+'"/>'}
+s+='<path fill="#72a5a3" opacity=".67" d="M647 513L769 406 795 433 827 404 905 504 830 447 846 474 784 451 741 464 756 439Z"/><path d="M0 680H1600V970H0Z" fill="url(#water)"/>';
+for(let j=0;j<145;j++){let x=460+i(c()*860),y=686+i(c()*205);s+='<path d="M'+x+' '+y+'h'+i(c()*110+6)+'" stroke="'+(x>870&&x<1090?'#ffe09e':'#b5e4d7')+'" opacity="'+(.06+c()*.6).toFixed(2)+'" stroke-width="'+(1+c()*2)+'"/>'}
+function trees(l,h,y,size,num,col){for(let j=0;j<num;j++){let x=l+c()*(h-l),z=size*(.32+c()*.82);s+='<use href="#tree" color="'+col+'" transform="translate('+i(x)+' '+i(y(x)-109*z)+')scale('+z.toFixed(2)+')"/>'}}
+trees(0,1600,()=>682,.45,420,'#154955');
+s+='<path fill="#0b3941" d="M921 732Q1090 682 1175 623T1600 563V818Q1390 731 921 732"/>';
+trees(1030,1250,x=>710-(x-1030)*.46,.76,39,'#0c3b42');trees(1340,1605,x=>609-(x-1340)*.22,1.78,59,'#0a3339');
+s+='<g transform="translate(1130 398)"><path fill="#11303a" d="M0 241v-83l51-31 39 19V90h109v131l-135 35z"/><path fill="#436967" d="M91 92h108v105H91z"/><path fill="#1e494f" d="M137 91h62v110h-62z"/><path fill="#142835" d="M90 96a55 55 0 0 1 110 0z"/><path fill="#86b7a3" d="M90 92a54 54 0 0 1 54-53q-27 13-24 53Z"/><path fill="#437672" d="M145 39q32 11 30 53h-48q-3-37 18-53"/><g transform="translate(147 59) rotate(-31)"><path fill="#112d3a" d="M0 -10h86v20H0z"/><path d="M23 -9h54v5H23z" fill="#508a85"/><path d="M78-14h13v28H78z" fill="#102e37"/><path d="M79-14h3v28h-3z" fill="#f5cc8d"/></g><path d="M82 91h125v9H82zM82 124h125v7H82zM-10 159l54-40h63l45 40z" fill="#0c2732"/><path fill="#416060" d="M-3 160l48-31 45 31v61l-93 17z"/><path fill="#112b34" d="M-9 164l54-40 53 40-6 6-47-34-50 34z"/><path fill="#ffe4a2" d="M19 172h11v21H19zM34 172h10v21H34zM58 166h14v37H58zM108 168h16v18h-16zM102 106h21v12h-21zM133 106h21v12h-21zM164 106h21v12h-21zM161 145h14v29h-14z"/><circle cx="44" cy="182" r="77" fill="url(#halo)"/><circle cx="149" cy="113" r="66" fill="url(#halo)"/></g>';
+s+='<path d="M904 811Q1024 717 1198 611Q1480 535 1600 570V970H1330Z" fill="#0e3938"/><path d="M1197 600Q1169 632 1242 653T1188 716Q1035 767 1294 830L1426 875H1519Q1018 764 1250 713T1241 645Q1184 625 1197 600" fill="#bc995d"/>';
+trees(920,1148,x=>815-(x-920)*.68,1.35,49,'#0a3337');trees(1345,1605,x=>702-.32*(x-1345),2.06,78,'#072e32');
+s+='<path d="M0 647Q421 613 834 780L661 802 0 891Z" fill="#0b424c"/>';trees(0,791,x=>668+x*.16,.98,150,'#0c4149');
+s+='<path d="M0 777Q327 714 833 856T1600 704V970H0Z" fill="#04242c"/>';trees(0,855,x=>765+x*.14,1.36,180,'#05272f');trees(1340,1610,x=>858-(x-1340)*.5,2.9,71,'#04262b');trees(0,220,x=>848+x*.2,3.1,30,'#04242c');
+for(let j=0;j<29;j++){let x=658+i(c()*938),y=736+i(c()*160);s+='<circle cx="'+x+'" cy="'+y+'" r="13" fill="url(#halo)"/><circle cx="'+x+'" cy="'+y+'" r="2" fill="#ffe5a0"/>'}
+return s+'</svg>'}
+
+
+const methodsGuide=[
+['HTML and CSS','Focus on one number','HTML says "this is a title" or "this is a number". CSS sets the size and position. SVG draws the ring. Solid dots show who attended.','First count the empty circles. 6 of the 24 people did not come. The 18 lit dots match 75%. Switch to Paper and see if the number is easier to read.','strong { font-size: 15vw; }','vw is a unit based on window width. Change 15 to 10, and the number gets smaller. The downloaded source code shows the large number and scrolling pages. The ring is only in the Gallery.','Plain HTML, CSS, and SVG'],
+['Marp','One point per slide','Markdown marks titles and paragraphs with symbols: # means title. Marp turns notes into slides. Good for talk notes in Obsidian.','Read "Registered" and "Attended", then the rate. In the source code, find the line that puts the question and answer on different slides.','# Question\n\nHow many people attended?\n\n---\n\n# Answer\n\n18 people','The first pair of --- at the top of the file holds the settings. In the main text, a line with only --- starts a new slide. Add one more --- line and a discussion question at the end. The preview should show one more slide.','Web simulation of note layout'],
+['Reveal.js','Guess first, then reveal','Give the number registered. Let learners guess how many attended. Show the real number, then the rate. They get time to think.','First click "Reveal number attended", then click "Work out the rate". Each click shows only one new fact.','<p class="fragment">Attended: 18</p>\n<b class="fragment">75%</b>','fragment makes an element wait for the next click or key press. Remove the class attribute from the first line, and "Attended: 18" shows from the start. In the source code version, use the arrow keys to show each item in order.','Web simulation of step-by-step reveal'],
+['impress.js','Show part and whole','First show everyone who registered. Then zoom in on the people who came. This helps you explain "a part of the whole".','Click "Show who attended", then go back. What is the denominator of this percentage? If motion makes people dizzy, use step-by-step reveal.','<div class="step" data-x="60"\n  data-y="175" data-scale=".28">\n  Attended: 18\n</div>','x and y set the position. scale sets the size of this area on the canvas. Change .28 to .65, and the view zooms in less when it enters this area.','Web simulation of zoom'],
+['Slidev','Let learners try values','Slidev slides also use Markdown. You can add small tools. Move the slider, and learners see the new percentage right away.','Drag the number attended to half of the number registered, then drag it to the maximum. This trial does not change the original data.','<input type="range" min="0"\n  :max="n" v-model.number="a">\n{{ +(100*a/n).toFixed(1) }}%','n is the number registered. a is the current slider value. v-model.number updates a when the slider moves. Change the decimal places from 1 to 2, and look at 17 ÷ 24.','Web simulation of live calculation'],
+['Python + Quarto','Redraw a chart with code','Quarto runs Python as it builds slides. Two variables set both the bars and the percentage.','Compare the two bars. In the Gallery, open "Change content" and enter 30 registered and 21 attended. Bar 2 shrinks to 70% of bar 1.','n, a = 24, 18\nax.barh(["Registered", "Attended"], [n, a])\nax.invert_yaxis()','The order of n and a must match the two labels. invert_yaxis puts Registered at the top. Change the values to 30 and 21 and render again. The title should show 70.0%. Python does not run again when you view slides that are already built.','Web simulation of a bar chart'],
+['R + Quarto','Show a rate with a dot','A dot marks a rate on a fixed 0 to 100% scale. If event sizes differ, show each numerator and denominator to make group size clear.','Find the 50% position first, then look at the dot. If you change the numbers to 9 attended and 12 registered, does the dot move? Check in the Gallery.','n <- 24\na <- 18\nplot(100*a/n, 1, xlim=c(0,100))','xlim fixes the range of the horizontal axis. 9 ÷ 12 and 18 ÷ 24 are at the same position, but one group is twice as large. Always keep the number of people in the caption.','Web simulation of a dot plot'],
+['Canvas','One star is one person','Canvas is a drawing area in the browser. JavaScript draws each registered person in order, then lights up those who attended. One star matches one person, so people can understand it.','Click "Replay" and see which stars light up. The final picture should make sense even with no animation.','const lit = j < a && now - t > j * 920 / n','j starts from 0, and each star lights up a little later than the one before. Change 920 to 500, and the stars light up faster. If the device is set to reduce motion, the example draws the final result right away.','Plain Canvas animation'],
+['Three.js','One room, many angles','Three.js makes 3D objects and lights. One seat is one registered person. A solid seat means the person attended.','Drag the rotation slider and find the angle that shows the empty seats best. If the seats hide each other, a flat dot plot may suit this task better.','scene.rotation.y += (e.clientX - x) * .01','The horizontal distance between two pointer positions sets how far the model turns. .01 controls the sensitivity. In the source code version, you can drag the model. It needs a browser that supports WebGL.','CSS 3D drawing']
+];
+const lessons=['Make HTML slides from zero','What are HTML slides?','Meet three basic tools','Decide what to teach first','Ask AI for a first version','Save your first HTML file','HTML sets the content','CSS changes the look','JavaScript adds interaction','Take home your first small project','Checkpoint 1: Find what to change','Which of the nine methods fits?',...methodsGuide.map(x=>x[0]+' · '+x[1]),'Checkpoint 2: Choose the right tool','Write your four-slide story','Make the main point easy to see','Add a question and feedback','Rehearse your own deck','Check before you present','Sharing your deck and common problems','Take home your deck and learning record'];
+const parts=['Make your first page','Explore nine methods','Finish your own deck'],starts=[1,11,22],num=n=>String(n).padStart(2,'0'),part=()=>ix<11?0:ix<22?1:2;
+// 四頁作品的預填內容。兩組都是虛構資料。
+const SAMPLES=[
+  {
+    title:'How to read a workshop attendance rate',
+    lead:'24 people registered and 18 attended. Can we say how many people learned the skill?',
+    point:'First check who is in the denominator',
+    detail:'18 ÷ 24 = 75%. Here the denominator is everyone who registered. The numerator is the people who attended.',
+    question:'Which statement do the data support?',
+    right:'75% of registered people attended the workshop.',
+    wrong:'75% of registered people have learned the skill.',
+    why:'We only have attendance records. We do not know yet if learners can do the task on their own.',
+    action:'Now it is your turn',
+    summary:'Design one task that learners can finish on their own. Then write one rule to decide if they have learned the skill.',
+  },
+  {
+    title:'When is stress highest for new nurses?',
+    lead:'I want to know if the stress scores of new nurses differ at months 1, 3, and 6 after they start work. (This is a fictional example.)',
+    point:'Example study: scores were highest at month 3',
+    detail:'The average stress scores of 40 new nurses at months 1, 3, and 6 were 20, 26, and 22. (Example author, fictional year. This is not a real paper.)',
+    question:'Which statement do these data support?',
+    right:'These 40 nurses had their highest average score at month 3.',
+    wrong:'The work schedule at month 3 raised the stress level.',
+    why:'The data only have scores at three time points. The study did not measure work schedules, so we cannot explain the cause yet.',
+    action:'Teacher, please help me decide',
+    summary:'Should I follow the nurses only until month 6, or extend the study to month 12? Please choose one and tell me why.',
+  }
+];
+let ix=0,lastLab=0,opened=0,activeTab=0,frame=0,visited=new Set(),theme=0,marking={},picked={},mini={title:'How many attended today?',color:'#ffda94',size:40},promptCache='',promptNotes='',promptTab=0,quizTab=0,work={...SAMPLES[0]};
+const names={title:'Cover title',lead:'Opening situation',point:'Main point of slide 2',detail:'Explanation or evidence',question:'Question on slide 3',right:'Correct choice',wrong:'Common wrong choice',why:'Explanation after answering',action:'Title of slide 4',summary:'Task for learners'};
+
+// Only known fields are restored. Never evaluate an imported project as markup.
+const draftKey='bob-slide-lesson-v3',bridge=(()=>{try{return location.hash==='#forest'&&window.parent!==window?window.parent.forestSlides:null}catch{return null}})();
+let passed=new Set(),finished=0,storageOK=true,imported=null,position=1,whyWrong='',saveBlocked=false;
+const copyDraft=()=>({version:3,ix:ix||opened,visited:[...visited],big:school.classList.contains('large'),theme,work:{...work},mini:{...mini},reflection,marking:{...marking},picked:{...picked},passed:[...passed],finished,position,whyWrong,promptCache,promptNotes,example:{n:D.n,a:D.a,title:D.title,f:D.f,t:lastLab}});
+function normalize(raw){
+ const n=(v,lo,hi)=>{if(!Number.isInteger(v)||v<lo||v>hi)throw Error('number');return v};
+ const string=(v,max)=>{if(typeof v!=='string'||v.length>max)throw Error('text');return v};
+ if(raw?.version!==3||!Array.isArray(raw.visited)||!Array.isArray(raw.passed))throw Error('format');
+ let d={version:3,ix:n(raw.ix,0,28),visited:[...new Set(raw.visited.map(x=>n(x,1,28)))],big:!!raw.big,theme:n(raw.theme,0,3),position:n(raw.position,0,1),work:{},marking:{},picked:{},passed:[...new Set(raw.passed.filter(x=>x===10||x===21))],finished:n(raw.finished,0,8640000000000000),reflection:string(raw.reflection,3000),whyWrong:string(raw.whyWrong,LIMITS.note),promptCache:string(raw.promptCache,10000),promptNotes:string(raw.promptNotes??'',10000)};
+ for(const k of Object.keys(names))d.work[k]=string(raw.work[k],maxOf(k));
+ for(let j=0;j<5;j++)d.marking[j]=raw.marking?.[j]===true;
+ for(let j of [10,21])if(raw.picked?.[j]!=null)d.picked[j]=n(raw.picked[j],0,2);
+ if(!['#ffda94','#a2f2cf','#ffffff'].includes(raw.mini.color))throw Error('color');
+ d.mini={title:string(raw.mini.title,LIMITS.first),color:raw.mini.color,size:n(raw.mini.size,24,58)};
+ let x=raw.example;
+ d.example={title:string(x.title,LIMITS.activity),n:n(x.n,1,60),a:n(x.a,0,x.n),t:n(x.t,0,8),f:n(x.f,0,3)};
+ if(/[<>{}\x60\\\[\]#$*_&~|%!\r\n]/.test(x.title)||x.title.startsWith('---'))throw Error('title');
+ if(d.passed.length!==2||!Object.values(d.marking).every(Boolean)||Object.values(d.work).some(s=>!s.trim())||d.work.right.trim()===d.work.wrong.trim())d.finished=0;
+ return d
+}
+function restoreData(d){
+ opened=d.ix;visited=new Set(d.visited);passed=new Set(d.passed);school.classList.toggle('large',d.big);
+ ({theme,work,mini,reflection,marking,picked,finished,position,whyWrong,promptCache,promptNotes}=d);
+ lastLab=d.example.t;Object.assign(D,d.example);
+}
+// 英文頁由 tools/build-english.mjs 產生，不要手改。沒改過的預設文字存檔時一律用中文（下表寫成 \u，產生英文頁時不會被換掉），
+// 換語言就會跟著換；學員自己打的字不動。改 SAMPLES、mini 或 FACTORY 的中文時，這張表要一起改，test-studio.cjs 會檢查。
+const EN=pageLang()==='en';
+const ZH_WORK=[
+ '\u8b80\u61c2\u4e00\u5834\u5de5\u4f5c\u574a\u7684\u5230\u5834\u7387',
+ '24 \u4eba\u5831\u540d\uff0c18 \u4eba\u5230\u5834\u3002\u6211\u5011\u53ef\u4ee5\u8aaa\u6709\u591a\u5c11\u4eba\u5b78\u6703\u4e86\u55ce\uff1f',
+ '\u5148\u78ba\u8a8d\u5206\u6bcd\u662f\u8ab0',
+ '18 \u00f7 24 = 75%\u3002\u9019\u6b21\u7684\u5206\u6bcd\u662f\u5168\u9ad4\u5831\u540d\u8005\uff0c\u5206\u5b50\u662f\u6709\u5230\u5834\u7684\u4eba\u3002',
+ '\u54ea\u4e00\u53e5\u8a71\u6709\u8cc7\u6599\u652f\u6301\uff1f',
+ '75% \u7684\u5831\u540d\u8005\u6709\u5230\u5834\u3002',
+ '75% \u7684\u5831\u540d\u8005\u5df2\u7d93\u5b78\u6703\u3002',
+ '\u53ea\u6709\u51fa\u5e2d\u7d00\u9304\uff0c\u9084\u4e0d\u77e5\u9053\u5b78\u54e1\u80fd\u5426\u7368\u7acb\u5be6\u4f5c\u3002',
+ '\u63db\u4f60\u8a66\u4e00\u6b21',
+ '\u8acb\u8a2d\u8a08\u4e00\u9805\u5b78\u54e1\u80fd\u7368\u7acb\u5b8c\u6210\u7684\u4efb\u52d9\uff0c\u4e26\u5beb\u51fa\u4e00\u689d\u5224\u65b7\u5b78\u6703\u8207\u5426\u7684\u6a19\u6e96\u3002',
+ '\u65b0\u9032\u8b77\u7406\u5e2b\u7684\u58d3\u529b\uff0c\u4ec0\u9ebc\u6642\u5019\u6700\u9ad8\uff1f',
+ '\u6211\u60f3\u77e5\u9053\u65b0\u9032\u8b77\u7406\u5e2b\u5230\u8077\u5f8c\u7b2c 1\u30013\u30016 \u500b\u6708\uff0c\u58d3\u529b\u5206\u6578\u6709\u6c92\u6709\u4e0d\u540c\u3002\uff08\u672c\u4f8b\u70ba\u865b\u69cb\u793a\u7bc4\uff09',
+ '\u793a\u7bc4\u7814\u7a76\uff1a\u7b2c 3 \u500b\u6708\u5206\u6578\u6700\u9ad8',
+ '40 \u4f4d\u65b0\u9032\u8b77\u7406\u5e2b\u5728\u7b2c 1\u30013\u30016 \u500b\u6708\u7684\u5e73\u5747\u58d3\u529b\u5206\u6578\u662f 20\u300126\u300122 \u5206\u3002\uff08\u793a\u7bc4\u4f5c\u8005\uff0c\u865b\u69cb\u5e74\u4efd\uff1b\u9019\u4e0d\u662f\u771f\u7684\u6587\u737b\uff09',
+ '\u54ea\u4e00\u53e5\u8a71\u6709\u9019\u4efd\u8cc7\u6599\u652f\u6301\uff1f',
+ '\u9019 40 \u4eba\u5728\u7b2c 3 \u500b\u6708\u7684\u5e73\u5747\u5206\u6578\u6700\u9ad8\u3002',
+ '\u7b2c 3 \u500b\u6708\u7684\u6392\u73ed\u8b93\u58d3\u529b\u8b8a\u9ad8\u3002',
+ '\u8cc7\u6599\u53ea\u6709\u4e09\u500b\u6642\u9593\u9ede\u7684\u5206\u6578\uff0c\u6c92\u6709\u6e2c\u91cf\u6392\u73ed\uff0c\u9084\u4e0d\u80fd\u8aaa\u660e\u539f\u56e0\u3002',
+ '\u8acb\u8001\u5e2b\u5e6b\u5fd9\u6c7a\u5b9a',
+ '\u8ffd\u8e64\u5230\u7b2c 6 \u500b\u6708\u5c31\u597d\uff0c\u9084\u662f\u5ef6\u9577\u5230\u7b2c 12 \u500b\u6708\uff1f\u8acb\u8001\u5e2b\u9078\u4e00\u500b\uff0c\u4e26\u544a\u8a34\u6211\u7406\u7531\u3002'
+];
+const ZH_MINI='\u4eca\u5929\u6709\u591a\u5c11\u4eba\u5230\u5834\uff1f',ZH_LAB='\u8b77\u7406\u6559\u5b78\u5de5\u4f5c\u574a';
+const MINI_TITLE=mini.title;
+function translate(d,save){
+ const swap=(x,here,zh)=>save?(x===here?zh:x):(x===zh?here:x);
+ const keys=Object.keys(names),work={...d.work};
+ SAMPLES.forEach((one,j)=>keys.forEach((k,i)=>{work[k]=swap(work[k],one[k],ZH_WORK[j*keys.length+i])}));
+ return {...d,work,mini:{...d.mini,title:swap(d.mini.title,MINI_TITLE,ZH_MINI)},example:{...d.example,title:swap(d.example.title,FACTORY.title,ZH_LAB)}};
+}
+const stored=()=>translate(copyDraft(),true),opening=raw=>translate(normalize(raw),false);
+function switchLang(){
+ persist();
+ if(!storageOK){popup('Download your draft first','<p>This browser cannot save your work. If you change the language now, you will lose your changes.</p>'+btns(act('Download draft','backupDraft','leadbtn'),act('Change language anyway','langAnyway')));return}
+ openLang();
+}
+function openLang(){
+ try{localStorage.setItem('bob-forest-lang',EN?'zh':'en')}catch{}
+ if(bridge){bridge.at=ix;bridge.lang(EN?'zh':'en')}else location.href=(EN?'slides.html':'slides-en.html')+'?page='+(ix+1);
+}
+function read(){
+ let data;
+ try{data=bridge?bridge.read():JSON.parse(localStorage.getItem(draftKey)||'null');if(data)restoreData(opening(data))}
+ catch{storageOK=false;saveBlocked=true}
+}
+function persist(){
+ if(!saveBlocked)try{
+  let d=stored();if(bridge)storageOK=bridge.save(d);else{localStorage.setItem(draftKey,JSON.stringify(d));storageOK=true;outdated=false}
+ }catch{storageOK=false}
+ const b=$('#draftBtn');
+ b.textContent=storageOK?'My work':'⚠ My work';b.title=storageOK?'Your deck, reading progress, and backup':'Cannot save in this browser. Please download the draft.';
+ if(!storageOK&&!b.dataset.warn){toast('This browser cannot save your changes. Before you leave, open My work and download the draft.');b.dataset.warn='1'}
+}
+function draftShelf(){
+ const done1=passed.has(10),done2=passed.has(21),progress=Object.values(marking).filter(Boolean).length;
+ popup('My work','<div class="draftCover"><small>Four-slide deck / '+colors[theme][1]+' style</small><h3>'+esc(work.title||'No title yet')+'</h3><span>Read '+visited.size+' / 28 pages · '+(finished?'Final check completed':'Passed '+passed.size+' / 2 checkpoints')+'</span></div>'+btns(goB('Edit deck',22),goB('Rehearse and download',25),act('Download notes','saveNotes'))+
+ '<h3>Continue next time</h3><p>'+(storageOK?'Your work is now saved automatically in this browser.':'This page cannot save to the browser. Please download the draft first.')+' To edit on another device, click "Download draft" here, then click "Import draft" there. The draft includes your text, answers, notes, and progress. The finished HTML file is only for playing the slides. Keep your draft in a safe place.</p>'+
+ btns(act('Download draft','backupDraft','leadbtn'),act('Import draft','loadDraft'))+'<div id="fileMessage" role="status"></div><h3>What you need to finish</h3><div class="stepsV3">'+[goB((done1?'✓ ':'○ ')+'Checkpoint 1: Find what to change',10),goB((done2?'✓ ':'○ ')+'Checkpoint 2: Choose the right tool',21),goB((progress===5?'✓ ':'○ ')+'Check before presenting: '+progress+' / 5',26),goB('Last step: Finish your deck',28)].join('')+'</div><h3>Will someone else use this computer?</h3>'+btns(act('Change user: Clear my record for this course','clearDraft')))
+}
+// 換人使用：只清這堂課的紀錄，分兩步確認。
+let blank=null;
+// 另一個分頁改過或清掉草稿後，這一頁關閉時不再寫回舊資料。
+let outdated=false;
+function askClear(){
+  popup('Save what you want to keep first','<p>After you clear the record, your deck, answers, notes, and progress for this course will be gone. To keep them, download the draft first.</p><p>This does not affect other courses.</p>'+btns(act('Download draft','backupDraft','leadbtn'),act('Next step','clearAgain'),act('Cancel','closePop')));
+}
+// 同一台電腦上，森林裡和單獨開啟時各存一份草稿。清空過的草稿不算。
+const readable=k=>JSON.parse(localStorage.getItem(k)||'null');
+function otherDraft(){
+  try{
+    if(!bridge)return !!readable('bob-forestdemo-v3')?.p?.slides?.draft?.visited?.length;
+    return Object.keys(localStorage).some(k=>k.startsWith(draftKey+'-unreadable-'))||!!readable(draftKey)?.visited?.length;
+  }catch{return !!bridge}
+}
+function otherNote(){
+  if(!otherDraft())return '';
+  if(!bridge)return '<p>Opening this course from the forest saved a separate record. Please open it from the forest and clear it there too.</p>';
+  return '<div class="checklist"><label><input type="checkbox" id="clearOther"><span>Also clear the other draft on this computer. It was saved when this course was opened on its own. If you leave this unticked, the next person can still see it.</span></label></div>';
+}
+function askClearAgain(){
+  popup('Clear your record?','<p>You cannot undo this.</p>'+otherNote()+btns(act('Yes, clear it','clearNow','warnbtn'),act('Cancel','closePop','leadbtn')));
+}
+function clearLesson(){
+  const mine=!bridge||!!$('#clearOther')?.checked;
+  const old=[bridge&&'bob-forestdemo-v3-slides-unreadable-',mine&&draftKey+'-unreadable-'].filter(Boolean);
+  try{
+    Object.keys(localStorage).filter(k=>old.some(x=>k.startsWith(x))||mine&&k===draftKey).forEach(k=>localStorage.removeItem(k));
+  }catch{}
+  saveBlocked=false;
+  imported=null;
+  frame=promptTab=quizTab=0;
+  restoreData(normalize(JSON.parse(JSON.stringify(blank))));
+  course(0);
+  if(storageOK)toast('Your record for this course is cleared');
+  else popup('The record was not cleared','<p>The browser does not let this page write data. Go to your browser settings and clear the data for this website.</p>');
+}
+function graduate(){
+ if(!valid())return;
+ if(passed.size!==2||Object.values(marking).filter(Boolean).length!==5){draftShelf();return}
+ finished=finished||Date.now();persist();course(28,false);
+ popup('You finished your first slides','<p>You passed both checkpoints and completed all five checks. '+(bridge&&storageOK?'To get your notes in English, close this window and click "Download notes". Your Backpack also shows this work, but that page is in Chinese.':'Download the deck to play it. Save the draft too, so you can keep editing.')+'</p>'+btns(act('Download my slides','saveWork','leadbtn'),act('Download draft','backupDraft'),bridge?act('Back to backpack','goForest'):''))
+}
+function leaveStudio(){
+ persist();
+ if(storageOK)bridge.leave();else popup('Your work is not saved','<p>This page cannot save to the browser. Please download the draft first. If you leave now, you may lose your changes.</p>'+btns(act('Download draft','backupDraft','leadbtn'),act('Leave anyway','exitAnyway')))
+}
+function invalidate(){marking={};finished=0}
+function previewAnswers(){return position?[work.wrong,work.right]:[work.right,work.wrong]}
+const panel=(j,html)=>'<div data-panel="'+j+'" '+(quizTab===j?'':'hidden')+'>'+html+'</div>';
+function answerPlan(){
+ return '<label>Put the correct answer in<select id="answerAt"><option value="0" '+(!position?'selected':'')+'>Choice A</option><option value="1" '+(position?'selected':'')+'>Choice B</option></select></label><label>Hint for a wrong answer (optional)<textarea id="retryText" maxlength="'+LIMITS.note+'" rows="2" placeholder="For example: Can you find any test scores?">'+esc(whyWrong)+'</textarea></label>'
+}
+function checkpoint(){
+ return '<div class="stepsV3">'+goB((passed.has(10)?'✓':'○')+' Checkpoint 1: Find what to change',10)+goB((passed.has(21)?'✓':'○')+' Checkpoint 2: Choose the right tool',21)+goB('Check before presenting: '+Object.values(marking).filter(Boolean).length+' / 5',26)+'</div>'+btns(act(finished?'View completion record':'Complete final check','finishStudio','leadbtn'),act('Download draft','backupDraft'))
+}
+function installV3(){
+ blank=JSON.parse(JSON.stringify(copyDraft()));
+ if(bridge)$('#homeForest').hidden=false;
+ $('#lang').textContent=EN?'\u4e2d\u6587':'English';$('#lang').lang=EN?'zh-Hant':'en';
+ const file=$('#draftFile');file.onchange=async()=>{
+  let f=file.files[0];file.value='';if(!f)return;
+  try{
+   if(f.size>250000)throw Error('size');
+   let data=JSON.parse(await f.text());if(data.type!=='bob-slide-draft')throw Error('type');
+   imported=opening(data.data);
+   popup('Load this draft?','<p>"'+esc(imported.work.title)+'" will replace your deck, progress, and notes for this course. You can download your current draft first. This does not affect other courses.</p>'+btns(act('Download current draft','backupDraft'),act('Load draft','confirmDraft','leadbtn'),act('Cancel','closePop')))
+  }catch{popup('Cannot load the draft','<p>Choose the draft file (.json) that you downloaded from this course. Your current work and progress are still saved.</p>')}
+ };
+ school.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b)return;
+ switch(b.id){
+ case 'draftBtn':draftShelf();break;
+ case 'backupDraft':saveFile('slides-course_editable-draft.json',JSON.stringify({type:'bob-slide-draft',data:stored()},null,2));break;
+ case 'loadDraft':file.click();break;
+ case 'confirmDraft':if(imported){if(saveBlocked&&!bridge)try{const old=localStorage.getItem(draftKey);if(old)localStorage.setItem(draftKey+'-unreadable-'+Date.now(),old);saveBlocked=false}catch{}else if(saveBlocked)saveBlocked=false;restoreData(imported);imported=null;course(opened||1);persist();toast('Draft loaded')}break;
+ case 'lang':switchLang();break;
+ case 'langAnyway':openLang();break;
+ case 'clearDraft':askClear();break;
+ case 'clearAgain':askClearAgain();break;
+ case 'clearNow':clearLesson();break;
+ case 'finishStudio':graduate();break;
+ case 'goForest':case 'homeForest':leaveStudio();break;
+ case 'exitAnyway':bridge.leave();break
+ }
+ if(b.dataset.design!=null||b.dataset.ink||b.dataset.palette!=null||b.id==='restoreAI')persist()
+ });
+ school.addEventListener('input',e=>{
+  let b=e.target;
+  if(b.id==='answerAt'){position=+b.value;invalidate()}
+  if(b.id==='retryText'){whyWrong=b.value;invalidate()}
+  if(b.dataset.check!=null&&!b.checked)finished=0;
+  if(b.matches('[data-work],[data-check],#answerAt,#retryText,#reflection,#firstTitle,#size,#promptDraft'))persist()
+ });
+ document.addEventListener('click',e=>{if(document.body.classList.contains('studio')&&e.target.closest('button')){lastLab=D.t;persist()}});
+ document.addEventListener('submit',()=>{if(document.body.classList.contains('studio'))persist()});
+ window.addEventListener('message',hearRoom);
+ window.addEventListener('storage',e=>{if(e.key===draftKey||e.key===null)outdated=true});
+ // 按瀏覽器「上一頁」回來時，記憶體裡是舊的內容，重新讀一次才不會蓋掉後來存的。
+ window.addEventListener('pageshow',e=>{if(e.persisted&&!bridge){outdated=true;location.replace(location.pathname+'?page='+(ix+1))}});
+ window.addEventListener('pagehide',()=>{if(!bridge&&!outdated)persist()})
+}
+const button=(text,attr,cls='outline')=>'<button class="'+cls+'" '+attr+'>'+text+'</button>',goB=(name,i,cls)=>button(name,'data-go="'+i+'"',cls),act=(name,id,cls)=>button(name,'id="'+id+'"',cls),labB=(name,id='last')=>button(name,'data-lab="'+id+'"','leadbtn');
+const box=(html,style='')=>'<div class="figbox '+style+'">'+html+'</div>',over=s=>'<div class="over">'+s+'</div>',task=(t,b='Try it')=>'<div class="task"><b>'+b+'</b>'+t+'</div>',desc=s=>'<p class="desc">'+s+'</p>',hint=s=>'<p class="hint">'+s+'</p>',btns=(...a)=>'<div class="buttons">'+a.join('')+'</div>',code=(s,hot='')=>'<pre><code>'+(hot?esc(s).replace(esc(hot),'<mark>'+esc(hot)+'</mark>'):esc(s))+'</code></pre>',rows=a=>'<div class="rows">'+a.map(([x,y],i)=>'<div><i>'+num(i+1)+'</i><div><b>'+x+'</b><span>'+y+'</span></div></div>').join('')+'</div>',cap=()=>'<div class="cap">Chapter '+['1','2','3'][part()]+' / '+parts[part()]+'</div>',spread=(title,left,right,cl='')=>'<div class="sheet spread '+cl+'"><div>'+cap()+'<h2>'+title+'</h2>'+left+'</div><div>'+right+'</div></div>';
+function swatches(index,key){return '<div class="swatches">'+colors.map((x,j)=>button('<i class="sw" style="background:linear-gradient(125deg,'+x[2]+' 59%,'+x[3]+' 60%)"></i>'+x[1],'data-'+key+'="'+j+'" aria-pressed="'+(index===j)+'"','')).join('')+'</div>'}
+let quiz=null;
+const verdict=(chosen,correct)=>chosen==null?'':chosen===correct?'right':'retry';
+const quizReply=(chosen,{feedback,correct})=>chosen==null?'Choose an answer.':(chosen===correct?'✓ Correct. ':'Think again. ')+feedback[chosen];
+function problem(q,choices,feedback,correct){
+  const chosen=picked[ix];
+  quiz={feedback,correct};
+  const options=choices.map((t,j)=>button('<b>'+'ABC'[j]+'</b>'+t,'data-pick="'+j+'" aria-pressed="'+(j===chosen)+'"',j===chosen?verdict(chosen,correct):'')).join('');
+  return box(over('Quiz / You can try again')+'<h3>'+q+'</h3><div class="answers">'+options+'</div><div class="feedback '+verdict(chosen,correct)+'" role="status">'+quizReply(chosen,quiz)+'</div>','white');
+}
+// 只更新選項和說明，不重畫整頁。
+function showPick(chosen){
+  const state=verdict(chosen,quiz.correct),reply=$('#book .feedback');
+  book.querySelectorAll('[data-pick]').forEach((el,j)=>{
+    el.setAttribute('aria-pressed',String(j===chosen));
+    el.className=j===chosen?state:'';
+  });
+  reply.className='feedback '+state;
+  reply.textContent=quizReply(chosen,quiz);
+  // 手機上說明可能在底部列後面，捲到看得到的地方。只捲這一頁，不動外層的森林頁面。
+  const hidden=reply.getBoundingClientRect().bottom+20-trail.getBoundingClientRect().top;
+  if(hidden>0)window.scrollBy({top:hidden,behavior:reduced()?'auto':'smooth'});
+}
+function checklist(items){return box(over('Check each item before you present')+'<div class="checklist">'+items.map((x,i)=>'<label><input type="checkbox" data-check="'+i+'" '+(marking[i]?'checked':'')+'>'+x+'</label>').join('')+'</div><div class="hint" role="status" id="tally">'+Object.values(marking).filter(Boolean).length+' / '+items.length+' confirmed</div>')}
+function notesPrompt(){
+  return `Turn the research notes I paste below into a four-slide HTML presentation in English. Give me only the code, from <!doctype html> to </html>. Do not add \`\`\` before or after it.
+
+Slide 1: my research question.
+Slide 2: one finding with its source.
+Slide 3: one judgment question, with two choices, an explanation and a way to try again. For a correct answer, use green and "✓ Correct". For a wrong answer, use orange and "Think again".
+Slide 4: what I want my teacher to decide.
+
+Use only the notes I paste. Do not add new information. After every finding, write the author and year. If something is not in the notes, write "Not in the notes". Do not guess.
+
+Use a dark blue starry sky background and large warm white text. Put the CSS and JavaScript in the same file. Do not depend on the internet or external fonts. Include Back, Next and the current page number. Support the left and right arrow keys, PageDown and PageUp. On a phone held upright, change to scrolling down page by page, with text that is large enough.
+
+My notes:
+(Paste your notes here. First delete names, medical record numbers and other personal data.)`;
+}
+const promptNow=()=>promptTab?promptNotes||notesPrompt():promptCache||manual();
+function setPrompt(text){
+ // 沒改過就不存，換語言時才會跟著換。
+ if(promptTab)promptNotes=text===notesPrompt()?'':text;else promptCache=text===manual()?'':text;
+}
+function segment(items,key,on){
+  const tabs=items.map((name,j)=>button(name,'data-'+key+'="'+j+'" aria-pressed="'+(on===j)+'"','')).join('');
+  return '<div class="segment">'+tabs+'</div>';
+}
+const pressOnly=(key,on)=>book.querySelectorAll('[data-'+key+']').forEach((el,j)=>el.setAttribute('aria-pressed',String(j===on)));
+const showPanel=on=>book.querySelectorAll('[data-panel]').forEach(el=>el.hidden=+el.dataset.panel!==on);
+const sampleAt=()=>SAMPLES.findIndex(one=>Object.keys(names).every(k=>one[k]===work[k]));
+function samplePicker(){
+  return '<div class="picker"><b>Change the example (all data is fictional)</b>'+segment(['Workshop attendance rate','Research finding'],'sample',sampleAt())+'</div>';
+}
+function useSample(j){
+  work={...SAMPLES[j]};
+  whyWrong='';
+  position=1;
+  invalidate();
+  book.querySelectorAll('[data-work]').forEach(el=>el.value=work[el.dataset.work]);
+  pressOnly('sample',j);
+  persist();
+}
+function pickSample(j){
+  if(sampleAt()===j&&!whyWrong)return;
+  if(sampleAt()>=0&&!whyWrong){useSample(j);return}
+  popup('Use this example?','<p>It will replace the text of your four slides and your wrong-answer hint. To keep them, download a draft first.</p>'+btns(act('Download current draft','backupDraft'),button('Replace','data-samplego="'+j+'"','leadbtn'),act('Cancel','closePop')));
+}
+function manual(){return 'I want to teach classmates who are making slides for the first time to understand attendance rate. Please output one complete HTML file in English, from <!doctype html> to </html>. Give me only the code. Do not add ``` before or after it.\n\nSlide 1: let people guess first. 24 people registered and 18 attended. What is the attendance rate?\nSlide 2: show 18 ÷ 24 = 75% only after a button is clicked.\nSlide 3: ask "Can we say that 75% of the people learned the skill?" Give two choices, an explanation and a way to try again. For a correct answer, use green and "✓ Correct". For a wrong answer, use orange and "Think again".\nSlide 4: ask learners to think of one way to measure learning performance. Do not make up any scores.\n\nUse a dark blue starry sky background and large warm white text. Put the CSS and JavaScript in the same file. Do not depend on the internet or external fonts. Include Back, Next and the current page number. Support the left and right arrow keys, PageDown and PageUp. On a phone held upright, change to scrolling down page by page, with text that is large enough. In code comments, mark where to change the titles, the colors and the answers.'}
+function tiny(){return '<!doctype html>\n<html lang="en">\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'+esc(mini.title)+'</title>\n<style>\nbody{background:#0a263d;color:white;font:22px/1.65 system-ui;margin:0;display:grid;place-items:center;min-height:100vh}\nmain{width:min(83vw,900px);padding:24px 0;overflow-wrap:anywhere}\nh1{color:'+mini.color+';font-size:'+mini.size+'px;line-height:1.35}\nbutton{padding:12px 20px;font:inherit;border-radius:10px;border:0;cursor:pointer}\n</style>\n<main>\n  <h1>'+esc(mini.title)+'</h1>\n  <p>24 registered, 18 attended.</p>\n  <button id="ask" aria-expanded="false">Reveal attendance rate</button>\n  <p id="answer" hidden>18 ÷ 24 = 75%</p>\n</main>\n<script>\nconst btn = document.querySelector("#ask");\nconst answer = document.querySelector("#answer");\nbtn.onclick = () => {\n  answer.hidden = !answer.hidden;\n  btn.textContent = answer.hidden ? "Reveal attendance rate" : "Hide the answer";\n  btn.setAttribute("aria-expanded", String(!answer.hidden));\n};\n<\/script>\n</html>'}
+function widget(tap=false){return '<div class="sample"><h3 id="tinyTitle" style="font-size:'+mini.size+'px;color:'+mini.color+'">'+esc(mini.title)+'</h3><p>24 registered, 18 attended.</p>'+(tap?act('Reveal attendance rate','askMini','')+'<p hidden id="answerMini" role="status">18 ÷ 24 = 75%</p>':'')+'</div>'}
+function questionEditor(keys){return keys.map(k=>{let long=longFields.includes(k)||choiceFields.includes(k)&&window.innerWidth<=800;return '<label>'+names[k]+(long?'<textarea rows="2" maxlength="'+maxOf(k)+'" data-work="'+k+'">'+esc(work[k])+'</textarea>':'<input maxlength="'+maxOf(k)+'" data-work="'+k+'" value="'+esc(work[k])+'">')+'</label>'}).join('')}
+const runsLive=[0,7];
+function runTag(j){return runsLive.includes(j)||j===8&&roomLive()?'<span class="runTag live">Really running</span>':'<span class="runTag">Web simulation</span>'}
+// Python 那頁有兩個畫面：真的由 Python 畫好的圖，和能換配色的網頁模擬。
+let pyTab=0;
+const pyTag=()=>pyTab?runTag(5):'<span class="runTag live">Drawn by code</span>';
+function pyBox(demo){
+  const chart='<div class="pyChart"><img id="pyImg" src="img/python-attendance-en.webp" width="1200" height="810" alt="Bar chart drawn by Python: 24 registered, 18 attended, attendance rate 75%">'+hint('<b>Python drew this chart</b> from fictional data: 24 registered, 18 attended. Same method as "Look inside the code", with new colors.')+'</div>';
+  const show=(j,html)=>'<div data-py="'+j+'" '+(pyTab===j?'':'hidden')+'>'+html+'</div>';
+  return segment(['Chart by Python','Web simulation'],'pytab',pyTab)+show(0,chart)+show(1,demo);
+}
+function pickPy(j){
+  pyTab=j;
+  pressOnly('pytab',j);
+  book.querySelectorAll('[data-py]').forEach(el=>el.hidden=+el.dataset.py!==j);
+  $('#pyTag').innerHTML=pyTag();
+}
+function drawTech(j){let [title,goal,principle,exercise,raw,note,mode]=methodsGuide[j];if(j===0)exercise='Count the empty circles first. Of the '+D.n+' registered, '+(D.n-D.a)+' did not come. The lit dots ('+D.a+') show '+v()+'. Switch to Paper. Are the numbers easier to compare?';if(j===4)exercise='Drag the number attended to 0, then to the maximum. Watch how the percentage changes. This test does not change the original data.';if(j===6)exercise='Find the position of the dot. Then try two sets of numbers in the Gallery: first 24 registered and 18 attended, then 12 registered and 9 attended. Does the dot move?';if(j===8)exercise='Find the best angle for the empty seats. <span id="roomDrag" hidden>You can drag the room. </span>If seats hide each other, try a dot plot.';const demo='<div id="stage" class="stage night" aria-label="Interactive demo"></div>'+swatches(D.f,'palette')+hint((j===8?'<span id="roomMode">'+roomMode()+'</span>':mode)+' / '+D.n+' registered, '+D.a+' attended');return spread(title+(j===8?'<span id="roomTag">'+runTag(j)+'</span>':j===5?'<span id="pyTag">'+pyTag()+'</span>':runTag(j))+'<br><em>'+goal+'</em>',desc(principle)+task(exercise)+btns(labB('Open full example',j),act('Look inside the code','seeCode'))+(j===8?hint(fourLink()):''),'<div class="techbox">'+(j===5?pyBox(demo):demo)+'</div>','handsOn tech')}
+function current(){
+if(ix===0)return '<div class="heroArt">'+nightfall()+'</div><div class="heroCopy"><div class="cap">Make things / Slides course</div><h1>Make your first<br><span>HTML slides</span></h1><p>Start with a one-line title. Then add color and interaction.<br>At the end, you take home a four-slide deck that plays offline.</p><div class="buttons">'+goB('Start →',1,'cta')+(opened?goB('Continue (page '+num(opened)+')',opened,'jump'):goB('See the result',25,'jump'))+'</div></div>';
+if(ix>=12&&ix<=20)return drawTech(ix-12);
+switch(ix){
+case 1:return spread('Can one web file<br>be a slide deck?',desc('Yes. When a browser opens an HTML file, it follows the text, styles and instructions inside and shows the content on the screen.')+task('Click "Reveal attendance rate". Click again to hide the answer. This small action is the first interaction you will make today.')+hint('To change pages, use the buttons below or the left and right arrow keys. To make the content larger, click A+ at the top.'),box(over('Try it yourself / Fictional teaching data')+widget(true)+hint('One slide can ask a question first, then show the answer after everyone has had time to think.'),'white'),'handsOn');
+case 2:return spread('Before you start:<br>which tools do you need?',desc('First, make a folder named "My slides" on your desktop. Put every practice file you download in it. This course uses three kinds of tools.')+task('You can finish the course exercises with only a phone. To edit the source code in a file, a computer is easier.','You can use a phone too'),box(rows([['Browser','Open the .html file with Chrome or Edge. Check that the slides play.'],['Plain text editor','Use Notepad on Windows or TextEdit on Mac. VS Code works on both. Word files do not work for this exercise.'],['The AI tool you usually use','Paste in the prompt from page 4 to get a first draft. You can also use the example in this course.']])));
+case 3:return spread('First decide what your audience will learn',desc('Imagine you are telling your classmates about a workshop. 24 people registered and 18 attended. You want everyone to judge which conclusions the data support.')+task('First ask, "The attendance rate is 75%. Can we say that 75% of the people learned the skill?" Let your classmates answer. Then go to the explanation.','Practice your opening aloud'),box(over('Draft story for four slides')+rows([['Ask','24 registered, 18 attended. What does this tell us?'],['Explain','18 ÷ 24 = 75%. The denominator is everyone who registered.'],['Practice','"They attended" or "They learned the skill": which one has evidence?'],['Apply','Design a task that lets you observe practical skills.']]),'white'));
+case 4:return spread('Tell AI who you teach',desc('Say who the learners are, what each slide does, how it looks and how it plays. Then check the file against each point.')+task('Change "dark blue starry sky" to a style you like. Copy the prompt and paste it into your AI tool. This browser saves the prompt, so use fictional data.')+task('Choose "Use my research notes". Add your Obsidian notes at the end, then give it to AI.','If you already have research notes')+hint('This is only a prompt. No data is sent. AI is optional.'),box(segment(['Attendance rate example','Use my research notes'],'prompt',promptTab)+'<label>Prompt (you can edit it)<textarea id="promptDraft" maxlength="10000" rows="10">'+esc(promptNow())+'</textarea></label>'+btns(act('Copy prompt','copyAI','leadbtn'),act('Restore prompt','restoreAI')),'white'),'handsOn');
+case 5:return spread('Save the code you get<br>as a web page',desc('If AI gives you an .html file, download it and open it. If you get text instead, follow these three steps to save it as a file.')+btns(act('Download practice file','saveMini','leadbtn'),act('View full code','readMini'))+hint('This downloads the one-page example from this course. Open it in a browser to test the answer button.'),box(rows([['Copy all the code','Copy from <!doctype html> to </html>. If there are ``` marks before or after the code, do not copy them.'.replaceAll('<','&lt;')],['Save it as first.html','Windows Notepad: File → Save as. Save as type: All files. Encoding: UTF-8. Mac TextEdit: first choose Format → Make Plain Text, then save it as first.html.'],['Open it and try it','Double-click the file. Or right-click it, choose "Open with" and pick a browser. After each change, save the file, then press Ctrl+R (⌘+R on Mac) to reload.']])));
+case 6:return spread('HTML tells the browser<br>what the title is',desc('HTML is a markup language. &lt;h1&gt; marks the start of the main title, and &lt;/h1&gt; marks the end. The text between the two tags is the title that your audience sees.')+task('Type "What is the attendance rate for this class?" The code below changes too. The tags stay the same.')+hint('Your changes on these three pages go into the file you download on page 9.'),box('<label>Change the title<input id="firstTitle" maxlength="'+LIMITS.first+'" value="'+esc(mini.title)+'"></label><div id="htmlCode">'+code('<h1>'+mini.title+'</h1>',mini.title)+'</div>'+widget(),'white'),'handsOn');
+case 7:return spread('CSS sets the size<br>and color of text',desc('CSS is a style language. First select h1. Then use color to set the text color and font-size to set the text size. Here, px is the unit of size.')+task('Drag the slider to make the title 48 px. Then choose another color. If the title wraps and is hard to read, go back one page and make it shorter.'),box('<label>Title size: <span id="px">'+mini.size+' px</span><input id="size" type="range" min="24" max="58" value="'+mini.size+'"></label><div class="swatches">'+['#ffda94','#a2f2cf','#ffffff'].map((x,j)=>button(['Warm gold','Mint','White'][j],'data-ink="'+x+'" aria-pressed="'+(mini.color===x)+'"','')).join('')+'</div><div id="cssCode">'+styleSample()+'</div>'+widget(),'white'),'handsOn');
+case 8:return spread('JavaScript makes<br>the button respond',desc('JavaScript is a programming language. First, find the button and the answer. Then tell the browser to show or hide the answer when someone clicks the button.')+task('Click the button twice and watch the value of hidden. true means hidden, and false means shown. The exclamation mark reverses the current value.'),box(widget(true)+code('btn.onclick = () => {\n  answer.hidden = !answer.hidden;\n};','!answer.hidden')+'<div id="stateMini" aria-live="polite">Now hidden = true. The answer is hidden.</div>','white'),'handsOn');
+case 9:return spread('Your first<br>interactive slide',desc('This slide has a title, colors and a Reveal button. Download it. Open it in a browser and in a plain text editor. Compare the two.')+btns(act('Download my slide','saveMini','leadbtn'),act('View full code','readMini'))+hint('To see the code on a Mac, open TextEdit → Settings → Open and Save. Turn on "Display HTML files as HTML code instead of formatted text". VS Code also works.')+hint('This file has one slide. Chapter 3 adds more slides and a quiz.'),box(over('Current work / first.html')+widget(true)+hint('Check three things. Did the title change? Are the colors clear? Does the button open and close the answer?'),'white'),'handsOn');
+case 10:return spread('<small class="gate">Checkpoint 1</small>Where should you make the change?',desc('A classmate in the last row cannot read the title. You want to keep the question and the button action. You only want a bigger title.')+btns(goB('Need help? Go back to page 7',7)),problem('Which part should you change?',['The title text in HTML','The font-size in CSS','The onclick in JavaScript'],['If you change the text, you change the question itself.','font-size controls the size of the text. After you change it, check if the title breaks onto a new line.','onclick controls what happens after a click.'],1));
+case 11:return spread('One question,<br>nine ways to show it',desc('See what each method is good for, try it, then read some code. The data stay the same.')+task('Compare all the tools in Night sky first. Then try one tool in all four styles.','Compare the methods')+hint('"Really running": the real tool. "Web simulation": a web page that imitates the tool. "Drawn by code": a picture made by a program. For the real code, click "Look inside the code".')+hint(fourLink()),box(over('Choose by your task')+rows([['Layout and notes','HTML + CSS, Marp'],['Interactive teaching','Reveal.js, impress.js, Slidev'],['Data analysis','Python or R with Quarto'],['Visual creation','Canvas, Three.js']])+btns(labB('Open the slide Gallery',0)),'white'));
+case 21:return spread('<small class="gate">Checkpoint 2</small>Which tool do you need?',desc('In class, someone asks, "What if only 12 people come?" You want them to move a slider and see the percentage change right away.')+btns(goB('Review the slider example',16)),problem('Which example fits best?',['Notes split into slides in Marp','A fixed bar chart in Quarto','Interactive parts in Slidev'],['Separate slides are good for organizing your talk. But here, the number must also change right away.','This chart was already drawn when the slides were made.','When the slider changes the number, the percentage changes too.'],2));
+case 22:return spread('Now use your own topic',desc('Slides 1 and 2 ask a question, then explain it with facts. Use the example or your own.')+task('Open with what your audience wants to know. Explain one key point. Keep titles short. Say details aloud.')+samplePicker()+hint('To save an editable draft, click "My work", then "Download draft". On a shared computer, do not enter private or patient data.'),box(questionEditor(['title','lead','point','detail']),'white'),'editor handsOn');
+case 23:return spread('Make it clear first,<br>then decorate',desc('On the screen, the audience should first see one key sentence. Put other notes in smaller text, or say them aloud.')+task('Try the four styles on your second slide. If you must stop to read a full paragraph, go back one page and cut it to one or two sentences.')+btns(goB('Edit slides 1 and 2',22)),box(over('Preview / Slide 2')+'<div id="sampleWork">'+workSample(1)+'</div><br>'+swatches(theme,'design')+hint('Your four-slide deck will use the style you choose.'),'white'),'editor handsOn');
+case 24:return spread('Add a quiz with retries',desc('One choice is right, one is a common mistake. For a wrong answer, say what was missed.')+task('New topic? Change the question, choices, explanation and final task too.')+panel(0,answerPlan()),box(segment(['Quiz','Final task'],'quiz',quizTab)+panel(0,questionEditor(['question','right','wrong','why']))+panel(1,questionEditor(['action','summary'])),'white'),'editor handsOn');
+case 25:return spread('Play all four slides',desc('Check the opening, explanation, quiz and task. Choose the wrong answer on purpose, then the correct one. Do both messages help?')+btns(act('Rehearse slides','tryWork','leadbtn'),act('Download my slides','saveWork'),act('How it works','showPaging'))+btns(goB('Edit slides 1 and 2',22),goB('Edit slides 3 and 4',24))+hint('The HTML file includes your text, styles and page-turning code. A browser can open it offline.'),box(over('Click a number to see the slide')+'<div id="sampleWork">'+workSample(frame)+'</div>'+btns(...['Ask','Explain','Quiz','Apply'].map((s,j)=>button(num(j+1)+' '+s,'data-frame="'+j+'"',frame===j?'leadbtn':'outline')))+hint('Current style: '+colors[theme][1]+'. You can change it on page 23.'),'white'),'editor handsOn');
+case 26:return spread('Look at it from the last row',desc('Open the file on the computer you will present with. Change the window width. Is the same picture clear on a projector and on a phone?')+task('Turn off the internet, then open the file. Check that pictures, text and buttons still work. Connect again after the test.')+btns(act('Rehearse again','tryWork'),act('Download my slides','saveWork','leadbtn')),checklist(['I checked the numbers and citations. There is no real personal data.','The title is clear from far away. No text is cut off on an upright phone.','I can use a keyboard or slide clicker to turn pages, choose answers and try again.','I opened the downloaded file again. All four slides work.','I have a second copy of the file, or a static handout.']));
+case 27:return spread('Share the right file',desc('To show your work, share "my-slides.html". Share this full course only if classmates want to follow the lesson. First test the file on another device.')+task('Previews in some messaging apps turn off the code. Download the file, then open it in a browser. If the device blocks local HTML files, use a computer.','If buttons do not work on a phone'),box(rows([['You see only code','The name must not end in .html.txt. Open it in a browser. In Mac TextEdit, choose Format → Make Plain Text, then save.'],['Some characters look wrong','In the text editor, save a copy in UTF-8 encoding.'],['A source code file does not open','The .md and .qmd files in the Gallery need their own tools. In the Gallery, open "View source code" to see how.'],['You want it on your own website','Keep a copy on your computer. Check that you may publish the text and images.']]),'white'));
+case 28:return spread('Take your work<br>home',desc('Say who will learn what from these slides. Which one interactive part would you keep?')+btns(act('Download my slides','saveWork','leadbtn'),act('Download notes','saveNotes'))+hint('Notes are a Markdown file for Obsidian. Pass both checkpoints and five checks, then click "Complete final check".')+hint('Your own research topic? Bring content from "Build your own research assistant" and use this prompt.')+btns(button('Use my research notes','data-go="4" data-notes="1"')),box(over('Look back')+'<h3>Pages viewed: '+visited.size+' / 28</h3><label>Why I chose this method<textarea id="reflection" maxlength="3000" rows="2" placeholder="For example: learners guess first, then I reveal the answer step by step.">'+esc(reflection)+'</textarea></label>'+checkpoint(),'white'));
+}}
+let reflection='';
+function styleSample(){return code('h1 { color: '+mini.color+'; font-size: '+mini.size+'px; }')}
+
+
+function workSample(j){
+let x=colors[theme],head=[work.title,work.point,work.question,work.action][j],sub=[work.lead,work.detail,'A '+work.wrong+'<br>B '+work.right,work.summary][j];
+return '<div class="sample '+([1,3].includes(theme)?'darkText':'')+'" style="background:'+x[2]+'"><b>'+num(j+1)+' / 04</b><h3>'+esc(head)+'</h3><p>'+(j===2?'A '+esc(previewAnswers()[0])+'<br>B '+esc(previewAnswers()[1]):esc(sub))+'</p></div>'}
+function valid(){
+let miss=Object.keys(names).find(k=>!work[k].trim());if(miss||work.wrong.trim()===work.right.trim()){let j=miss&&['title','lead','point','detail'].includes(miss)?22:24;if(j===24)quizTab=['action','summary'].includes(miss)?1:0;popup('One more step','<p>'+(miss?'Please fill in "'+names[miss]+'".':'The two choices are the same. Please change one of them first.')+'</p>'+btns(goB('Go and edit',j)));return false}return true}
+// 作品的按鍵：方向鍵、簡報筆（PageDown、PageUp）和空白鍵。輸入框和按鈕保留自己的空白鍵。
+const deckKeys=`
+document.addEventListener("keydown",e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest("input,select,textarea"))return;
+  const space=e.key===" "&&!e.target.closest("button");
+  const forward=e.key==="ArrowRight"||e.key==="PageDown"||space&&!e.shiftKey;
+  const back=e.key==="ArrowLeft"||e.key==="PageUp"||space&&e.shiftKey;
+  if(!forward&&!back)return;
+  e.preventDefault();
+  if(forward)goto(pos+1);
+  else if(pos)goto(pos-1);
+});
+`;
+function output(){
+const x=colors[theme],dark=[0,2].includes(theme);
+let deckCss='*{box-sizing:border-box}body{margin:0;font:clamp(20px,2.1vw,42px)/1.7 system-ui,sans-serif;color:'+(dark?'#fffef3':'#123a32')+';background:'+x[2]+';--accent:'+x[3]+';--on:'+x[2]+'}main{height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;isolation:isolate}svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.44;--sky:'+(dark?'#2879a5':'#ecc679')+'}.paper svg,.mint svg{opacity:.23}.slide{overflow:auto;padding:6vh 9vw;overflow-wrap:anywhere;display:flex;flex-direction:column;justify-content:safe center}.slide>*{flex-shrink:0;width:min(100%,1350px);margin-left:auto;margin-right:auto}.slide[hidden]{display:none}h1{font-family:'+(theme===0||theme===1?'Georgia,"Noto Serif CJK TC",serif':'system-ui')+';font-size:clamp(32px,5.2vw,112px);line-height:1.34;margin-block:.4em}p{margin-block:.5em;white-space:pre-wrap}.step{font-size:.8em;color:var(--accent);letter-spacing:.12em;font-weight:700}button{font:inherit;font-size:max(17px,.85em);background:'+x[2]+';color:inherit;border:1px solid currentColor;border-radius:12px;min-height:46px;cursor:pointer;padding:.45em .9em}button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:hover,button[aria-pressed=true],#forward{background:var(--accent);color:var(--on)}button:disabled{opacity:.38}nav{padding:12px 5vw;display:flex;justify-content:space-between;align-items:center;gap:4px;border-top:1px solid currentColor;background:'+x[2]+'}#count{font-size:.76em}.opt{display:grid;gap:12px}.opt button{text-align:left;white-space:normal;overflow-wrap:anywhere}.feed{font-size:.86em;min-height:3em}.opt button.right,.feed .right{background:#dcf1e3;color:#0f4a2c;border:2px solid #1c7a4c}.opt button.retry,.feed .retry{background:#fff0dd;color:#6b3200;border:2px solid #c9701a}.feed p{padding:.5em .8em;border-radius:12px}';
+let codeRun='let pos=0;const $=s=>document.querySelector(s),pages=[...document.querySelectorAll(".slide")];function goto(k){pos=(k+4)%4;pages.forEach((s,i)=>{s.hidden=i!==pos;s.scrollTop=0});$("#back").disabled=!pos;$("#forward").textContent=pos===3?"First slide":"Next";$("#count").textContent=(pos+1)+" / 4";pages[pos].focus({preventScroll:true})}$("#forward").onclick=()=>goto(pos+1);$("#back").onclick=()=>goto(pos-1);'+deckKeys+'document.querySelectorAll(".opt button").forEach((el,j)=>el.onclick=()=>{document.querySelectorAll(".opt button").forEach(b=>{b.setAttribute("aria-pressed",String(el===b));b.className=""});const ok=j==='+position+';el.className=$("#feedback").className=ok?"right":"retry";$("#verdict").textContent=ok?"✓ Correct. ":"Think again. ";$("#yesText").hidden=!ok;$("#noText").hidden=ok;$("#feedback").hidden=false});goto(0);';
+let prev=D.f;D.f=theme;let sky=background();D.f=prev;
+let sections=[work.title,work.point,work.question,work.action].map((t,j)=>'<section class="slide" tabindex="-1" style="outline:none" '+(j?'hidden':'')+'><div class="step">'+num(j+1)+' / '+['Ask','Explain','Quiz','Apply'][j]+'</div><h1>'+esc(t)+'</h1>'+(j===2?'<div class="opt"><button aria-pressed="false">A '+esc(previewAnswers()[0])+'</button><button aria-pressed="false">B '+esc(previewAnswers()[1])+'</button></div><div class="feed" role="status"><p id="feedback" hidden><b id="verdict"></b><span id="yesText">'+esc(work.why)+'</span><span id="noText">'+esc(whyWrong.trim()||work.why)+'</span></p></div>':'<p>'+esc([work.lead,work.detail,'',work.summary][j])+'</p>')+'</section>').join('\n');
+return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(work.title)+'</title>\n<style>'+deckCss+'</style>\n<body class="'+x[0]+'"><main>'+sky+'\n'+sections+'<nav><button id="back">Back</button><span id="count" aria-live="polite">1 / 4</span><button id="forward">Next</button></nav></main>\n<script>'+codeRun+'<\/script></body></html>'}
+function notes(){return '# '+work.title+'\n\n## Notes for the four slides\n\n'+Object.entries(names).map(([k,name])=>'- '+name+': '+work[k]).join('\n')+'\n\n## Quiz design\n\nCorrect choice: '+'AB'[position]+'\n\nHint for a wrong answer: '+(whyWrong||work.why)+'\n\n## Look back\n\n'+(reflection||'Why I chose this way to present…')+'\n\n## Reading record\n\n'+lessons.slice(1).map((t,i)=>'- ['+(visited.has(i+1)?'x':' ')+'] '+num(i+1)+' '+t).join('\n')+'\n\n## Checked before presenting: '+Object.values(marking).filter(Boolean).length+' / 5\n\n## Quizzes\n\n'+[10,21].map((i,j)=>lessons[i]+' → '+(picked[i]==null?'Not answered yet':picked[i]===j+1?'Correct':'Needs review')).join('\n\n')}
+function popup(title,html){pop.innerHTML='<div class="spreadTop"><h2>'+esc(title)+'</h2>'+act('Close ×','closePop','')+'</div>'+html;if(!pop.open)pop.showModal();pop.scrollTop=0}
+function closeAll(){if(pop.open)pop.close();pop.replaceChildren();if(mapBox.open)mapBox.close()}
+function contents(){mapBox.innerHTML='<div class="spreadTop"><h2>Course contents</h2>'+act('Close ×','closeMap','')+'</div>'+goB('Back to cover',0,'')+labB('Open the slide Gallery')+lessons.slice(1).map((x,k)=>{let i=k+1,j=starts.indexOf(i);return (j>=0?'<h3>'+num(j+1)+' '+parts[j]+'</h3>':'')+button('<span>'+num(i)+'</span>'+x+(visited.has(i)?' ✓':''),'data-go="'+i+'" aria-current="'+(i===ix)+'"','')}).join('');mapBox.showModal();let el=mapBox.querySelector('[aria-current=true]');if(el)el.scrollIntoView({block:'center'});else mapBox.scrollTop=0}
+function freeStage(){let old=$('#offstage');if(old){$('#stage').removeAttribute('id');old.id='stage'}}
+function course(to,top=true){
+closeAll();freeStage();document.body.classList.remove('studio');ix=Math.max(0,Math.min(to,28));if(ix){opened=ix;visited.add(ix)}
+school.classList.toggle('cover',ix===0);$('#font').setAttribute('aria-pressed',String(school.classList.contains('large')));document.title=lessons[ix]+' | Bob\'s Learning Forest';
+let tech=ix>=12&&ix<=20;
+if(tech){D.t=ix-12;lastLab=D.t;p=step=shift=0;$('#stage').id='offstage'}
+book.innerHTML=current();if(tech)show();
+if($('#pyImg'))$('#pyImg').onerror=()=>{$('#pyImg').hidden=true;$('.pyChart .hint').innerHTML='<b>The picture did not load</b>. Python drew this chart: 24 registered, 18 attended, attendance rate 75%. View it on the website, or look at "Web simulation" first.'};
+trail.style.setProperty('--progress',ix/28*100+'%');
+trail.innerHTML=ix?'<div class="trackTitle"><span class="pagecount" aria-live="polite">'+num(ix)+' / 28</span><strong>'+parts[part()]+'</strong></div>'+btns(goB('← '+(ix===1?'Cover':'Back'),ix-1,''),goB((ix===28?'Back to cover':ix===10||ix===21?'Next chapter':'Next')+' <span class="arrw">→</span>',ix===28?0:ix+1,'leadbtn forward')):'<div class="partnav">'+parts.map((x,k)=>goB('<i>0'+(k+1)+'</i><b>'+x+'</b><small>'+[10,11,7][k]+' pages ↗</small>',starts[k],'')).join('')+'</div>';
+if(top){window.scrollTo(0,0);book.focus({preventScroll:true})}
+persist()}
+function enter(j){closeAll();freeStage();lastLab=j;book.replaceChildren();document.body.classList.add('studio');tab=0;change(j);window.scrollTo(0,0);$('#backLesson').focus({preventScroll:true});document.title='Slide Gallery | Bob\'s Learning Forest'}
+$('#backLesson').onclick=()=>{lastLab=D.t;course(ix)};
+// 用 1280×720 的投影畫面量四頁，找出要捲動才看得完的頁。程式先拿掉，測驗頁連作答後的說明一起量。
+function tallPages(html,tell){
+  const frame=document.createElement('iframe');
+  frame.sandbox='allow-same-origin';
+  frame.tabIndex=-1;
+  frame.setAttribute('aria-hidden','true');
+  frame.style.cssText='position:fixed;left:-9999px;top:0;width:1280px;height:720px;border:0;visibility:hidden';
+  frame.onload=()=>{
+    try{
+      const slides=[...frame.contentDocument.querySelectorAll('.slide')];
+      frame.contentDocument.querySelector('#feedback').hidden=false;
+      frame.contentDocument.querySelector('#yesText').hidden=true;
+      const tall=slides.map((slide,j)=>{
+        slides.forEach(other=>other.hidden=other!==slide);
+        return slide.scrollHeight>slide.clientHeight+1?j+1:0;
+      });
+      tell(tall.filter(Boolean));
+    }catch{}
+    frame.remove();
+  };
+  frame.srcdoc=html.slice(0,html.lastIndexOf('<script>'));
+  document.body.append(frame);
+}
+function warnTall(list){
+  if(list.length&&$('#tallNote'))$('#tallNote').textContent='Too much text on slide {n}. You would have to scroll when projecting. Shorten the text and say the details aloud.'.replace('{n}',list.join(', '));
+}
+function workPreview(){if(!valid())return;popup('Rehearse your slides','<p id="tallNote" role="status"></p><iframe title="My four slides" sandbox="allow-scripts" style="width:100%;height:62dvh;border:0;border-radius:12px"></iframe>'+btns(act('Download my slides','saveWork','leadbtn')));const html=output();pop.querySelector('iframe').srcdoc=html;tallPages(html,warnTall)}
+school.addEventListener('click',async e=>{
+let b=e.target.closest('button');if(!b)return;let d=b.dataset,k=b.id;
+if(d.go!=null){if(d.notes)promptTab=1;course(+d.go);return}
+if(d.lab!=null){closeAll();enter(d.lab==='last'?lastLab:+d.lab);return}
+if(d.prompt!=null){promptTab=+d.prompt;pressOnly('prompt',promptTab);$('#promptDraft').value=promptNow();$('#promptDraft').scrollTop=0;return}
+if(d.pytab!=null){pickPy(+d.pytab);return}
+if(d.quiz!=null){quizTab=+d.quiz;pressOnly('quiz',quizTab);showPanel(quizTab);return}
+if(d.sample!=null){pickSample(+d.sample);return}
+if(d.samplego!=null){closeAll();useSample(+d.samplego);return}
+if(d.palette!=null){D.f=+d.palette;show();book.querySelectorAll('[data-palette]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));return}
+if(d.design!=null){if(theme!==+d.design)invalidate();theme=+d.design;$('#sampleWork').innerHTML=workSample(1);book.querySelectorAll('[data-design]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));return}
+if(d.ink){mini.color=d.ink;$('#tinyTitle').style.color=d.ink;$('#cssCode').innerHTML=styleSample();book.querySelectorAll('[data-ink]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));return}
+if(d.frame!=null){frame=+d.frame;$('#sampleWork').innerHTML=workSample(frame);book.querySelectorAll('[data-frame]').forEach(el=>el.className=el===b?'leadbtn':'outline');return}
+if(d.pick!=null){picked[ix]=+d.pick;if((ix===10&&picked[ix]===1)||(ix===21&&picked[ix]===2))passed.add(ix);showPick(picked[ix]);persist();return}
+switch(k){
+case 'font':school.classList.toggle('large');b.setAttribute('aria-pressed',String(school.classList.contains('large')));persist();break;
+case 'wide':try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast('Please use the full screen option in your browser. On a computer, press F11.')}break;
+case 'contents':contents();break;
+case 'closePop':case 'closeMap':closeAll();break;
+case 'askMini':{let a=$('#answerMini');a.hidden=!a.hidden;b.textContent=a.hidden?'Reveal attendance rate':'Hide the answer';b.setAttribute('aria-expanded',String(!a.hidden));if($('#stateMini'))$('#stateMini').textContent=a.hidden?'Now hidden = true. The answer is hidden.':'Now hidden = false. The answer is showing.';break}
+case 'saveMini':saveFile('first.html',tiny());break;
+case 'readMini':popup('Full content of first.html',btns(act('Download slide','saveMini','leadbtn'))+code(tiny()));break;
+case 'copyAI':try{await navigator.clipboard.writeText($('#promptDraft').value);toast('Prompt copied')}catch{$('#promptDraft').focus();$('#promptDraft').select();toast('Prompt selected. Please copy it yourself.')}break;
+case 'restoreAI':setPrompt(promptTab?notesPrompt():manual());$('#promptDraft').value=promptNow();break;
+case 'seeCode':{let j=ix-12,u=methodsGuide[j];popup(u[0]+': how it works',over('Code explained / Example: 24 registered, 18 attended')+code(u[4])+'<p>'+u[5]+'</p><h3>How do I open it?</h3><p>If you do not want to install anything, or you want to play all four slides now, go to the Gallery and click "Download offline version".</p><p class="howto">'+m()[6]+'</p>'+btns(act('Download lesson.'+m()[5],'takeCode','leadbtn'),'<a href="'+m()[4]+'" target="_blank" rel="noopener">Tool guide ↗</a>')+'<p>Below is a core example for this tool.</p>'+code(source()));break}
+case 'takeCode':saveFile('lesson.'+m()[5],source());break;
+case 'showPaging':popup('How do the four slides work together?','<p>Put each of the four parts in its own section. One set of buttons controls them all. First, look at a simple version with two slides.</p>'+code('<section class="slide">First slide</section>\n<section class="slide" hidden>Second slide</section>')+'<p>The code counts from 0. So the first slide is number 0 and the second slide is number 1. When pos is 1, the code hides the other slides and shows only the second one.</p>'+code('const pages = document.querySelectorAll(".slide");\nlet pos = 1;\npages.forEach((s, i) => {\n  s.hidden = i !== pos;\n});','i !== pos')+'<div id="pageDemo" class="sample"><h3>Second slide</h3>pos = 1</div>'+btns(act('Try turning the page','switchPage','leadbtn'))+'<p>Press the button once and watch the number. The four-slide file you download works the same way. Search for function goto to find the code that turns the pages.</p>');break;
+case 'switchPage':{let el=$('#pageDemo');el.innerHTML=el.innerText.includes('pos = 1')?'<h3>First slide</h3>pos = 0':'<h3>Second slide</h3>pos = 1';break}
+case 'tryWork':workPreview();break;
+case 'saveWork':if(valid())saveFile('my-slides.html',output());break;
+case 'saveNotes':saveFile('html-slides-notes.md',notes());break;
+}});
+school.addEventListener('input',e=>{let b=e.target,v=b.value;if(b.dataset.work){work[b.dataset.work]=v;invalidate();if(ix===22)pressOnly('sample',sampleAt())}if(b.id==='reflection')reflection=v;if(b.id==='firstTitle'){mini.title=v.trim()||MINI_TITLE;$('#tinyTitle').textContent=mini.title;$('#htmlCode').innerHTML=code('<h1>'+mini.title+'</h1>',mini.title)}if(b.id==='size'){mini.size=+v;$('#tinyTitle').style.fontSize=v+'px';$('#px').textContent=v+' px';$('#cssCode').innerHTML=styleSample()}if(b.id==='promptDraft')setPrompt(v);if(b.dataset.check!=null){marking[b.dataset.check]=b.checked;$('#tally').textContent=Object.values(marking).filter(Boolean).length+' / 5 confirmed'}});
+document.addEventListener('keydown',e=>{if(document.body.classList.contains('studio')||mapBox.open||pop.open||e.altKey||e.ctrlKey||e.metaKey||typing(e))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();course(Math.min(28,ix+1))}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();course(ix-1)}});
+// 網址 ?page=5 直接開到講義第 5 頁（封面算第 1 頁）。森林裡（#forest）不看這個參數，數值不合法就忽略。
+function startPage(){
+  if(location.hash==='#forest')return null;
+  const raw=new URLSearchParams(location.search).get('page')||'';
+  if(!/^\d{1,2}$/.test(raw)||+raw<1||+raw>29)return null;
+  // 用過就從網址拿掉，重新整理才會留在學員自己翻到的頁。
+  try{history.replaceState(null,'',location.pathname+location.hash)}catch{}
+  return +raw-1;
+}
+// 在森林裡換語言時留在同一頁。
+const cameFrom=bridge?.at;
+if(bridge)delete bridge.at;
+installV3();read();course(startPage()??cameFrom??(bridge&&opened?(finished?28:opened):0));
+
+
+</script></body></html>
