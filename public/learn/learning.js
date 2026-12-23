@@ -2,7 +2,7 @@
   "use strict";
   const app = window.TCU;
   if (!app) return;
-  const {unit, material, id, catalog, t, en, word, offline, stats, state, save, site, files, openUnit} = app;
+  const {unit, material, id, course, catalog, t, en, word, offline, stats, state, save, site, files, openUnit} = app;
   if (window !== parent && (window.TcuClass || new URLSearchParams(location.search).has("embed"))) return;
   const el = (root, selector) => root.querySelector(selector);
   const each = (root, selector, fn) => root.querySelectorAll(selector).forEach(fn);
@@ -16,7 +16,7 @@
   function paint(root, initial) {
     const key = root.dataset.course;
     const item = catalog[key];
-    const {s, n, total, checks, counters, completed, earned, filled, project} = stats(key);
+    const {s, n, total, checks, counters, completed, live, earned, reviewed, filled, project} = stats(key);
     const last = app.resume(key);
     const pct = Math.round(n * 100 / total);
     const first = Object.keys(item.units)[0];
@@ -40,6 +40,11 @@
     each(root, "[data-mission]", row => {
       const k = Number(row.dataset.mission);
       const {auto} = item.missions[k];
+      if (item.missions[k].self) {
+        const here = app.missionAt(key,k);
+        el(row,"[data-open]").href = openUnit(here.unit,here.page);
+        put(row,"[data-task-text] span",word(here.task));
+      }
       const met = checks[k];
       row.classList.toggle("is-met",met);
       row.classList.toggle("is-next",checks.indexOf(false) === k);
@@ -54,6 +59,8 @@
     each(root, "[data-answer]", field => {
       if (initial || document.activeElement !== field) field.value = project[field.dataset.answer];
     });
+    each(root, "[data-self-note]", node => node.hidden = last?.unit !== "independent");
+    each(root, "[data-review]", box => box.checked = s.review[box.dataset.review] === true);
     each(root, "[data-reuse]", box => {
       const candidates = app.suggestions(key);
       box.hidden = !candidates.some(Boolean);
@@ -71,8 +78,9 @@
     }
     const ready = key === "html" ? !!filled : filled === project.length;
     const finish = el(root, "[data-finish]");
-    if (finish) finish.disabled = !ready || completed;
-    const draft = completed ? t("已完成","Completed") : filled ? t("草稿","Draft") : t("尚未開始","Not started");
+    if (finish) finish.disabled = !ready || !reviewed || completed;
+    const edited = earned && !live;
+    const draft = completed ? t("已完成","Completed") : filled ? edited ? t("內容已修改","Edited") : t("草稿","Draft") : t("尚未開始","Not started");
     put(root, "[data-draft]", draft);
     each(root, "[data-if-work]", node => node.hidden = !filled);
     each(root, "[data-forget]", button => {
@@ -84,10 +92,14 @@
       t("請在簡報課的作品夾編輯，完成兩關測驗和五項檢查，再在最後一頁驗收。","Edit in the slide workshop, pass both quizzes and all five checks, then complete the review on the last page.")) :
       [draft, filled + " / " + project.length + t(" 欄"," fields"), app.available ? t("自動儲存","Autosaved here") : t("只在本頁暫存，請立即下載","Temporary only. Download now")].join(" · ");
     put(root, "[data-work-status]", status);
-    put(root, "[data-award]", earned ? t("★ 徽章已解鎖　","★ Badge earned · ") + word(item.badge) :
+    put(root, "[data-award]", earned ? t("★ 徽章已解鎖　","★ Badge earned · ") + word(item.badge) +
+      (!edited ? "" : key === "html" ? t("。內容改過，徽章會保留。重新驗收後，任務會再打勾。",". You edited your work, and the badge stays. Review it again to tick the tasks.") :
+        t("。內容改過，徽章會保留。確認後再按一次「完成專案」。",". You edited your work, and the badge stays. Check it, then select Finish project again.")) :
+      ready && !reviewed ? t("勾完上面的查核，就能按「完成專案」。","Tick the checks above to finish your project.") :
       (completed ? t("再完成 " + (total-n) + " 個任務即可獲得徽章。","Finish " + (total-n) + " more missions for your badge.") : ""));
   }
   function refresh(initial = false) {
+    Object.keys(catalog).forEach(app.keepBadge);
     each(document, "[data-course]", root => paint(root,initial));
     const latest = app.newest();
     each(document, "[data-tcu-continue]", link => {
@@ -118,13 +130,15 @@
     each(document, "[data-open]", link => link.href = openUnit(link.dataset.open, Number(link.dataset.page)));
     for (const format of ["pdf","ppt","deck"]) {
       each(document, "a[data-"+format+"]", link => {
-        link.href = files(link.dataset[format],format);
-        if (en) link.download = "";
+        const key = link.dataset[format];
+        link.href = files(key,format);
+        link.download = app.fileName(key,format);
+        app.fileSize(key,format).then(size => { if (size) link.append(make("small"," " + size)); });
       });
     }
     if (unit !== "guide") return;
     if (en) each(document, 'a[href$="class/dot-handout.pdf"]', link => link.href = files("handout","pdf"));
-    for (const [selector, slot] of [["checkoff","checks"],["prep","prep"]]) {
+    for (const [selector, slot] of [["checkoff","checks"],["prep","prep"],["review","review"]]) {
       each(document, "[data-"+selector+"]", box => box.addEventListener("change", () => {
         save(id,s => s[slot][box.dataset[selector]] = box.checked);
         refresh();
@@ -157,6 +171,125 @@
     });
   }
 
+  // On a phone the busiest toolbars keep one row. The rest moves into a small menu that
+  // presses the original buttons, so the lesson's own controls keep working as before.
+  const hidden = {
+    slides:[["#draftBtn"],["#font",t("放大文字 A＋","Larger text A+")]],
+    robot:[["#shell header [data-do=note]"]],
+    independent:[["#shell header [data-do=note]"],["#shell header .openDesk"]],
+  }[unit];
+  function moreMenu() {
+    const box = make("div","",{className:"tcu-more"});
+    const button = make("button",t("更多","More"),{type:"button"});
+    const panel = make("div","",{className:"tcu-more-panel",hidden:true});
+    const toggle = open => {
+      panel.hidden = !open;
+      button.setAttribute("aria-expanded",String(open));
+    };
+    if (!offline) {
+      panel.append(make("a",t("學習地圖","My learning map"),{href:guideURL(id,"#map")}));
+      const dl = make("button",t("下載教材","Save slides"),{type:"button"});
+      dl.dataset.tcuDownloads = "";
+      panel.append(dl);
+    }
+    for (const [selector,label] of hidden) {
+      const original = el(document,selector);
+      if (!original) continue;
+      original.classList.add("tcu-tucked");
+      const copy = make("button",label || original.textContent.trim(),{type:"button"});
+      copy.addEventListener("click",() => original.click());
+      panel.append(copy);
+    }
+    button.addEventListener("click",() => toggle(panel.hidden));
+    panel.addEventListener("click",() => toggle(false));
+    document.addEventListener("click",event => { if (!box.contains(event.target)) toggle(false); });
+    box.addEventListener("keydown",event => {
+      if (event.key !== "Escape" || panel.hidden) return;
+      event.stopPropagation();
+      toggle(false);
+      button.focus();
+    });
+    toggle(false);
+    box.append(button,panel);
+    return box;
+  }
+
+  // One small paper note at a time, above the page controls.
+  function paperNote(text, link, seconds) {
+    el(document,"#tcu-note")?.remove();
+    const note = make("div","",{id:"tcu-note"});
+    note.dataset.tcuUi = "";
+    note.setAttribute("role","status");
+    const close = make("button","×",{type:"button"});
+    close.setAttribute("aria-label",t("關閉","Close"));
+    close.onclick = () => note.remove();
+    note.addEventListener("click",event => event.stopPropagation());
+    document.body.append(note);
+    note.append(make("p",text),link,close);
+    if (seconds) {
+      let timer;
+      const wait = () => { timer = setTimeout(() => note.remove(),seconds * 1000); };
+      note.addEventListener("pointerenter",() => clearTimeout(timer));
+      note.addEventListener("focusin",() => clearTimeout(timer));
+      note.addEventListener("pointerleave",wait);
+      wait();
+    }
+    return note;
+  }
+  function offerResume() {
+    const at = state(id).positions[unit];
+    // The slide workshop already has its own "continue" button on the cover.
+    if (offline || unit === "slides" || app.page !== 1 || !["","#1"].includes(location.hash) || !(at > 1 && at <= (material.pages || at))) return;
+    const go = make("button",t("繼續 →","Continue →"),{type:"button"});
+    const note = paperNote(t("上次讀到　","Last read · ") + app.locationText(unit,at),go);
+    go.onclick = () => {
+      note.remove();
+      if (window.TcuClass) return window.TcuClass.go(at);
+      location.hash = (material.kind === "steps" ? "s" : "") + at;
+      if (unit === "talk" || unit === "stars") location.reload();
+    };
+    document.addEventListener("tcu:page",() => { if (app.page > 1) note.remove(); });
+  }
+  // Say so when classwork completes a mission. Storage events never fire in the same tab.
+  function watchMissions() {
+    if (offline || !material) return;
+    let known = stats(id).checks, timer;
+    const look = () => {
+      const {checks, live, completed} = stats(id);
+      const k = checks.findIndex((met,i) => met && !known[i]);
+      known = checks;
+      app.keepBadge(id);
+      if (k < 0) return;
+      const ahead = checks.indexOf(false,k+1), next = ahead < 0 ? checks.indexOf(false) : ahead, spot = next < 0 ? null : app.missionAt(id,next);
+      const link = spot ? make("a",t("下一步　","Next · ") + word(spot.title) + " →",{href:openUnit(spot.unit,spot.page)}) :
+        live ? make("a",t("看我的徽章 →","See my badge →"),{href:site("backpack/")}) :
+        make("a",completed ? t("回學習地圖 →","Back to my map →") : t("完成小專案 →","Finish my project →"),{href:guideURL(id,completed ? "#map" : "#project")});
+      paperNote(t("任務 " + (k+1) + " 完成 ✓　","Mission " + (k+1) + " complete ✓ ") + word(course.missions[k].title),link,12);
+    };
+    for (const name of ["click","input","change"]) document.addEventListener(name,() => {
+      clearTimeout(timer);
+      timer = setTimeout(look,700);
+    },true);
+  }
+
+  // Projectors differ in installed fonts. If a page is a little too tall for the screen,
+  // scale that page down instead of letting the page controls drop off the bottom.
+  function fitDeck() {
+    const view = unit === "robot" || unit === "independent" ? el(document,"#view") : null;
+    if (!view) return;
+    const over = () => document.documentElement.scrollHeight - innerHeight;
+    const fit = () => {
+      view.style.zoom = "";
+      if (innerWidth <= 780 || document.body.classList.contains("large")) return;
+      const own = Number(getComputedStyle(view).zoom) || 1;
+      for (let k = .98; k > .8 && over() > 1; k -= .02) view.style.zoom = own * k;
+    };
+    new MutationObserver(fit).observe(view,{childList:true,attributes:true,attributeFilter:["class"]});
+    addEventListener("resize",fit);
+    document.fonts?.ready.then(fit);
+    fit();
+  }
+
   function lessonTools() {
     if (!material && unit !== "poster") return;
     const bar = make("div","");
@@ -172,6 +305,10 @@
       lang.dataset.tcuLang = "";
       bar.append(lang);
     }
+    if (!offline) {
+      bar.append(make("a", !material ? t("課程目錄","Courses") : material.pages ? t("學習地圖","My map") : t("學習地圖","Learning map"),
+        {href:material ? guideURL(id,"#map") : site("#courses")}));
+    }
     if (material?.pages && !offline) {
       const dl = make("button",t("下載","Save"),{type:"button"});
       dl.dataset.tcuDownloads = "";
@@ -179,9 +316,7 @@
       dl.setAttribute("aria-label",dl.title);
       bar.append(dl);
     }
-    if (!offline && (!material?.pages || unit === "poster")) {
-      bar.append(make("a", material ? t("學習地圖","Learning map") : t("課程目錄","Courses"), {href:material ? guideURL(id,"#map") : site("#courses")}));
-    }
+    if (hidden) bar.append(moreMenu());
     if (material?.pages || material?.kind) {
       const p = make("progress", "", {value:0,max:100});
       p.id = "tcu-position";
@@ -222,6 +357,7 @@
       if (!document.hidden && number > 0 && number <= max) app.track(number);
       mark();
     };
+    setTimeout(offerResume);
     if (unit === "practice") {
       remember(1);
       new MutationObserver(mark).observe(el(document,".tasks"),{subtree:true,attributes:true,attributeFilter:["class"]});
@@ -263,7 +399,9 @@
   function start() {
     bindGuide();
     lessonTools();
+    fitDeck();
     observeLesson();
+    watchMissions();
     each(document, "[data-tcu-lang]", button => {
       button.lang = en ? "zh-Hant" : "en";
       button.textContent = t("English","中文");
@@ -297,6 +435,7 @@
       body.append(row);
     }));
     refresh(true);
+    app.restorePlace();
     addEventListener("pageshow", event => { if (event.persisted) refresh(true); });
     addEventListener("storage", () => refresh());
   }

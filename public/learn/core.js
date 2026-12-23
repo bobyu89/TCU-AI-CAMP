@@ -57,17 +57,32 @@
     return site("downloads/" + key + suffix + ".html");
   };
 
+  // A name people can recognise in their Downloads folder. The served path stays the same.
+  function fileName(key, format) {
+    const c = Object.values(catalog).find(c => Object.hasOwn(c.units,key));
+    const label = word(units[key].label).replace(/\s*[（(].*?[）)]/g,"");
+    return word(c.title) + " - " + label + "." + {deck:"html",pdf:"pdf",ppt:"pptx"}[format];
+  }
+  let sizeList;
+  async function fileSize(key, format) {
+    if (offline) return "";
+    sizeList ||= fetch(site("learn/sizes.json")).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    const bytes = (await sizeList)[format + ":" + key]?.[+en];
+    return !bytes ? "" : bytes < 1e6 ? Math.ceil(bytes / 1e3) + " KB" : (bytes / 1e6).toFixed(1) + " MB";
+  }
+
   // Progress and project fields belong only to this browser, never to a URL or server.
   const prefix = "tcu.learning.v1.";
-  const empty = () => ({ checks: {}, prep: {}, fields: {}, completed: false, positions: {}, last: null });
+  const empty = () => ({ checks: {}, prep: {}, fields: {}, review: {}, completed: false, badge: false, positions: {}, last: null });
   function state(key) {
     const saved = read(prefix + key);
     const s = empty();
     if (saved && typeof saved === "object") {
-      for (const name of ["checks", "prep", "fields", "positions"]) {
+      for (const name of ["checks", "prep", "fields", "review", "positions"]) {
         if (saved[name] && typeof saved[name] === "object") s[name] = saved[name];
       }
       s.completed = saved.completed === true;
+      s.badge = saved.badge === true;
       if (Object.hasOwn(catalog[key].units, saved.last?.unit) && Number.isInteger(saved.last.page)) s.last = saved.last;
     }
     return s;
@@ -118,7 +133,18 @@
     if (u.kind === "steps") return t("步驟 ", "Step ") + number;
     return "";
   }
+  // Learners in the 90-page self-study version get links to the same task in that version.
+  function missionAt(key, k) {
+    const m = catalog[key].missions[k];
+    return m.self && resume(key)?.unit === "independent" ? {...m, ...m.self, unit:"independent"} : m;
+  }
   const bookmark = last => [word(units[last.unit].label), locationText(last.unit, last.page)].filter(Boolean).join(" · ");
+
+  // The class and self-study versions save separately. The one read last comes first.
+  function assistantDrafts() {
+    const slots = resume("assistant")?.unit === "independent" ? ["d2","class1"] : ["class1","d2"];
+    return slots.map(slot => read("bob-forest-dot-" + slot)).filter(draft => draft && typeof draft === "object");
+  }
 
   // Read only the fields the learner explicitly chooses to reuse. Never import
   // the whole research notebook, a file path, search history or an API credential.
@@ -129,10 +155,10 @@
       "yoga",
     ];
     if (key === "assistant") {
-      const draft = read("bob-forest-dot-class1");
-      const fields = draft?.fields || {};
+      const drafts = assistantDrafts();
       const block = (...values) => values.filter(text => typeof text === "string" && text.trim()).join("\n");
-      return [block(fields.topic,fields.aim,fields.scope),"",block(draft?.lab?.myline),block(fields.agenda,fields.step)];
+      const pick = build => drafts.map(draft => build(draft.fields || {}, draft.lab || {})).find(Boolean) || "";
+      return [pick(f => block(f.topic,f.aim,f.scope)),"",pick((_,lab) => block(lab.myline || lab.lens)),pick(f => block(f.agenda,f.step))];
     }
     if (key === "obsidian") {
       const md = raw("forest-obsidian-md-practice") || "";
@@ -162,10 +188,13 @@
       project = item.project.fields.map((_,i) => typeof s.fields[i] === "string" ? s.fields[i] : "");
       filled = project.filter(value => value.trim()).length;
       if (key === "assistant") {
-        const lab = read("bob-forest-dot-class1")?.lab || {};
-        for (const name of ["agent0","agent1","agent3"]) auto[name] = lab[name] === "yes";
-        auto.myline = typeof lab.myline === "string" && !!lab.myline.trim();
-        measure("chk", [0,1,2].filter(i => /^[012]$/.test(lab["chk"+i])).length, 3);
+        // Either version counts. Self-study asks for the same evidence under two other names.
+        const labs = assistantDrafts().map(draft => draft.lab || {});
+        const written = text => typeof text === "string" && !!text.trim();
+        for (const name of ["agent0","agent1","agent3"]) auto[name] = labs.some(lab => lab[name] === "yes");
+        auto.myline = labs.some(lab => written(lab.myline) || written(lab.lens));
+        measure("chk", Math.max(0, ...labs.map(lab => lab.agent2 === "yes" ? 3 :
+          [0,1,2].filter(i => /^[012]$/.test(lab["chk"+i])).length)), 3);
       }
       if (key === "obsidian") {
         const md = raw("forest-obsidian-md-practice") || "";
@@ -182,18 +211,46 @@
     const completed = key === "html" ? auto.graduate : s.completed && filled === project.length;
     const n = checks.filter(Boolean).length;
     const total = checks.length;
-    return {s, checks, project, filled, completed, n, total, counters, earned: n === total && completed};
+    const reviewed = (item.project.review || []).every((_,i) => s.review[i] === true);
+    const live = n === total && completed;
+    return {s, checks, project, filled, reviewed, completed, n, total, counters, live, earned: live || s.badge};
+  }
+  // A badge stays once it is earned, even if the learner edits the project afterwards.
+  function keepBadge(key) {
+    const now = stats(key);
+    if (now.live && !now.s.badge) save(key, s => { s.badge = true; });
   }
 
   let page = 1;
   function track(number) {
     if (!material || !Number.isInteger(number) || number < 1) return;
     page = number;
-    if (!offline && (material.pages || material.kind)) save(id, s => {
+    // A cover is not a reading position. Opening one must not erase the bookmark.
+    if (!offline && (material.pages || material.kind) && (page > 1 || material.kind === "practice" || !state(id).last)) save(id, s => {
       s.last = {unit, page, time: Date.now()};
       s.positions[unit] = page;
     });
     document.dispatchEvent(new CustomEvent("tcu:page"));
+  }
+  // Both languages share one DOM, so the same paragraph can be found again after a reload.
+  const blocks = () => [...document.querySelectorAll("main :is(h1,h2,h3,p,li,article,section)")];
+  function keepPlace() {
+    const list = blocks(), i = list.findIndex(node => node.getClientRects().length && node.getBoundingClientRect().bottom > 90);
+    if (scrollY < 40 || i < 0) return;
+    try { sessionStorage.setItem("tcu.place", JSON.stringify({path:location.pathname, i, top:list[i].getBoundingClientRect().top})); } catch {}
+  }
+  function restorePlace() {
+    let place;
+    try { place = JSON.parse(sessionStorage.getItem("tcu.place")); sessionStorage.removeItem("tcu.place"); } catch {}
+    if (place?.path !== location.pathname) return;
+    let moved = false;
+    for (const name of ["wheel","touchstart","keydown"]) addEventListener(name, () => { moved = true; }, {once:true,passive:true});
+    const move = () => {
+      const node = blocks()[place.i];
+      if (node && !moved) scrollBy({top:node.getBoundingClientRect().top - place.top, behavior:"instant"});
+    };
+    move();
+    if (document.readyState !== "complete") addEventListener("load", move, {once:true});
   }
   function changeLanguage() {
     if (window.TcuClass) return window.TcuClass.switchLanguage();
@@ -202,12 +259,13 @@
     url.searchParams.set("lang", en ? "zh" : "en");
     if (material?.kind === "steps") url.hash = "s" + page;
     else if (material?.pages) url.hash = page;
+    else keepPlace();
     if (!available && document.querySelector("textarea") && !confirm(t("瀏覽器無法保存。請先下載內容。仍要切換語言嗎？","Storage is unavailable. Download your work first. Switch anyway?"))) return;
     location.assign(url);
   }
   window.TCU = {
     catalog, units, id, unit, course, material, offline, native, lang, en, t, word, read,
-    site, openUnit, files, state, save, forget, suggestions, stats, resume, newest, bookmark, locationText, track, changeLanguage,
+    site, openUnit, files, fileName, fileSize, missionAt, restorePlace, state, save, forget, suggestions, stats, keepBadge, resume, newest, bookmark, locationText, track, changeLanguage,
     get page(){ return page; }, get available(){ return available; }
   };
 })();

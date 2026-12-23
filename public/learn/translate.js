@@ -53,6 +53,7 @@
     });
     document.title = unit === "guide" ? course.title[1] + " | Tzu Chi University" : phrase(document.title);
     convert(document.body);
+    document.documentElement.classList.remove("tcu-wait");
     if (unit === "stars") {
       document.querySelectorAll(".ptitle .en, .slide:nth-child(4) .card .en:not(:first-child)").forEach(node => node.hidden = true);
     }

@@ -176,7 +176,8 @@
       if (format === "deck" ? !units[key].pages : !units[key][format]) continue;
       const label = {deck:t("離線 HTML","Offline HTML"),pdf:"PDF",ppt:"PPTX"}[format];
       const a = link(label + " ↓",files(key,format));
-      a.download = "";
+      a.download = app.fileName(key,format);
+      app.fileSize(key,format).then(size => { if (size) a.append(" " + size); });
       row.append(a);
     }
     if (row.children.length) {
@@ -204,7 +205,7 @@
     }
     const {checks,n,total} = stats(id);
     const selected = index !== "" && index != null;
-    const active = selected ? course.missions[+index] : !app.material && course.missions[checks.indexOf(false)] || null;
+    const active = selected ? app.missionAt(id,+index) : !app.material && checks.includes(false) ? app.missionAt(id,checks.indexOf(false)) : null;
     const last = app.resume(id);
     const key = active?.unit || (app.material ? unit : last?.unit || course.missions[0].unit);
     const page = active?.page || (app.material ? app.page : last?.page || 1);

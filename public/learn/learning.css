@@ -29,7 +29,7 @@
   color: #36248e;
   letter-spacing: 0;
 }
-#tcu-tools > :is(a,button) {
+#tcu-tools > :is(a,button), .tcu-more > button {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -48,7 +48,7 @@
   margin: 0;
 }
 #tcu-tools > button:first-child { color: #fff; background: #4330b4; border-color: #4330b4; }
-#tcu-tools > :is(a,button):hover { border-color: #271f54; color: #271f54; background: #ffdf62; }
+#tcu-tools > :is(a,button):hover, .tcu-more > button:hover { border-color: #271f54; color: #271f54; background: #ffdf62; }
 #tcu-tools progress { position: absolute; bottom: -6px; height: 3px; width: 100%; left: 0; }
 #tcu-tools.tcu-float { position: fixed; bottom: 2vh; left: 2vw; z-index: 12; }
 html[data-lesson=stars] #tcu-tools { left: 100px; bottom: 21px; }
@@ -59,6 +59,41 @@ html[data-lesson=poster]:lang(en) .poster .en { display: none; }
 html[data-lesson] .step { scroll-margin: 8rem; }
 html[data-lesson] .guide [hidden], [data-tcu-ui][hidden] { display: none !important; }
 html[data-lesson] [data-tcu-ui] :focus-visible { outline: 3px solid #ee8b00; outline-offset: 3px; }
+/* 手機才出現的「更多」選單 */
+.tcu-more { position: relative; display: none; }
+.tcu-more-panel {
+  position: absolute; z-index: 20; top: calc(100% + 8px); right: 0; display: grid; width: max-content; min-width: 11rem;
+  background: #fffdf8; border: 1.5px solid #4330b4; border-radius: 10px; box-shadow: 0 10px 34px #19123a38; padding: 4px 14px;
+}
+.tcu-more-panel[hidden] { display: none; }
+#tcu-tools .tcu-more-panel :is(a,button) {
+  display: flex; align-items: center; justify-content: flex-start; min-height: 46px; width: 100%; padding: 6px 2px; margin: 0;
+  background: none; border: 0; border-radius: 0; color: #251c54; font: 600 16px/1.4 inherit; font-family: inherit; text-align: left; text-decoration: none; cursor: pointer;
+}
+#tcu-tools .tcu-more-panel > * + * { border-top: 1px dashed #cec7e1; }
+
+/* 續課提醒、任務完成 */
+#tcu-note {
+  position: fixed; z-index: 40; left: 50%; bottom: clamp(76px, 10.5vh, 112px); translate: -50%;
+  display: flex; align-items: center; gap: 6px 14px; width: max-content; max-width: min(92vw, 720px); padding: 12px 10px 12px 18px;
+  background: #fffdf8; color: #251c54; border: 1.5px solid #4330b4; border-radius: 4px; box-shadow: 0 10px 34px #19123a38;
+  font: 16px/1.5 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;
+}
+#tcu-note::before { content: ""; position: absolute; top: -11px; left: 24px; width: 74px; height: 20px; background: #ffdf62d9; rotate: -3deg; }
+#tcu-note p { margin: 0; font: inherit; font-weight: 700; color: inherit; }
+#tcu-note :is(a,button) {
+  display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 6px 14px; border: 0; border-radius: 7px;
+  background: #4530b4; color: #fff; font: 700 16px/1.35 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif; text-decoration: none; cursor: pointer; box-shadow: none;
+}
+#tcu-note :is(a,button):hover { background: #29197c; }
+#tcu-note button[aria-label] { flex: none; justify-content: center; width: 44px; padding: 0; background: none; color: #251c54; font-size: 24px; }
+#tcu-note button[aria-label]:hover { background: #eee9ff; }
+@media screen and (max-width: 600px) {
+  /* 手機放在上方，才不會蓋住剛按的答案和回饋 */
+  #tcu-note { flex-wrap: wrap; width: 92vw; padding-right: 52px; top: 74px; bottom: auto; }
+  #tcu-note button[aria-label] { position: absolute; top: 4px; right: 4px; }
+}
+
 @media screen and (max-width: 68rem) {
   #tcu-tools { font-size: 14px; gap: 4px; }
   #tcu-tools > :is(a,button) { padding-inline: 7px; }
@@ -83,9 +118,17 @@ html[data-lesson] [data-tcu-ui] :focus-visible { outline: 3px solid #ee8b00; out
   html[data-lesson=poster] body { display: flex; flex-direction: column-reverse; align-items: center; }
   #tcu-tools progress { bottom: -3px; }
 }
+/* 手指要按得準：手機和平板的工具按鈕至少 44px */
+@media screen and (max-width: 820px), screen and (pointer: coarse) {
+  #tcu-tools > :is(a,button), .tcu-more > button { min-height: 44px; min-width: 44px; }
+}
+@media screen and (max-width: 780px) {
+  html:is([data-lesson=slides],[data-lesson=robot],[data-lesson=independent]) #tcu-tools > :is(a,[data-tcu-downloads]), .tcu-tucked { display: none !important; }
+  .tcu-more { display: block; }
+}
 @media screen and (max-width: 600px) {
-  #school .mast { flex-wrap: wrap; gap: 5px; }
-  #school .mast .right { flex: 1; }
+  #school .mast { flex-wrap: nowrap; gap: 5px; }
+  #school .mast .right { flex: 1; flex-wrap: nowrap; }
   #school .mast .right #tcu-tools, #shell .tools #tcu-tools { font-size: 14px; }
   #school .mast .right #tcu-tools button, #shell .tools #tcu-tools button { padding: 5px; }
 }
@@ -128,18 +171,18 @@ body dialog.tcu-modal .tcu-row { display: flex; flex-wrap: wrap; gap: .45rem 1.1
 body dialog.tcu-modal a { color: #392599; font-weight: 700; text-decoration: underline; text-underline-offset: .22em; }
 body dialog.tcu-modal button {
   padding: .45rem .85rem; border-radius: 7px; background: #4530b4; cursor: pointer;
-  font-weight: 700; font-size: 15px; color: white; border: none; min-height: 40px; white-space: nowrap;
+  font-weight: 700; font-size: 15px; color: white; border: none; min-height: 44px; white-space: nowrap;
 }
 body dialog.tcu-modal button:hover { background: #29197c; }
 @media (max-width: 780px) {
-  #shell header { flex-wrap: wrap; height: auto; justify-content: center; row-gap: 6px; }
-  #shell header .tools { flex: 1; justify-content: center; flex-wrap: wrap; min-width: 0; gap: 4px; }
+  #shell header { height: auto; justify-content: center; row-gap: 6px; }
+  #shell header .tools { flex: 1; justify-content: flex-end; min-width: 0; gap: 4px; }
   #shell header .tools > button { padding-inline: 6px; }
   #shell header .tools > button[data-do=lang] { color: inherit; order: 2; }
   #shell header .tools #tcu-tools { order: 3; }
   #shell header .tools #tcu-tools { margin-left: 0; }
   #school .mast { height: auto; }
-  #school .mast .right { justify-content: center; gap: 4px; }
+  #school .mast .right { justify-content: flex-end; gap: 4px; }
 }
 @media (max-width: 400px) {
   body dialog.tcu-modal .tcu-modal-body { padding: 14px 16px 20px; }

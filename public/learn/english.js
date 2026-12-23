@@ -48,7 +48,6 @@ window.TcuEnglish = {
   "研究機器人": "research assistant",
   "只根據你的筆記回答的助理": "An assistant that uses only your notes",
   "100 分鐘・中文／English": "100 min · Chinese / English",
-  "三棵樹是程式依照三個網址畫出來的": "The three trees were generated from the course URLs.",
   "一篇文獻，三個工具｜慈濟大學教師交流": "One paper, three tools | Tzu Chi University faculty exchange",
   "Bob 的護理研究室": "Bob’s Nursing Lab",
   "慈濟大學教師交流 2026.12.25": "Tzu Chi University faculty exchange · 25 December 2026",
