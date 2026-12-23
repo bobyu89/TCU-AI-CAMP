@@ -1,23 +1,37 @@
 ---
 import { contact, site } from "../data/site";
 import Pic from "./Pic.astro";
+interface Props { studio?: boolean }
+const { studio } = Astro.props;
+// 選單連回 Bob 的個人網站，這個 repo 只放慈濟大學的課
+const home = "https://bobyu89.github.io/personal-website/";
+const external = [
+  { id: "ai", label: "開始用 AI", href: `${home}#ai` },
+  { id: "research", label: "做研究", href: `${home}#research` },
+  { id: "make", label: "做東西", href: `${home}#make` },
+  { id: "tools", label: "我做的工具", href: `${home}#tools` },
+  { id: "about", label: "關於", href: `${home}#about` },
+];
 const links = contact.links.filter((l) => l.href);
 const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(contact.subject)}`;
 const year = new Date().getFullYear();
 ---
 
-<footer class="foot">
-  <a class="postdog" href={mailto} aria-label="送信員小狗：寫信給我">
-    <Pic name="dog-wave" alt="" size="5.2rem" />
-  </a>
-  <svg class="ground" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 60 V30 C150 0 300 10 450 24 C620 40 760 6 920 14 C1040 20 1120 34 1200 26 V60 Z" fill="#3f6b4d"></path>
-    <path d="M0 60 V44 C200 30 380 40 600 46 C820 52 1000 36 1200 42 V60 Z" fill="#2d5240"></path>
-  </svg>
+<footer class:list={["foot", { studio }]}>
+  {!studio && <>
+    <a class="postdog" href={mailto} aria-label="送信員小狗：寫信給我">
+      <Pic name="dog-wave" alt="" size="5.2rem" />
+    </a>
+    <svg class="ground" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 60 V30 C150 0 300 10 450 24 C620 40 760 6 920 14 C1040 20 1120 34 1200 26 V60 Z" fill="#3f6b4d"></path>
+      <path d="M0 60 V44 C200 30 380 40 600 46 C820 52 1000 36 1200 42 V60 Z" fill="#2d5240"></path>
+    </svg>
+  </>}
   <div class="inner">
     <div class="wrap row">
       <p class="name">{site.name}</p>
       <ul>
+        {studio && external.map(l => <li><a href={l.href}>{l.label}</a></li>)}
         <li><a href={mailto}>寫信給我</a></li>
         {
           links.map((l) => (
@@ -89,4 +103,7 @@ const year = new Date().getFullYear();
     font-size: 0.85rem;
     opacity: 0.8;
   }
+  .studio { margin-top: 3rem; color: #fffdf8; }
+  .studio .inner { background: #271f54; }
+  .studio a { color: #ffdf62; }
 </style>

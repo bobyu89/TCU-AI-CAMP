@@ -1,115 +1,152 @@
 /**
- * 把 HTML 投影匯出成 PDF 與 PPTX，放到 public/files/，投影頁的「下載」按鈕會連到這裡。
- *
- * 用法：先 npm run build，再
- *   node scripts/export-deck.cjs
- * 會自己開 astro preview、逐頁截圖、輸出檔案、關掉 preview。
- * 需要 Playwright（含 Chromium）與 devDependency pptxgenjs。
- *
- * 教師交流教材有兩個語言，詳見 export-forest.cjs。其他課程的 PDF 與 PPTX 都用同一套 1920×1080 截圖，跟網頁上看到的一模一樣（插畫的 multiply 疊色在瀏覽器列印時會失效，所以不用列印）。
- * PPTX 每一頁的文字放在備忘稿，方便講者看；要改字請改網頁再重新匯出。
+ * npm run build && npm run export:decks
+ * 每次在空白的瀏覽器開啟原始教材，避免把練習紀錄放進下載檔。
+ * 課堂與講義沿用原本列印樣式。投影使用 16:9 截圖，PPTX 附上文字備忘稿。
+ * 長提示詞另用列印文字，PDF 能完整選取，不會只印出捲動區上半部。
+ * 可指定單一教材，例如 npm run export:decks -- online
  */
-const { spawn, spawnSync } = require("node:child_process");
-const path = require("node:path");
 const fs = require("node:fs");
-const { chromium } = require("playwright");
+const path = require("node:path");
+const { PDFDocument } = require("pdf-lib");
 const PptxGenJS = require("pptxgenjs");
+const { withSite } = require("./browser.cjs");
+const { courses, units } = require("./catalog.cjs");
 
-const PORT = 4399;
-const DECKS = [
-  {
-    url: "/nursing-lab/tcu/slides/",
-    out: "public/nursing-lab/tcu/TCU-Tools",
-    title: "一篇文章，三個工具",
-    tcu: true,
-  },
-  {
-    url: "/nursing-lab/tcu/slides/en.html",
-    out: "public/nursing-lab/tcu/TCU-Tools-en",
-    title: "One Paper, Three Tools",
-    tcu: true,
-  },
-  {
-    url: "/workshop/obsidian/online/slides/",
-    out: "public/files/obsidian-course/online-slides",
-    title: "Obsidian 研究筆記課　線上課",
-  },
-  {
-    url: "/workshop/obsidian/workshop/slides/",
-    out: "public/files/obsidian-course/workshop-slides",
-    title: "Obsidian 研究筆記課　實體工作坊",
-  },
-];
-// 只輸出網址裡有這段字的投影，例如 node scripts/export-deck.cjs obsidian
 const only = process.argv[2];
+const printStyle = `
+  @page { size:1440px 810px; margin:0 }
+  *, *::before, *::after { transition:none!important; animation:none!important; print-color-adjust:exact }
+  #tcu-tools,#tcu-note,.hud,.nav,#school .mast,#shell header,#shell footer,#school #trail { display:none!important }
+  #school,#shell { min-height:100vh; height:100vh }
+  #school { display:flex; flex-direction:column }
+  #school #book { flex:1 }
+  body::after {
+    content:attr(data-number);
+    position:fixed; bottom:12px; right:3.5vw; font:600 16px/1.5 monospace;
+    color:inherit; opacity:.72;
+  }
+  #view .paper, textarea.prompt, #school textarea#promptDraft {
+    field-sizing:content; max-height:none!important; height:auto!important; resize:none;
+  }
+  #view.lab-five { grid-template-columns:1fr 1.88fr; gap:3.5%; padding-block:4px }
+  #view.lab-five .prompt { font-size:15.5px; line-height:1.18; min-height:0; padding:12px 16px }
+  #view.lab-five .paper { padding:12px 18px }
+  #view.wide .prompt { font-size:18px; line-height:1.38 }
+  #school .sheet:has(#promptDraft) { grid-template-columns:.87fr 1.23fr; gap:3vw; padding-block:12px }
+  #school .sheet:has(#promptDraft) .figbox { padding:14px 22px }
+  #school .sheet textarea#promptDraft { font-size:16px; line-height:1.33; padding:10px }
+`;
 
-const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+async function settle(page) {
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    const images = [...document.images].filter(i => i.getBoundingClientRect().width);
+    await Promise.all(images.map(i => i.decode()));
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+}
 
-(async () => {
-  // Astro 7 的 preview 會自己轉到背景執行，所以結束時要用 `astro preview stop` 關掉
-  const preview = spawn("npx", ["astro", "preview", "--port", String(PORT)], { stdio: "ignore", shell: true });
-  try {
-    const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
-    let up = false;
-    for (let t = 0; t < 120 && !up; t++) {
-      try {
-        const r = await fetch(`http://localhost:${PORT}/`);
-        up = r.ok;
-      } catch {
-        await wait(500);
+async function print(page, key, count) {
+  await page.emulateMedia({media:"print"});
+  await settle(page);
+  const issues = await page.evaluate(key => {
+    const elements = document.querySelectorAll(".sheet");
+    return [...elements].flatMap((sheet,index) => {
+      const bottom = sheet.getBoundingClientRect().bottom;
+      const footer = sheet.querySelector("footer,.foot");
+      const max = footer?.getBoundingClientRect().top || bottom;
+      const overflow = [...sheet.querySelectorAll("p,h1,h2,h3,li,td,small,button,img,input,label,dt,dd")]
+        .filter(el => !footer?.contains(el) && el.getBoundingClientRect().bottom > max + 1);
+      return overflow.length ? [[index+1,overflow[0].outerHTML.slice(0,110)]] : [];
+    });
+  },key);
+  if (issues.length) throw new Error(key + " footer overlap: " + JSON.stringify(issues));
+  const bytes = await page.pdf({preferCSSPageSize:true, printBackground:true, format:"A4"});
+  const n = (await PDFDocument.load(bytes)).getPageCount();
+  if (n !== count) throw new Error(key + " expected " + count + " pages, found " + n);
+  return bytes;
+}
+
+async function deck(page, key, unit, title, pptx) {
+  const pdf = await PDFDocument.create();
+  pdf.setTitle(title);
+  await page.emulateMedia({media:"screen"});
+  await page.addStyleTag({content:printStyle});
+  for (let n = 1; n <= unit.pages; n++) {
+    await page.evaluate(n => {
+      if (window.TcuClass) {
+        TcuClass.go(n);
+        document.body.dataset.number = TCU.locationText(TCU.unit, n);
+      } else if (n > 1) document.querySelector("[data-next]").click();
+    },n);
+    await settle(page);
+    const current = await page.evaluate(() => ({
+      number: TCU.page,
+      overflow: Math.max(document.documentElement.scrollHeight - innerHeight,
+        document.documentElement.scrollWidth - innerWidth),
+      prompt: !!document.querySelector("#promptDraft,textarea.prompt"),
+      clipped: [...document.querySelectorAll("textarea,.paper")].some(e => e.clientHeight && e.scrollHeight > e.clientHeight+3),
+      notes: document.querySelector(".slide.on")?.innerText.trim().replace(/\n{3,}/g,"\n\n"),
+    }));
+    if (current.number !== n || current.overflow > 1 || current.clipped) {
+      throw new Error(title + " #" + n + " " + JSON.stringify(current));
+    }
+    if (current.prompt) {
+      const src = await PDFDocument.load(await page.pdf({preferCSSPageSize:true, printBackground:true}));
+      if (src.getPageCount() !== 1) throw new Error(title + " prompt #" + n + " exceeds a page");
+      const [sheet] = await pdf.copyPages(src,[0]);
+      pdf.addPage(sheet);
+    } else {
+      const jpeg = await page.screenshot({ type:"jpeg", quality:88 });
+      const image = await pdf.embedJpg(jpeg);
+      const width = image.width * .75, height = image.height * .75;
+      const sheet = pdf.addPage([width,height]);
+      sheet.drawImage(image,{x:0,y:0,width,height});
+      if (pptx) {
+        const slide = pptx.addSlide();
+        slide.addImage({data:"image/jpeg;base64,"+jpeg.toString("base64"),x:0,y:0,w:13.333,h:7.5});
+        slide.addNotes(current.notes);
       }
     }
-    if (!up) throw new Error("astro preview 沒有起來");
+  }
+  return pdf.save();
+}
 
-    for (const deck of DECKS.filter((d) => !only || d.url.includes(only))) {
-      const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, reducedMotion: "reduce" });
-      await page.goto(`http://localhost:${PORT}${deck.url}`, { waitUntil: "networkidle" });
-      await page.evaluate(() => document.fonts.ready);
-      if (deck.tcu) {
-        await require("./export-forest.cjs")(page, deck);
+withSite(async (browser, root) => {
+  for (const [key, unit] of Object.entries(units)) {
+    if (!unit.pdf || (only && key !== only && !unit.path.includes(only))) continue;
+    for (const en of [false,true]) {
+      const out = path.join("public",unit.pdf + (en ? "-en" : ""));
+      const count = unit.pages || 4;
+      const title = "TCU · " + unit.label[+en];
+      const url = new URL((en && unit.en) || unit.path,root);
+      if (!unit.en) url.searchParams.set("lang", en ? "en" : "zh");
+      const width = unit.ppt ? 1920 : 1440;
+      const page = await browser.newPage({viewport:{width,height:width*9/16},reducedMotion:"reduce"});
+      await page.route("https://**",route => route.abort());
+      const errors = [];
+      page.on("pageerror",error => errors.push(error.message));
+      await page.goto(url.href,{waitUntil:"load"});
+      if (key === "talk") {
+        await require("./export-forest.cjs")(page,{title:courses.literature.title[+en],out});
+        if (errors.length) throw new Error(title + " " + errors.join(", "));
         await page.close();
         continue;
       }
-      const n = await page.$$eval(".slide", (s) => s.length);
-
-      const shots = [];
-      const pptx = new PptxGenJS();
-      pptx.layout = "LAYOUT_WIDE";
-      pptx.title = deck.title;
-      for (let i = 0; i < n; i++) {
-        await page.evaluate((k) => {
-          location.hash = `#${k + 1}`;
-          document.querySelectorAll(".slide").forEach((s, j) => s.classList.toggle("on", j === k));
-          document.querySelector(".hud").style.display = "none";
-          window.dispatchEvent(new HashChangeEvent("hashchange"));
-        }, i);
-        await wait(300);
-        const png = await page.screenshot({ type: "jpeg", quality: 88 });
-        shots.push(png.toString("base64"));
-        const notes = await page.$eval(".slide.on", (s) => s.innerText.replace(/\n{3,}/g, "\n\n").trim());
-        const slide = pptx.addSlide();
-        slide.addImage({ data: "image/jpeg;base64," + png.toString("base64"), x: 0, y: 0, w: 13.333, h: 7.5 });
-        slide.addNotes(notes);
+      const pptx = unit.ppt ? new PptxGenJS() : null;
+      if (pptx) {
+        pptx.layout = "LAYOUT_WIDE";
+        pptx.title = title;
       }
-      fs.mkdirSync(path.dirname(deck.out), { recursive: true });
-      await pptx.writeFile({ fileName: deck.out + ".pptx" });
-
-      const html =
-        "<!doctype html><style>@page{size:1920px 1080px;margin:0}body{margin:0}img{display:block;width:1920px;height:1080px;break-after:page}</style>" +
-        shots.map((b) => `<img src="data:image/jpeg;base64,${b}">`).join("");
-      const pdfPage = await browser.newPage();
-      await pdfPage.setContent(html, { waitUntil: "load" });
-      await pdfPage.pdf({ path: deck.out + ".pdf", width: "1920px", height: "1080px", printBackground: true });
-      await pdfPage.close();
-      console.log(`${deck.title}：${n} 頁 → ${deck.out}.pdf / .pptx`);
+      const bytes = key === "handout"
+        ? await print(page,key,count)
+        : await deck(page,key,unit,title,pptx);
+      if (errors.length) throw new Error(title + " " + errors.join(", "));
+      fs.mkdirSync(path.dirname(out),{recursive:true});
+      fs.writeFileSync(out+".pdf",bytes);
+      if (pptx) await pptx.writeFile({fileName:out+".pptx"});
       await page.close();
+      console.log(title + " · " + count + " pages → " + out + ".pdf" + (pptx ? " / .pptx" : ""));
     }
-    await browser.close();
-  } finally {
-    preview.kill();
-    spawnSync("npx", ["astro", "preview", "stop"], { stdio: "ignore", shell: true });
   }
-})().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+}).catch(error => { console.error(error); process.exitCode = 1; });

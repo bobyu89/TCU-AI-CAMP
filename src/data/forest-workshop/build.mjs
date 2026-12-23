@@ -2,6 +2,7 @@
 import fs from 'node:fs'
 import JSZip from 'jszip'
 import {speakerScript} from './speaker.mjs'
+import {courses} from '../campus.ts'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -113,10 +114,20 @@ const shell=read('shell.html')
 const js=[speakerScript.toString(),read('activities.js'),read('player.js')].join('\n')
 const css=read('style.css').replace(/@@([\w.-]+)/g,(_,f)=>asset(path.join(here,'art',f)))
 const licenses=read('art/fonts.txt').replaceAll('--','—')
+// Keep help, page tracking and the language switch available in a single HTML.
+// Only the hosted course writes a bookmark. Exercises never leave the page.
+const catalog=JSON.stringify({literature:courses.literature}).replaceAll('<','\\u003c')
+const shared=filename=>fs.readFileSync(path.join(root,'public/learn',filename),'utf8')
+const campus=code=>`<script>
+window.TcuCourses=${catalog}
+if(location.protocol==='file:'||!location.pathname.includes('/nursing-lab/tcu/slides/')) document.documentElement.dataset.offline||='${code}'
+</script>
+<script data-tcu="talk" data-campus-base="../../../" data-language="${code}">${shared('core.js')}</script>
+<script>${shared('coach.js')}</script>`
 for(const lang of [0,1]){
  write(lang?'TCU-Script-en.md':'TCU-Script.md',speakerScript(materials,lang))
  const html=shell.replace('@@locale',lang?'en':'zh-Hant-TW').replace('@@title',lang?'One Paper, Three Tools':'一篇文章，三個工具')
-  .replace('@@style',()=>css).replace('@@script',()=>[
+  .replace('@@campus',()=>campus(lang?'en':'zh')).replace('@@style',()=>css).replace('@@script',()=>[
     'const initialLanguage='+lang,
     'const lesson='+JSON.stringify(materials).replaceAll('<','\\u003c'),
     'const images='+JSON.stringify(assets),js

@@ -6,14 +6,14 @@
 <title>同一題，四種語言</title>
 <style>
 :root {
-  --pine: #103d35;
-  --tea: #166351;
-  --ink: #153b32;
-  --rust: #994720;
+  --pine: #392998;
+  --tea: #4830bc;
+  --ink: #251c54;
+  --rust: #5938ad;
   --copper: #c9803f;
-  --line: #c5cfc0;
-  --page: #faf6e9;
-  --mint: #abf3c8;
+  --line: #cfc7e4;
+  --page: #fffdf8;
+  --mint: #ffdf62;
   --serif: 'Noto Serif CJK TC', 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
   --sans: 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
   --mono: Consolas, 'SF Mono', Menlo, monospace;
@@ -58,14 +58,14 @@ h1 { font: 700 clamp(1.6rem, 2.3vw, 2.5rem)/1.25 var(--serif); color: var(--pine
 .split .no { left: 8px; color: var(--rust); }
 .axis { display: grid; grid-template-columns: repeat(15, 1fr); gap: 3px; text-align: center; font-size: 1rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
 figcaption { line-height: 1.45; }
-.same { margin-top: 8px; padding: 8px 14px; border-radius: 12px; background: #e6eedd; font-weight: 700; }
+.same { margin-top: 8px; padding: 8px 14px; border-radius: 12px; background: #eee8ff; font-weight: 700; }
 .same.wrong { background: #f8e2d3; color: var(--rust); }
 @keyframes grow { from { transform: scaleY(0); } }
 
 /* 程式碼 */
 .code { min-width: 0; }
 .code h2, .more h2 { font: 700 1.25rem/1.35 var(--serif); color: var(--pine); }
-pre { margin-top: 6px; padding: 12px 14px; border-radius: 14px; background: #0e362f; color: #f3f0dd; font: 1rem/1.42 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+pre { margin-top: 6px; padding: 12px 14px; border-radius: 14px; background: #21194a; color: #f3f0dd; font: 1rem/1.42 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 .code p { margin-top: 8px; }
 .live { margin-top: 10px; }
 .live button { min-height: 48px; padding: 8px 16px; border: 0; border-radius: 12px; background: var(--pine); color: #fff; font-weight: 700; text-align: left; line-height: 1.4; text-wrap: balance; }
@@ -103,6 +103,11 @@ tbody th { white-space: nowrap; }
 }
 [data-embed] .top, [data-embed] .foot { display: none; }
 @media (prefers-reduced-motion: reduce) { .bars i { animation: none; } }
+
+html,html:lang(en){--serif:var(--sans)}
+html:not(.embed):not([data-embed]) body{background:radial-gradient(#42379219 .8px,transparent 1px) 0 0/18px 18px #fffdf8}
+h1{color:#251c54;width:fit-content;background:linear-gradient(transparent 76%,#ffdf62 76% 91%,transparent 91%)}
+.top{background:#e8e1ff}
 </style>
 </head>
 <body>

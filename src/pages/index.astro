@@ -1,67 +1,195 @@
 ---
 import Base from "../layouts/Base.astro";
-import { course } from "../data/obsidian-course";
-
-// 這個 repo 的入口：慈濟大學的四份教材，前三堂的順序和海報一樣
+import Progress from "../components/Progress.astro";
+import { courses } from "../data/campus";
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-const items: { title: string; text: string; links: [string, string][] }[] = [
-  {
-    title: "從零開始做 HTML 簡報",
-    text: "從一行標題開始，加上按鈕和小測驗。不用會寫程式。",
-    links: [["打開課堂簡報", "class/slides.html"], ["English", "class/slides-en.html"]],
-  },
-  {
-    title: "一篇文章，三個工具",
-    text: "2026 年 12 月 25 日教師交流。用 Zotero 畫線、ZotMax 同步，再從 Obsidian 找回原文。",
-    links: [["簡報與講稿", "nursing-lab/tcu/index.html"], ["中文投影", "nursing-lab/tcu/slides/index.html"], ["English", "nursing-lab/tcu/slides/en.html"]],
-  },
-  {
-    title: "從零打造自己的研究機器人",
-    text: "用三個軟體，把三篇文章變成助理讀得懂的筆記。",
-    links: [["打開課堂簡報", "class/dot-lab.html?class=1"], ["講義", "class/dot-handout.html"], ["English", "class/dot-lab-en.html?class=1"]],
-  },
-  {
-    title: course.title,
-    text: `${course.sub}。線上課、實體工作坊，加上課後自學。`,
-    links: [["進入課程", `workshop/${course.slug}/`]],
-  },
-];
+const links: Record<string, [string, string][]> = {
+  html: [["打開課堂簡報", "slides"]],
+  literature: [["打開資料頁", "tools"]],
+  assistant: [["打開課堂簡報", "robot"], ["講義", "handout"]],
+  obsidian: [["進入課程", "overview"]],
+};
 ---
 
-<Base title="慈濟大學課程｜Bob 的學習森林" description="Bob 在慈濟大學的教材：HTML 簡報、文獻工具串接、研究機器人，以及 Obsidian 研究筆記課。" current="research">
-  <div class="wrap">
-    <h1>慈濟大學課程</h1>
-    {
-      items.map((x) => (
-        <section class="card">
-          <h2>{x.title}</h2>
-          <p>{x.text}</p>
-          <p class="links">
-            {x.links.map(([label, href], i) => (
-              <a class={i ? "btn btn-quiet" : "btn btn-primary"} href={base + href}>{label}</a>
-            ))}
-          </p>
-        </section>
-      ))
-    }
+<Base title="慈濟大學課程｜Bob 的學習森林" description="Bob 在慈濟大學的教材：HTML 簡報、文獻工具串接、研究機器人，以及 Obsidian 研究筆記課。" current="catalog" studio>
+  <div class="hero">
+    <div class="wrap spread">
+      <div class="intro">
+        <p lang="en">TZU CHI UNIVERSITY</p>
+        <h1>慈濟大學<span>課程</span></h1>
+        <a href="#courses">課程目錄
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v17m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </a>
+        <div class="return"><a data-tcu-continue hidden></a></div>
+      </div>
+      <div class="visual">
+        <img src={`${base}img/studio/laptop.webp`} width="764" height="506" alt="" fetchpriority="high" />
+        <svg viewBox="0 0 764 506" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M80 199q-57-3-74 28m59-73-37-13m53-21L54 90" stroke="#4a38c1" stroke-width="5"/>
+          <path d="M459 87q57-60 76-30c11 24-39 18-16-15q13-17 43-21" stroke="#3844cc" stroke-width="3.5"/>
+          <path d="M677 81q2 33 22 36-21 2-26 30 1-27-23-33 22-3 27-33Z" fill="#ffdf62" stroke="#39299c" stroke-width="3"/>
+          <path d="M703 363l7 24 21 5-24 6-6 24-6-25-21-6 23-5Z" stroke="#493aca" stroke-width="4"/>
+        </svg>
+      </div>
+    </div>
   </div>
+
+  <section id="courses" class="wrap" aria-labelledby="catalog">
+    <h2 id="catalog">課程目錄</h2>
+    <div class="catalog">
+      {Object.entries(courses).map(([id, item], index) => (
+        <article data-course={id}>
+          <a href={base+"courses/"+id+"/"} tabindex="-1" aria-hidden="true"><img src={`${base}img/studio/${item.art}.webp`} alt="" width="460" height="460" /></a>
+          <div>
+            <span class="number" aria-hidden="true">0{index + 1}</span>
+            <h3><a href={base+"courses/"+id+"/"} data-en={item.title[1]}>{item.title[0]}</a></h3>
+            <p data-en={item.summary[1]}>{item.summary[0]}</p>
+            <div data-if-started hidden><Progress item={item} /></div>
+            <div class="links">
+              <a href={base+"courses/"+id+"/"}><span data-en="Course guide">課程介紹</span> →</a>
+              {links[id].map(([label, unit]) => (
+                <a data-open={unit} href={base + item.units[unit].path}>{label}</a>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
 </Base>
 
 <style>
+  :global(body.studio) {
+    --ink: #251c54;
+    --moss: #4631c6;
+    --paper: #fffdf8;
+    background: radial-gradient(#4237921a 0.8px, transparent 1px) 0 0 / 18px 18px var(--paper);
+    font-family: system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  }
+  .hero {
+    background: #dcd3f7;
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 100% 98%, 82% 100%, 54% 98%, 24% 100%, 0 98.5%);
+  }
+  .spread {
+    display: grid;
+    grid-template-columns: 40% 60%;
+    align-items: center;
+    padding-block: clamp(1.25rem, 2.6vw, 2rem);
+  }
+  .intro { padding-left: 4%; }
+  .intro p {
+    font: 700 clamp(.8rem, 1.35vw, 1.05rem) Arial, sans-serif;
+    letter-spacing: .16em;
+    margin: 0 0 1.05em;
+    color: #4936aa;
+  }
   h1 {
-    margin: 2rem 0 1rem;
+    font-size: clamp(3.1rem, 7.3vw, 5.8rem);
+    line-height: 1.16;
+    font-weight: 850;
+    letter-spacing: -.035em;
+    margin: 0 0 .42em;
   }
-  .card {
-    padding: 1.2rem 1.4rem;
-    margin-bottom: 1.2rem;
+  h1 span, h2 {
+    display: table;
+    color: #412ebe;
+    position: relative;
+    isolation: isolate;
   }
-  .card h2 {
-    margin-top: 0;
+  h1 span::before, h2::before {
+    content: "";
+    position: absolute;
+    inset: 71% -5% 2%;
+    z-index: -1;
+    background: #ffdf62;
+    transform: rotate(-3deg);
+    clip-path: polygon(1% 13%, 95% 0, 100% 13%, 98% 91%, 36% 85%, 0 100%, 2% 52%);
   }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.7rem;
-    margin-bottom: 0;
+  .intro > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.6rem;
+    padding: .7rem 1.45rem;
+    background: #402dc2;
+    color: white;
+    border-radius: .75rem;
+    box-shadow: 0 4px 0 #23167c;
+    font-weight: 700;
+    letter-spacing: .075em;
+    text-decoration: none;
+  }
+  .intro > a:hover { background: #30218f; }
+  .return a { display: inline-block; margin-top: 1.4rem; font-weight: 700; }
+  .return a[hidden] { display: none; }
+  :global(html[lang=en]) h1 { font-size: clamp(3.2rem, 6.4vw, 5.1rem); line-height: 1.05; }
+  :global(html[lang=en]) h1 span { display: table; }
+  h3 a { text-decoration: none; color: inherit; }
+  h3 a:hover { color: var(--moss); text-decoration: underline; }
+  .visual { position: relative; }
+  .visual img, .visual svg { display: block; width: 100%; height: auto; }
+  .visual img {
+    mask-image: linear-gradient(90deg, transparent, black 10% 93%, transparent),
+      linear-gradient(transparent, black 6% 94%, transparent);
+    mask-composite: intersect;
+  }
+  .visual svg { position: absolute; inset: 0; }
+  #courses { padding-top: 2.5rem; scroll-margin-top: 5rem; }
+  h2 {
+    margin: 0 auto 1.5rem;
+    color: var(--ink);
+    font: 2.4rem/1.35 "Iansui", serif;
+    transform: rotate(-3deg);
+  }
+  .catalog {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 4%;
+  }
+  article {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 33% 1fr;
+    gap: 5%;
+    padding-block: 1.6rem;
+  }
+  article:nth-child(n + 3) { border-top: 2px dashed #d8d2e2; }
+  article img { width: 100%; height: auto; mix-blend-mode: multiply; }
+  .number { color: #503ac9; font: 1.4rem var(--display); }
+  h3 { font-size: clamp(1.35rem, 1.85vw, 1.55rem); font-weight: 700; margin: .3rem 0 .6rem; }
+  article p { text-wrap: pretty; font-size: 1rem; color: #4a4863; margin-bottom: .3rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    gap: .4em;
+    min-height: 44px;
+    font-size: 1rem;
+    font-weight: 650;
+    color: #4630b3;
+    text-underline-offset: .3em;
+  }
+  .links a:hover { color: #291680; text-decoration-thickness: 3px; }
+  @media (max-width: 60rem) {
+    .catalog { grid-template-columns: 1fr; }
+    article + article { border-top: 2px dashed #d8d2e2; }
+    article { grid-template-columns: min(30%, 11rem) 1fr; }
+  }
+  @media (max-width: 42rem) {
+    .spread { grid-template-columns: 1fr; text-align: center; gap: 1.2rem; padding-top: 2rem; }
+    .intro { padding: 0; }
+    .intro p { margin-bottom: .65rem; }
+    h1 { font-size: clamp(2.35rem, 12vw, 4.1rem); margin-bottom: .55em; }
+    h1 span { display: inline-block; }
+    :global(html[lang=en]) h1 span { margin-inline: auto; }
+    .visual { max-width: 26rem; margin-inline: auto; }
+    #courses { padding-top: 1.6rem; scroll-margin-top: 6rem; }
+    h2 { font-size: 2rem; margin-bottom: .55rem; }
+    article { align-items: start; gap: 4%; padding-block: 1.25rem; }
+    article img { margin-top: 1.25rem; }
+    article p { line-height: 1.6; }
+    .links { column-gap: .9rem; }
   }
 </style>

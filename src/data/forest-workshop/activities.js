@@ -4,7 +4,7 @@ const all = selector => Array.from(document.querySelectorAll(selector))
 const escapeHTML = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const pad = n=>String(n).padStart(2,'0')
 const stamp = seconds=>pad(Math.floor(seconds/60))+':'+pad(seconds%60)
-let lang=initialLanguage, current=1, presenting=null, paper=false
+let lang=Number(window.TCU.en), current=1, presenting=null, paper=false
 const T=(zh,en)=>lang?en:zh
 const choose=(...pairs)=>pairs.map(x=>x[lang])
 const pages=lesson.pages

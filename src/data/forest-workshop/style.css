@@ -404,3 +404,31 @@ dialog.magnify{width:min(95vw,1650px)}
  .page{width:1440px;height:810px;break-inside:avoid;break-after:page}
  .page:last-child{break-after:auto}
 }
+
+/* The same contextual help as the course map, also available without Wi-Fi. */
+.group [data-tcu-help]{font:bold 1.8cqw var(--sans)}
+.tcu-modal-head,.tcu-row,#tcu-note{display:flex;align-items:center;gap:8px 15px}
+.tcu-modal-head{position:sticky;top:0;background:#fffaf0;justify-content:space-between;padding:1em 0}
+.tcu-modal h2{font:700 1.3em/1.4 var(--sans)}
+.tcu-modal h3{font-size:1.05em;line-height:1.5;margin:1.1em 0 .3em}
+.tcu-modal section{border-block-start:1px solid #b3c5b6;margin:1em 0}
+.tcu-modal p{white-space:pre-line;margin:.5em 0;overflow-wrap:anywhere}
+.tcu-modal small{color:var(--dim)}
+.tcu-modal button,.tcu-modal a,.tcu-context{color:var(--rust);font-weight:bold}
+.tcu-modal button{padding:5px 0;text-decoration:underline;text-underline-offset:.22em}
+.tcu-modal-head button{flex:none}
+.tcu-row{flex-wrap:wrap;margin:1em 0}
+#tcu-note{position:fixed;bottom:13px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--ink);box-shadow:0 3px 18px #05190e55;white-space:nowrap;padding:3px 12px;border-radius:5px;z-index:4}
+#tcu-note button{padding:7px;font-size:16px;font-weight:bold}
+#tcu-note button:last-child{font-size:20px}
+.printing #tcu-note{display:none}
+@media screen and (max-aspect-ratio:11/9){
+ .group [data-tcu-help]{font-size:19px}
+}
+@media screen and (max-aspect-ratio:11/9) and (max-width:420px){
+ .group button[data-act=full]{display:none}
+ .tcu-modal{font-size:16px;padding-inline:1.1em}
+}
+@media screen and (max-aspect-ratio:11/9) and (max-width:350px){
+ .brand svg{display:none}
+}

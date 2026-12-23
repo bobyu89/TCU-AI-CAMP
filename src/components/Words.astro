@@ -1,0 +1,7 @@
+---
+import type { Text } from "../data/campus";
+
+interface Props { text: Text }
+const { text } = Astro.props;
+---
+<span data-en={text[1]}>{text[0]}</span>

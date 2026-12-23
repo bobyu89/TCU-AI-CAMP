@@ -289,11 +289,11 @@ const { title, description, storageKey, len, slidesHref, current = "research" } 
     --blue: var(--moss);
     --marker: var(--ginkgo-deep);
     --hi: #f3cf63;
-    --sticky: #f3dca0;
+    --sticky: #ebe6ff;
   }
   .sc-bar {
     position: sticky;
-    top: 3.4rem;
+    top: 4.15rem;
     z-index: 20;
     display: flex;
     flex-wrap: wrap;
@@ -302,6 +302,9 @@ const { title, description, storageKey, len, slidesHref, current = "research" } 
     padding: 0.6rem clamp(1rem, 3vw, 2rem) 0.9rem;
     background: var(--ink);
     color: #fbf6e9;
+  }
+  @media (max-width: 48rem) {
+    .sc-bar { top: 5.7rem; }
   }
   .clock {
     display: flex;
@@ -404,7 +407,7 @@ const { title, description, storageKey, len, slidesHref, current = "research" } 
     }
     .toc {
       position: sticky;
-      top: 6.5rem;
+      top: 8.5rem;
       align-self: start;
       max-height: calc(100vh - 8rem);
       overflow: auto;
@@ -513,7 +516,7 @@ const { title, description, storageKey, len, slidesHref, current = "research" } 
     line-height: 1.75;
   }
   .doc :global(section.sec) {
-    scroll-margin-top: 7rem;
+    scroll-margin-top: 11rem;
   }
   .doc :global(section.sec + section.sec) {
     margin-top: 2rem;

@@ -98,7 +98,9 @@ function renderPage(n){
  const tool=(k,name,iconName)=>`<button type="button" data-act="${k}" title="${name}" aria-label="${name}">${icon(iconName)}</button>`
  const bar=`<header><button class="brand" data-act="go" data-v="1">${logo}${T('Bob 的學習森林','Bob’s Learning Forest')}</button>
  ${paper?`<span class="sectionName">${onCover?T('研究筆記實作','Research notes workshop'):chapterTitle(p.chapter)}</span>`:
- `<div class="group">${btn('lang',T('EN','中文'),'language') }${tool('kit',T('下載簡報與教材','Downloads'),'save')}${tool('notes',T('本頁講稿','Speaker script'),'talk')}${tool('full',T('全螢幕 (F)','Full screen (F)'),'expand')}</div>`}</header>`
+ `<div class="group" id="tcu-tools"><button data-act="lang" data-tcu-lang class="language">${T('EN','中文')}</button>
+ <button data-act="help" data-tcu-help title="${T('我跟不上','Help me catch up')}" aria-label="${T('我跟不上','Help me catch up')}">?</button>
+ ${tool('kit',T('下載簡報與教材','Downloads'),'save')}${tool('notes',T('本頁講稿','Speaker script'),'talk')}${tool('full',T('全螢幕 (F)','Full screen (F)'),'expand')}</div>`}</header>`
  const dots=chapterStart.map((k,j)=>`<button data-act="go" data-v="${k}" title="${chapterTitle(j)}" aria-label="${chapterTitle(j)}" ${j===p.chapter?'aria-current="step"':''}></button>`).join('')
  const author=`<span class="credit">${T('慈濟大學　／　游明勳 Bob','Tzu Chi University　/　Bob Yu')}</span>`
  const smallLinks=p.links.map(k=>source(k)).join('')
@@ -106,7 +108,7 @@ function renderPage(n){
  (onCover?author:btn('toc',icon('menu')+`<span>${T('目錄','Contents')}</span>`,'indexbtn'))+
  `<div class="dots">${dots}</div>`+
  (onCover?'':`<div class="arrows"><span class="folio" aria-live="polite">${folio}</span>${tool('prev',T('上一頁','Previous'),'backward')}${tool('next',n===48?T('回封面','Cover'):T('下一頁','Next'),'forward')}</div>`)
- return `<article class="page pos${n} ${view} ${paper?'static':''}" data-page="${n}" data-chapter="${p.chapter}">${bar}<div class="spread">${content}</div>${!paper&&smallLinks?`<div class="sources">${smallLinks}</div>`:''}<footer>${footer}</footer></article>`
+ return `<article class="page pos${n} ${view} ${paper?'static':'active'}" data-title="${escapeHTML(headline(n))}" data-page="${n}" data-chapter="${p.chapter}">${bar}<div class="spread">${content}</div>${!paper&&smallLinks?`<div class="sources">${smallLinks}</div>`:''}<footer>${footer}</footer></article>`
 }
 function loadImages(root){
  for(const img of root.querySelectorAll('[data-img]')){
@@ -188,15 +190,25 @@ function presenter(){
  presenting.setInterval(updateTimer,500)
  syncPresenter()
 }
+let resumePage=TCU.offline?0:Number(TCU.state('literature').positions.talk)
 function display(){
  const root=document.documentElement
  root.lang=lang?'en':'zh-Hant-TW';document.title=headline(1)+' · '+pad(current)
  book.innerHTML=renderPage(current);loadImages(book);syncPresenter()
+ $('tcu-note')?.remove()
+ if(current===1&&Number.isInteger(resumePage)&&resumePage>1&&resumePage<=pages.length){
+  const note=document.createElement('aside')
+  note.id='tcu-note'
+  note.innerHTML=btn('go',T('繼續上次的第 '+resumePage+' 頁','Continue on slide '+resumePage),'',resumePage)+`<button data-act="dismiss" aria-label="${T('關閉','Close')}">×</button>`
+  document.body.append(note)
+ }
 }
 function go(n){
  if(paper)return
  if(modal.open)modal.close()
  current=Math.min(48,Math.max(1,+n||1))
+ TCU.track(current)
+ if(current>1)resumePage=0
  if(current===1)state.flips[2]=false
  display()
  try{history.replaceState(null,'','#'+current)}catch{}
@@ -222,7 +234,12 @@ function contents(){
   const first=chapterStart[j],last=(chapterStart[j+1]||49)-1
   return `<details ${byNum(current).chapter===j?'open':''}><summary>${pad(j+1)}　${ch[lang]} <small>${stamp(byNum(first).start)} – ${stamp(byNum(last).start+byNum(last).duration)}</small></summary>${pages.slice(first-1,last).map(p=>btn('go',pad(p.n)+'　'+headline(p.n),'jump '+(p.n===current?'here':''),p.n)).join('')}</details>`
  }).join('')
- show(headline(1),inline(btn('map',T('森林地圖','Forest map'),'under'),btn('kit',T('下載教材','Downloads'),'under'),btn('guide',T('操作說明','Controls'),'under'))+groups)
+ show(headline(1),inline(btn('map',T('森林地圖','Forest map'),'under'),btn('kit',T('下載教材','Downloads'),'under'),btn('guide',T('操作說明','Controls'),'under'))+groups+campusLinks())
+}
+function campusLinks(){
+ if(TCU.offline)return ''
+ const open=(path,title)=>`<a class="under" href="${TCU.site(path)}" target="_blank" rel="noopener">${title} ↗</a>`
+ return inline(open('courses/literature/#map',T('學習地圖','Course map')),open('courses/literature/#project',T('我的作品','My project')),open('backpack/',T('學習背包','My backpack')))
 }
 function map(){
  const trail=chapterStart.map((n,k)=>btn('go',art(byNum(n===1?2:n).art,'thumb')+`<span>${pad(k+1)}　${chapterTitle(k)}<small>${stamp(byNum(n).start)}</small></span>`,'station',n)).join('')
@@ -244,7 +261,7 @@ async function copyText(text){
 }
 function scriptText(){return speakerScript(lesson,lang)}
 function downloads(){
- const local=location.protocol==='file:'&&!/\/slides\/(?:index|en)\.html$/i.test(location.pathname)
+ const local=TCU.offline&&!/\/slides\/(?:index|en)\.html$/i.test(location.pathname)
  const names=lang?['TCU-Tools-en','TCU-Script-en']:['TCU-Tools','TCU-Script']
  const lessonPath='https://github.com/bobyu89/TCU-AI-CAMP/blob/slides/research-notes-60/public/nursing-lab/tcu/'
  const file=(f,t)=>`<a class="under" ${local?'target="_blank" rel="noopener"':'download'} href="${local?lessonPath:'../'}${f}">${t} ↗</a>`
@@ -255,7 +272,7 @@ function downloads(){
  bold(T('簡報','Presentation'))+inline(file('slides/'+(lang?'en':'index')+'.html','HTML'),file(names[0]+'.pptx','PowerPoint'),file(names[0]+'.pdf','PDF'))+
  bold(T('逐頁講稿','Speaker script'))+inline(file(names[1]+'.docx','Word'),file(names[1]+'.pdf','PDF'))+
  helper(local?T('其他格式會開啟 GitHub 檔案頁，需要連線與存取權限。','Other formats open on GitHub and need an internet connection and access.'):T('想下載另一個語言版本，請先用右上角的語言按鈕切換。','Use the language switch in the header for the other edition.'))+
- bold(T('安裝與閱讀','Software and reading'))+inline(source('zot'),source('obs'),source('max'),source('paper')))
+ bold(T('安裝與閱讀','Software and reading'))+inline(source('zot'),source('obs'),source('max'),source('paper'))+campusLinks())
 }
 function controls(){
  show(T('操作說明','Controls'),`<p>${T('左右方向鍵或左右滑動換頁。Home 回封面，End 到第 48 頁。底下七個點代表七章。','Use arrow keys or swipe to change pages. Home returns to the cover. End opens slide 48. Seven dots mark the chapters.')}</p><p>${T('M 目錄、G 森林地圖、P 講者視窗、F 全螢幕、R 切換動態效果。先用延伸螢幕把講稿留在自己的電腦，按「開始計時」記錄課程進度。','M opens contents, G the forest map, P presenter view, F full screen and R toggles motion. Use an extended display to keep notes off the projector. Choose Start timer when you begin.')}</p><p>${T('畫面中的操作都是練習，不會連線讀取你的文獻庫。請在關閉前下載自己的筆記。','The exercises do not access your library. Save your note before closing.')}</p>`+inline(btn('presenter',T('講者視窗','Presenter view')),btn('motion',T('切換動態效果','Toggle motion'),'under')))
@@ -284,7 +301,18 @@ function apply(name,v,target){
  case 'prev':go(current-1);return
  case 'go':go(a);return
  case 'turn':if(state.flips[2])go(3);else{state.flips[2]=true;display()}return
- case 'lang':lang=1-lang;state.search='';go(current);return
+ case 'lang':{
+  lang=1-lang
+  TCU.setLessonLanguage(lang?'en':'zh')
+  if(!TCU.offline)try{
+    const url=new URL(location.href)
+    url.searchParams.set('lang',TCU.lang)
+    history.replaceState(null,'',url)
+  }catch{}
+  go(current);return
+ }
+ case 'help':TCU.showCoach();return
+ case 'dismiss':resumePage=0;$('tcu-note')?.remove();return
  case 'toc':contents();return
  case 'kit':downloads();return
  case 'map':map();return

@@ -8,6 +8,15 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#103e33">
 <link rel="icon" href="./Bob-Yu-C.png">
+<script>
+const root=document.documentElement
+const hosted=location.protocol!=='file:'&&location.pathname.includes('/nursing-lab/tcu/')
+const wanted=new URLSearchParams(location.search).get('lang')
+let preferred=wanted
+if(hosted&&!preferred)try{preferred=localStorage.getItem('bob-forest-lang')}catch{}
+if(preferred==='en')root.lang='en'
+if(hosted)root.classList.add('hosted')
+</script>
 <style>
 @font-face{font-family:Tai;src:url(./serif.woff);font-weight:700;font-display:swap}
 :root{--ink:#103e33;--dim:#426355;--rust:#9a4425;--line:#bebda8;--paper:#fbf6e7;--serif:Georgia,Tai,"Songti TC","Noto Serif CJK TC",serif;--sans:Arial,"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif}
@@ -66,6 +75,9 @@ li a,.reference a{font-weight:bold}
 footer{padding:20px 0 38px;display:flex;align-items:center;flex-wrap:wrap;gap:18px;justify-content:space-between;font-size:16px}
 footer a{padding:10px 0}
 html[lang^=zh] .en,html[lang=en] .zh{display:none!important}
+html:not(.hosted) .campus{display:none}
+.campus{display:flex;gap:12px 26px;flex-wrap:wrap;margin:24px 0 0}
+.campus a{color:#185c45;font-weight:bold}
 @media(max-width:850px){
  .hero{max-width:61%}
  .row{grid-template-columns:24% 44% 32%;gap:0}
@@ -96,7 +108,7 @@ h1:lang(en){font-size:clamp(48px,12.8vw,72px);margin:14px 0}
  <div class="wrap">
   <nav class="top">
    <a class="brand" href="https://bobyu89.github.io/personal-website/nursing-lab/"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 16Q15 2 30 4Q29 13 18 13Q17 6 6 6Q6 14 18 14"/><rect x="3" y="15" width="30" height="17" rx="8"/><path stroke-width="4" d="M13 23v2m10-2v2"/></svg><span class="zh">Bob 的護理研究室</span><span class="en" lang="en">Bob’s Nursing Lab</span></a>
-   <button id="language"><span class="zh" lang="en">English</span><span class="en" lang="zh-Hant">繁體中文</span></button>
+   <button id="language" data-tcu-lang><span class="zh" lang="en">English</span><span class="en" lang="zh-Hant">繁體中文</span></button>
   </nav>
   <div class="hero">
    <div class="label"><span class="zh">慈濟大學教師交流　2026.12.25</span><span class="en">Tzu Chi University · 25 Dec 2026</span></div>
@@ -121,12 +133,12 @@ h1:lang(en){font-size:clamp(48px,12.8vw,72px);margin:14px 0}
   <div class="row" lang="zh-Hant">
    <h3>繁體中文</h3>
    <div><b>簡報</b><div class="files"><a href="./slides/index.html" download="TCU-Tools.html">HTML ↓</a><a href="./TCU-Tools.pptx" download>PowerPoint ↓</a><a href="./TCU-Tools.pdf" download>PDF ↓</a></div></div>
-   <div><b>講稿</b><div class="files"><a href="./TCU-Script.docx" download>Word ↓</a><a href="./TCU-Script.pdf" download>PDF ↓</a></div></div>
+   <div><b>講稿</b><div class="files"><a href="./TCU-Script.docx" download>Word ↓</a><a href="./TCU-Script.pdf" download>PDF ↓</a><a href="./TCU-Script.md" download>Markdown ↓</a></div></div>
   </div>
   <div class="row" lang="en">
    <h3>English</h3>
    <div><b>Slides</b><div class="files"><a href="./slides/en.html" download="TCU-Tools-en.html">HTML ↓</a><a href="./TCU-Tools-en.pptx" download>PowerPoint ↓</a><a href="./TCU-Tools-en.pdf" download>PDF ↓</a></div></div>
-   <div><b>Speaker script</b><div class="files"><a href="./TCU-Script-en.docx" download>Word ↓</a><a href="./TCU-Script-en.pdf" download>PDF ↓</a></div></div>
+   <div><b>Speaker script</b><div class="files"><a href="./TCU-Script-en.docx" download>Word ↓</a><a href="./TCU-Script-en.pdf" download>PDF ↓</a><a href="./TCU-Script-en.md" download>Markdown ↓</a></div></div>
   </div>
   <p class="hint zh">互動練習只在這次開啟的網頁裡暫存。關閉或重新整理前，請到第 48 頁下載 .md 筆記。軟體安裝和查閱外部資源需要網路。</p>
   <p class="hint en">Your practice entries last only for this session. Save your .md note on slide 48 before refreshing or closing the page. Software downloads and external links need an internet connection.</p>
@@ -147,6 +159,11 @@ h1:lang(en){font-size:clamp(48px,12.8vw,72px);margin:14px 0}
     <li>Download the <a href="https://github.com/bobyu89/ZotMax/releases/latest">ZotMax plugin</a>. Install its .xpi in Zotero and select the folder you just created. Leave AI off for the first sync. Check the words and the page link in Obsidian.</li>
    </ol>
    <a class="action" href="./TCU-demo.zip" download><span class="zh">下載雙語示範包</span><span class="en">Practice files</span> ZIP ↓</a>
+   <nav class="campus">
+    <a href="../../courses/literature/#map"><span class="zh">學習地圖</span><span class="en">Course map</span> ↗</a>
+    <a href="../../courses/literature/#project"><span class="zh">我的作品</span><span class="en">My project</span> ↗</a>
+    <a href="../../backpack/"><span class="zh">學習背包</span><span class="en">My backpack</span> ↗</a>
+   </nav>
    <p class="hint zh">解壓縮後先讀「00-開始使用.txt」。若還沒裝好軟體，可用文字編輯器開啟 TCU-Demo 資料夾裡的 .md。另有 <a href="https://github.com/bobyu89/ZotMax/blob/main/docs/guide/setup.md">設定指南</a> 和 <a href="https://github.com/bobyu89/ZotMax/blob/main/docs/guide/faq.md">常見問題</a>。</p>
    <p class="hint en">Extract the ZIP and read 00-Start-here.txt. Without the apps you can still open the .md files in TCU-Demo-EN with a text editor. See the <a href="https://github.com/bobyu89/ZotMax/blob/main/docs/guide/setup.md">setup guide</a> and <a href="https://github.com/bobyu89/ZotMax/blob/main/docs/guide/faq.md">FAQ</a> for help.</p>
   </div>
@@ -163,13 +180,20 @@ h1:lang(en){font-size:clamp(48px,12.8vw,72px);margin:14px 0}
 </main>
 <footer class="wrap"><span>游明勳 Bob Yu　·　2026</span><a href="https://bobyu89.github.io/personal-website/nursing-lab/teaching/"><span class="zh">更多教學與工作坊 →</span><span class="en">More workshops →</span></a></footer>
 <script>
-const root=document.documentElement
-function switchLanguage(en){
+function switchLanguage(en,toggled=false){
  root.lang=en?'en':'zh-Hant-TW'
  document.title=en?'One Paper, Three Tools | Tzu Chi University':'一篇文章，三個工具 ｜ 慈濟大學教師交流'
+ if(hosted)try{
+  localStorage.setItem('bob-forest-lang',en?'en':'zh')
+  if(toggled){
+   const url=new URL(location.href)
+   url.searchParams.set('lang',en?'en':'zh')
+   history.replaceState(null,'',url)
+  }
+ }catch{}
 }
-switchLanguage(new URLSearchParams(location.search).get('lang')==='en')
-document.getElementById('language').onclick=()=>switchLanguage(root.lang!=='en')
+switchLanguage(root.lang==='en')
+document.getElementById('language').onclick=()=>switchLanguage(root.lang!=='en',true)
 </script>
 </body>
 </html>

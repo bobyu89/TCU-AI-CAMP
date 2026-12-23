@@ -1,0 +1,14 @@
+---
+import Words from "./Words.astro";
+import type { Course } from "../data/campus";
+interface Props { item: Course }
+const {item} = Astro.props;
+---
+<div class="tcu-meter">
+  <div class="tcu-label">
+    <b data-tcu-status><Words text={["任務進度","Missions"]} /> 0 / {item.missions.length}</b>
+    <span data-tcu-percent>0%</span>
+  </div>
+  <progress value="0" max={item.missions.length} data-tcu-progress aria-label="任務進度"></progress>
+  <div class="tcu-bookmark" data-tcu-bookmark hidden></div>
+</div>
