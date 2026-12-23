@@ -123,7 +123,7 @@ html[data-lesson] [data-tcu-ui] :focus-visible { outline: 3px solid #ee8b00; out
   #tcu-tools > :is(a,button), .tcu-more > button { min-height: 44px; min-width: 44px; }
 }
 @media screen and (max-width: 780px) {
-  html:is([data-lesson=slides],[data-lesson=robot],[data-lesson=independent]) #tcu-tools > :is(a,[data-tcu-downloads]), .tcu-tucked { display: none !important; }
+  html:is([data-lesson=slides],[data-lesson=studio],[data-lesson=robot],[data-lesson=independent]) #tcu-tools > :is(a,[data-tcu-downloads]), .tcu-tucked { display: none !important; }
   .tcu-more { display: block; }
 }
 @media screen and (max-width: 600px) {

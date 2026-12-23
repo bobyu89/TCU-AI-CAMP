@@ -43,7 +43,7 @@
 }
 .guide h1 em { color: var(--pen); background: var(--marker); font-style: normal; white-space: nowrap; }
 :lang(en) .guide h1 em { white-space: normal; }
-.guide[data-course=assistant]:lang(zh) h1 > span { display: block; }
+.guide:is([data-course=assistant],[data-course=html]):lang(zh) h1 > span { display: block; }
 .guide .lead { font-size: clamp(1.06rem, 1.55vw, 1.23rem); text-wrap: pretty; }
 .guide dl { margin: 1.15rem 0 1.45rem; display: grid; grid-template-columns: auto 1fr; gap: .42rem 1.1rem; }
 .guide dt { font-weight: 750; }

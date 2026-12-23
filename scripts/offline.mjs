@@ -25,7 +25,7 @@ function inlineCSS(file) {
   return read(file).replace(/,url\([^)]+\.woff\)format\("woff"\)/g,"")
     .replace(/url\(["']?([^)"']+\.(?:woff2?|png|webp|jpg|svg))["']?\)/g,(_,url) => "url("+data(sourceFile(url,file))+")");
 }
-const native = key => ["slides","robot","independent"].includes(key);
+const native = key => ["slides","studio","robot","independent"].includes(key);
 function adjust(code,key,file,language) {
   const asset = path => data(sourceFile(path,file));
   if (key === "stars") {
@@ -33,6 +33,10 @@ function adjust(code,key,file,language) {
     code = code.replace("'av-'+a.id+'.jpg'", () => "("+js(icons)+")[a.id]");
   }
   if (key === "slides") {
+    // The research deck switches languages in one file, including its illustrations.
+    code = code.replace(/(['"])(\.\.\/img\/studio\/[a-z0-9-]+\.webp)\1/g, (_,q,url) => q + asset(url) + q);
+  }
+  if (key === "studio") {
     const seats = read(sourceFile("seats-3d.html",file)).replace("new URLSearchParams(location.search)","new URLSearchParams('OFFLINE_SEATS_QUERY')");
     const four = read(sourceFile("four-languages.html",file))
       .replace("new URLSearchParams(location.search)","new URLSearchParams('lang="+language+"')")
@@ -88,7 +92,7 @@ function pack(key,language) {
         if (attrs.src) {
           if (native(key) && /english\.js|translate\.js/.test(attrs.src)) return false;
           const local = sourceFile(attrs.src,file);
-          const library = key === "slides" && attrs.src.endsWith("/downloads.js") ? read(resolve(dist,"learn/pdf-lib.js"))+"\n" : "";
+          const library = ["slides","studio"].includes(key) && attrs.src.endsWith("/downloads.js") ? read(resolve(dist,"learn/pdf-lib.js"))+"\n" : "";
           node.attrs=node.attrs.filter(a=>a.name!=="src");
           text(node,safe(library+read(local)));
         } else if (node.childNodes.length) text(node,adjust(node.childNodes[0].value,key,file,language));
@@ -114,7 +118,7 @@ for (const [key,item] of Object.entries(units)) {
   if (!item.pages) continue;
   const bodies = {zh:pack(key,"zh"),en:pack(key,"en")};
   for (const lang of ["zh","en"]) {
-    const result = native(key) ? bilingual(key,lang,bodies) : bodies[lang];
+    const result = native(key) && key !== "slides" ? bilingual(key,lang,bodies) : bodies[lang];
     writeFileSync(resolve(target,key+(lang==="en"?"-en":"")+".html"),result);
   }
   console.log("Offline HTML · "+key+" · zh + en");
