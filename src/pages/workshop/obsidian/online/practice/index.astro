@@ -33,11 +33,14 @@ const inserts = [
 <Base title={`Markdown 練習｜${course.title}`} current="research" description="Markdown 練習頁：左邊打符號、右邊即時看結果，寫完複製貼到 Obsidian。">
   <div class="wrap">
     <p class="crumb"><a href={root}>← 回 {course.title}</a></p>
-    <header class="head">
-      <p class="eyebrow">線上課　換你做</p>
-      <h1>Markdown 練習</h1>
-      <p class="sub">左邊打符號，右邊馬上看到結果。寫完按「複製全部」，貼到 Obsidian 裡你剛建的「我的第一則筆記」。</p>
-      <p class="phone">用手機打開的話，先看就好；符號在手機上不好打，練習請用電腦。</p>
+    <header class="head course-intro">
+      <div>
+        <p class="eyebrow">線上課　換你做</p>
+        <h1>Markdown 練習</h1>
+        <p class="sub">左邊打符號，右邊馬上看到結果。寫完按「複製全部」，貼到 Obsidian 裡你剛建的「我的第一則筆記」。</p>
+        <p class="phone">用手機打開的話，先看就好；符號在手機上不好打，練習請用電腦。</p>
+      </div>
+      <img src={`${base}img/studio/slides-3d.webp`} alt="" width="768" height="512" />
     </header>
 
     <section class="card tasks" aria-label="任務">
@@ -85,13 +88,17 @@ const inserts = [
   const src = document.querySelector<HTMLTextAreaElement>("[data-src]")!;
   const out = document.querySelector<HTMLElement>("[data-out]")!;
   const msg = document.querySelector<HTMLElement>("[data-msg]")!;
-  const starter = src.value;
+  const inEnglish = document.documentElement.lang === "en";
+  const initial = src.value;
+  const alternative = "Start writing here. Use the buttons above to insert Markdown, then replace the examples with your own text.\n";
+  const starter = inEnglish ? alternative : initial;
+  src.value = starter;
   try {
     const saved = localStorage.getItem(KEY);
-    if (saved !== null) src.value = saved;
+    if (saved !== null && saved !== initial && saved !== alternative) src.value = saved;
   } catch {}
 
-  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const inline = (s: string) =>
     esc(s)
       .replace(/`([^`]+)`/g, "<code>$1</code>")
@@ -211,7 +218,7 @@ const inserts = [
     setTimeout(() => (msg.textContent = ""), 2500);
   };
   document.querySelector("[data-dl]")!.addEventListener("click", () => {
-    const first = (src.value.match(/^# (.+)$/m) || [, "我的筆記"])[1]!.replace(/[\\/:*?"<>|]/g, "").trim() || "我的筆記";
+    const first = (src.value.match(/^# (.+)$/m) || [, (inEnglish ? "My note" : "我的筆記")])[1]!.replace(/[\\/:*?"<>|]/g, "").trim() || (inEnglish ? "My note" : "我的筆記");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([src.value], { type: "text/markdown;charset=utf-8" }));
     a.download = `${first}.md`;
@@ -219,19 +226,19 @@ const inserts = [
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    say(`已下載「${first}.md」`);
+    say(inEnglish ? `Downloaded ${first}.md` : `已下載「${first}.md」`);
   });
   document.querySelector("[data-copy]")!.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(src.value);
-      say("複製好了，貼到 Obsidian 的「我的第一則筆記」");
+      say(inEnglish ? "Copied. Paste into My first note in Obsidian." : "複製好了，貼到 Obsidian 的「我的第一則筆記」");
     } catch {
       src.select();
-      say("請按 Ctrl＋C 複製");
+      say(inEnglish ? "Press Ctrl+C to copy." : "請按 Ctrl＋C 複製");
     }
   });
   document.querySelector("[data-reset]")!.addEventListener("click", () => {
-    if (src.value !== starter && !confirm("全部清掉？你打的字會不見。")) return;
+    if (src.value !== starter && !confirm(inEnglish ? "Clear your work? This removes what you wrote." : "全部清掉？你打的字會不見。")) return;
     src.value = starter;
     update();
   });
@@ -268,7 +275,7 @@ const inserts = [
   }
   .tasks li {
     padding: 0.25rem 0.7rem;
-    border-radius: 999px;
+    border-radius: .45rem;
     border: 1.5px dashed var(--line);
     font-size: 0.95rem;
   }
@@ -276,7 +283,7 @@ const inserts = [
     margin-left: 0.4rem;
     padding: 0 0.35rem;
     border-radius: 6px;
-    background: #f2ead6;
+    background: #e9e3fc;
     font-size: 0.9em;
   }
   .phone {
@@ -296,7 +303,7 @@ const inserts = [
   .tasks li.ok {
     border-style: solid;
     border-color: var(--moss);
-    background: #3f6b4d14;
+    background: #4631bc14;
     color: var(--moss-deep);
   }
   .tasks li.ok::before {

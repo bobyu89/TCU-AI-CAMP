@@ -21,14 +21,17 @@ const steps = wsSteps.map((s, i) => {
 <Base title={`實體工作坊｜${course.title}`} current="research" description="Obsidian 研究筆記課實體工作坊：從下載到 AI 寫好第一份讀書筆記，每一步都有截圖。">
   <div class="wrap">
     <p class="crumb"><a href={root}>← 回 {course.title}</a></p>
-    <header class="head">
-      <p class="eyebrow">實體工作坊　網頁版步驟</p>
-      <h1>把 Zotero、ZotMax、Obsidian 串起來</h1>
-      <p class="sub">跟上課的投影同一份內容。每做完一步就打勾，卡住了往回看截圖。紅框和編號就是要按的地方。</p>
-      <p class="links">
-        <a class="btn btn-primary" href={`${root}workshop/slides/`}>投影頁</a>
-        <span class="prog" data-prog>已完成 0／{wsSteps.length}</span>
-      </p>
+    <header class="head course-intro">
+      <div>
+        <p class="eyebrow">實體工作坊　網頁版步驟</p>
+        <h1>把 Zotero、ZotMax、Obsidian 串起來</h1>
+        <p class="sub">跟上課的投影同一份內容。每做完一步就打勾，卡住了往回看截圖。紅框和編號就是要按的地方。</p>
+        <p class="links">
+          <a class="btn btn-primary" href={`${root}workshop/slides/`}>投影頁</a>
+          <span class="prog" data-prog>已完成 0／{wsSteps.length}</span>
+        </p>
+      </div>
+      <img src={`${base}img/studio/laptop.webp`} alt="" width="768" height="512" />
     </header>
 
     <section class="rules" aria-label="三條規則">
@@ -142,7 +145,11 @@ const steps = wsSteps.map((s, i) => {
         await navigator.clipboard.writeText(b.dataset.copy!);
         b.textContent = "已複製";
         setTimeout(() => (b.textContent = "複製"), 1500);
-      } catch {}
+      } catch {
+        const pre = b.parentElement?.querySelector("pre, code");
+        if (pre) window.getSelection()?.selectAllChildren(pre);
+        b.textContent = document.documentElement.lang === "en" ? "Select and copy" : "請選取複製";
+      }
     }),
   );
 </script>
@@ -257,7 +264,7 @@ const steps = wsSteps.map((s, i) => {
   .mac b {
     margin-right: 0.5rem;
     padding: 0.05rem 0.55rem;
-    border-radius: 999px;
+    border-radius: .45rem;
     background: var(--ink-soft);
     color: #fff;
     font-size: 0.85rem;
@@ -270,7 +277,7 @@ const steps = wsSteps.map((s, i) => {
   .why b {
     margin-right: 0.5rem;
     padding: 0.05rem 0.55rem;
-    border-radius: 999px;
+    border-radius: .45rem;
     background: var(--moss);
     color: #fff;
     font-size: 0.85rem;
@@ -316,7 +323,7 @@ const steps = wsSteps.map((s, i) => {
   }
   .dois code {
     font-family: ui-monospace, Menlo, Consolas, monospace;
-    background: #fbf4e2;
+    background: #f2edff;
     border: 1px solid var(--line);
     border-radius: 6px;
     padding: 0.1rem 0.35rem;
@@ -332,7 +339,7 @@ const steps = wsSteps.map((s, i) => {
     margin-left: 0.4rem;
     border: 1.5px solid var(--line);
     background: var(--paper);
-    border-radius: 999px;
+    border-radius: .45rem;
     padding: 0.05rem 0.6rem;
     cursor: pointer;
   }
@@ -343,8 +350,8 @@ const steps = wsSteps.map((s, i) => {
   .codebox pre {
     margin: 0;
     padding: 0.8rem 1rem;
-    background: #2b2620;
-    color: #f4ead8;
+    background: #241c47;
+    color: #faf7ff;
     border-radius: 10px;
     overflow-x: auto;
     font-size: 0.9rem;
@@ -366,7 +373,7 @@ const steps = wsSteps.map((s, i) => {
     border-left: 4px solid var(--ginkgo);
   }
   .warn {
-    background: #b4552d14;
+    background: #ff923226;
     border-left: 4px solid var(--rust);
   }
   .shot {

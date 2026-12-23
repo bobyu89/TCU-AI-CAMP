@@ -1,0 +1,151 @@
+---
+import Base from "../../layouts/Base.astro";
+import Words from "../../components/Words.astro";
+import Progress from "../../components/Progress.astro";
+import Badge from "../../components/Badge.astro";
+import { courses } from "../../data/campus";
+import "../../styles/course.css";
+
+export function getStaticPaths() {
+  return Object.keys(courses).map(course => ({ params: { course } }));
+}
+const id = Astro.params.course!;
+const course = courses[id];
+const n = Object.keys(courses).indexOf(id) + 1;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const first = Object.values(course.units)[0];
+const focus: Record<string, [string, string]> = {
+  html: ["HTML 簡報", "HTML slides"],
+  literature: ["三個工具", "three tools"],
+  assistant: ["研究機器人", "research assistant"],
+  obsidian: ["研究筆記課", "Obsidian"],
+};
+const accent = focus[id];
+const opening: [string,string] = [course.title[0].slice(0,-accent[0].length), course.title[1].slice(0,-accent[1].length)];
+const local = (url: string) => url.startsWith("https:") ? url : base + url;
+---
+<Base title={course.title[0] + "｜慈濟大學課程"} description={course.result[0]} unit="guide">
+  <div class="guide" data-course={id}>
+    <header class="opening">
+      <div class="wrap spread">
+        <div class="message">
+          <div class="guide-meta"><span><a href={base+"#courses"}>← <Words text={["課程目錄","Courses"]} /></a>　/　0{n}</span><span class="duration"><Words text={course.time} /></span></div>
+          <h1><Words text={opening}/><em><Words text={accent}/></em></h1>
+          <p class="lead"><Words text={course.summary}/></p>
+          <dl>
+            <dt><a href="#map"><Words text={["課綱","Outline"]}/></a></dt><dd><Words text={course.outline}/></dd>
+            <dt><a href="#prep"><Words text={["準備","Bring"]}/></a></dt><dd><Words text={course.kit}/></dd>
+            <dt><a href="#project"><Words text={["作品","Project"]}/></a></dt><dd><Words text={course.result}/></dd>
+          </dl>
+          <div class="guide-actions">
+            <a class="btn btn-primary" href={base+first.path} data-resume><Words text={["開始上課 →","Start lesson →"]}/></a>
+            <a href="#resources"><Words text={["教材下載","Downloads"]}/></a>
+            <a href="#project"><Words text={["我的專案","My project"]}/></a>
+          </div>
+        </div>
+        <div class="cover-desk">
+          <img src={base+"img/studio/"+course.art+"-3d.webp"} alt="" width="768" height="512" fetchpriority="high" />
+          <svg viewBox="0 0 600 400" aria-hidden="true" fill="none" stroke="#493ac5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M79 114q-23-22-49-20m65-8L74 58m43 16-2-23M484 306q-12 21 11 24c25 3 18-28 4-16q-16 18 34 42"/>
+            <path d="m511 56 7 23 22 5-23 5-6 22-6-23-22-5 22-5Z" fill="#ffdf62"/>
+            <path d="m95 295 6 16 15 5-15 3-4 19-5-18-15-3 15-6Z" />
+          </svg>
+          <div class="bookmark"><Progress item={course}/></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap desk">
+      <aside class="supplies" id="prep">
+        <section class="memo">
+          <h2><Words text={["上課前準備","Before class"]}/></h2>
+          <ul>
+            {course.prep.map((p,k) => <li>
+              <label><input type="checkbox" data-prep={k} /><Words text={p.title}/></label>
+              {p.url && <a href={local(p.url)} target="_blank" rel="noopener"><Words text={["開啟 ↗","Open ↗"]}/></a>}
+            </li>)}
+          </ul>
+        </section>
+        <Badge item={course} />
+      </aside>
+      <section class="itinerary" id="map">
+        <div class="guide-heading">
+          <h2><Words text={["學習地圖","Learning map"]}/></h2>
+          <button type="button" class="tcu-help-link" data-tcu-help><Words text={["我跟不上","I need help"]}/></button>
+        </div>
+        <p class="guide-note"><Words text={["點任務名稱回到教材。手動打勾的項目請親自試做，其他項目會跟著課堂紀錄更新。","Select a title to open the lesson. Tick tasks you have tried. Activities with a live count update from your classwork."]}/></p>
+        {id==="obsidian" && <p class="guide-note"><a href={base+"workshop/obsidian/#short-agenda"}><Words text={["線上課 90 分鐘，另有 80 分鐘參考大綱","90-minute online class and optional 80-minute outline"]}/></a></p>}
+        {course.missions.some(m => m.self) && <p class="guide-note" data-self-note hidden><Words text={["你最近讀的是自學版，下面的任務會連到自學版的頁面。兩個版本的成果都算。","You last read the self-study version, so these links open its pages. Work in either version counts."]}/></p>}
+        <ol>
+          {course.missions.map((m,k) => <li data-mission={k}>
+            <b class="step-no">0{k+1}</b>
+            <div>
+              <h3><a data-open={m.unit} data-page={m.page} href={base+course.units[m.unit].path}><Words text={m.title}/> ↗</a></h3>
+              <div class="next-mission"><Words text={["下一個任務","Next mission"]} /></div>
+              <p data-task-text><Words text={m.task}/></p>
+              <div class="mission-tools">
+                {m.auto ? <span data-auto={m.auto}></span> :
+                  <label><input type="checkbox" data-checkoff={k} /><Words text={["我做到了","I did this"]}/></label>}
+                <button class="tcu-help-link" type="button" data-tcu-help={k}><Words text={["卡在這裡？","Stuck here?"]}/></button>
+              </div>
+            </div>
+          </li>)}
+        </ol>
+      </section>
+    </div>
+
+    <section class="workbench" id="project">
+      <div class="wrap project-layout">
+        <div class="project-intro">
+          <span class="eyebrow"><Words text={["課堂小專案","CLASS PROJECT"]}/></span>
+          <h2><Words text={course.project.title}/></h2>
+          <p><Words text={course.project.brief}/></p>
+          <img src={base+"img/studio/"+course.art+".webp"} loading="lazy" alt="" width="460" height="460" />
+          <p class="guide-note"><Words text={["只存在這個瀏覽器，清除網站資料後會消失。請下載留存，勿填入病人資料、個資或金鑰。","Saved in this browser only. Download a copy before clearing site data. Keep patient data, personal details and keys out of your work."]}/></p>
+        </div>
+        <div class="worksheet">
+          {id!=="html" && <div class="reuse" data-reuse hidden>
+            <button type="button" data-import><Words text={id==="literature" ? ["帶入 Hsu 2024 示範文獻","Use the Hsu 2024 example"] :
+              id==="assistant" ? ["帶入研究助理課堂筆記","Use my assistant class notes"] : ["帶入 Markdown 標題與概念連結","Use my Markdown title and links"]}/></button>
+            <p role="status" data-import-status><Words text={["只填空白欄位。請核對來源，再補上自己的解讀。","Fills blank fields only. Check the source and add your own interpretation."]}/></p>
+          </div>}
+          {id==="html" ? <>
+            <h3 data-work-title><Words text={["打開作品夾，寫下第一句","Open your workspace and write the first line"]}/></h3>
+            <p data-work-summary></p>
+            <a class="btn btn-quiet" href={base+first.path+"?page=23"} data-open="slides" data-page="23"><Words text={["編輯四頁簡報 →","Edit four slides →"]}/></a>
+          </> : course.project.fields.map((f,k) =>
+            <label><strong>0{k+1}　<Words text={f.label}/></strong><textarea data-answer={k} rows="3" maxlength="1400" placeholder={f.hint[0]} data-placeholder={f.hint[1]} autocomplete="off"></textarea></label>
+          )}
+          {course.project.review && <fieldset class="review">
+            <legend><Words text={["交出去之前，自己先查一次","Check it yourself before you finish"]}/></legend>
+            {course.project.review.map((text,k) => <label><input type="checkbox" data-review={k} /><Words text={text}/></label>)}
+          </fieldset>}
+          <p role="status" class="guide-note" data-work-status></p>
+          <div class="guide-actions">
+            {id!=="html" && <button type="button" class="btn btn-primary" data-finish><Words text={["完成專案","Finish project"]}/></button>}
+            <button type="button" data-work="preview"><Words text={["預覽","Preview"]}/></button>
+            <button type="button" data-work="pdf"><Words text={["下載 PDF","Save PDF"]}/></button>
+            <button type="button" data-work="html"><Words text={["下載 HTML","Save HTML"]}/></button>
+          </div>
+          <p class="guide-note" data-award role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap materials" id="resources">
+      <h2><Words text={["教材與下載","Materials and downloads"]}/></h2>
+      <p class="guide-note"><Words text={["HTML 保留互動，可離線開啟。PDF 適合列印，線上工具和延伸連結仍需網路。","HTML keeps the interactive slides available offline. PDF is for print. Web tools and external links still require internet access."]}/></p>
+      {Object.entries(course.units).map(([key,u]) =>
+        <div class="material">
+          <h3><a href={base+u.path} data-open={key}><Words text={u.label}/> ↗</a></h3>
+          <div class="formats">
+            {u.pages && <a href={base+"downloads/"+key+".html"} data-deck={key} download>HTML ↓</a>}
+            {u.pdf && <a href={base+u.pdf+".pdf"} data-pdf={key} download>PDF ↓</a>}
+            {u.ppt && <a href={base+u.ppt} data-ppt={key} download>PPTX ↓</a>}
+          </div>
+        </div>
+      )}
+      <a href={base+"backpack/"} class="btn btn-quiet"><Words text={["打開學習背包 →","Open my backpack →"]}/></a>
+    </section>
+  </div>
+</Base>

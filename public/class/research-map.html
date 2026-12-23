@@ -6,14 +6,14 @@
 <title>三個軟體怎麼接起來</title>
 <style>
 :root {
-  --pine: #103d35;
-  --tea: #166351;
-  --ink: #153b32;
-  --rust: #994720;
+  --pine: #392998;
+  --tea: #4830bc;
+  --ink: #251c54;
+  --rust: #5938ad;
   --copper: #d99a5b;
-  --line: #c5cfc0;
-  --page: #faf6e9;
-  --mint: #abf3c8;
+  --line: #cfc7e4;
+  --page: #fffdf8;
+  --mint: #ffdf62;
   --serif: 'Noto Serif CJK TC', 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
   --sans: 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
 }
@@ -45,7 +45,7 @@ h1 { font: 700 clamp(1.6rem, 2.4vw, 2.6rem)/1.25 var(--serif); color: var(--pine
 .steps [aria-current] b { background: var(--mint); color: var(--pine); }
 
 .main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 30vw, 520px); gap: 22px; padding: 12px 0 14px; }
-.stage { position: relative; min-height: 400px; border-radius: 18px; overflow: hidden; background: radial-gradient(circle at 60% 35%, #1f5e50, #0e362f 75%); color: #fdf8e8; }
+.stage { position: relative; min-height: 400px; border-radius: 18px; overflow: hidden; background: radial-gradient(circle at 60% 35%, #54438e, #21194a 75%); color: #fffdf8; }
 #view { position: absolute; inset: 0; border-radius: 18px; }
 #view:focus-visible { outline-offset: -5px; outline-color: #ffc48c; }
 #view canvas, #view svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
@@ -59,7 +59,7 @@ h1 { font: 700 clamp(1.6rem, 2.4vw, 2.6rem)/1.25 var(--serif); color: var(--pine
 .fake, .hint { position: absolute; bottom: 8px; padding: 2px 10px; border-radius: 8px; font-size: 1rem; pointer-events: none; }
 .fake { left: 10px; background: #fdf3d6; color: var(--rust); font-weight: 700; }
 .hint { right: 10px; background: #0b2c26b0; }
-#flip { position: absolute; right: 10px; top: 10px; min-height: 44px; padding: 4px 14px; border: 1px solid #fdf8e866; border-radius: 10px; background: #0b2c26d0; color: inherit; }
+#flip { position: absolute; right: 10px; top: 10px; min-height: 44px; padding: 4px 14px; border: 1px solid #fffdf866; border-radius: 10px; background: #0b2c26d0; color: inherit; }
 /* 圖比較窄時，左邊的層名改成上方一排圖例，才不會蓋到卡片 */
 .legend { display: none; position: absolute; left: 10px; top: 10px; max-width: calc(100% - 92px); min-height: 44px; align-items: center; align-content: center; flex-wrap: wrap; gap: 0 12px; line-height: 1.35; font-weight: 700; }
 .legend i { display: inline-block; width: .7em; height: .7em; border-radius: 3px; margin-right: 6px; }
@@ -72,7 +72,7 @@ h1 { font: 700 clamp(1.6rem, 2.4vw, 2.6rem)/1.25 var(--serif); color: var(--pine
 .side { min-width: 0; align-self: center; }
 .side h2 { font: 700 1.5rem/1.35 var(--serif); color: var(--pine); margin-bottom: 8px; }
 .side p + p { margin-top: 10px; }
-.todo { padding: 10px 14px; border-radius: 12px; background: #e6eedd; }
+.todo { padding: 10px 14px; border-radius: 12px; background: #eee8ff; }
 .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
 .chips button { min-height: 44px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 10px; background: #fffdf6; font-weight: 700; line-height: 1.25; }
 .chips button:hover, .said button:hover { border-color: var(--tea); }
@@ -82,7 +82,7 @@ h1 { font: 700 clamp(1.6rem, 2.4vw, 2.6rem)/1.25 var(--serif); color: var(--pine
 .notes b { font-variant-numeric: tabular-nums; min-width: 2em; text-align: center; border-radius: 6px; background: #cdebd6; color: var(--pine); flex: none; }
 .said { display: grid; gap: 8px; margin: 10px 0; }
 .said button { width: 100%; min-height: 44px; text-align: left; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fffdf6; line-height: 1.45; }
-.said [aria-pressed="true"] { background: #e6eedd; border-color: var(--tea); box-shadow: inset 0 0 0 1px var(--tea); }
+.said [aria-pressed="true"] { background: #eee8ff; border-color: var(--tea); box-shadow: inset 0 0 0 1px var(--tea); }
 .said small { display: block; font-size: 1rem; font-weight: 700; color: var(--tea); }
 .said .lost small, .bad { color: var(--rust); font-weight: 700; }
 
@@ -125,6 +125,11 @@ h1 { font: 700 clamp(1.6rem, 2.4vw, 2.6rem)/1.25 var(--serif); color: var(--pine
   [data-embed] .stage { height: clamp(240px, 52vh, 290px); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+html,html:lang(en){--serif:var(--sans)}
+html:not(.embed):not([data-embed]) body{background:radial-gradient(#42379219 .8px,transparent 1px) 0 0/18px 18px #fffdf8}
+h1{color:#251c54;width:fit-content;background:linear-gradient(transparent 76%,#ffdf62 76% 91%,transparent 91%)}
+.top{background:#e8e1ff}
 </style>
 </head>
 <body>

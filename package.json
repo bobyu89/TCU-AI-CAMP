@@ -5,17 +5,23 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/offline.mjs",
     "preview": "astro preview",
     "export:decks": "node scripts/export-deck.cjs",
-    "check:mobile": "node scripts/check-mobile.cjs"
+    "check:mobile": "node scripts/check-mobile.cjs",
+    "check:decks": "node scripts/check-decks.cjs",
+    "check:learning": "node scripts/check-learning.cjs",
+    "predev": "npm run build"
   },
   "dependencies": {
     "@fontsource/iansui": "^5.3.1",
     "@fontsource/young-serif": "^5.3.0",
-    "astro": "^7.4.0"
+    "astro": "^7.4.0",
+    "parse5": "^8.1.1",
+    "pdf-lib": "^1.17.1"
   },
   "devDependencies": {
+    "playwright": "^1.62.1",
     "pptxgenjs": "^4.0.1"
   }
 }

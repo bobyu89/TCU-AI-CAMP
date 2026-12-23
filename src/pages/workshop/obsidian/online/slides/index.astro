@@ -1,7 +1,9 @@
 ---
+import Learning from "../../../../../components/Learning.astro";
 import "@fontsource/iansui/400.css";
 import "@fontsource/young-serif/400.css";
 import "../../../../../styles/global.css";
+import "../../../../../styles/deck.css";
 import { course, onlineParts, onlineAgenda, mdSyntax, compare, beforeWorkshop, trio, basbSource } from "../../../../../data/obsidian-course";
 
 // 線上課投影：90 分鐘，五段。畫面全部是實際操作或官網的截圖。
@@ -18,22 +20,24 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>線上課投影｜{course.title}</title>
-    <meta name="theme-color" content="#f1e2bf" />
-    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <meta name="theme-color" content="#dcd3f7" />
+    <link rel="icon" type="image/svg+xml" href={`${base}img/studio/book.svg`} />
   </head>
   <body>
     <main class="deck" data-deck>
       <!-- 封面 -->
-      <section class="slide" aria-label="封面">
+      <section class="slide opening cover" aria-label="封面">
         <p class="eyebrow">{course.title}　線上課 90 分鐘</p>
-        <h1>打造你的<br />研究第二大腦</h1>
+        <h1>打造你的<br /><span>研究第二大腦</span></h1>
+        <img src={`${base}img/studio/laptop.webp`} width="764" height="506" alt="" />
         <ol class="agenda">{onlineAgenda.map(([t, w]) => <li><b>{t}</b>{w}</li>)}</ol>
       </section>
 
-      <section class="slide" aria-label="開場">
+      <section class="slide opening question" aria-label="開場">
         <p class="eyebrow">0–5 分　開場</p>
         <h2>上個月讀過的那篇文獻，<br />現在找得到嗎？</h2>
-        <div class="cards3">
+        <img src={`${base}img/studio/desk.webp`} width="764" height="506" alt="" />
+        <div class="examples">
           <div><b>下載資料夾</b><p>檔名是一串數字，<br />不知道哪篇是哪篇</p></div>
           <div><b>LINE 傳給自己</b><p>捲了半天，<br />還是找不到</p></div>
           <div><b>紙本劃了重點</b><p>重點在紙上，<br />寫報告時又要重打</p></div>
@@ -43,6 +47,7 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
 
       <!-- 1 第二大腦 -->
       <section class="slide divider" aria-label="第 1 段" data-part="1">
+        <img class="chapter-art" src={`${base}img/studio/robot.webp`} alt="" />
         <span class="big-no">1</span>
         <h1>第二大腦</h1>
         <p class="lead">5–25 分　它是什麼、怎麼開始</p>
@@ -91,6 +96,7 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
 
       <!-- 2 Obsidian -->
       <section class="slide divider" aria-label="第 2 段" data-part="2">
+        <img class="chapter-art" src={`${base}img/studio/notes.webp`} alt="" />
         <span class="big-no">2</span>
         <h1>Obsidian</h1>
         <p class="lead">25–35 分　它是什麼、為什麼大家拿它當第二大腦</p>
@@ -206,6 +212,7 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
 
       <!-- 3 Markdown -->
       <section class="slide divider" aria-label="第 3 段" data-part="3">
+        <img class="chapter-art" src={`${base}img/studio/slides.webp`} alt="" />
         <span class="big-no">3</span>
         <h1>Markdown</h1>
         <p class="lead">35–60 分　用幾個符號，寫出有結構的筆記</p>
@@ -345,6 +352,7 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
 
       <!-- 4 Zotero 和 EndNote -->
       <section class="slide divider" aria-label="第 4 段" data-part="4">
+        <img class="chapter-art" src={`${base}img/studio/search.webp`} alt="" />
         <span class="big-no">4</span>
         <h1>Zotero 和 EndNote</h1>
         <p class="lead">60–80 分　文獻放哪裡、選哪一個</p>
@@ -465,6 +473,7 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
 
       <!-- 5 串起來 -->
       <section class="slide divider" aria-label="第 5 段" data-part="5">
+        <img class="chapter-art" src={`${base}img/studio/notes.webp`} alt="" />
         <span class="big-no">5</span>
         <h1>三個工具串起來</h1>
         <p class="lead">80–90 分　實體課要做的事</p>
@@ -521,8 +530,8 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
       <span data-count>1</span>
       <button type="button" data-next aria-label="下一頁">→</button>
       <button type="button" data-full aria-label="全螢幕">全螢幕</button>
-      <a href={`${base}files/obsidian-course/online-slides.pdf`} download="Obsidian線上課.pdf">下載 PDF</a>
-      <a href={`${base}files/obsidian-course/online-slides.pptx`} download="Obsidian線上課.pptx">下載 PPT</a>
+      <a data-pdf="online" href={`${base}files/obsidian-course/online-slides.pdf`} download="Obsidian線上課.pdf">下載 PDF</a>
+      <a data-ppt="online" href={`${base}files/obsidian-course/online-slides.pptx`} download="Obsidian線上課.pptx">下載 PPT</a>
     </nav>
 
     <script>
@@ -622,7 +631,7 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
       }
       code {
         font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-        background: #fbf4e2;
+        background: #f2edff;
         border: 1px solid var(--line);
         border-radius: 6px;
         padding: 0.05em 0.3em;
@@ -657,8 +666,8 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
       .parts span {
         flex: 1;
         padding: 0.25em 0.6em;
-        border-radius: 999px;
-        background: #fbf4e2aa;
+        border-radius: .4rem;
+        background: #f2edffaa;
         color: var(--ink-soft);
         white-space: nowrap;
         overflow: hidden;
@@ -669,7 +678,7 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
         color: #fff;
       }
       .parts span.past {
-        background: #3f6b4d33;
+        background: #4631bc33;
         color: var(--moss-deep);
       }
       .divider .big-no {
@@ -713,7 +722,7 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
       .cards3 > div,
       .cards4 > div {
         background: var(--paper);
-        border-radius: 16px;
+        border-radius: .35em;
         padding: 0.8em 0.9em;
         box-shadow: var(--shadow);
       }
@@ -802,7 +811,7 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
         border-left: 4px solid var(--ginkgo);
       }
       .warn {
-        background: #b4552d14;
+        background: #ff923226;
         border-left: 4px solid var(--rust);
       }
       .shot {
@@ -876,7 +885,7 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
       }
       .mdt thead th,
       .cmp thead th {
-        background: #3f6b4d22;
+        background: #4631bc22;
         color: var(--moss-deep);
       }
       .cmp tbody th {
@@ -888,7 +897,7 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
         font-size: 0.66em;
       }
       .cmp td:nth-child(2) {
-        background: #3f6b4d0d;
+        background: #4631bc0d;
       }
       .flow {
         display: flex;
@@ -953,7 +962,7 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
         text-decoration: none;
         border: 1.5px solid var(--line);
         background: var(--paper);
-        border-radius: 999px;
+        border-radius: .4rem;
         padding: 0.2rem 0.7rem;
         cursor: pointer;
       }
@@ -1000,6 +1009,120 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
           opacity: 0.9;
         }
       }
+      /* 只有封面和 0–5 分的開場採用新版。 */
+      .opening {
+        --ink: #251c54;
+        --accent: #4431bc;
+        color: var(--ink);
+        background: #dcd3f7;
+        font-family: system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      }
+      .opening .eyebrow {
+        color: var(--accent);
+        font-family: inherit;
+        font-size: .9em;
+        font-weight: 700;
+        letter-spacing: .06em;
+        margin-bottom: .8em;
+      }
+      .opening h1, .opening h2 { font-weight: 800; }
+      .opening h1 { font-size: 2.8em; }
+      .opening h1 span {
+        color: var(--accent);
+        background: linear-gradient(transparent 78%, #ffdf62 78% 94%, transparent 94%);
+      }
+      .opening img {
+        position: absolute;
+        width: 42%;
+        height: auto;
+        right: 2%;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      .cover img {
+        mask-image: linear-gradient(90deg, transparent, black 10% 93%, transparent),
+          linear-gradient(transparent, black 6% 94%, transparent);
+        mask-composite: intersect;
+      }
+      .opening .agenda {
+        font-size: .87em;
+        gap: .4em;
+        color: var(--ink);
+        line-height: 1.5;
+        max-width: 56%;
+      }
+      .opening .agenda li { display: grid; grid-template-columns: 4.3em 1fr; }
+      .opening .agenda b { color: var(--accent); }
+      .question {
+        background: radial-gradient(#42379219 .8px, transparent 1px) 0 0 / 18px 18px #fffdf8;
+      }
+      .question img { width: 37%; right: 4%; top: 44%; mix-blend-mode: multiply; }
+      .question h2 { font-size: 2.05em; }
+      .examples { width: 55%; margin: .35em 0 .9em; }
+      .examples > div {
+        display: grid;
+        grid-template-columns: 7.3em 1fr;
+        font-size: .95em;
+        border-top: 1px solid #251c543d;
+        padding: .6em 0;
+      }
+      .examples p { margin: 0; }
+      .examples b { color: var(--accent); }
+      .examples br { display: none; }
+      .question .lead {
+        border-top: 2px solid;
+        padding-top: .7em;
+        margin: 0;
+        color: var(--ink);
+      }
+      .question .lead b {
+        background: linear-gradient(transparent 68%, #ffdf62 68% 94%, transparent 94%);
+      }
+      body:has(.opening.on) .hud {
+        --ink: #251c54;
+        --paper: #fffdf8;
+        --line: #cec5ea;
+        font-family: system-ui, sans-serif;
+        opacity: 1;
+      }
+      body:has(.opening.on) .hud :is(a, button) { border-radius: .4rem; }
+      @media (max-width: 48rem) {
+        .opening {
+          bottom: calc(3.25rem + max(.5rem, env(safe-area-inset-bottom)));
+          padding-block: 1.25rem;
+        }
+        .opening img {
+          position: static;
+          transform: none;
+          width: min(65%, 16rem, 27vh);
+          align-self: center;
+          margin-bottom: .5em;
+        }
+        .opening h1 { font-size: clamp(2rem, 10vw, 2.8rem); }
+        .opening h2 { font-size: clamp(1.35rem, 7vw, 2rem); }
+        .opening .agenda { max-width: none; font-size: .94em; }
+        .opening .agenda li { grid-template-columns: 3.6em 1fr; }
+        .opening .agenda b { min-width: 0; }
+        .examples { width: 100%; }
+        .question .lead { text-wrap: balance; }
+        .examples > div { grid-template-columns: 1fr; }
+        body:has(.opening.on) .hud {
+          display: flex;
+          justify-content: center;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          padding: .5rem .25rem max(.5rem, env(safe-area-inset-bottom));
+          background: #fffdf8;
+          gap: .25rem;
+        }
+        body:has(.opening.on) .hud :is(a, button) { padding: .55rem .45rem; }
+      }
+      @media (max-width: 48rem) and (max-height: 700px) {
+        .opening img { width: min(45%, 8rem); }
+        .opening .agenda { gap: .25em; }
+        .examples > div { padding-block: .4em; }
+      }
       @media print {
         @page {
           size: 1920px 1080px;
@@ -1025,5 +1148,6 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
         }
       }
     </style>
+    <Learning unit="online" />
   </body>
 </html>

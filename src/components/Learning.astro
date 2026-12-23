@@ -1,0 +1,13 @@
+---
+interface Props { unit: string }
+const { unit } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<link rel="stylesheet" href={base + "learn/learning.css"} is:inline />
+<script is:inline src={base + "learn/catalog.js"}></script>
+<script is:inline src={base + "learn/core.js"} data-tcu={unit}></script>
+<script is:inline src={base + "learn/english.js"}></script>
+<script is:inline src={base + "learn/translate.js"}></script>
+<script is:inline src={base + "learn/downloads.js"}></script>
+<script is:inline src={base + "learn/coach.js"}></script>
+<script is:inline src={base + "learn/learning.js"}></script>

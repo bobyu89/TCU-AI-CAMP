@@ -1,7 +1,9 @@
 ---
+import Learning from "../../../../../components/Learning.astro";
 import "@fontsource/iansui/400.css";
 import "@fontsource/young-serif/400.css";
 import "../../../../../styles/global.css";
+import "../../../../../styles/deck.css";
 import { course, trio } from "../../../../../data/obsidian-course";
 import { wsParts, wsSteps, wsRules, demoDois, dailyFlow, wsCheck, openrouterIntro } from "../../../../../data/obsidian-course/workshop";
 import sizes from "../../../../../data/obsidian-course/img.json";
@@ -24,14 +26,15 @@ const flow = wsParts.flatMap((p) => [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>實體工作坊投影｜{course.title}</title>
-    <meta name="theme-color" content="#f1e2bf" />
-    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <meta name="theme-color" content="#dcd3f7" />
+    <link rel="icon" type="image/svg+xml" href={`${base}img/studio/book.svg`} />
   </head>
   <body>
     <main class="deck" data-deck>
-      <section class="slide" aria-label="封面">
+      <section class="slide workshop-cover" aria-label="封面">
+        <img src={`${base}img/studio/notes-3d.webp`} width="768" height="512" alt="" />
         <p class="eyebrow">{course.title}　實體工作坊</p>
-        <h1>把 Zotero、ZotMax、<br />Obsidian 串起來</h1>
+        <h1>把 Zotero、ZotMax、<br /><span>Obsidian 串起來</span></h1>
         <p class="lead">從下載到 AI 幫你寫好第一份讀書筆記，一步一步一起做。<br />每一頁都是實際的畫面，紅框和編號就是要按的地方。</p>
         <p class="note">卡住了就舉手，或打開網頁版的步驟自己慢慢對。</p>
       </section>
@@ -57,6 +60,7 @@ const flow = wsParts.flatMap((p) => [
           x.kind === "part" ? (
             <>
               <section class="slide divider" aria-label={`第 ${x.p.no} 段`} data-part={x.p.no}>
+                <img class="chapter-art" src={`${base}img/studio/${["notes", "search", "robot", "slides", "notes", "robot"][x.p.no - 1] || "notes"}.webp`} alt="" />
                 <span class="big-no">{x.p.no}</span>
                 <h1>{x.p.title}</h1>
                 <ol class="part-list">
@@ -158,8 +162,8 @@ const flow = wsParts.flatMap((p) => [
       <span data-count>1</span>
       <button type="button" data-next aria-label="下一頁">→</button>
       <button type="button" data-full aria-label="全螢幕">全螢幕</button>
-      <a href={`${base}files/obsidian-course/workshop-slides.pdf`} download="Obsidian實體工作坊.pdf">下載 PDF</a>
-      <a href={`${base}files/obsidian-course/workshop-slides.pptx`} download="Obsidian實體工作坊.pptx">下載 PPT</a>
+      <a data-pdf="lab" href={`${base}files/obsidian-course/workshop-slides.pdf`} download="Obsidian實體工作坊.pdf">下載 PDF</a>
+      <a data-ppt="lab" href={`${base}files/obsidian-course/workshop-slides.pptx`} download="Obsidian實體工作坊.pptx">下載 PPT</a>
     </nav>
 
     <script>
@@ -259,7 +263,7 @@ const flow = wsParts.flatMap((p) => [
       }
       code {
         font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-        background: #fbf4e2;
+        background: #f2edff;
         border: 1px solid var(--line);
         border-radius: 6px;
         padding: 0.05em 0.3em;
@@ -294,8 +298,8 @@ const flow = wsParts.flatMap((p) => [
       .parts span {
         flex: 1;
         padding: 0.25em 0.6em;
-        border-radius: 999px;
-        background: #fbf4e2aa;
+        border-radius: .4rem;
+        background: #f2edffaa;
         color: var(--ink-soft);
         white-space: nowrap;
         overflow: hidden;
@@ -306,7 +310,7 @@ const flow = wsParts.flatMap((p) => [
         color: #fff;
       }
       .parts span.past {
-        background: #3f6b4d33;
+        background: #4631bc33;
         color: var(--moss-deep);
       }
       .divider .big-no {
@@ -350,7 +354,7 @@ const flow = wsParts.flatMap((p) => [
       .cards3 > div,
       .cards4 > div {
         background: var(--paper);
-        border-radius: 16px;
+        border-radius: .35em;
         padding: 0.8em 0.9em;
         box-shadow: var(--shadow);
       }
@@ -439,7 +443,7 @@ const flow = wsParts.flatMap((p) => [
         border-left: 4px solid var(--ginkgo);
       }
       .warn {
-        background: #b4552d14;
+        background: #ff923226;
         border-left: 4px solid var(--rust);
       }
       .shot {
@@ -513,7 +517,7 @@ const flow = wsParts.flatMap((p) => [
       }
       .mdt thead th,
       .cmp thead th {
-        background: #3f6b4d22;
+        background: #4631bc22;
         color: var(--moss-deep);
       }
       .cmp tbody th {
@@ -525,7 +529,7 @@ const flow = wsParts.flatMap((p) => [
         font-size: 0.66em;
       }
       .cmp td:nth-child(2) {
-        background: #3f6b4d0d;
+        background: #4631bc0d;
       }
       .flow {
         display: flex;
@@ -590,7 +594,7 @@ const flow = wsParts.flatMap((p) => [
         text-decoration: none;
         border: 1.5px solid var(--line);
         background: var(--paper);
-        border-radius: 999px;
+        border-radius: .4rem;
         padding: 0.2rem 0.7rem;
         cursor: pointer;
       }
@@ -627,8 +631,8 @@ const flow = wsParts.flatMap((p) => [
       .code {
         margin: 0.5em 0 0;
         padding: 0.5em 0.8em;
-        background: #2b2620;
-        color: #f4ead8;
+        background: #241c47;
+        color: #faf7ff;
         border-radius: 8px;
         font-size: 0.55em;
         line-height: 1.5;
@@ -644,7 +648,7 @@ const flow = wsParts.flatMap((p) => [
         display: inline-block;
         margin-right: 0.5em;
         padding: 0 0.5em;
-        border-radius: 999px;
+        border-radius: .4rem;
         background: var(--ink-soft);
         color: #fff;
         font-size: 0.85em;
@@ -660,7 +664,7 @@ const flow = wsParts.flatMap((p) => [
         display: inline-block;
         margin-right: 0.5em;
         padding: 0 0.5em;
-        border-radius: 999px;
+        border-radius: .4rem;
         background: var(--moss);
         color: #fff;
         font-size: 0.8em;
@@ -761,5 +765,6 @@ const flow = wsParts.flatMap((p) => [
         }
       }
     </style>
+    <Learning unit="lab" />
   </body>
 </html>

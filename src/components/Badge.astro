@@ -1,0 +1,38 @@
+---
+import Words from "./Words.astro";
+import type { Course } from "../data/campus";
+interface Props { item: Course }
+const {item} = Astro.props;
+const ribbon = { slides: "#ffab5f", search: "#90d5ff", robot: "#b99cfb", notes: "#ffa0b2" }[item.art] || "#a48df8";
+---
+<div class="tcu-badge" data-badge>
+  <svg viewBox="0 0 100 116" width="84" height="94" aria-hidden="true" stroke-width="3" stroke="#382590" stroke-linejoin="round">
+    <path d="M26 57 9 110 30 101 40 112 54 70 64 113 76 100 94 106 75 57" fill={ribbon}/>
+    <path d="M48 4Q57 1 65 10 78 7 83 21 97 26 93 41 102 53 90 63 90 76 74 77 67 90 53 84 41 93 30 81 16 83 13 69 0 63 7 48-1 35 12 26 11 14 28 13 37 2 48 4" fill="#ffdf62"/>
+    <circle cx="50" cy="45" r="32" fill="#fffdf8"/>
+    <g fill={ribbon} stroke-linecap="round">
+      {item.art === "slides" && <>
+        <rect x="28" y="27" width="44" height="31" rx="5"/>
+        <path d="m45 35 13 8-13 7z" fill="#fffdf8"/>
+        <path d="M50 58v7m-9 0h18" />
+      </>}
+      {item.art === "search" && <>
+        <circle cx="45" cy="40" r="16"/>
+        <path d="M35 38q3-7 9-7" fill="none" stroke="white"/>
+        <path d="M54 53 67 66l5-6-14-12z" />
+      </>}
+      {item.art === "robot" && <>
+        <path d="M50 25v7" />
+        <circle cx="50" cy="25" r="3" fill="#ffdf62"/>
+        <rect x="29" y="32" width="42" height="29" rx="11"/>
+        <rect x="36" y="39" width="28" height="15" rx="7" fill="#382590"/>
+        <path d="M44 45v3m12-3v3" stroke="white"/>
+      </>}
+      {item.art === "notes" && <>
+        <path d="M27 30q13-4 23 4 13-8 23-4v32q-12-5-23 3-10-8-23-3z" />
+        <path d="M50 34v31m-15-24 8 2m-8 6 8 2m14-8 8-2m-8 10 8-2"/>
+      </>}
+    </g>
+  </svg>
+  <div><small data-badge-label><Words text={["完成任務與作品後解鎖","Finish your missions and project to unlock"]}/></small><strong><Words text={item.badge} /></strong></div>
+</div>
