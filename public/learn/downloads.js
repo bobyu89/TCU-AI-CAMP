@@ -36,24 +36,10 @@
     return {html, title, subtitle, rows};
   }
 
-  // Reuse the existing four-slide renderer, sample translation and theme. The read-only
-  // iframe never starts a class or saves a draft, even if the student has another tab open.
-  async function slideProject() {
-    if (window.TcuClass?.project) return window.TcuClass.project();
-    const frame = document.createElement("iframe");
-    frame.hidden = true;
-    const url = new URL(app.openUnit("slides"));
-    url.searchParams.set("project", "1");
-    const ready = new Promise((resolve, reject) => {
-      frame.onload = resolve;
-      frame.onerror = reject;
-    });
-    frame.src = url;
-    document.body.append(frame);
-    try {
-      await ready;
-      return frame.contentWindow.TcuClass.project();
-    } finally { frame.remove(); }
+  // The original studio keeps its existing four-slide exporter. The new workshop
+  // and the course guide both render the same five-slide research draft.
+  function slideProject() {
+    return app.unit === "studio" ? window.TcuClass.project() : app.researchProject();
   }
 
   let loading;
@@ -143,7 +129,22 @@
       ctx.fillText(text,margin,y,column);
       y += size*1.48;
     }
-    if (slides) {
+    if (slides && project.sections) {
+      for (const [i,[label,text]] of project.sections.entries()) {
+        start("0"+(i+1)+" / 05    "+label);
+        let size = 36, body;
+        do {
+          size--;
+          body = wrap(text,size,true);
+        } while (size > 15 && body.length * size * 1.48 > 425);
+        y = 118 + Math.max(0,(425-body.length*size*1.48)/2) + size;
+        for (const value of body) {
+          if (y > height-55) { await commit(); start(label+t("（續）"," (continued)")); }
+          line(value,size,true);
+        }
+        await commit();
+      }
+    } else if (slides) {
       const {work:w,position,whyWrong} = project;
       const options = position ? [w.wrong,w.right] : [w.right,w.wrong];
       const answer = "A. "+options[0]+"\nB. "+options[1]+"\n"+t("答案　","Answer · ")+"AB"[position]+"　"+w.why+
@@ -188,7 +189,7 @@
   app.exportProject = async (key, type) => {
     try {
       const project = key === "html" ? await slideProject() : notebook(key);
-      const filename = t(catalog[key].project.title[0],"tcu-"+key+"-project");
+      const filename = app.unit === "studio" ? t("我的四頁互動簡報","my-four-slides") : t(catalog[key].project.title[0],"tcu-"+key+"-project");
       if (type === "html") save(filename+".html",project.html,"text/html;charset=utf-8");
       if (type === "pdf") await projectPdf(key,project,filename);
       if (type === "preview") {

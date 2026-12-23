@@ -6,7 +6,7 @@ const { withSite } = require("./browser.cjs");
 const { courses, units } = require("./catalog.cjs");
 
 const locales = ["zh","en"];
-const selector = key => key === "slides" ? "#lang" :
+const selector = key => ["slides","studio"].includes(key) ? "#lang" :
   ["robot","independent"].includes(key) ? "#shell header [data-do=lang]" : "[data-tcu-lang]";
 async function switchLanguage(page) {
   const [unit,lang] = await page.evaluate(() => [TCU.unit,TCU.lang]);
@@ -48,7 +48,7 @@ async function project(page,key,sample) {
   assert.ok(html.toString().includes(sample), key + " saved project");
   if (key !== "html") assert.ok(html.toString().includes("&lt;example&gt;"));
   const pdf = await PDFDocument.load(await download(page,"[data-work=pdf]"));
-  assert.equal(pdf.getPageCount(),key === "html" ? 4 : 1);
+  assert.equal(pdf.getPageCount(),key === "html" ? 5 : 1);
   await page.locator("[data-work=preview]").click();
   const preview = page.frameLocator(".tcu-modal iframe");
   await preview.locator("body").waitFor();
@@ -61,35 +61,84 @@ async function practice(page,root) {
   const open = n => page.evaluate(n => TcuClass.go(n),n);
   const stats = key => page.evaluate(k => TCU.stats(k),key);
   const click = sel => page.locator(sel).first().click();
-  await go("class/slides.html?page=11");
+  // The old studio still reads, edits, restores and exports its original draft.
+  await go("class/slide-studio.html?page=11");
+  const legacy = () => page.evaluate(() => TCU.read("bob-slide-lesson-v3"));
   await click("[data-pick='0']");
-  assert.equal((await stats("html")).n,0);
+  assert.ok(!(await legacy()).passed.includes(10));
   await click("[data-pick='1']");
+  assert.ok((await legacy()).passed.includes(10));
+  await open(22);
+  await click("[data-pick='2']");
+  await open(23);
+  const oldTitle = "Legacy 24 → 18 範例";
+  await page.locator("[data-work=title]").fill(oldTitle);
+  await switchLanguage(page);
+  assert.equal(await page.locator("[data-work=title]").inputValue(),oldTitle);
+  await open(27);
+  for (const checkbox of await page.locator("[data-check]").all()) await checkbox.check();
+  assert.equal((await PDFDocument.load(await download(page,"#pdfWork"))).getPageCount(),4);
+  await open(29);
+  await click("#finishStudio");
+  assert.ok((await legacy()).finished);
+  const previous = await legacy();
+
+  // A bookmarked student can still enter either version from the guide.
+  await go("courses/html/?lang=zh");
+  assert.ok(await page.locator("[data-new-talk]").isVisible());
+  assert.match(await page.locator("[data-new-talk]").getAttribute("href"),/class\/slides\.html$/);
+  await click("[data-new-talk]");
+  await page.waitForURL(url => url.pathname.endsWith("/class/slides.html"),{waitUntil:"load"});
+  assert.equal(await page.evaluate(()=>TcuClass.page),1);
+  await click("#pick2");
+  await open(22);
+  await click("#ch0");
+  assert.equal((await stats("html")).n,0);
+  await click("#layer2");
+  await click("#reveal");
+  await click("#ch1");
   assert.equal((await stats("html")).n,1);
   await page.locator("#tcu-note").waitFor();
   assert.match(await page.locator("#tcu-note").innerText(),/任務 . 完成/);
   assert.equal(new URL(await page.locator("#tcu-note a").evaluate(a=>a.href)).origin,new URL(root).origin);
   await click("#tcu-note button[aria-label]");
-  await open(22);
-  await click("[data-pick='2']");
-  await open(23);
+  await open(33);
+  await click("#ch2");
+  assert.equal((await stats("html")).n,1);
+  await click("#ch1");
+  await open(34);
   const sample = "Example 24 → 18 範例";
-  await click("[data-work=title]");
-  await page.locator("[data-work=title]").fill(sample);
+  await page.locator("#workText").fill(sample);
   await switchLanguage(page);
-  assert.equal(await page.locator("[data-work=title]").inputValue(),sample);
-  await open(27);
+  assert.equal(await page.locator("#workText").inputValue(),sample);
+  await click("#fill");
+  assert.equal(await page.locator("#workText").inputValue(),sample);
+  const backup = await download(page,"#exportDraft");
+  await page.locator("#workText").fill("temporary edit");
+  page.once("dialog",d=>d.accept());
+  await page.locator("#restore").setInputFiles({name:"research-draft.json",mimeType:"application/json",buffer:backup});
+  await page.waitForFunction(s=>document.querySelector("#workText")?.value===s,sample);
+  await open(35);
+  await click("#mode1");
+  await page.locator("#workNote").fill("How many completed follow-up?");
+  await click("#mode2");
+  await page.locator("#workNote").fill("Missing outcomes are unknown.");
+  await click("#mode1");
+  assert.equal(await page.locator("#workNote").inputValue(),"How many completed follow-up?");
+  await open(37);
   for (const checkbox of await page.locator("[data-check]").all()) await checkbox.check();
-  await open(29);
-  await click("#finishStudio");
+  await open(38);
+  assert.match(await page.locator(".closing").innerText(),/Word/);
+  await click("#graduate");
   assert.ok((await stats("html")).completed);
+  assert.deepEqual(await legacy(),previous);
   await go("courses/html/");
   assert.equal(await page.locator("[data-work-title]").textContent(),sample);
   assert.equal(await page.evaluate(()=>TCU.lang),"en");
   await project(page,"html",sample);
   for (const box of await page.locator("[data-checkoff]").all()) await box.check();
   assert.ok((await stats("html")).earned);
-  console.log("✓ Wrong answer, retry, both quizzes, editing, language, checks, review and four slides");
+  console.log("✓ Wrong answer, retry, both quizzes, editing, language, checks, review, five slides and original four-slide studio");
 
   await go("class/dot-lab.html?class=1&page=18");
   await page.locator("[data-lab=myline]").fill(sample);
@@ -340,12 +389,12 @@ async function continuity(browser,root) {
   });
 
   // On a phone the lesson tools fit in one row, are easy to press, and hide nothing for good.
-  for (const width of [360,390]) for (const path of ["class/slides","class/dot-lab"]) for (const lang of ["","-en"])
+  for (const width of [360,390]) for (const path of ["class/slides","class/slide-studio","class/dot-lab"]) for (const lang of ["","-en"])
     visit({viewport:{width,height:844}},async (page,go) => {
       const name = path + lang + " at " + width;
       await go(path + lang + ".html?page=5");
       const small = await page.evaluate(() => {
-        const bar = document.querySelector(TCU.unit === "slides" ? "#school .mast" : "#shell header");
+        const bar = document.querySelector(["slides","studio"].includes(TCU.unit) ? "#school .mast" : "#shell header");
         const boxes = [...bar.querySelectorAll("button,a")].filter(e => e.checkVisibility()).map(e => e.getBoundingClientRect());
         const tops = boxes.map(b => b.top + b.height / 2);
         return {rows:Math.max(...tops) - Math.min(...tops),right:Math.max(...boxes.map(b=>b.right)),
@@ -449,6 +498,44 @@ async function offlineTest(browser) {
         assert.ok(kit.includes("TCU-Demo/Hsu 2024.md") && kit.includes("TCU-Demo-EN/Hsu 2024.md"));
       }
       if (key === "slides") {
+        const questions = await page.evaluate(async () => {
+          const asked = new Set();
+          for (let n = 1; n <= TCU.material.pages; n++) {
+            TcuClass.go(n);
+            await Promise.all([...document.images].map(img=>img.decode()));
+            if (!TcuClass.notes.includes(TcuClass.title)) throw Error("Missing notes on " + n);
+            const question = TcuClass.help[1][+TCU.en];
+            document.querySelector("[data-tcu-help]").click();
+            const panel = document.querySelector("dialog[open]");
+            if (!question || !panel.textContent.includes(question)) throw Error("Missing question on " + n);
+            panel.close();
+            asked.add(question);
+          }
+          return asked.size;
+        });
+        assert.equal(questions,u.pages);
+        await page.evaluate(()=>TcuClass.go(15));
+        await page.locator("#ten").click();
+        assert.equal(await page.locator("#miss").textContent(),"15");
+        await switchLanguage(page);
+        assert.equal(await page.locator("#done").textContent(),"85");
+        await page.evaluate(()=>TcuClass.go(24));
+        const title = "Example <test> & 75%";
+        await page.locator("#first").fill(title);
+        const first = await download(page,"#firstSave");
+        assert.ok(first.toString().includes("Example &lt;test&gt; &amp; 75%"));
+        await page.locator("#firstPlay").click();
+        const preview = page.frameLocator("#modal iframe");
+        await preview.locator("#next").click();
+        await preview.locator("summary").click();
+        assert.ok(await preview.locator("table").isVisible());
+        await page.locator("#close").click();
+        await page.evaluate(()=>TcuClass.go(34));
+        await page.locator("#fill").click();
+        await page.evaluate(()=>TcuClass.go(35));
+        assert.equal((await PDFDocument.load(await download(page,"#workPDF"))).getPageCount(),5);
+      }
+      if (key === "studio") {
         await page.evaluate(()=>TcuClass.go(18));
         await page.locator("#pyImg").evaluate(e=>e.decode());
         await page.evaluate(()=>TcuClass.go(21));
@@ -470,7 +557,7 @@ async function offlineTest(browser) {
     });
   }
   await together(jobs);
-  console.log("✓ All 14 standalone files work without network access, including language and help");
+  console.log("✓ All " + jobs.length + " standalone files work without network access, including language and help");
 }
 
 withSite(async (browser,root) => {

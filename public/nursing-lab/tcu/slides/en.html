@@ -499,7 +499,7 @@ if(location.protocol==='file:'||!location.pathname.includes('/nursing-lab/tcu/sl
   }
 
   const requested = params.get("lang");
-  let lang = (native ? (document.documentElement.lang.startsWith("en") ? "en" : "zh")
+  let lang = unit === "slides" && ["zh","en"].includes(requested) ? requested : (native ? (document.documentElement.lang.startsWith("en") ? "en" : "zh")
     : (["zh","en"].includes(requested) ? requested : offline || source.dataset.language || (raw("bob-forest-lang") === "en" ? "en" : "zh")));
   let en = lang === "en";
   if (!offline && (native || requested)) put("bob-forest-lang", lang);
@@ -541,10 +541,35 @@ if(location.protocol==='file:'||!location.pathname.includes('/nursing-lab/tcu/sl
   }
 
   // Progress and project fields belong only to this browser, never to a URL or server.
+  // The old four-page studio and the research talk have different page and task numbers.
+  // Their drafts and checkboxes must never overwrite each other.
   const prefix = "tcu.learning.v1.";
+  const mapKey = key => key === "html" ? "tcu.learning.v2.html" : prefix + key;
+  const draftKey = offline ? "tcu.research.offline.v1" : "tcu.research.v1";
+  function research() {
+    const data = read(draftKey) || {};
+    const text = x => typeof x === "string" ? x : "";
+    return {
+      pages: Array.from({length:5},(_,i) => text(data.pages?.[i])),
+      mode: [1,2].includes(data.mode) ? data.mode : 0,
+      note: text(data.note), annotation: text(data.annotation),
+      checks: Array.from({length:5},(_,i) => data.checks?.[i] === true),
+      passed: [0,1].map(i => data.passed?.[i] === true),
+      finished: data.finished === true,
+      sentence: text(data.sentence), first: text(data.first),
+    };
+  }
+  function editResearch(change) {
+    const data = research();
+    change(data);
+    put(draftKey, JSON.stringify(data));
+  }
+  function clearResearch() {
+    put(draftKey, "{}");
+  }
   const empty = () => ({ checks: {}, prep: {}, fields: {}, review: {}, completed: false, badge: false, positions: {}, last: null });
   function state(key) {
-    const saved = read(prefix + key);
+    const saved = read(mapKey(key));
     const s = empty();
     if (saved && typeof saved === "object") {
       for (const name of ["checks", "prep", "fields", "review", "positions"]) {
@@ -562,20 +587,36 @@ if(location.protocol==='file:'||!location.pathname.includes('/nursing-lab/tcu/sl
       if (s.positions.talk) s.positions.talk = destination[s.positions.talk] || s.positions.talk;
       s.positions.talkPages = 48;
     }
+    if (key === "html" && !saved && !offline) {
+      const old = read(prefix + key);
+      if (old?.badge) s.badge = true;
+      if (old?.last?.unit === "slides" && Number.isInteger(old.last.page)) {
+        s.last = {...old.last,unit:"studio"};
+        s.positions.studio = s.last.page;
+      }
+    }
     return s;
   }
   function save(key, apply) {
     const s = state(key);
     apply(s);
-    put(prefix + key, JSON.stringify(s));
+    put(mapKey(key), JSON.stringify(s));
   }
   function forget(key) {
     if (!Object.hasOwn(catalog,key)) return;
+    if (key === "html") return put(mapKey(key), "{}");
     memory.delete(prefix + key);
     try {
       localStorage.removeItem(prefix + key);
       if (key === "literature") sessionStorage.removeItem("tcu.sim.v1");
     } catch { available = false; }
+  }
+  function forgetStudio() {
+    put(prefix + "html","{}");
+    save("html",s => {
+      delete s.positions.studio;
+      if (s.last?.unit === "studio") s.last = null;
+    });
   }
   const newest = () => Object.keys(catalog).map(key => ({ key, last: resume(key) }))
     .filter(row => row.last).sort((a,b) => b.last.time - a.last.time)[0];
@@ -585,7 +626,7 @@ if(location.protocol==='file:'||!location.pathname.includes('/nursing-lab/tcu/sl
     if (s.last) return s.last;
     // Returning students may have a bookmark from before the learning map existed.
     const n = key === "html" && read("bob-slide-lesson-v3")?.ix;
-    if (n > 0 && n <= 28) return {unit:"slides", page: n + 1, time: 0};
+    if (n > 0 && n <= 28) return {unit:"studio", page: n + 1, time: 0};
     if (key === "assistant") {
       for (const [name, slot] of [["robot","class1"],["independent","d2"]]) {
         const at = read("bob-forest-dot-" + slot)?.at;
@@ -605,7 +646,7 @@ if(location.protocol==='file:'||!location.pathname.includes('/nursing-lab/tcu/sl
   }
   function locationText(key, number) {
     const u = units[key];
-    if (key === "slides") return number === 1 ? t("封面","Cover") : t("第 " + (number-1) + " / 28 頁", "Page " + (number-1) + " / 28");
+    if (key === "studio") return number === 1 ? t("封面","Cover") : t("第 " + (number-1) + " / 28 頁", "Page " + (number-1) + " / 28");
     if (u.pages) return number + " / " + u.pages;
     if (u.kind === "steps") return t("步驟 ", "Step ") + number;
     return "";
@@ -655,12 +696,13 @@ if(location.protocol==='file:'||!location.pathname.includes('/nursing-lab/tcu/sl
     };
     let project, filled;
     if (key === "html") {
-      const draft = read("bob-slide-lesson-v3");
-      for (const [n,label] of [[10,"layout"], [21,"interaction"]]) auto[label] = Array.isArray(draft?.passed) && draft.passed.includes(n);
-      measure("ready", [0,1,2,3,4].filter(i => draft?.marking?.[i] === true).length, 5);
-      auto.graduate = !!draft?.finished && auto.ready && auto.layout && auto.interaction;
-      project = draft?.work;
-      filled = project && typeof project.title === "string" && (draft.visited?.some?.(n => n >= 22) || draft.finished) ? 1 : 0;
+      const draft = research();
+      [auto.layout,auto.interaction] = draft.passed;
+      measure("ready",draft.checks.filter(Boolean).length,5);
+      project = {...draft,title:draft.pages[0]};
+      filled = draft.pages.filter(s => s.trim()).length;
+      auto.ready = filled === 5 && auto.ready;
+      auto.graduate = draft.finished && auto.ready && auto.layout && auto.interaction;
     } else {
       project = item.project.fields.map((_,i) => typeof s.fields[i] === "string" ? s.fields[i] : "");
       filled = project.filter(value => value.trim()).length;
@@ -694,6 +736,7 @@ if(location.protocol==='file:'||!location.pathname.includes('/nursing-lab/tcu/sl
   }
   // A badge stays once it is earned, even if the learner edits the project afterwards.
   function keepBadge(key) {
+    if (offline) return;
     const now = stats(key);
     if (now.live && !now.s.badge) save(key, s => { s.badge = true; });
   }
@@ -753,7 +796,7 @@ if(location.protocol==='file:'||!location.pathname.includes('/nursing-lab/tcu/sl
   window.TCU = {
     setLessonLanguage,
     catalog, units, id, unit, course, material, offline, native, lang, en, t, word, read,
-    site, openUnit, files, fileName, fileSize, missionAt, restorePlace, state, save, forget, suggestions, stats, keepBadge, resume, newest, bookmark, locationText, track, changeLanguage,
+    site, openUnit, files, fileName, fileSize, missionAt, restorePlace, state, save, forget, forgetStudio, research, editResearch, clearResearch, suggestions, stats, keepBadge, resume, newest, bookmark, locationText, track, changeLanguage,
     get page(){ return page; }, get available(){ return available; }
   };
 })();
@@ -766,6 +809,22 @@ if(location.protocol==='file:'||!location.pathname.includes('/nursing-lab/tcu/sl
   if (!app) return;
   const {id, unit, t, word, units, site, openUnit, files, course, stats, offline} = app;
   const hints = {
+    message: [
+      ["先選一位聽眾，寫出希望對方記住的一句話。","Choose a listener. Write one sentence for them to remember."],
+      ["我有三個重點，怎麼決定先說哪一個？","I have three points. Which should come first?"]
+    ],
+    choose: [
+      ["想想你要照順序講，還是讓聽眾改數字試算。","Decide whether to present in sequence or let someone change a number."],
+      ["我的報告需要現場操作嗎？用哪種格式合適？","Does my talk need live input? Which format suits it?"]
+    ],
+    explain: [
+      ["先辨認分母和分子，再挑選適合聽眾的圖。","Identify the denominator and numerator before choosing a chart."],
+      ["怎麼讓聽眾看懂追蹤率和衛教成效的差別？","How can I distinguish follow-up from intervention outcomes?"]
+    ],
+    research: [
+      ["第 34 頁寫五個段落，第 35 頁加互動，第 37 頁試講並打勾。","Write five parts on slide 34. Add interaction on 35 and rehearse on 37."],
+      ["我的五頁有沒有回答研究問題？上台前還缺哪個檢查？","Do my slides answer the question? Which preflight check am I missing?"]
+    ],
     file: [
       ["先用純文字存成 first.html，確認檔名最後沒有多一個 .txt，再用瀏覽器開啟。","Save plain text as first.html. Verify there is no .txt at the end, then open the file in your browser."],
       ["我看到的是程式碼。可以示範怎麼檢查副檔名，再用瀏覽器開一次嗎？","I see code on screen. Could you show me how to check the extension and reopen the file?"]
@@ -860,7 +919,8 @@ if(location.protocol==='file:'||!location.pathname.includes('/nursing-lab/tcu/sl
     ]
   };
   const ranges = {
-    slides: [[6,"file"],[11,"layers"],[22,"gallery"],[25,"story"],[29,"review"]],
+    slides: [[12,"message"],[19,"choose"],[22,"layers"],[24,"file"],[33,"explain"],[38,"research"]],
+    studio: [[6,"file"],[11,"layers"],[22,"gallery"],[25,"story"],[29,"review"]],
     talk: [[5,"retrieve"],[12,"manager"],[14,"paper"],[19,"vault"],[24,"markdown"],[29,"retrieve"],[30,"verify"],[31,"plugin"],[34,"sync"],[37,"plugin"],[39,"vault"],[40,"key"],[41,"paper"],[44,"sync"],[45,"verify"],[48,"retrieve"]],
     tools: [[1,"paper"]],
     robot: [[4,"scope"],[6,"attach"],[12,"scope"],[15,"search"],[16,"paper"],[18,"sync"],[20,"attach"],[23,"verify"],[26,"report"],[28,"attach"]],
@@ -969,7 +1029,8 @@ if(location.protocol==='file:'||!location.pathname.includes('/nursing-lab/tcu/sl
     const last = app.resume(id);
     const key = active?.unit || (app.material ? unit : last?.unit || course.missions[0].unit);
     const page = active?.page || (app.material ? app.page : last?.page || 1);
-    const [check, ask] = hints[ranges[key]?.find(([end]) => page <= end)?.[1] || "verify"];
+    const pageHelp = key === unit && page === app.page && !selected && window.TcuClass?.help;
+    const [check, ask] = pageHelp || hints[ranges[key]?.find(([end]) => page <= end)?.[1] || "verify"];
     const name = active ? word(active.title) : titleHere(key,page);
     const context = [word(units[key].label), app.locationText(key,page), name].filter(Boolean).join(" · ");
     const body = dialog(t("我跟不上","Help me catch up"));
