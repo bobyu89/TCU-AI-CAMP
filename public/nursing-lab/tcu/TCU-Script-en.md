@@ -78,13 +78,13 @@ Suppose your adviser asks for APA style. Do you retype every entry? EndNote is a
 
 [EndNote](https://endnote.com/)
 
-## 08　NTU teaches Zotero. Should I switch?　07:45 – 08:50
+## 08　NTU teaches Zotero. Did it drop EndNote?　07:45 – 08:50
 
-A campus workshop on Zotero might leave you wondering about the hundreds of papers in your EndNote library. The NTU handout explains how Zotero handles daily tasks. For EndNote, identify your user group and version. Then ask two questions. Can I keep using this copy after graduation? Can I install it again on a new computer? Your answers will help you plan a backup.
+If your university runs a Zotero class, what happens to the hundreds of papers in your EndNote library? Look at the dates. NTU Library listed its EndNote subscription alongside the free Zotero option in October. The November workshop showed how to collect records, mark up a PDF and cite a paper in Word. Zotero covers all three jobs in this class. Check the latest campus notice before deciding what to do with your existing library.
 
-**Show the class**　Open each option. Ask who can confirm these terms at your own institution. The comparison comes from W.-M. Fan’s NTU Library workshop, 5 November 2025, pp. 4–8.
+**Show the class**　Open the three questions. Sources from NTU Library include the workshop on research data collection and ethics, 16 October 2025, p. 71, and W.-M. Fan’s Zotero workshop, 5 November 2025, pp. 4–8.
 
-**If someone gets stuck**　The training handout gives no cancellation date or reason. Check formal campus notices before making a claim about subscription changes.
+**If someone gets stuck**　Neither handout gives a cancellation date or reason. Check the current campus notice for new installs, existing copies and use after graduation.
 
 [NTU Library](https://www.lib.ntu.edu.tw/)
 

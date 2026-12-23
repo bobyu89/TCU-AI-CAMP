@@ -292,7 +292,7 @@ function compare(){
 function interactive(n){
  const chosen=flipped(n),p=state.picks[n]
  switch(n){
- case 8:return quiz(n)+helper(T('范蔚敏，臺大圖書館 Zotero 講義，2025 年 11 月 5 日，第 4–8 頁。','NTU Library, Zotero workshop by W.-M. Fan, 5 Nov 2025, pp. 4–8.'))
+ case 8:return quiz(n)+helper(T('臺大圖書館講義　2025/10/16，第 71 頁。2025/11/05，第 4–8 頁。','NTU Library handouts, 16 Oct 2025, p. 71 and 5 Nov 2025, pp. 4–8.'))
  case 3:case 4:case 6:case 11:case 15:case 37:case 40:return quiz(n)
  case 5:return paperContent(noteLead()+bold(titleOfRecord())+`<p>${T('回顧文章列出的身體活動包括瑜伽。','The review lists yoga under physical activities.')}</p>`+hand(sample())+helper(localTag())+(chosen?`<div class="response">${T('第一行是出處。中間是重點。問號是我自己的想法。','The top line is the source. The summary follows. The question belongs to the reader.')}</div>`:'')+flipBtn(n))
  case 7:return paperContent(helper(T('Word 引用示意','Word citation example'))+`<p>${T('文獻回顧提到瑜伽','The review mentions yoga')}${chosen?' <mark>(Hsu et al., 2024)</mark>':''}${T('。','.')}</p>`+(chosen?bold(T('參考文獻節錄','Reference list excerpt'))+`<p class="fine">Hsu, H.-C., et al. (2024). ${nameOfPaper}. <i>Journal of Nursing Management</i>. ${doi}</p>`:helper(T('在句末放入引用，觀察文末如何改變。','Insert the citation and watch the reference list.')))+flipBtn(7))

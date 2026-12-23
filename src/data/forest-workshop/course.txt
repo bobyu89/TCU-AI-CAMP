@@ -83,16 +83,16 @@ Choose “Insert citation” in the example. Point out the matching entry at the
 This is a simulation. If Word has no EndNote tab, check that its add-in is installed and enabled.
 
 08
-臺大教 Zotero，~我需要換軟體嗎？
-臺大圖書館示範用 Zotero 收書目、註記 PDF、在 Word 插入引用。想知道自己的 EndNote 還能不能用，請先查三件事。
-你可能聽過有人說，學校開始教 Zotero，我是不是得把 EndNote 裡的幾百篇搬出來？臺大圖書館這份講義說明了 Zotero 怎麼處理日常工作。至於你用的 EndNote，請先查哪些身分能用、手上是哪個版本，再分開問，畢業後能否繼續用，換電腦時能否重新安裝。這會影響你今天該做哪種備份。
-依次點三個選項，請學員說出要向自己學校確認的問題。投影片依據范蔚敏《寫作研究的神助手：Zotero 活用技巧全公開》第 4 至 8 頁。
-若有人問臺大何時停訂，這份 2025 年的課程講義沒有交代。停訂時間和原因須另查校方公告，請勿用開課日期推算。
-NTU teaches Zotero.~Should I switch?
-NTU Library shows how Zotero manages papers, PDF notes and Word citations. Before moving an EndNote library, check the terms for your own copy.
-A campus workshop on Zotero might leave you wondering about the hundreds of papers in your EndNote library. The NTU handout explains how Zotero handles daily tasks. For EndNote, identify your user group and version. Then ask two questions. Can I keep using this copy after graduation? Can I install it again on a new computer? Your answers will help you plan a backup.
-Open each option. Ask who can confirm these terms at your own institution. The comparison comes from W.-M. Fan’s NTU Library workshop, 5 November 2025, pp. 4–8.
-The training handout gives no cancellation date or reason. Check formal campus notices before making a claim about subscription changes.
+臺大教 Zotero，~EndNote 停訂了嗎？
+臺大圖書館在 2025 年 10 月把 EndNote 列為當時訂購的軟體，11 月開了 Zotero 課。這兩份講義都沒有說明 2026 年的授權。
+看到學校開 Zotero 課，你會不會擔心，原來存在 EndNote 的幾百篇文章怎麼辦？我們先把日期看清楚。臺大圖書館十月的講義同時列出訂購的 EndNote 和免費的 Zotero。十一月的課程示範了收書目、在 PDF 畫線、在 Word 插入引用。光是做這三件事，Zotero 就夠我們練習了。至於 2026 年能不能繼續用 EndNote，要看學校最新的授權公告。
+點開三個問題。資料出自臺大圖書館范蔚敏、陳芷洛《讓 AI 懂你～學術研究的資料蒐集策略與倫理》（2025/10/16）第 71 頁，及范蔚敏《寫作研究的神助手：Zotero 活用技巧全公開》（2025/11/5）第 4–8 頁。
+若有人問停訂日期或原因，請說明講義沒有記載。查校方公告時，分開確認新安裝、舊版本和畢業後的使用權。
+NTU teaches Zotero.~Did it drop EndNote?
+In October 2025, NTU Library listed EndNote as a subscription. In November it taught Zotero. Neither handout confirms the terms for 2026.
+If your university runs a Zotero class, what happens to the hundreds of papers in your EndNote library? Look at the dates. NTU Library listed its EndNote subscription alongside the free Zotero option in October. The November workshop showed how to collect records, mark up a PDF and cite a paper in Word. Zotero covers all three jobs in this class. Check the latest campus notice before deciding what to do with your existing library.
+Open the three questions. Sources from NTU Library include the workshop on research data collection and ethics, 16 October 2025, p. 71, and W.-M. Fan’s Zotero workshop, 5 November 2025, pp. 4–8.
+Neither handout gives a cancellation date or reason. Check the current campus notice for new installs, existing copies and use after graduation.
 
 09
 在瀏覽器看到好文章，~怎麼留下來？
