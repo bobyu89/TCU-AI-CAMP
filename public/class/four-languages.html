@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一題，四種語言</title>
+<style>
+:root {
+  --pine: #103d35;
+  --tea: #166351;
+  --ink: #153b32;
+  --rust: #994720;
+  --copper: #c9803f;
+  --line: #c5cfc0;
+  --page: #faf6e9;
+  --mint: #abf3c8;
+  --serif: 'Noto Serif CJK TC', 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+  --sans: 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --mono: Consolas, 'SF Mono', Menlo, monospace;
+}
+html:lang(en) { --sans: 'Segoe UI','Helvetica Neue',Arial,'Liberation Sans','Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; --serif: Georgia,'Times New Roman','Liberation Serif','Noto Serif CJK TC','Songti TC','PMingLiU',serif; }
+* { box-sizing: border-box; }
+html { font: clamp(16px, 7px + .78vw, 23px)/1.6 var(--sans); color: var(--ink); background: var(--page); }
+body { margin: 0; }
+h1, h2, h3, p, dl, dd, figure, pre { margin: 0; }
+a { color: var(--tea); font-weight: 700; text-underline-offset: 4px; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid #c5571e; outline-offset: 3px; }
+.wrap { width: min(94%, 1560px); margin: auto; }
+
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.top a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: none; }
+.top a:hover, .foot a:hover { text-decoration: underline; }
+
+.intro { padding: 12px 0 10px; }
+h1 { font: 700 clamp(1.6rem, 2.3vw, 2.5rem)/1.25 var(--serif); color: var(--pine); text-wrap: balance; }
+.intro p { max-width: 60em; }
+
+/* 四種語言的按鈕 */
+.langs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.langs button { text-align: left; min-height: 48px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fffdf6; line-height: 1.35; }
+.langs button:hover { border-color: var(--tea); }
+.langs b { display: block; font-size: 1.1rem; }
+.langs [aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: #fff; }
+
+.work { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 26px; padding: 14px 0 26px; }
+.answer { font: 700 1.3rem/1.4 var(--serif); color: var(--pine); }
+.answer em { font-style: normal; color: var(--rust); }
+
+/* 長條圖 */
+.chart { margin-top: 8px; }
+.bars { position: relative; display: grid; grid-template-columns: repeat(15, 1fr); align-items: end; gap: 3px; height: clamp(170px, 36vh, 420px); border-bottom: 2px solid var(--pine); }
+.bars i { display: block; min-height: 1px; background: var(--tea); border-radius: 3px 3px 0 0; transform-origin: bottom; animation: grow .5s cubic-bezier(.2, .8, .3, 1) both; }
+.bars .short { background: var(--copper); }
+.split { position: absolute; top: 0; bottom: 0; left: calc(100% * 11 / 15); border-left: 2px dashed var(--rust); }
+.split span { position: absolute; top: 0; white-space: nowrap; line-height: 1.3; font-weight: 700; }
+.split .no { left: 8px; color: var(--rust); }
+.axis { display: grid; grid-template-columns: repeat(15, 1fr); gap: 3px; text-align: center; font-size: 1rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+figcaption { line-height: 1.45; }
+.same { margin-top: 8px; padding: 8px 14px; border-radius: 12px; background: #e6eedd; font-weight: 700; }
+.same.wrong { background: #f8e2d3; color: var(--rust); }
+@keyframes grow { from { transform: scaleY(0); } }
+
+/* 程式碼 */
+.code { min-width: 0; }
+.code h2, .more h2 { font: 700 1.25rem/1.35 var(--serif); color: var(--pine); }
+pre { margin-top: 6px; padding: 12px 14px; border-radius: 14px; background: #0e362f; color: #f3f0dd; font: 1rem/1.42 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.code p { margin-top: 8px; }
+.live { margin-top: 10px; }
+.live button { min-height: 48px; padding: 8px 16px; border: 0; border-radius: 12px; background: var(--pine); color: #fff; font-weight: 700; text-align: left; line-height: 1.4; text-wrap: balance; }
+.live button:hover { background: var(--tea); }
+.live button:disabled { opacity: .55; cursor: default; }
+
+/* 比較與結論 */
+.more { border-top: 1px solid var(--line); padding: 20px 0 26px; }
+table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); }
+thead th { color: var(--tea); }
+tbody th { white-space: nowrap; }
+.note { margin-top: 8px; }
+.end { margin-top: 18px; padding: 16px 20px; border-radius: 16px; background: var(--pine); color: #fff; font: 700 1.25rem/1.55 var(--serif); }
+
+.foot { border-top: 1px solid var(--line); }
+.foot .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 20px; }
+.foot a { display: inline-flex; align-items: center; min-height: 48px; }
+
+@media (max-width: 860px) {
+  .work { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .bars { height: 170px; }
+}
+@media (max-width: 620px) {
+  .langs { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .langs button { padding: 6px 8px 6px 10px; }
+  .answer { font-size: 1.15rem; }
+  /* 表格改成一種語言一段 */
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table, tbody, tr, th, td { display: block; }
+  tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  th, td { border: 0; padding: 0; }
+  tbody th { font-size: 1.1rem; color: var(--pine); }
+  td::before { content: attr(data-name); font-weight: 700; color: var(--tea); }
+}
+[data-embed] .top, [data-embed] .foot { display: none; }
+@media (prefers-reduced-motion: reduce) { .bars i { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a href="index.html" target="_top" data-t="forest"></a>
+  <a id="other" data-t="other"></a>
+</div></header>
+
+<main>
+  <div class="wrap intro">
+    <h1 data-t="title"></h1>
+    <p data-t="question"></p>
+  </div>
+
+  <div class="wrap langs" id="langs" role="group"></div>
+
+  <div class="wrap work">
+    <section>
+      <p class="answer" id="answer" role="status"></p>
+      <figure class="chart">
+        <div id="chart" role="img">
+          <div class="bars" id="bars"></div>
+          <div class="axis" id="axis"></div>
+        </div>
+        <figcaption id="caption"></figcaption>
+      </figure>
+      <p class="same" id="same" role="status"></p>
+    </section>
+    <section class="code">
+      <h2 id="codeName"></h2>
+      <pre id="code" tabindex="0"></pre>
+      <div class="live" id="live" hidden>
+        <button type="button" id="run"></button>
+        <p id="runSay" role="status"></p>
+      </div>
+      <p data-t="random"></p>
+    </section>
+  </div>
+
+  <section class="more"><div class="wrap">
+    <h2 data-t="compare"></h2>
+    <table>
+      <thead><tr id="heads"></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="note" data-t="timeNote"></p>
+    <p class="end" data-t="end"></p>
+  </div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span data-t="made"></span>
+  <a href="index.html" target="_top" data-t="back"></a>
+</div></footer>
+<noscript>這一頁需要開啟瀏覽器的 JavaScript。This page needs JavaScript.</noscript>
+
+<script>
+// 所有文字都在這裡，中英各一份。改文字只要改這一段。
+const T = {
+  zh: {
+    title: '便當訂 20 份，夠嗎？同一題，四種語言',
+    shortTitle: '同一題，四種語言',
+    question: '工作坊有 24 人報名，每個人有 75% 的機會會到。讓電腦把這場工作坊重辦十萬次，數一數每次來幾個人。',
+    forest: 'Bob 的學習森林',
+    back: '看三堂課',
+    other: 'English',
+    made: '工作坊和人數都是教學用虛構資料。',
+    langsLabel: '選一種語言來算',
+    colon: '：',
+    wait: '計算中',
+    ms: n => n + ' 毫秒',
+    sec: n => n + ' 秒',
+    saved: '（事先跑好）',
+    lived: '（剛剛真的跑）',
+    answer: (ok, no) => ['十萬次裡，' + ok + ' 次夠，', no + ' 次不夠。'],
+    chartLabel: (top, ok, no) => '長條圖，橫軸是到場人數。最常見的是 ' + top + ' 人到場。20 人以下、便當夠的有 ' + ok + ' 次。21 人以上、便當不夠的有 ' + no + ' 次。',
+    short: '不夠',
+    caption: (few, odds) => '下面的數字是到場人數。大約每 ' + odds + ' 次會有 1 次不夠。（不到 10 人的只有 ' + few + ' 次，沒畫出來）',
+    same: '四種語言算出的結果一模一樣。',
+    differ: names => '結果不一樣：' + names.join('、') + '。',
+    codeName: name => '用 ' + name + ' 寫',
+    random: '三行 ^= 是在產生亂數。四種語言都從同一個數字開始，抽到的亂數就會一樣。',
+    run: '真的跑 Python（下載約 6.4 MB，建議用 Wi-Fi）',
+    again: '再跑一次 Python',
+    loading: n => '正在下載 Python，已經 ' + n + ' 秒。這時可以先看其他語言。',
+    running: '下載好了，正在算。畫面會停幾秒。',
+    done: (time, ok) => '跑完了，花了 ' + time + '。' + (ok ? '和事先跑好的結果一模一樣。' : '結果和事先跑好的不一樣，請重新整理再試。'),
+    offline: '現在沒有網路，沒辦法下載 Python。連上網路再按一次。上面的圖是事先跑好的結果，可以照常看。',
+    blocked: '沒有下載成功。可能是網路不穩，或學校、醫院的網路擋住了 cdn.jsdelivr.net。換一個網路再按一次。上面的圖是事先跑好的結果，可以照常看。',
+    slow: '等了兩分鐘還沒下載完，先停下來。換成 Wi-Fi 再按一次。',
+    broken: '下載到了，但 Python 在這個瀏覽器開不起來。請更新瀏覽器，或換 Chrome、Edge。',
+    compare: '四種語言，差在哪裡？',
+    heads: ['語言', '程式多大', '算多久', '怎麼放進網頁', '適合做什麼'],
+    kb: n => n + ' KB',
+    pySize: n => n + ' KB，另外要下載 6.4 MB',
+    timeNote: '時間是在你這台裝置上跑一次的結果，每次會有一點不同。標「事先跑好」的 Python，是在做這一頁的電腦上跑的。',
+    how: {
+      js: '直接寫進去，瀏覽器本來就懂。',
+      cpp: '先轉成瀏覽器能跑的小檔案，叫 WebAssembly。',
+      java: '先用 TeaVM 轉成 JavaScript。',
+      py: '要先下載整套 Python，或事先在電腦上跑好。'
+    },
+    good: {
+      js: '按鈕、動畫、可以操作的圖。',
+      cpp: '要算很久的事，例如影像處理、大型 3D。',
+      java: '醫院和學校的大型系統、Android App。做簡報用不到。',
+      py: '整理資料、算統計、畫論文的圖。'
+    },
+    end: '做簡報效果，先選 JavaScript。要畫資料圖，用 Python 先畫好再放進去。C++ 和 Java 認得名字就夠了。'
+  },
+  en: {
+    title: 'Are 20 lunch boxes enough? One question, four programming languages',
+    shortTitle: 'Four programming languages',
+    question: '24 people registered for a workshop. Each one has a 75% chance of attending. The computer runs the workshop 100,000 times and counts how many people attend each time.',
+    forest: 'Bob’s Learning Forest',
+    back: 'See the three classes',
+    other: '中文',
+    made: 'The workshop and the numbers are made up for teaching.',
+    langsLabel: 'Pick a programming language',
+    colon: ': ',
+    wait: 'Working',
+    ms: n => n + ' ms',
+    sec: n => n + ' s',
+    saved: ' (run earlier)',
+    lived: ' (just ran live)',
+    answer: (ok, no) => ['Out of 100,000 times: enough ' + ok + ' times, ', 'not enough ' + no + ' times.'],
+    chartLabel: (top, ok, no) => 'Bar chart of how many people attended. ' + top + ' people is the most common. 20 or fewer, enough lunch: ' + ok + ' times. 21 or more, not enough: ' + no + ' times.',
+    short: 'Too few',
+    caption: (few, odds) => 'The numbers below the bars show how many people attended. Lunch runs out about 1 time in ' + odds + '. (Fewer than 10 people: only ' + few + ' times, not shown.)',
+    same: 'All four languages give exactly the same result.',
+    differ: names => 'The results differ: ' + names.join(', ') + '.',
+    codeName: name => 'Written in ' + name,
+    random: 'The three ^= lines make random numbers. All four languages start from the same number, so they get the same random numbers.',
+    run: 'Run Python for real (about 6.4 MB, use Wi-Fi)',
+    again: 'Run Python again',
+    loading: n => 'Downloading Python, ' + n + ' seconds so far. You can look at the other languages while you wait.',
+    running: 'Downloaded. Now working. The page will freeze for a few seconds.',
+    done: (time, ok) => 'Done in ' + time + '. ' + (ok ? 'It matches the earlier result exactly.' : 'It does not match the earlier result. Reload the page and try again.'),
+    offline: 'You are offline, so Python cannot be downloaded. Connect and press again. The chart shows a result we ran earlier, so you can still read it.',
+    blocked: 'The download failed. The network may be weak, or your school or hospital may block cdn.jsdelivr.net. Try another network. The chart shows a result we ran earlier, so you can still read it.',
+    slow: 'It has been two minutes, so we stopped. Switch to Wi-Fi and press again.',
+    broken: 'Python was downloaded but will not start in this browser. Update it, or try Chrome or Edge.',
+    compare: 'How are the four languages different?',
+    heads: ['Language', 'Size', 'Time', 'How it gets into a web page', 'Good for'],
+    kb: n => n + ' KB',
+    pySize: n => n + ' KB, plus a 6.4 MB download',
+    timeNote: 'Times come from one run on your device. They change a little each time. “Run earlier” means Python ran on the computer that made this page.',
+    how: {
+      js: 'Write it straight in. Browsers already understand it.',
+      cpp: 'Turn it into a small file browsers can run, called WebAssembly.',
+      java: 'Turn it into JavaScript first, with TeaVM.',
+      py: 'Download all of Python, or run it on a computer beforehand.'
+    },
+    good: {
+      js: 'Buttons, animation, charts people can use.',
+      cpp: 'Heavy work, such as images or large 3D scenes.',
+      java: 'Big hospital and school systems, Android apps. You do not need it for slides.',
+      py: 'Cleaning data, statistics, figures for papers.'
+    },
+    end: 'For slide effects, start with JavaScript. For data charts, draw them in Python first and add the picture. For C++ and Java, knowing the names is enough.'
+  }
+};
+
+// 四種語言都算這一題
+const PEOPLE = 24, CHANCE = .75, RUNS = 100000, SEED = 20261222, LUNCH = 20;
+</script>
+
+<!-- 以下五段由 effects/build.mjs 產生，要改請改 effects/ 裡的原始碼 -->
+<script type="text/plain" data-build="code-cpp">
+void simulate(int people, double chance, int runs, unsigned int s) {
+  for (int i = 0; i < 61; i++) bins[i] = 0;
+  unsigned int cut = (unsigned int)(chance * 4294967296.0);
+  for (int r = 0; r < runs; r++) {
+    int here = 0;
+    for (int k = 0; k < people; k++) {
+      s ^= s << 13;
+      s ^= s >> 17;
+      s ^= s << 5;
+      if (s < cut) here++;
+    }
+    bins[here]++;
+  }
+}
+</script>
+<script type="text/plain" data-build="code-java">
+public static int[] simulate(int people, double chance, int runs, int s) {
+  int[] bins = new int[61];
+  long cut = (long) (chance * 4294967296.0);
+  for (int r = 0; r < runs; r++) {
+    int here = 0;
+    for (int k = 0; k < people; k++) {
+      s ^= s << 13;
+      s ^= s >>> 17;
+      s ^= s << 5;
+      if ((s & 0xffffffffL) < cut) here++;
+    }
+    bins[here]++;
+  }
+  return bins;
+}
+</script>
+<script type="text/plain" data-build="code-python">
+def simulate(people, chance, runs, s):
+    bins = [0] * 61
+    cut = int(chance * 2**32)
+    for r in range(runs):
+        here = 0
+        for k in range(people):
+            s ^= (s << 13) & 0xFFFFFFFF
+            s ^= s >> 17
+            s ^= (s << 5) & 0xFFFFFFFF
+            if s < cut:
+                here += 1
+        bins[here] += 1
+    return bins
+</script>
+<script type="text/plain" data-build="wasm">
+AGFzbQEAAAABEwNgAAF/YAR/fH9/AGADf39/AX8DBAMAAQIFAwEAAgYIAX8BQYCKBAsHHgMGbWVtb3J5AgAGcmVzdWx0AAAIc2ltdWxhdGUAAQrrAwMIAEGAiICAAAvDAgEGf0GAiICAAEEAQfQBEIKAgIAAGiACQQFIIQQCQAJAIAFEAAAAAAAA8EGiIgFEAAAAAAAA8EFjIAFEAAAAAAAAAABmcUUNACABqyEFDAELQQAhBQsCQCAEDQACQCAAQQFIDQAgAEH+////B3EhBiAAQQFxIQdBACEIA0ACQAJAIABBAUcNAEEAIQQMAQtBACEEIAYhCQNAIAQgA0ENdCADcyIDQRF2IANzIgNBBXQgA3MiAyAFSWogA0ENdCADcyIDQRF2IANzIgNBBXQgA3MiAyAFSWohBCAJQX5qIgkNAAsLAkAgB0UNACAEIANBDXQgA3MiA0ERdiADcyIDQQV0IANzIgMgBUlqIQQLIARBAnRBgIiAgABqIgQgBCgCAEEBajYCACAIQQFqIgggAkcNAAwCCwtBACACNgKAiICAAAsLmgEBA38CQCACRQ0AIAAhAyACIQQCQCACQQdxIgVFDQAgAkF4cSEEIAAhAwNAIAMgAToAACADQQFqIQMgBUF/aiIFDQALCyACQQhJDQADQCADIAE6AAAgAyABOgABIAMgAToAAiADIAE6AAMgAyABOgAEIAMgAToABSADIAE6AAYgAyABOgAHIANBCGohAyAEQXhqIgQNAAsLIAAL
+</script>
+<script type="application/json" data-build="python-result">
+{"python": "3.13.18", "ms": 533, "bins": [0, 0, 0, 0, 0, 0, 0, 1, 2, 8, 57, 157, 499, 1506, 3360, 6742, 11155, 15939, 18551, 17344, 13123, 7508, 3112, 845, 91, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+</script>
+<script data-build="java">
+/* TeaVM 0.15.0 | Apache License 2.0 | https://teavm.org | 由 effects/java 的 Sim.java 轉出 */
+"use strict";
+(function(module){if(typeof define==='function'&&define.amd){define(['exports'],function(exports){module(exports);});}else if(typeof exports==='object'&&exports!==null&&typeof exports.nodeName!=='string'){module(exports);}else{module(typeof self!=='undefined'?self:this);}}(function(B){let Bx=2463534242,BO=()=>{let x=Bx;x^=x<<13;x^=x>>>17;x^=x<<5;Bx=x;return x;},BS=f=>(args,callback)=>{if(!args){args=[];}let javaArgs=Bh(J(),args.length);for(let i=0;i<args.length;++i){javaArgs.data[i]=M(args[i]);}B5(()=>{f.call(null,
+javaArgs);},callback);},S=target=>target.$clinit=()=>{},Cb=obj=>{let cls=obj.constructor;let arrayDegree=0;while(cls[G]&&cls[G].item){++arrayDegree;cls=cls[G].item;}let clsName="";if(cls[G].primitiveKind!==0){clsName=cls[G].name;}else {clsName=cls[G]?cls[G].name||"a/"+cls.name:"@"+cls.name;}while(arrayDegree-->0){clsName+="[]";}return clsName;},F=superclass=>{if(superclass===0){return function(){};}if(superclass===void 0){superclass=J();}return function(){superclass.call(this);};},G=Symbol("teavm_meta"),Bo=
+cls=>{if(cls[G].classObject===null){cls[G].classObject=BU(cls);}return cls[G].classObject;},J=()=>E,Bg=source=>{return Object.assign({name:null,binaryName:null,parent:null,superinterfaces:[],modifiers:0,primitiveKind:0,itemType:null,arrayType:null,enclosingClass:null,declaringClass:null,simpleName:null,clinit:()=>{},constructor:null,enumConstants:()=>null,resolvedEnumConstants:null,reflection:null,classObject:null,assignableCache:null,valueToObject:o=>o,objectToValue:o=>o},source||{});},BA=(name,binaryName,
+kind,config)=>{let cls=()=>{};let meta=Bg({name:name,binaryName:binaryName,modifiers:1|1<<4,primitiveKind:kind});cls[G]=meta;if(typeof config==='function'){config(meta);}return cls;},Bp=BA("char","C",4,meta=>{}),BD=BA("int","I",5,meta=>{}),CA=(lo,hi)=>BigInt.asIntN(64,BigInt.asUintN(64,BigInt(lo))|BigInt.asUintN(64,BigInt(hi)<<BigInt(32))),Cq=val=>BigInt.asIntN(64,BigInt(val|0)),BR=val=>BigInt.asIntN(64,BigInt(val>=0?Math.floor(val):Math.ceil(val))),Ce=(a,b)=>a<b,BK=(a,b)=>BigInt.asIntN(64,a&b),Bh=(cls,sz)=>
+{let data=new Array(sz);data.fill(null);return new (O(cls))(data);},T=sz=>new B_(new Uint16Array(sz)),Cg=sz=>new Ci(new Int32Array(sz)),O=cls=>{let result=cls[G].arrayType;if(result===null){function JavaArray(data){(J()).call(this);this.data=data;}JavaArray.prototype=Object.create((J()).prototype);JavaArray.prototype.type=cls;JavaArray.prototype.constructor=JavaArray;JavaArray.prototype.toString=function(){let str="[";for(let i=0;i<this.data.length;++i){if(i>0){str+=", ";}str+=this.data[i].toString();}str+=
+"]";return str;};JavaArray.prototype.o=function(){let dataCopy;if('slice' in this.data){dataCopy=this.data.slice();}else {dataCopy=new this.data.constructor(this.data.length);for(let i=0;i<dataCopy.length;++i){dataCopy[i]=this.data[i];}}return new (O(this.type))(dataCopy);};let name="["+cls[G].binaryName;JavaArray[G]=Bg({name:name,binaryName:name,parent:J(),itemType:cls});result=JavaArray;cls[G].arrayType=JavaArray;}return result;};
+function CG(array){return array.data.length;}
+let Bb,B0=strings=>{Cy();Bb=new Array(strings.length);for(let i=0;i<strings.length;++i){Bb[i]=Bs(M(strings[i]));}},U=index=>Bb[index],Br=(array,offset,count)=>{let result="";let limit=offset+count;for(let i=offset;i<limit;i=i+1024|0){let next=Math.min(limit,i+1024|0);result+=String.fromCharCode.apply(null,array.subarray(i,next));}return result;},M=str=>str===null?null:Cr(str),BE=str=>str===null?null:str.g,Cy=()=>K(),Bs;
+{Bs=str=>str;}let Y=ex=>{throw Cz(ex);},W=Symbol("javaException"),Cz=ex=>{if(!ex.$jsException){BB(ex);}return ex.$jsException;},BB=ex=>{let javaCause=Cu(ex);let jsCause=javaCause!==null?javaCause.$jsException:void 0;let cause=typeof jsCause==="object"?{cause:jsCause}:void 0;let err=new I("Java exception thrown",cause);if(typeof Error.captureStackTrace==="function"){Error.captureStackTrace(err);}err[W]=ex;ex.$jsException=err;Cw(err,ex);},Cw=(err,ex)=>{if(typeof Cl==="function"&&err.stack){let stack=Cl(err.stack);let javaStack
+=Bh(BT(),stack.length);let elem;let noStack=false;for(let i=0;i<stack.length;++i){let element=stack[i];elem=B7(M(element.className),M(element.methodName),M(element.fileName),element.lineNumber);if(elem==null){noStack=true;break;}javaStack.data[i]=elem;}if(!noStack){Cm(ex,javaStack);}}},I;
+if(typeof Reflect==='object'){let defaultMessage=Symbol("defaultMessage");I=function I(message,cause){let self=Reflect.construct(Error,[void 0,cause],I);Object.setPrototypeOf(self,I.prototype);self[defaultMessage]=message;return self;}
+;I.prototype=Object.create(Error.prototype,{constructor:{configurable:true,writable:true,value:I},message:{get(){try {let javaException=this[W];if(typeof javaException==='object'){let javaMessage=BJ(javaException);if(typeof javaMessage==="object"){return javaMessage!==null?javaMessage.toString():null;}}return this[defaultMessage];}catch(e){return "Exception occurred trying to extract Java exception message: "+e;}}}});}else {I=Error;}let BZ=e=>e instanceof Error&&typeof e[W]==='object'?e[W]:null,BJ=t=>Co(t),Cu
+=t=>Cx(t),BT=()=>J(),B7=(className,methodName,fileName,lineNumber)=>{{return null;}},Cm=(e,stack)=>{},BC=null,BM=data=>{let i=0;let packages=new Array(data.length);for(let j=0;j<data.length;++j){let prefixIndex=data[i++];let prefix=prefixIndex>=0?packages[prefixIndex]:"";packages[j]=prefix+data[i++]+".";}BC=packages;},B3=[],Ct=data=>{let packages=BC;let i=0;while(i<data.length){let cls=data[i++];B3.push(cls);let m=Bg();cls[G]=m;let className=data[i++];m.name=className!==0?className:null;if(m.name!==null){let packageIndex
+=data[i++];if(packageIndex>=0){m.name=packages[packageIndex]+m.name;}}m.binaryName="L"+m.name+";";let superclass=data[i++];m.parent=superclass!==0?superclass:null;m.superinterfaces=data[i++];if(m.parent){cls.prototype=Object.create(m.parent.prototype);}else {cls.prototype={};}cls.prototype.constructor=cls;m.modifiers=data[i++];m.primitiveKind=0;let innerClassInfo=data[i++];if(innerClassInfo!==0){let enclosingClass=innerClassInfo[0];m.enclosingClass=enclosingClass!==0?enclosingClass:null;let declaringClass=innerClassInfo[1];m.declaringClass
+=declaringClass!==0?declaringClass:null;let simpleName=innerClassInfo[2];m.simpleName=simpleName!==0?simpleName:null;}let clinit=data[i++];m.clinit=clinit!==0?()=>{m.clinit=()=>{};clinit();}:()=>{};let virtualMethods=data[i++];if(virtualMethods!==0){for(let j=0;j<virtualMethods.length;j+=2){let name=virtualMethods[j];let func=virtualMethods[j+1];if(typeof name==='string'){name=[name];}for(let k=0;k<name.length;++k){cls.prototype[name[k]]=func;}}}}},B5=(runner,callback)=>{let result;try {result=runner();}catch
+(e){result=e;}if(typeof callback!=='undefined'){callback(result);}else if(result instanceof Error){throw result;}};
+function E(){this.$id$=0;}
+let Cf=a=>{let b,c,d,e,f,g,h,i,j,k,l,m;b=a;if(!b.$id$)b.$id$=BO();c=a.$id$;Bk();if(!c)d=U(0);else{if(!c)e=32;else{f=0;e=c>>>16|0;if(e)f=16;else e=c;g=e>>>8|0;if(!g)g=e;else f=f|8;e=g>>>4|0;if(!e)e=g;else f=f|4;g=e>>>2|0;if(!g)g=e;else f=f|2;if(g>>>1|0)f=f|1;e=(32-f|0)-1|0;}h=(((32-e|0)+4|0)-1|0)/4|0;i=T(h);j=i.data;h=(h-1|0)*4|0;e=0;while(h>=0){f=e+1|0;g=(c>>>h|0)&15;Bc();j[e]=g>=0&&g<16?(g<10?(48+g|0)&65535:((97+g|0)-10|0)&65535):0;h=h-4|0;e=f;}d=Ch(i);}b=new Bm;b.h=T(16);Bw(Bw(b,U(1)),d);k=new H;i=b.h;j=i.data;l
+=b.i;K();m=j.length;if(l>=0&&l<=(m-0|0)){k.g=Br(i.data,0,l);return k;}Y(B6());},P=F(0),Q=F(0),X=F(0),H=F(),BY=null,Ca=null,BP=null,K=()=>{K=S(H);BX();},BW=(a,b)=>{K();a.g=Br(b.data,0,b.data.length);},Ch=a=>{let b=new H();BW(b,a);return b;},BL=(a,b)=>{a.g=b;},Cr=a=>{let b=new H();BL(b,a);return b;},BX=()=>{let b;BY=T(0);b=new H;K();b.g="";Ca=b;BP=new BG;},Bd=F(),Bt=F(Bd),B2=null,Bk=()=>{Bk=S(Bt);BN();},BN=()=>{B2=Bo(BD);};
+function Ba(){let a=this;E.call(a);a.h=null;a.i=0;}
+let B$=(a,b)=>{let c,d,e,f,g;c=a.h.data.length;if(c>=b)return;d=c>=1073741823?2147483647:Bq(b,Bq(c*2|0,5));e=a.h.data;f=T(d);b=e.length;if(d<b)b=d;g=f.data;c=0;while(c<b){g[c]=e[c];c=c+1|0;}a.h=f;},BH=F(0),Bm=F(Ba),Bw=(a,b)=>{let c,d,e,f,g,h,i;c=a.i;d=a;b=b===null?U(2):b;e=d;if(c>=0&&c<=e.i){a:{b:{if(b===null)b=U(2);else if(b.g.length?0:1)break b;f=e.i+b.g.length|0;B$(e,f);g=e.i-1|0;while(g>=c){e.h.data[g+b.g.length|0]=e.h.data[g];g=g+(-1)|0;}e.i=e.i+b.g.length|0;f=0;while(f<b.g.length){h=e.h;i=c+1|0;if(f<0)break a;if
+(f>=b.g.length)break a;h.data[c]=b.g.charCodeAt(f);f=f+1|0;c=i;}}return a;}Y(B8());}b=new Be;Bj(b);Y(b);};
+function Z(){let a=this;E.call(a);a.l=null;a.n=null;a.k=0;a.j=0;}
+let CH=a=>{return a;},BF=a=>{BB(a);},Co=a=>{return a.l;},Cx=a=>{let b;b=a.n;if(b===a)b=null;return b;},Bi=F(Z),L=F(Bi),B9=(a,b)=>{BF(a);a.k=1;a.j=1;a.l=b;},CE=a=>{let b=new L();B9(b,a);return b;},N=F(),Cc=F(N),BI=F(N),Bl=F(0),Bu=F(0),Bz=F(0);
+function By(){E.call(this);this.m=null;}
+let BU=b=>{let c;c=new By;c.m=b;return c;},Bn=F(),R=()=>{R=S(Bn);B4();},Cs=b=>{R();},D=(b,c,d,e)=>{let f,g,h,i,j,k,l,m,n,o;R();f=b;g=c;h=d;i=e;j=Cg(61).data;k=BR(g*4.294967296E9);l=0;while(l<h){m=0;n=0;while(n<f){o=i^i<<13;i=o^(o>>>17|0);i=i^i<<5;if(Ce(BK(Cq(i),CA(4294967295, 0)),k))m=m+1|0;n=n+1|0;}j[m]=j[m]+1|0;l=l+1|0;}f=j.length;b=new Int32Array(f);h=0;while(h<f){i=j[h];b[h]=i;h=h+1|0;}return b;},B4=()=>{return;},Cd=F(),CC=F(),Cn=F(),Bv=F(0),BG=F(),Bf=F(),B1=null,Cj=null,Bc=()=>{Bc=S(Bf);Cp();},Cp=()=>{B1
+=Bo(Bp);Cj=Bh(Bf,128);},BQ=F(),BV=F(),V=F(L),Bj=a=>{BF(a);a.k=1;a.j=1;},B6=()=>{let a=new V();Bj(a);return a;},Cv=F(L),Be=F(V),CD=a=>{Bj(a);},B8=()=>{let a=new Be();CD(a);return a;},Ck=F(),Bq=(b,c)=>{if(b>c)c=b;return c;},CB=F();
+BM([]);
+Ct([E,0,0,[],1,0,0,0,P,0,E,[],1537,0,0,0,Q,0,E,[],1537,0,0,0,X,0,E,[],1537,0,0,0,H,0,E,[P,Q,X],17,0,()=>K(),0,Bd,0,E,[P],1025,0,0,0,Bt,0,Bd,[Q],1,0,()=>Bk(),0,Ba,0,E,[P,X],0,0,0,0,BH,0,E,[],1537,0,0,0,Bm,0,Ba,[BH],1,0,0,0,Z,0,E,[],1,0,0,0,Bi,0,Z,[],1,0,0,0,L,0,Bi,[],1,0,0,0,N,0,E,[],1025,0,0,0,Cc,0,N,[],17,0,0,0,BI,0,N,[],17,0,0,0,Bl,0,E,[],1537,0,0,0,Bu,0,E,[Bl],1537,0,0,0,Bz,0,E,[],1537,0,0,0,By,0,E,[Bu,Bz],17,0,0,0,Bn,0,E,[],1,0,()=>R(),0,Cd,0,E,[],17,0,0,0,CC,0,E,[],17,0,0,0,Cn,0,E,[],17,0,0,0,Bv,0,E,[],
+1537,0,0,0,BG,0,E,[Bv],1,0,0,0,Bf,0,E,[Q],1,0,()=>Bc(),0,BQ,0,E,[],17,0,0,0,BV,0,E,[],17,0,0,0,V,0,L,[],1,0,0,0,Cv,0,L,[],1,0,0,0,Be,0,V,[],1,0,0,0,Ck,0,E,[],17,0,0,0,CB,0,E,[],1,0,0,0]);
+let B_=O(Bp),Ci=O(BD);
+B0(["0","<java_object>@","null"]);
+H.prototype.toString=function(){return BE(this);};
+H.prototype.valueOf=H.prototype.toString;E.prototype.toString=function(){return BE(Cf(this));};
+E.prototype.__teavm_class__=function(){return Cb(this);};
+let C=BS(Cs);
+C.javaException=BZ;
+let CF=Symbol('jsoClass');
+(()=>{let c;})();
+B.main=C;B.simulate=D;}));
+</script>
+
+<script>
+'use strict';
+// JavaScript 版。畫面上的程式碼就是直接印出這個函式。
+function simulateJs(people, chance, runs, s) {
+  const bins = Array(61).fill(0);
+  const cut = Math.floor(chance * 2 ** 32);
+  for (let r = 0; r < runs; r++) {
+    let here = 0;
+    for (let k = 0; k < people; k++) {
+      s ^= s << 13;
+      s ^= s >>> 17;
+      s ^= s << 5;
+      if ((s >>> 0) < cut) here++;
+    }
+    bins[here]++;
+  }
+  return bins;
+}
+</script>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const built = name => $('[data-build="' + name + '"]').textContent.trim();
+const query = new URLSearchParams(location.search);
+if (query.get('embed') === '1') document.documentElement.dataset.embed = '1';
+
+function readLang() {
+  const asked = query.get('lang');
+  if (asked) return asked === 'en' ? 'en' : 'zh';
+  try { return localStorage.getItem('bob-forest-lang') === 'en' ? 'en' : 'zh'; } catch (e) { return 'zh'; }
+}
+let lang = readLang();
+let t = T[lang];
+
+const wasm = Uint8Array.from(atob(built('wasm')), c => c.charCodeAt(0));
+const python = JSON.parse(built('python-result'));
+const bytes = text => new Blob([text]).size;
+const LANGS = {
+  js: { name: 'JavaScript', code: simulateJs.toString(), size: bytes(simulateJs.toString()) },
+  cpp: { name: 'C++', code: built('code-cpp'), size: wasm.length },
+  java: { name: 'Java', code: built('code-java'), size: bytes(built('java')) },
+  py: { name: 'Python', code: built('code-python'), size: bytes(built('code-python')), ms: python.ms, bins: python.bins, saved: true }
+};
+const run = {
+  js: () => simulateJs(PEOPLE, CHANCE, RUNS, SEED),
+  cpp: () => {
+    const c = new WebAssembly.Instance(new WebAssembly.Module(wasm)).exports;
+    c.simulate(PEOPLE, CHANCE, RUNS, SEED);
+    return Array.from(new Uint32Array(c.memory.buffer, c.result(), 61));
+  },
+  java: () => Array.from(self.simulate(PEOPLE, CHANCE, RUNS, SEED))
+};
+let now = 'js';
+
+function calculate(id) {
+  const start = performance.now();
+  LANGS[id].bins = run[id]();
+  LANGS[id].ms = Math.max(1, Math.round(performance.now() - start));
+}
+const sameBins = (a, b) => a.length === b.length && a.every((n, i) => n === b[i]);
+const comma = n => n.toLocaleString('en-US');
+function timeOf(id) {
+  const l = LANGS[id];
+  if (!l.bins) return t.wait;
+  const time = l.ms < 1000 ? t.ms(l.ms) : t.sec((l.ms / 1000).toFixed(1));
+  return id === 'py' ? time + (l.saved ? t.saved : t.lived) : time;
+}
+function sizeOf(id) {
+  const kb = (LANGS[id].size / 1000).toFixed(1);
+  return id === 'py' ? t.pySize(kb) : t.kb(kb);
+}
+
+/* ---- 畫面 ---- */
+function el(tag, props, ...kids) {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...kids);
+  return e;
+}
+function drawText() {
+  document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hant-TW';
+  document.title = t.shortTitle;
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t[e.dataset.t]; });
+  $('#other').href = '?lang=' + (lang === 'en' ? 'zh' : 'en');
+  $('#langs').setAttribute('aria-label', t.langsLabel);
+  $('#langs').replaceChildren(...Object.keys(LANGS).map(id => {
+    const b = el('button', { type: 'button', onclick: () => choose(id) }, el('b', { textContent: LANGS[id].name }), el('span', {}));
+    b.dataset.id = id;
+    return b;
+  }));
+  $('#heads').replaceChildren(...t.heads.map(h => el('th', { scope: 'col', textContent: h })));
+  $('#run').textContent = LANGS.py.saved ? t.run : t.again;
+}
+function drawTimes() {
+  document.querySelectorAll('#langs button').forEach(b => {
+    b.setAttribute('aria-pressed', b.dataset.id === now);
+    b.lastChild.textContent = timeOf(b.dataset.id);
+  });
+  $('#rows').replaceChildren(...Object.keys(LANGS).map(id => {
+    const cells = [sizeOf(id), timeOf(id), t.how[id], t.good[id]].map((text, i) => {
+      const td = el('td', { textContent: text });
+      td.dataset.name = t.heads[i + 1] + t.colon;
+      return td;
+    });
+    return el('tr', {}, el('th', { scope: 'row', textContent: LANGS[id].name }), ...cells);
+  }));
+  const ids = Object.keys(LANGS), ready = ids.every(id => LANGS[id].bins);
+  const odd = ready ? ids.filter(id => !sameBins(LANGS[id].bins, LANGS.js.bins)) : [];
+  $('#same').textContent = !ready ? t.wait : odd.length ? t.differ(odd.map(id => LANGS[id].name)) : t.same;
+  $('#same').classList.toggle('wrong', odd.length > 0);
+}
+function drawChart() {
+  const bins = LANGS[now].bins;
+  if (!bins) return;
+  const sum = (a, b) => bins.slice(a, b + 1).reduce((x, y) => x + y, 0);
+  const no = sum(LUNCH + 1, PEOPLE), ok = sum(0, LUNCH), most = Math.max(...bins);
+  const part = t.answer(comma(ok), comma(no));
+  $('#answer').replaceChildren(part[0], el('em', { textContent: part[1] }));
+  const bars = [], axis = [];
+  for (let n = 10; n <= PEOPLE; n++) {
+    const bar = el('i', { className: n > LUNCH ? 'short' : '' });
+    bar.style.height = bins[n] / most * 84 + '%';
+    bar.style.animationDelay = (n - 10) * 18 + 'ms';
+    bars.push(bar);
+    axis.push(el('span', { textContent: n }));
+  }
+  const pct = n => Math.round(n / RUNS * 100) + '%';
+  $('#bars').replaceChildren(...bars, el('div', { className: 'split' },
+    el('span', { className: 'no', textContent: t.short + ' ' + pct(no) })));
+  $('#axis').replaceChildren(...axis);
+  $('#chart').setAttribute('aria-label', t.chartLabel(bins.indexOf(most), comma(ok), comma(no)));
+  $('#caption').textContent = t.caption(sum(0, 9), Math.round(RUNS / no));
+}
+function drawCode() {
+  $('#codeName').textContent = t.codeName(LANGS[now].name);
+  $('#code').textContent = LANGS[now].code;
+  $('#code').setAttribute('aria-label', t.codeName(LANGS[now].name));
+  $('#live').hidden = now !== 'py';
+}
+function choose(id) {
+  now = id;
+  if (run[id]) calculate(id);
+  drawTimes();
+  drawChart();
+  drawCode();
+}
+
+/* ---- 真的跑 Python：按了才下載 ---- */
+const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v314.0.8/full/';
+const PYODIDE_HASH = 'sha384-0Tw0jFeRF+UzB1HbzjzDi5ZNMyMclQPHmYkEquv9V+lAj/rZBHxu1c35Uq28kDPo';
+let engine = null;
+let say = null; // 目前的狀態文字，換語言時可以重寫
+function tell(make) {
+  say = make;
+  $('#runSay').textContent = make ? make() : '';
+}
+function getLoader() {
+  if (self.loadPyodide) return Promise.resolve();
+  return new Promise((ok, fail) => {
+    const s = el('script', { src: PYODIDE + 'pyodide.js', integrity: PYODIDE_HASH, crossOrigin: 'anonymous', onload: ok });
+    s.onerror = () => { s.remove(); fail(new Error('blocked')); };
+    document.head.append(s);
+  });
+}
+const tick = ms => new Promise(ok => setTimeout(ok, ms));
+async function runPython() {
+  $('#run').disabled = true;
+  const start = Date.now();
+  let clock = 0, timer = 0;
+  try {
+    if (!engine) {
+      if (navigator.onLine === false) throw new Error('offline');
+      const seconds = () => Math.round((Date.now() - start) / 1000);
+      tell(() => t.loading(seconds()));
+      clock = setInterval(() => tell(say), 1000);
+      const late = new Promise((_, fail) => { timer = setTimeout(() => fail(new Error('slow')), 120000); });
+      await Promise.race([getLoader(), late]);
+      engine = await Promise.race([self.loadPyodide({ indexURL: PYODIDE }), late]);
+      engine.runPython(LANGS.py.code);
+      clearInterval(clock);
+    }
+    tell(() => t.running);
+    await tick(80); // 先讓上面那行字顯示出來
+    const f = engine.globals.get('simulate');
+    const from = performance.now();
+    const list = f(PEOPLE, CHANCE, RUNS, SEED);
+    const ms = Math.round(performance.now() - from);
+    const bins = list.toJs();
+    list.destroy();
+    f.destroy();
+    Object.assign(LANGS.py, { bins, ms, saved: false });
+    const match = sameBins(bins, python.bins);
+    tell(() => t.done(ms < 1000 ? t.ms(ms) : t.sec((ms / 1000).toFixed(1)), match));
+    $('#run').textContent = t.again;
+    drawTimes();
+    if (now === 'py') drawChart();
+  } catch (e) {
+    const known = ['offline', 'slow', 'blocked'].includes(e.message);
+    const network = /fetch|network|load|import/i.test(String(e.message));
+    const why = known ? e.message : navigator.onLine === false ? 'offline' : network ? 'blocked' : 'broken';
+    tell(() => t[why]);
+  }
+  clearInterval(clock);
+  clearTimeout(timer);
+  $('#run').disabled = false;
+}
+$('#run').onclick = runPython;
+
+function setLang(next) {
+  lang = next;
+  t = T[lang];
+  drawText();
+  drawTimes();
+  drawChart();
+  drawCode();
+  tell(say);
+}
+addEventListener('storage', e => { if (e.key === 'bob-forest-lang' && !query.get('lang')) setLang(readLang()); });
+
+drawText();
+drawTimes();
+drawCode();
+// 一個一個算，中間讓畫面喘口氣
+(async () => {
+  for (const id of ['js', 'cpp', 'java']) {
+    await tick(30);
+    calculate(id);
+    drawTimes();
+    if (id === now) drawChart();
+  }
+})();
+</script>
+</body>
+</html>

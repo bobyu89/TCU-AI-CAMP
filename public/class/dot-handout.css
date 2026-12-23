@@ -1,0 +1,90 @@
+/* 研究機器人課堂講義（dot-handout.html、dot-handout-en.html）：A4 四頁，雙面印兩張；手機上改成一欄往下捲。 */
+*{box-sizing:border-box}
+:root{--pine:#103d35;--tea:#166351;--ink:#1b2b26;--rust:#8f4119;--line:#9fb3a6;--soft:#eef4ec;--page:#e9e6da}
+body{margin:0;background:var(--page);color:var(--ink);font:10.4pt/1.55 'Noto Sans CJK TC','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}
+html[lang=en] body{font-family:'Segoe UI','Helvetica Neue',Arial,'Liberation Sans','Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif}
+a{color:var(--tea);overflow-wrap:anywhere}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:16px}
+.bar a,.bar button{font:inherit;font-size:16px;min-height:44px;padding:9px 18px;border:1.5px solid var(--pine);border-radius:8px;background:#fff;color:var(--pine);text-decoration:none;cursor:pointer}
+.bar .go{background:var(--pine);color:#fff}
+.bar :focus-visible{outline:3px solid #c98a2b;outline-offset:2px}
+.sheet{position:relative;width:210mm;height:297mm;margin:0 auto 10mm;padding:12mm 14mm 14mm;background:#fff;overflow:hidden}
+.foot span:last-child{white-space:nowrap}
+.foot{position:absolute;left:14mm;right:14mm;bottom:6.5mm;display:flex;justify-content:space-between;gap:10px;font-size:8.5pt;color:#51645b}
+h1{font:700 25pt/1.2 'Noto Serif CJK TC','Noto Serif TC','Songti TC','PMingLiU',Georgia,serif;color:var(--pine);margin:0 0 2mm}
+.lead{font-size:11.5pt;margin:0 0 3mm}
+h2{font-size:14pt;line-height:1.3;color:var(--pine);margin:0 0 2mm;padding-bottom:1.2mm;border-bottom:.6mm solid var(--pine)}
+h3{font-size:11.5pt;line-height:1.4;color:var(--pine);margin:3.6mm 0 1mm}
+h3 small{font-weight:400;font-size:9pt;color:var(--rust);margin-left:2mm}
+p{margin:0 0 1.6mm}
+.name{display:grid;grid-template-columns:1fr 1fr;gap:0 5mm;margin:0 0 3mm}
+.w{display:flex;align-items:flex-end;gap:2mm;min-height:8.5mm}
+.w b{flex:none;font-weight:700}
+.w i{flex:1;border-bottom:.3mm solid var(--line);font-style:normal;min-height:5mm;min-width:18mm}
+.w+.eg{margin-top:.4mm}
+.blank{border-bottom:.3mm solid var(--line);height:8.5mm}
+.eg{color:#51645b;font-size:9pt;margin:0 0 .8mm}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:2.4mm;list-style:none;margin:0 0 2mm;padding:0}
+.flow li{background:var(--soft);border-radius:2mm;padding:2.2mm 2.4mm;font-size:9.4pt;line-height:1.45}
+.flow b{display:block;font-size:11pt;color:var(--pine)}
+ul.c{list-style:none;margin:0;padding:0}
+ul.c li{position:relative;padding-left:6.4mm;margin:0 0 1.5mm}
+ul.c li:before{content:"";position:absolute;left:0;top:.8mm;width:3.8mm;height:3.8mm;border:.35mm solid var(--pine);border-radius:.6mm}
+.o{display:block;padding-left:5.2mm;text-indent:-5.2mm}
+.o .k{margin-left:0}
+.k{display:inline-block;width:3.6mm;height:3.6mm;border:.35mm solid var(--pine);border-radius:.6mm;vertical-align:-.4mm;margin:0 1mm 0 2.5mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2mm 7mm}
+.two>*{min-width:0}
+.prompt{background:#fff8e8;border:.3mm solid #cda85c;border-radius:1.6mm;padding:2.2mm 3mm;margin:1mm 0 2mm}
+.prompt b:first-child{display:block;color:var(--rust);font-size:9pt}
+.prompt u{display:inline-block;min-width:130mm;border-bottom:.3mm solid var(--ink);text-decoration:none}
+.prompt p{margin:0}
+table{width:100%;border-collapse:collapse;margin:1mm 0 2mm;font-size:9.6pt;line-height:1.45}
+th,td{border:.25mm solid var(--line);padding:1.3mm 2mm;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--pine)}
+.tall td{height:13mm}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps>li{position:relative;padding:0 0 2.2mm 9.5mm;counter-increment:s}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:.2mm;width:6.4mm;height:6.4mm;border-radius:50%;background:var(--pine);color:#fff;font-weight:700;text-align:center;line-height:6.4mm;font-size:10pt}
+.steps b.t{font-size:11pt;color:var(--pine)}
+.steps .eg{margin:.4mm 0 0}
+.stop{border-left:0;background:#fbeee6;border-radius:1.6mm;padding:2mm 3mm;margin:2mm 0 0}
+.stop b{color:var(--rust)}
+.qrs{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:3mm}
+.qrs div{display:flex;gap:2.5mm;align-items:center;font-size:8.8pt;line-height:1.4;overflow-wrap:anywhere}
+.qrs svg{display:block;width:21mm;height:21mm}
+.qrs b{display:block;color:var(--pine);font-size:9.6pt}
+.slot{float:right;display:flex;align-items:center;justify-content:center;width:27mm;height:27mm;margin-left:6mm;}.slot svg{display:block;width:100%;height:100%}.url{color:inherit;text-decoration:none;font-size:10pt}
+.name .wide{grid-column:1/-1}
+.ref{overflow-wrap:anywhere;font-size:8.8pt;line-height:1.45;padding-left:6mm;text-indent:-6mm;margin:0 0 1mm}
+code{font-family:Consolas,'DejaVu Sans Mono','Noto Sans Mono CJK TC',monospace;font-size:.95em;overflow-wrap:anywhere}
+/* 英文字數多，行距和間距收一點，仍然是四頁 */
+html[lang=en] body{font-size:9.9pt;line-height:1.42}
+html[lang=en] .lead{font-size:10.6pt;margin-bottom:1mm}
+html[lang=en] h3{margin-top:2.6mm}
+html[lang=en] p,html[lang=en] ul.c li{margin-bottom:1mm}
+html[lang=en] .w{min-height:7.4mm}
+html[lang=en] table{font-size:9.3pt;line-height:1.38;margin-bottom:1.4mm}
+html[lang=en] .tall td{height:13mm}
+html[lang=en] .steps>li{padding-bottom:1.5mm}
+html[lang=en] .eg{margin-bottom:.4mm}
+@media screen and (max-width:830px){
+ body,html[lang=en] body{font-size:16px;line-height:1.6}
+ .sheet{width:auto;height:auto;margin:0 0 10px;padding:22px 16px;overflow:visible}
+ .foot{position:static;margin-top:18px;font-size:14px}
+ h1,h2{text-wrap:balance}h1{font-size:30px}.lead,html[lang=en] .lead{font-size:17px}h2{font-size:22px}h3{font-size:18px;margin-top:20px}
+ h3 small,.eg,.ref,.prompt b:first-child,.flow li,.qrs div,.qrs b,table,html[lang=en] table{font-size:15px}
+ .flow b,.steps b.t{font-size:17px}
+ .name,.two,.flow{grid-template-columns:1fr}.qrs{grid-template-columns:1fr}.name{gap:0}.slot{display:none}
+ .qrs svg{width:110px;height:110px}
+ .prompt u{min-width:110px}
+ li,td,p{overflow-wrap:anywhere}
+ .w,html[lang=en] .w{min-height:40px;flex-wrap:wrap}
+ html[lang=en] h3{margin-top:20px}html[lang=en] p,html[lang=en] ul.c li{margin-bottom:8px}
+ ul.c li:before{top:6px}
+ th,td{padding:7px}
+ td .k{margin-right:4px}.o{padding-left:22px;text-indent:-22px}
+ .pick th:first-child{width:36%!important}.pick th:nth-child(2){width:26%!important}.pick th:last-child{width:auto!important}
+}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.bar{display:none}.sheet{margin:0;break-after:page}.sheet:last-of-type{break-after:auto}a{color:inherit;text-decoration:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}

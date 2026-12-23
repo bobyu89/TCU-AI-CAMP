@@ -1,0 +1,910 @@
+<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>從零開始做 HTML 簡報｜Bob 的學習森林</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#193e37;font:16px/1.55 "PingFang TC","Microsoft JhengHei",system-ui,sans-serif}button,input,select,textarea{font:inherit;color:inherit}button,select,summary{cursor:pointer}button,a,select{touch-action:manipulation}button{border:none;background:none;padding:8px 12px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;transition:.18s}button:hover{background:#e6ede6}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e08e25;outline-offset:3px}button svg,.ic{width:18px;height:18px;flex:none}a{color:#177360}h1,h2,h3,p{margin:0}header,.flex,.bar,.tabs,.controls,.tools,.heading,.row,.theme{display:flex;align-items:center;gap:10px}header,.bar,.heading{justify-content:space-between}header{padding:14px max(4vw,(100% - 1480px)/2);background:#fffefa;border-bottom:1px solid #dce3da;gap:14px}.mark{font-weight:750;font-size:19px;letter-spacing:.035em;white-space:nowrap}.mark svg{width:43px}.mark small{font-weight:500;font-size:14px;border-left:1px solid #cfdbd5;color:#557169;margin-left:8px;padding-left:18px}.solid{background:#174f43;color:#fff;padding:11px 18px}.solid:hover{background:#28695b}.line{background:#fff;border:1px solid #cfd9d1}.small,small{font-size:13px;color:#547169}main{display:grid;grid-template-columns:230px minmax(0,1fr);max-width:1480px;width:92%;margin:30px auto 52px;gap:clamp(24px,3vw,54px)}aside{padding-right:18px;border-right:1px solid #dce3da}h1{font-size:29px;letter-spacing:.04em;margin-bottom:6px}.eyebrow{font:600 11px/1.6 ui-monospace,monospace;letter-spacing:.14em;color:#6c8078}aside>p{font-size:14px;color:#5c746e;margin:5px 0 25px}.group{font-size:12px;font-weight:600;color:#688379;margin:21px 0 6px;letter-spacing:.08em}.group span{display:inline-block;width:25px;color:#9b7541}.group:first-child{margin-top:0}#menu button{width:100%;justify-content:start;gap:11px;margin:2px 0;padding:9px 10px;text-align:left;line-height:1.3;font-size:15px}#menu button small{font-size:12px;display:block;margin-top:3px;font-weight:400;color:#65827a}#menu button[aria-pressed=true]{background:#dfeae0;color:#153e35}#menu button[aria-pressed=true] .badge{background:#1c5748;color:#fff;border-color:transparent}.badge{font:600 14px ui-monospace,monospace;display:grid;place-items:center;color:#426a60;background:#fffefa;border:1px solid #d8e2da;border-radius:9px;width:35px;height:35px;flex:none}.heading{margin-bottom:14px;flex-wrap:wrap}.heading h2{font-size:20px;line-height:1.2}.theme{gap:6px}.theme button{font-size:13px;gap:7px;padding:7px 10px;border:1px solid transparent;color:#46655e}.theme button[aria-pressed=true]{background:white;border-color:#a9bdb3;box-shadow:0 1px 4px #173e3310;color:#0f4137}.sw{border-radius:50%;width:17px;height:17px;box-shadow:inset 0 0 0 1px #0001}.viewer{border-radius:17px;background:#fff;box-shadow:0 7px 27px #1e403008,0 0 0 1px #17342c14;overflow:hidden}.stage{container-type:inline-size;position:relative;isolation:isolate;min-height:300px;aspect-ratio: 2.02;display:flex;flex-direction:column;justify-content:center;overflow:hidden;color:var(--txt);background:var(--bg)}.paper{--bg:#fbf4de;--txt:#142f29;--accent:#aa3a1b;--muted:#496458;--sky:#f0d99e;--soft:#26473414;--on:#fff}.night{--bg:#091b37;--txt:#f7f6ee;--accent:#ffd78d;--muted:#c7dcf0;--sky:#136797;--soft:#ccdcff21;--on:#172642}.blue{--bg:#193fcd;--txt:#fff;--accent:#ceff67;--muted:#dce6ff;--sky:#506aff;--soft:#cfe7ff2e;--on:#153793}.mint{--bg:#dceede;--txt:#103e36;--accent:#9a3925;--muted:#3d6354;--sky:#99cfab;--soft:#21563719;--on:white}.stage h3{font-family:"Songti TC","Noto Serif CJK TC","PMingLiU",serif;font-size:4.45cqw;line-height:1.32;font-weight:700;letter-spacing:.02em;text-wrap:balance}.stage.blue h3,.stage.mint h3{font-family:inherit;font-weight:800}.stage.blue h3{letter-spacing:-.04em}.stage.mint .content h3{letter-spacing:.065em}.sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.content{position:relative;padding:6cqw 6.5cqw;display:grid;grid-template-columns:1.06fr 1fr;gap:2cqw;align-items:center;animation:fadein .36s ease}.stage .tag{font:600 clamp(12px,1.4cqw,21px)/1.7 ui-monospace,monospace;letter-spacing:.12em;color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:1.9cqw}.tag:before{content:"";width:3.2cqw;height:1.5px;background:currentColor}.stage p{font-size:clamp(14px,1.8cqw,30px);color:var(--muted);line-height:1.7;margin-top:1.7cqw;text-wrap:pretty}.stage b{color:var(--accent)}.stage .foot{position:absolute;left:6.5%;bottom:4%;font:500 clamp(9px,1.12cqw,19px)/1.45 ui-monospace,monospace;letter-spacing:.11em;color:var(--muted)}.figure{display:grid;place-items:center;min-width:0;position:relative;text-align:center}.figure svg,.figure canvas{width:100%;display:block;overflow:visible}.ring{width:94%;max-height:42cqw}.figure .value{position:absolute;inset:0;display:grid;place-content:center}.value strong,.big{display:block;font:500 7.7cqw/1.1 Georgia,serif;color:var(--accent);letter-spacing:-.04em}.blue .value strong,.blue .big{font-family:system-ui;font-weight:800}.value span,.figcap{font-size:clamp(12px,1.5cqw,25px);color:var(--muted);letter-spacing:.05em}.stage button{font-size:clamp(14px,1.7cqw,23px);padding:.85em 1.1em;color:var(--txt);background:var(--soft);border:1px solid color-mix(in srgb,var(--txt) 32%,transparent);border-radius:10px}.stage button:hover,.stage button.selected{background:var(--accent);color:var(--on)}.figure .panel{width:95%;display:grid;gap:1.2cqw}.stage input[type=range]{width:100%;accent-color:var(--accent)}.stage .split{background:var(--soft);padding:2.4cqw;border-top:2px solid var(--accent);font-size:clamp(15px,2cqw,34px)}.stage .answer{min-height:4em;font-size:clamp(14px,1.65cqw,26px);margin-top:1cqw}.stage .vlabel{color:var(--muted);font-weight:500;font-size:clamp(13px,1.5cqw,26px)}.stage .vtext{font-size:2.2cqw}.bars{display:flex;flex-direction:column;gap:1.3cqw;align-items:start;width:100%;text-align:left}.bars i{height:3cqw;background:var(--accent);border-radius:3px;animation:grow .5s;transform-origin:left}.bars i:first-of-type{background:var(--muted)}.seats{width:100%;aspect-ratio:1.55;transform-style:preserve-3d;transform:perspective(640px) rotateX(48deg) rotateZ(-24deg);display:grid;gap:1.3cqw;justify-content:center;align-content:center;margin:2cqw auto}.seats i{aspect-ratio:1;background:var(--accent);border-radius:23%;width:100%;box-shadow:0 .55cqw #0004}.seats i.off{background:var(--soft);border:1px dashed var(--muted)}.reveal{font-size:clamp(19px,3.2cqw,55px);font-weight:bold;letter-spacing:.02em}.zoom{transition:transform .6s ease}.zoom.focus{transform:scale(1.12)}.bar{padding:10px 17px;gap:6px}.bar .minor,.tools .minor{font-size:13px;color:#4a655f}.arr{background:#f4f7f4;border:1px solid #e0e8e2;padding:8px 12px}.controls{gap:12px}#dots{display:flex;gap:5px;align-items:center}#dots button{padding:10px 2px}#dots button:before{content:"";width:7px;height:7px;background:#cddbd4;border-radius:7px}#dots button[aria-current=true]:before{width:24px;background:#1c584a}.under{display:flex;justify-content:space-between;gap:14px;align-items:center;margin:12px 0 20px;font-size:13px;color:#536e66}.under span{overflow-wrap:anywhere}.under a{white-space:nowrap}.learn{background:#fffefa;border:1px solid #dce4dc;border-radius:16px;padding:10px 22px 20px}.tabs{gap:20px;border-bottom:1px solid #dee4dd;overflow:auto}.tabs button{border-radius:0;color:#597269;white-space:nowrap;padding:10px 0 13px;border-bottom:3px solid transparent}.tabs button.active{color:#154e40;border-color:#1c604d}.learn h3{margin:18px 0 7px;font-size:18px}.field{display:grid;gap:6px;font-size:14px}.form{display:grid;grid-template-columns:2fr 1fr 1fr;gap:15px;margin:18px 0 12px}.field input,textarea,select{width:100%;border-radius:8px;background:white;border:1px solid #c8d5cd;padding:10px 12px}.learn textarea{resize:vertical;min-height:145px;margin-top:12px;line-height:1.75}.row{flex-wrap:wrap;margin-top:14px}.learn p,.learn label{font-size:15px;color:#405c54}.item{display:block;margin:10px 0;cursor:pointer}.item input{width:17px;height:17px;accent-color:#215749;margin-right:9px;vertical-align:middle}pre{background:#102822;color:#d8f5de;padding:18px;border-radius:12px;overflow:auto;max-height:410px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 Consolas,monospace}#msg{font-size:14px;color:#964528;min-height:1.4em}.mobile,[hidden]{display:none!important}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);color:white;background:#123d35;border:1px solid #cbe1d2;padding:10px 23px;border-radius:10px;z-index:12}.present header,.present aside,.present .heading,.present .under,.present .learn{display:none}.present main{display:block;width:100%;margin:0;max-width:none}.present .viewer{position:fixed;inset:0;border-radius:0;z-index:5;background:#081324;display:flex;flex-direction:column;justify-content:center;align-items:center}.present .stage{width:min(100vw,calc((100dvh - 65px)*1.82));aspect-ratio:1.82;min-height:0}.present .bar{background:white;width:100%;min-height:58px}.present .viewer .bar{position:absolute;bottom:0}.present .stage{margin-bottom:60px}.present .mobile{display:none!important}.present #exit{display:inline-flex!important}.present #play{display:none}.solo #exit{display:none!important}.solo .bar{justify-content:space-evenly}.solo .stage{width:min(100vw,calc((100dvh - 60px)*1.81))}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}}@keyframes grow{from{transform:scaleX(0)}}@media(max-width:1060px){main{grid-template-columns:183px minmax(0,1fr);gap:20px;width:95%}aside{padding-right:8px}#menu button{font-size:14px;padding:8px 4px}.theme button{padding:7px}.tools .minor{display:none}.stage .content{padding-block:5cqw}.bar{padding:9px 11px}.stage{aspect-ratio:auto;min-height:360px}.stage .ring{max-height:none}}
+@media(max-width:850px){main{display:block;width:94%;margin-top:16px}aside{display:none}header{padding:11px 3vw}.mobile{display:flex!important;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}.mobile select{flex:1;width:0;max-width:70%;font-size:15px;font-weight:600}.heading h2,.desk{display:none}.theme{width:100%;justify-content:space-between;gap:0}.theme button{font-size:14px}.learn{padding:8px 15px 17px}.tabs{gap:19px}.bar .barlabel{display:none}.bar{gap:2px}.controls{gap:6px}.mark small{display:none}.mark{font-size:16px}.mark svg{width:34px}.solid{padding:10px 14px}.present .stage,.solo .stage{aspect-ratio:auto;flex:1;overflow-y:auto;justify-content:safe center;width:100%}.content{padding:6cqw}.under{font-size:13px}.learn .form{grid-template-columns:1fr 1fr}.form label:first-child{grid-column:1/-1}.present .content{margin-block:auto}.stage .foot{font-size:10px}.present .foot{display:none}}
+@media(max-width:590px) and (orientation:portrait){.theme button{font-size:12px;padding:7px 6px;gap:5px}.sw{width:13px;height:13px}.stage .content{grid-template-columns:1fr;gap:18px;padding:23px 7% 32px}.stage h3{font-size:clamp(26px,7.45cqw,42px)}.stage .tag{font-size:11px;margin-bottom:9px}.stage p{font-size:15px;line-height:1.58;margin-top:9px}.stage .foot{bottom:9px;left:7%;font-size:9px}.figure{width:min(100%,350px);margin:auto}.ring{width:62%!important}.figure canvas{width:64%}.value strong,.big{font-size:43px}.bars{gap:8px}.stage .panel{gap:9px}.stage .answer{min-height:3.1em}.figure .seats{max-width:210px}.bar{padding:8px}.arr{padding:8px}.controls{gap:5px}.bar .minor{font-size:12px}.tabs button{font-size:13px}.tabs{gap:16px}.stage .reveal{font-size:25px}.stage .split{padding:18px}.learn p,.learn label{font-size:14px}.stage .sky{object-fit:cover}.under{align-items:start}.under a{font-size:12px}.row button{font-size:13px}.heading{margin-bottom:10px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(min-width:591px){.figure canvas{width:75%}.figure .ring{width:89%}.content{padding-block:5cqw}}
+.bar button,#page{white-space:nowrap}
+@media(max-width:420px){.bar .flex{gap:4px}.bar button#play,.bar button#exit{padding-inline:5px}.bar #page{font-size:11px}.bar .controls{gap:0}.bar .arr{width:32px}.under{align-items:flex-start}.under a{flex-shrink:0}}
+@media(max-width:345px){#dots{display:none}.tabs{gap:10px}}
+[hidden],body:not(.studio):not(.solo)>header,body:not(.studio):not(.solo)>main,.studio #school,.solo #school{display:none!important}
+html{color-scheme:light}body{background:#faf9f3}body.studio{background:#f3f6f1}body.studio>header{padding:12px 2.7vw}body.studio:not(.present) main{width:95%;max-width:1860px;grid-template-columns:clamp(202px,16vw,277px) minmax(0,1fr);gap:2.5vw;margin-top:22px}
+body.studio button:not(.stage button),.tabs button,.learn p,.learn label,.under,.learn pre,.learn textarea{font-size:17px;min-height:42px}.learn h3,.heading h2{font-size:24px}.learn textarea{min-height:225px}.learn pre{white-space:pre-wrap;overflow-wrap:anywhere}#menu button small,.group{font-size:15px}.stage p{font-size:clamp(17px,1.93cqw,33px)}.stage .tag{overflow-wrap:anywhere}.stage .vlabel,.stage .figcap{font-size:clamp(15px,1.6cqw,24px)}.bar .arr{min-height:42px}.stage .answer{font-size:clamp(16px,1.7cqw,28px)}.toast{max-width:90vw;width:max-content}.stage .foot{font-weight:bold;text-shadow:0 0 4px var(--bg)}
+.stage.mint .foot{color:#153931;background:#e2f0dedb;padding:2px 6px}.stage .zoom.focus{animation:zoomit .52s ease-out}
+@keyframes zoomit{from{transform:scale(.77)}}
+@media(max-width:1060px){.studio .controls .minor{display:none}.studio .heading h2{font-size:19px}.studio .theme button{padding-inline:5px}.studio #menu button{font-size:15px!important}}
+@media(max-width:850px){.studio .mobile{display:flex!important}.studio.present .mobile{display:none!important}.studio header .desk{display:none}.studio .heading{display:block}.studio:not(.present) main{display:block}.studio header{gap:4px}.studio #reset{display:inline-block;font-size:14px;padding:3px}.studio .tools{gap:4px}.studio .tabs{gap:clamp(8px,3vw,16px)}body.studio button:not(.stage button){font-size:15px}body.studio button.solid,body.studio #backLesson{padding:8px 10px}body.studio .under{font-size:14px}.stage .tag{font-size:13px}.stage .panel button{font-size:16px}.stage .figure .answer{min-height:3.5em}.studio .stage,.solo .stage{overflow-y:auto;justify-content:safe center}.stage .content{flex-shrink:0}.studio .stage .foot,.solo .stage .foot{display:none}.learn .row{flex-wrap:wrap}.studio .learn{padding:9px 12px}.studio .bar #play,.studio .bar #exit{font-size:14px}}
+@media(max-width:370px){.studio .tabs button{font-size:14px!important}.studio .theme button{font-size:13px!important}.studio .tools svg{display:none}}
+@media(max-height:490px) and (orientation:landscape){.present .stage{width:100%;aspect-ratio:auto;flex:1;overflow:auto;justify-content:safe center}.present .stage .foot{display:none}.present .content{flex-shrink:0}}
+#school{--ink:#113f39;--pine:#105646;--mut:#456560;--rule:#d5ddd4;--gold:#f8c982;--serif:'Songti TC','Noto Serif CJK TC','PMingLiU',serif;--sans:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--pad:clamp(28px,5.7vw,120px);--size:clamp(19px,1.53vw,27px);font:var(--size)/1.72 var(--sans);color:var(--ink);display:grid;grid-template-rows:auto 1fr auto;min-height:100vh;min-height:100dvh;position:relative;isolation:isolate;overflow-wrap:anywhere}
+#school button{font-size:max(16px,.87em);line-height:1.45;min-height:45px;border-radius:10px;padding:9px 16px}#school button:hover{background:#dbeae1}#school button:focus-visible{outline-offset:1px}
+#school .mast,#trail,.spread,.lineup,.spreadTop,.partnav,.right,.ruler,.exampleHead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#school .mast{padding:12px 4.6vw;border-bottom:1px solid var(--rule);position:relative;z-index:2}#school .brand{font-size:clamp(18px,1.52vw,26px);letter-spacing:.025em;padding:0;gap:11px;font-weight:750}#school .brand svg{width:43px;height:41px}.right{gap:5px}#school #contents{border:1px solid #7f9b905e;margin-left:6px}#school #wide,#school #font{padding:8px 10px}#school #font[aria-pressed=true]{background:#145b4e;color:white}#school #wide svg{width:22px;height:22px}
+#school .leadbtn,#school .cta{font-weight:700;color:#fff;background:var(--pine);padding:14px 24px;gap:16px;font-size:max(17px,.95em)}#school .leadbtn:hover,#school .cta:hover{background:#197665}
+#school .outline{border:1px solid #9db3a9;background:#fffefa;color:var(--ink)}
+#school .leadbtn{border-radius:12px}#school .cta{background:var(--gold);color:#143732;padding:16px 29px;font-size:max(19px,1.03em)}#school .cta:hover{background:#ffda9e}
+#school #book{display:flex;flex-direction:column;justify-content:center;outline:0;min-width:0}
+#school.cover{color:#faf8ed;background:#082b35;--rule:#ffffff26;--ink:#fffefa;--mut:#c5dfdb}
+#school.cover .mast{border:0}#school.cover .brand svg path:nth-child(3){fill:#f3f5df}#school.cover .brand svg path:last-child{stroke:#2c5b51}
+#school.cover button:not(.cta):hover{background:#effff31a}#school.cover #contents{border-color:#ffffff55}
+#school.cover .heroArt{position:absolute;inset:0 0 0 0;width:100%;height:100%;z-index:-2;pointer-events:none;overflow:hidden}
+#school.cover .heroArt svg{width:100%;height:100%;display:block}
+#school.cover:after{content:'';inset:0;position:absolute;background:linear-gradient(90deg,#031e2acc 0%,#05233182 37%,transparent 65%),linear-gradient(#051e2f66,transparent 25%,transparent 78%,#062729cf);z-index:-1}
+.heroCopy{padding:5vh 6.6vw 8vh;position:relative}.heroCopy h1{font:700 clamp(56px,5.8vw,116px)/1.23 var(--serif);margin:3vh 0;letter-spacing:.02em}.heroCopy h1 span{color:#ffdb97;font-family:Georgia,var(--serif);font-size:1.12em;letter-spacing:.015em}.heroCopy p{font-size:clamp(19px,1.65vw,30px);letter-spacing:.015em;line-height:1.8;color:#e3f1ed;margin:0 0 4.3vh}.heroCopy .buttons{gap:18px}.cap{font:650 max(14px,.77em)/1.6 var(--sans);letter-spacing:.115em;color:#267662;display:flex;gap:12px;align-items:center}.cap:before{content:'';height:2px;width:36px;background:currentColor}.cover .cap{color:#aee8ce}.buttons{display:flex;align-items:center;flex-wrap:wrap;gap:10px}#school.cover .jump{color:#f8fcf6;font-size:.93em;text-decoration:underline;text-underline-offset:8px;text-decoration-color:#c3e8e685}
+#trail{padding:14px 4.6vw;border-top:1px solid var(--rule);background:#faf9f3;position:sticky;bottom:0;z-index:3;gap:20px}#trail:before{content:'';position:absolute;top:-2px;left:0;width:var(--progress,0%);height:3px;background:#2d927c;transition:.28s}#school.cover #trail{position:relative;background:#062929b5;backdrop-filter:blur(6px)}#school.cover #trail:before{display:none}
+#school .partnav{width:100%;gap:0}#school .partnav button{font-size:.9em;gap:18px;padding:10px 1.7vw;width:33%;justify-content:flex-start;border-radius:0}#school .partnav button+button{border-left:1px solid #d2ecdc35}.partnav i{font:italic 1.36em Georgia,serif;color:var(--gold)}.partnav b{font-weight:550}.partnav small{font:500 .8em var(--sans);color:#b3d0ca;margin-left:auto}
+#school .pagecount{font:600 16px/1.5 ui-monospace,monospace;color:var(--mut);letter-spacing:.06em}.trackTitle{display:flex;align-items:center;gap:18px;min-width:0}.trackTitle strong{font-size:.88em}#school #trail .leadbtn{padding:11px 22px}#school .forward .arrw{font-size:1.35em;line-height:1}
+.sheet{margin:auto;width:min(100%,1920px);padding:clamp(26px,4.5vh,66px) var(--pad);animation:arrive .3s ease-out}.spread{display:grid;grid-template-columns:1fr 1.02fr;align-items:center;gap:5vw}.spread>*{min-width:0}.sheet h2{font-family:var(--serif);font-size:clamp(37px,3.58vw,70px);line-height:1.31;letter-spacing:.02em;text-wrap:balance;margin:.42em 0}.sheet h2 em{font-style:normal;color:#197565}#school .desc{font-size:1.07em;line-height:1.78;color:#294e48;text-wrap:pretty}.sheet p+p{margin-top:.7em}#school .hint{color:var(--mut);font-size:.9em;line-height:1.7;margin-top:1.1em}.sheet .task{border-left:3px solid #ca8f3e;padding:0 0 0 1em;margin:1.35em 0 0;line-height:1.68}.task b{display:block;font-size:.8em;letter-spacing:.09em;color:#925a1f;margin-bottom:.28em}.sheet .buttons{margin-top:1.3em}
+.figbox{padding:clamp(22px,2.65vw,52px);background:#e7efe8;border-radius:22px;position:relative;min-width:0}.figbox.white{background:#fff;border:1px solid #d1dcd4;box-shadow:0 16px 45px #264e3d09}.figbox.dark{color:#f8f5dc;background:linear-gradient(135deg,#113e44,#092938)}.figbox h3,#popup h3{font:700 1.24em/1.45 var(--sans);margin-bottom:.6em}.figbox .over,.over{font-size:max(.73em,14px);font-weight:700;letter-spacing:.09em;margin-bottom:.82em;color:#486c62}.dark .over{color:#a6dbca}.figbox p,.figbox li{font-size:.96em}.figbox :last-child{margin-bottom:0}.figbox .leadbtn{margin-top:14px}
+#school input:not([type=range]):not([type=checkbox]),#school textarea,#school select{border:1px solid #afc7bb;border-radius:8px;background:white;padding:.6em .8em;width:100%;min-width:0;color:#163f36;font-size:1em;margin:5px 0 12px;line-height:1.6}#school input[type=range]{width:100%;min-height:36px;accent-color:#176b58}#school label{display:block;font-size:max(17px,.9em);font-weight:600}#school textarea{resize:vertical;font-size:max(17px,.93em);font-weight:400}#school pre,.mono{font:500 max(16px,.85em)/1.7 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#dcf5ea;background:#103738;padding:1.1em;border-radius:12px;margin:.8em 0}#school pre mark{background:#ffdf99;color:#103837;padding:2px 3px}#school pre code{font:inherit}
+#school .sample{display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 75% 100%,#206b74,transparent 71%),#0a263d;color:#fffefa;border-radius:13px;min-height:clamp(140px,15vw,270px);padding:1.15em;font-size:1.12em;overflow-wrap:anywhere}.sample h3{margin:0;font-size:1.45em}.sample strong{color:#ffdb93;font:500 2.5em/1.28 Georgia,var(--serif)}#school .sample button{border:1px solid #ffffff99;margin:12px auto 0;color:#fef5d6}#school .sample button:hover{background:#fff2}.swatches{display:flex;gap:9px;flex-wrap:wrap}#school .swatches button{border:2px solid transparent;background:#fff;font-size:max(15px,.8em);padding:7px 11px}#school .swatches button[aria-pressed=true]{border-color:#1c6856;box-shadow:0 2px 4px #102e3322}
+.rows{display:grid;gap:0}.rows>div{display:grid;grid-template-columns:2.2em 1fr;align-items:baseline;gap:10px;padding:.85em 0;border-bottom:1px solid #c8d9cf}.rows>div:last-child{border:0;padding-bottom:0}.rows div:first-child{padding-top:0}.rows i{color:#306f5e;font:italic 1.18em Georgia,serif}.rows span{display:block;color:#466359;font-size:.89em;margin-top:3px}.rows b{font-size:1.05em}.checklist label{display:flex!important;align-items:flex-start;gap:12px;padding:.66em 0;border-bottom:1px solid #cddbd2;cursor:pointer}.checklist input{width:23px;height:23px;flex:none;margin:.16em 0;accent-color:var(--pine)}#school .answers{display:grid;gap:10px}#school .answers button{background:white;text-align:left;border:1px solid #a8c1b4;padding:14px 16px;justify-content:flex-start;font-size:.99em;font-weight:550;gap:16px}#school .answers button[aria-pressed=true]{border:2px solid var(--pine);background:#d8eadf}#school .answers button b{color:#146150}#school .feedback{font-size:.93em;font-weight:600;margin-top:16px;min-height:3.3em}
+@keyframes arrive{from{transform:translateY(5px);opacity:.6}}
+.techbox{min-width:0}#book .stage{border-radius:20px;min-height:0;aspect-ratio:1.38;padding:4cqw 3%;overflow:visible;overflow:clip;display:grid;align-items:center}#book .stage .figure{width:83%;margin:auto}#book .stage .ring{max-height:59cqw;width:78%}#book .figure .big,#book .value strong{font-size:12cqw}#book .stage .vlabel,#book .stage .figcap,#book .stage .value span{font-size:max(16px,3.3cqw)}#book .stage button{font-size:max(16px,3.2cqw);padding:10px 14px}#book .figure canvas{width:65%}#book .stage .panel{gap:2cqw}#book .stage .bars{gap:2.35cqw}#book .stage .split{font-size:4cqw}#book .stage .reveal{font-size:6cqw}#book .stage input[type=range]{accent-color:var(--accent)}#book .stage .seats{width:70%;gap:1.8cqw}#book .stage .seats i{transform:scale(1.22)}#book .techbox .buttons{margin-top:12px}#book .techbox .hint{margin-top:10px;font-size:max(15px,.77em)}#book .techbox .swatches{margin:12px 0}
+#school dialog{width:min(810px,95vw);padding:0 30px 30px;border:0;border-radius:18px;color:#103c35;background:#fcfbf6;max-height:90dvh;font-size:.95em}#school dialog::backdrop{background:#011c23a8;backdrop-filter:blur(5px)}#school .spreadTop{position:sticky;top:0;z-index:1;background:#fcfbf6;padding:18px 0 16px;border-bottom:1px solid var(--rule);margin-bottom:20px}#school .spreadTop h2{font-size:1.25em}#school .spreadTop button{font-size:1.1em}#school #map{margin:auto 0 auto auto;max-height:100dvh;height:100dvh;width:min(510px,100vw);border-radius:0}#map h3{color:#9b5e21;font-size:.9em;margin:1.1em 0 .3em}#school #map button[data-go]{width:100%;text-align:left;justify-content:start;padding:10px 8px;border-bottom:1px solid #16312812;border-radius:5px;gap:16px}#map button span{font:500 .87em monospace;color:#557669}#school #map [aria-current=true]{background:#dcf0e6}#school #popup p{margin:.7em 0}#school #popup .buttons{margin-top:15px}#school #popup a{font-weight:650}#school .editor label{font-size:max(16px,.85em)}#school .editor input,#school .editor textarea{padding:.48em .65em!important;margin:3px 0 9px!important}#school .editor .buttons{margin:9px 0 0}#school .editor .sample{min-height:230px;text-align:left;place-content:center start}#school .editor .sample b{color:#ffde98}#school .editor .sample h3{margin-bottom:10px;line-height:1.4}.editor .sample p{font-size:.89em}.darkText{color:#163f36!important}.darkText b{color:#923715!important}.sheet .mini{font-size:.82em;color:var(--mut)}#school #popup .sample{min-height:42vh}
+#school.large{--size:clamp(23px,1.84vw,34px)}#school.large h2{font-size:clamp(41px,4.1vw,82px)}#school.large #book p{font-size:1.06em}#school.large .heroCopy h1{font-size:clamp(66px,6.6vw,130px)}#school.large .spread{gap:3vw}
+@media(max-width:1050px){#school{--pad:4vw}.spread{gap:3.6vw}.sheet h2{font-size:clamp(32px,3.65vw,40px)}.partnav small{display:none}#school .partnav button{gap:10px;justify-content:center}.sheet .buttons{gap:9px}#school .swatches{gap:4px}#school .swatches button{padding:5px 7px;gap:5px}.sheet .cap{letter-spacing:.06em}#book .stage{aspect-ratio:auto;min-height:295px;padding:16px 0}#school .desc{font-size:1em}.figbox{padding:22px}.heroCopy{padding-left:5vw}.heroCopy h1{font-size:5.9vw}.heroCopy p{max-width:56vw}}
+@media(max-width:800px){#school{--pad:6vw;--size:18px;display:flex;flex-direction:column}#school #book{flex:auto}.spread{display:flex;flex-direction:column;align-items:stretch;gap:26px}.sheet{padding-block:26px 38px}.sheet h2{font-size:clamp(31px,6.5vw,42px);line-height:1.36;margin:.42em 0}.sheet h2 br{display:none}#school .mast{padding:9px 4vw;gap:5px}#school .right{gap:0}#school .brand{gap:5px;font-size:17px}#school .brand svg{width:33px}#school #visit,#school #contents,#school #wide,#school #font{font-size:15px;padding:6px 9px}#school #contents{margin:0;gap:5px}.sheet .task,.sheet .hint,.sheet .buttons{margin-top:16px}.sheet .hint{font-size:16px}#school .leadbtn{padding:12px 16px}#trail{padding:9px 4vw;gap:5px;box-shadow:0 -2px 13px #18382c0a}#trail .trackTitle strong{display:none}#trail .buttons{gap:3px}#school #trail button{padding:8px 12px;font-size:16px}#school .pagecount{font-size:14px;letter-spacing:0}#book .stage{aspect-ratio:auto;min-height:245px}#book .stage .figure{width:85%;max-width:400px}#book .stage .figure canvas{width:64%}#book .stage .figure .ring{max-height:290px}#school #map,#school #popup{padding:0 18px 22px}#school.large{--size:22px}#school.large .sheet h2{font-size:38px}.heroCopy h1{font-size:clamp(43px,7vw,56px)}.heroCopy p{max-width:62vw;font-size:19px}.cover #trail{padding:8px 1vw}#school #trail .partnav button{font-size:15px;flex-direction:column;gap:2px;padding:6px 1px}.partnav i{font-size:18px}.cap{font-size:14px}#school .editor .sample{min-height:180px}}
+@media(max-width:610px){#school .brand{font-size:16px;letter-spacing:0}#school #wide{display:none}#school #contents svg{width:16px}#school #visit{padding:6px 8px}#school .mast{padding:7px 3.5vw}#school.cover #book{justify-content:start}.heroCopy{padding:clamp(23px,4.9vh,60px) 6vw 32vh}.heroCopy h1,#school.large .heroCopy h1{font-size:clamp(39px,10.5vw,62px);line-height:1.29;margin:1.7vh 0 1.9vh}.heroCopy p{font-size:18px;line-height:1.7;max-width:100%;margin-bottom:2.65vh}.heroCopy .buttons{gap:8px}#school .cta{padding:12px 17px;font-size:17px;gap:10px}#school.cover .jump{font-size:16px;padding:9px}.cover .cap{font-size:13px}#school.cover .heroArt{top:auto;height:62%;bottom:0;mask-image:linear-gradient(transparent,#000 31%)}#school.cover .heroArt svg{width:186%;margin-left:-66%}#school.cover:after{background:linear-gradient(180deg,#061c30 0%,#103346aa 40%,transparent 65%,#061c3055 100%)}#school .figbox{padding:19px}#school .partnav{gap:0}#school #book .swatches{justify-content:space-between;gap:2px}#school .swatches button{font-size:14px;min-height:40px;padding-inline:7px}.techbox .buttons button{flex:1}#book .stage .split{font-size:17px}#school .sheet .buttons .outline{padding-inline:11px}#school #trail .partnav button{font-size:14px}#school.large .heroCopy{padding-bottom:35vh}}
+@media(max-width:370px){#school .brand svg{width:25px}#school .brand{font-size:15px}#school #visit,#school #contents,#school #font{font-size:14px;padding:5px}#school #contents svg{display:none}#school .pagecount{font-size:13px}#school #trail button{padding-inline:8px}#school .cta{font-size:16px;padding:12px}#school .swatches button{font-size:13px;padding-inline:4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+#book .stage{grid-template-columns:minmax(0,1fr);padding:14px 0;min-height:min(36vw,420px);aspect-ratio:auto}
+#book .stage .figure{width:85%;padding:12px 0}#book .stage .figure .ring{width:75%!important;max-height:60cqw}
+#book .stage .value strong{font-size:10.5cqw}#book .stage .figure canvas{width:58%}
+#book .stage .figure .panel{gap:2.4cqw}#book .techbox .stage .panel button{font-size:max(16px,3.2cqw)}
+#book .stage .figure .vlabel,#book .stage .figure .figcap,#book .stage .figure .value span{font-size:max(15px,3.25cqw)}
+#book .stage .figure .seats{width:62%;max-width:100%;gap:2.2cqw}#book .stage .figure .seats i{transform:scale(1.1)}
+#school.large .spreadTop h2{font-size:1.23em}#school #popup:has(iframe){width:min(1240px,97vw)}
+#school #popup:has(iframe) .spreadTop{margin-bottom:10px;padding:6px 0}
+#school #popup:has(iframe) .buttons{margin-top:6px}#school #popup:has(iframe){padding-bottom:12px}
+#book .stage .figure .bars{padding:0 4%}#book .stage .figure .bars .big{font-size:10cqw}
+#school .techbox{width:100%}#school #map h3{line-height:1.5}
+#school .heroCopy h1{text-wrap:balance}#school #pageDemo{padding:12px}#school #pageDemo h3{margin-bottom:6px}
+#school .sheet h2 em{display:inline-block}
+#school #popup .ruler button{padding:10px}
+@media(max-width:800px){#book .stage{min-height:265px}#book .stage .figure .ring{max-height:min(310px,62cqw)}#book .stage .figure .value span{font-size:max(13px,3.25cqw)}#school .sheet h2 em{display:block;margin-top:5px}#school .sheet .cap{letter-spacing:.05em}}
+@media(max-width:610px){#school.cover .heroArt{height:min(61%,126vw)}#school.cover .heroArt svg{width:195%;margin-left:-72%}#school .heroCopy h1,#school.large .heroCopy h1{font-size:10.4vw}#school .heroCopy p{font-size:clamp(16px,4.55vw,20px)}#school.large .heroCopy p{font-size:19px}#school .heroCopy{padding:4vh 5.5vw min(32vh,72vw)}#school .sheet h2{line-height:1.38}#school .editor .sample{min-height:180px}#school .sheet .figbox .sample h3{text-wrap:balance}}
+@media(max-width:350px){#school .heroCopy p{font-size:15px}#school .heroCopy .buttons{gap:5px}#school .heroCopy h1{font-size:10.3vw}#school .heroCopy .jump{font-size:15px;padding-inline:6px}#school #trail .partnav button{font-size:13px}}
+@media(min-width:801px) and (max-height:800px){#school .mast{padding-block:7px}#school .sheet{padding-block:22px}#school #trail{padding-block:9px}#school .sheet.editor .figbox{padding:18px 24px}#school .heroCopy{padding-block:3vh 5vh}#school .sheet .figbox{padding:18px 24px}#school .sheet textarea{min-height:100px}#school .sheet .buttons{margin-top:.8em}}
+
+ 
+#school .draftCover{border-radius:16px;background:radial-gradient(ellipse at 82% 90%,#265e72,transparent 65%),#102d42;padding:24px 28px;color:#fffaf0}
+#school .draftCover small{color:#b6e5db;font-size:16px}
+#school .draftCover h3{font:700 1.6em/1.4 var(--serif);color:#ffde9b;margin:.42em 0}
+#school .draftCover span{color:#fff;font-size:.89em}
+#school #popup .buttons+h3,#school #popup #fileMessage+h3{margin-top:1.2em}
+#school .stepsV3{display:grid;gap:6px;margin:1em 0}
+#school .stepsV3 button{background:transparent;border-radius:0;border:none;border-bottom:1px solid #c9d9d1;justify-content:space-between;text-align:left;padding:8px 2px}
+#school .stepsV3 button:after{content:'↗';color:#217055;font-size:20px}
+#school .stepsV3 button:hover{background:#e9f0e9}
+#school #homeForest{border:1px solid #9cb4ad}
+#school #draftBtn{white-space:nowrap}
+#school .right{flex-wrap:wrap;justify-content:end}
+#school #map .leadbtn{margin-bottom:8px}
+@media(max-width:980px){#school .mast{padding-inline:3vw}#school .right button{padding-inline:9px}}
+@media(max-width:740px){#school #wide,#school #visit{display:none}#school .right{gap:3px}#school .right button{font-size:15px;padding:6px}#school #contents svg{display:none}#school .brand{font-size:0}#school .brand svg{width:36px}#school #contents{padding-inline:8px}#school .mast{gap:0}#school .heroCopy .buttons{gap:8px}#school #draftBtn,#school #homeForest{font-size:15px}}
+@media(max-width:420px){#school .brand svg{width:29px}#school .right button,#school #draftBtn,#school #homeForest{font-size:14px;padding-inline:5px}#school .right{gap:2px}}
+
+/* 答對、答錯 */
+#school .answers button.right[aria-pressed=true]{border-color:#1c7a4c;background:#dcf1e3}
+#school .answers button.retry[aria-pressed=true]{border-color:#c9701a;background:#fff0dd}
+#school .answers button.retry b{color:#8a4300}
+#school .feedback.right,#school .feedback.retry{padding:.6em .85em;border-left:5px solid;border-radius:8px}
+#school .feedback.right{background:#dcf1e3;color:#0f4a2c;border-color:#1c7a4c}
+#school .feedback.retry{background:#fff0dd;color:#6b3200;border-color:#c9701a}
+.stage .panel button.selected.right,.stage .answer.right{background:#dcf1e3;color:#0f4a2c;border-color:#1c7a4c}
+.stage .panel button.selected.retry,.stage .answer.retry{background:#fff0dd;color:#6b3200;border-color:#c9701a}
+.stage .answer.right,.stage .answer.retry{padding:.4em .7em;border-radius:8px}
+
+/* 標題旁的標籤、分頁按鈕 */
+#school .runTag{display:inline-block;vertical-align:middle;margin-left:.7em;padding:.22em .75em;border:2px solid #c9701a;border-radius:99px;background:#fff0dd;color:#6b3200;font:700 max(16px,.4em)/1.4 var(--sans);letter-spacing:.04em;white-space:nowrap}
+#school .runTag.live{border-color:#1c7a4c;background:#dcf1e3;color:#0f4a2c}
+#school .gate{display:table;margin-bottom:.6em;padding:.2em .8em;border-radius:99px;background:#1c5d4e;color:#fff;font:700 max(16px,.4em)/1.5 var(--sans);letter-spacing:.06em}
+#school .segment{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:.8em}
+#school .segment button{border:1px solid #9db3a9;background:#fffefa}
+#school .segment button[aria-pressed=true]{border-color:#105646;background:#105646;color:#fff}
+#school .picker{margin-top:1.1em}
+#school .picker b{display:block;margin-bottom:.4em;font-size:.9em}
+#school #tallNote:empty{display:none}
+#school #tallNote{padding:.5em .8em;border-left:5px solid #c9701a;border-radius:8px;background:#fff0dd;color:#6b3200}
+#school .warnbtn{border:1px solid #a33b1c;background:#fff;color:#8b2c10}
+.howto{white-space:pre-line}
+#school .task+[data-panel]{margin-top:.8em}
+#school .figbox .buttons .leadbtn{margin-top:0}
+
+/* 手機直式：先看到能操作的地方，再看說明 */
+@media(max-width:800px){
+  #school .spread{gap:14px}
+  #school .spread>div:first-child{display:contents}
+  #school .spread>div:first-child>*{order:4}
+  #school .spread>div:first-child>.cap{order:0}
+  #school .spread>div:first-child>h2{order:1;margin:0}
+  #school .spread>div:first-child>.desc{order:2}
+  #school .spread>div:last-child{order:3}
+  #school .handsOn>div:first-child>.desc{order:5}
+  #school .spread>div:first-child>.picker{order:2;margin:0}
+  #school .spread>div:first-child>:is(.task,.hint,.buttons){margin-top:4px}
+  #school .sheet h2 br{display:inline}
+}
+
+/* 展示館最小字 16px */
+.studio .eyebrow,.studio aside p,body.studio>header button,body.studio>header #backLesson.line,body.studio>header .solid.solid,.studio main .theme button,.studio .tabs button,.studio .learn button,.studio .badge,.studio .learn .item,#menu button small,.group,.studio .small,.studio small,.studio .bar button,.studio #page,.solo #page,.studio .under,.studio .under a,.studio .stage .tag,.studio .stage .foot,.solo .stage .tag,.solo .stage .foot,.studio .field,.studio pre,.studio #msg{font-size:16px!important}
+.present #page{font-size:max(16px,1.1vw)!important}
+
+/* A＋ 放大字以後，收掉多餘的留白，讓按鈕留在底部列上方 */
+@media(min-width:801px){
+  #school .editor textarea{min-height:0}
+  #school.large{--pad:3vw;--size:min(clamp(22px,1.72vw,33px),3.06vh)}
+  #school.large .mast,#school.large #trail{padding-block:7px}
+  #school.large .sheet{padding-block:14px}
+  #school.large .spread{gap:2.6vw}
+  #school.large .sheet h2{margin:.25em 0;font-size:min(3.2vw,5.6vh);line-height:1.25}
+  #school.large :is(.desc,.task,.hint,.figbox p,.figbox li,.rows span){line-height:1.55}
+  #school.large .sheet :is(.task,.hint,.buttons){margin-top:.7em}
+  #school.large #book p{font-size:1em}
+  #school.large #book .hint{font-size:.9em}
+  #school.large #book button{padding-block:7px}
+  #school.large .sheet .figbox{padding:16px 24px}
+  #school.large .rows>div{padding:.5em 0}
+  #school.large .checklist label{padding:.45em 0}
+  #school.large #book .stage{min-height:min(36vw,42vh);padding:8px 0}
+  #school.large #book .stage .figure:has(.value) .ring{width:auto!important;height:min(52cqw,46vh)}
+  #school.large #book .stage .figure canvas{width:min(58%,42vh)}
+  #school.large .picker{margin-top:.7em}
+}
+.studio .eyebrow{letter-spacing:.02em}
+html[lang="en"] body{font-family:'Segoe UI','Helvetica Neue',Arial,'Liberation Sans','Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif}html[lang="en"] #school{--sans:'Segoe UI','Helvetica Neue',Arial,'Liberation Sans','Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif;--serif:Georgia,'Times New Roman','Liberation Serif','Noto Serif CJK TC','Songti TC','PMingLiU',serif}html[lang="en"] .stage h3{font-family:Georgia,'Times New Roman','Liberation Serif','Noto Serif CJK TC','Songti TC','PMingLiU',serif}
+.studio #backLesson{flex:none;white-space:nowrap}
+.stage.still *{animation:none!important}
+.studio #menu button{font-size:16px!important}
+.stage .figure .value span,.stage .figure .vlabel,.stage .figure .figcap{font-size:max(16px,1.6cqw)}
+@media(max-width:850px){
+  body.studio>header{flex-wrap:wrap}
+  html[lang="en"] .studio .tabs{flex-wrap:wrap;overflow:visible;row-gap:0}
+  .studio .tools{flex-wrap:nowrap;justify-content:flex-end;margin-left:auto}
+  .studio .tools svg{display:none}
+  .studio .tools button{padding-inline:7px!important;text-wrap:balance}
+  .studio .theme button{padding-inline:3px}
+}
+
+/* Three.js 教室：iframe 準備好之前，底下是 CSS 立體示意 */
+.stage .room{position:relative;width:100%;display:grid;align-items:center;justify-items:center}
+.stage .room iframe{position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden}
+.stage .room.live{height:clamp(200px,44cqw,60vh)}
+.stage .content .room.live{height:clamp(200px,34cqw,60vh)}
+.stage .room.live iframe{visibility:visible}
+.stage .room.live .seats{visibility:hidden;position:absolute}
+#book .stage .figure:has(.room.live){width:94%;max-width:none}
+
+/* Python 畫的圖 */
+#school .pyChart img{display:block;width:auto;max-width:100%;height:min(36vw,420px);margin:auto;border-radius:16px;object-fit:contain}
+#school .pyChart .hint b{color:#0f4a2c}
+@media(max-width:800px){#school .pyChart img{width:100%;height:auto}}
+@media(min-width:801px){#book [data-py] .stage{min-height:min(33vw,400px,48vh)}}
+@media(min-width:801px){#school.large .pyChart img{height:min(36vw,42vh)}}
+#school .siteLink{font-weight:700;color:#105646;text-underline-offset:4px}
+.under .links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 18px}
+.studio .under .links a{white-space:normal}
+@media(max-width:850px){.studio .under{flex-wrap:wrap}.studio .under .links{justify-content:flex-start}}
+</style></head><body>
+<div id="school">
+<div class="mast"><button class="brand" data-go="0" aria-label="回封面"><svg viewBox="0 0 46 42" aria-hidden="true"><circle cx="35" cy="9" r="7" fill="#edb551"/><path d="M10 13 1 29h6l-5 8h19L12 22h4z" fill="#8da88c"/><path d="M21 2 11 21h5L7 35h29l-9-14h5z" fill="#215547"/><path d="M21 17v24m0-10-6-6m6 2 6-6" stroke="#f1ead5" stroke-width="2" fill="none"/></svg>Bob 的學習森林</button><input type="file" hidden id="draftFile" accept=".json,application/json"><div class="right"><button id="homeForest" hidden>回背包</button><button id="draftBtn">作品夾</button><button id="lang"></button><button id="font" aria-label="放大文字" aria-pressed="false">A＋</button><button id="wide" aria-label="全螢幕" title="全螢幕"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button><button data-lab="last" id="visit">展示館</button><button id="contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h20M2 12h20M2 19h20"/></svg>目錄</button></div></div>
+<div id="book" role="main" tabindex="-1"></div><div id="trail" role="navigation" aria-label="翻頁"></div>
+<dialog id="map" aria-label="課程目錄"></dialog><dialog id="popup" aria-label="查看教材"></dialog>
+</div>
+<header><button id="backLesson" class="line">← 回課程</button><b class="desk">簡報展示館</b><div class="tools"><button id="reset" class="minor">重設範例</button><button id="saveDeck" class="solid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>下載離線教學版</button><button id="srcDeck" class="line">下載原始碼</button></div></header>
+<main><aside><div class="eyebrow">SLIDE STUDIO　/　01</div><h1>製作方式</h1><p>同一個例子，換一種說法。</p><nav id="menu" aria-label="選擇製作技術"></nav></aside>
+<section style="min-width:0"><div class="mobile"><b>簡報展示館</b><select id="choose" aria-label="選擇製作技術"></select></div><div class="heading"><h2 id="name"></h2><div class="theme" id="themes" aria-label="視覺風格"></div></div>
+<div class="viewer"><div class="stage" id="stage" aria-label="簡報預覽"></div><div class="bar"><div class="flex"><button id="prev" class="arr" aria-label="上一頁">←</button><div id="dots"></div><button id="next" class="arr" aria-label="下一頁">→</button></div><span id="page" class="small" aria-live="polite"></span><div class="controls"><button id="play"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3v14l11-7z"/></svg>播放</button><button id="exit" hidden>結束播放</button></div></div></div>
+<div class="under"><span id="desc"></span><div class="links"><a id="doc" target="_blank" rel="noopener">技術參考 ↗</a><span id="four"></span></div></div>
+<div class="learn"><div class="tabs" id="tabs"></div><div id="work"></div></div></section></main><div class="toast" role="status" hidden></div>
+<script>
+const FACTORY={t:0,f:0,n:24,a:18,title:'護理教學工作坊',solo:false};
+const $=s=>document.querySelector(s),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),colors=[['night','星空','#13294a','#ffda94'],['paper','紙本','#f8eccb','#b63e1e'],['blue','藍圖','#213dc5','#cbff6d'],['mint','森林','#dceede','#135544']],methods=[
+['HTML + CSS','資訊圖解','◌','用結構與排版，讓一個比例成為視覺焦點。','https://developer.mozilla.org/zh-TW/docs/Web/CSS','html','下載原始碼後，以瀏覽器開啟。'],
+['Marp','筆記變簡報','M','用 Markdown 的分頁記號，把 Obsidian 筆記變成投影片。','https://marp.app/','md','用 Marp for VS Code 的預覽功能開啟 .md 檔，或以 Marp CLI 輸出。'],
+['Reveal.js','逐步揭曉','R','先讓大家預測，再逐段揭開分子、分母與答案。','https://revealjs.com/fragments/','html','連網開啟 HTML，按右方向鍵逐步揭曉。'],
+['impress.js','空間縮放','i','把總覽與細節放在同一張畫布，讓觀眾知道數字從哪裡來。','https://impress.js.org/','html','連網開啟 HTML，用空白鍵在資料和答案之間切換。'],
+['Slidev','即時試算','V','調整到場人數，用可操作的元件探究比例變化。','https://sli.dev/guide/component','md','1. 安裝 Node.js 22.22 以上的版本（建議用最新的 LTS 版）。\n2. 打開終端機，執行 npm init slidev@latest。會依序問三件事：要不要安裝 create-slidev、專案名稱、要不要馬上安裝並啟動。三次都按 Enter。瀏覽器會打開範例簡報。\n3. 到新的專案資料夾（預設叫 slidev），用下載的檔案取代 slides.md，檔名要改成 slides.md。瀏覽器會換成你的簡報。\n4. 下次要開，在專案資料夾執行 npm run dev。'],
+['Python + Quarto','長條圖','Py','讓程式從兩個人數重算比例並畫圖，資料更新後重新產生簡報。','https://quarto.org/docs/computations/python.html','qmd','安裝 Quarto、Python、Jupyter 與 matplotlib，執行 quarto render lesson.qmd，會得到一個 lesson.html。交出去前，把它移到別的資料夾再開一次。'],
+['R + Quarto','統計圖解','R','用點圖呈現比例，並保留分母、分子和樣本的說明。','https://quarto.org/docs/computations/r.html','qmd','安裝 Quarto、R、knitr 與 rmarkdown，執行 quarto render lesson.qmd，會得到一個 lesson.html。交出去前，把它移到別的資料夾再開一次。'],
+['Canvas','星點動畫','✦','一顆星代表一個人。點亮到場的人數，直觀看見比例。','https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Basic_animations','html','以瀏覽器開啟單檔，可離線播放。'],
+['Three.js','立體教室','3D','轉動座位模型，觀察有色與空白座位的比例。','https://threejs.org/','html','連上網路後，直接用 Chrome 或 Edge 打開，拖動模型旋轉。之後若改成載入自己的模型或圖片檔，才需要本機伺服器。']
+],groups=['基礎排版','互動敘事','研究圖表','視覺創作'];
+let D={...FACTORY},p=0,tab=0,step=0,selected=-1,shift=0,played=0,timer,okChecks=[false,false,false],ppt=false;
+const ratio=(a=D.a,n=D.n)=>Number((100*a/n).toFixed(1))+'%', f=()=>colors[D.f], m=()=>methods[D.t], v=()=>ratio(),cx=()=>getComputedStyle($('#stage')).getPropertyValue('--accent').trim(),reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function toast(x){let el=$('.toast');el.textContent=x;el.hidden=false;clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,2400)}
+function background(){
+let a='',seed=385;const r=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+if(D.f===0||D.f===3){
+a='<defs><radialGradient id="a"><stop stop-color="var(--sky)" stop-opacity=".85"/><stop offset="1" stop-color="var(--sky)" stop-opacity="0"/></radialGradient></defs><ellipse cx="778" cy="245" rx="550" ry="450" fill="url(#a)"/>';
+for(let j=0;j<250;j++){let x=r()*1000,y=r()*445,z=r()**4*1.3+.32;a+='<circle cx="'+x+'" cy="'+y+'" r="'+z+'" fill="currentColor" opacity="'+(x>430?r()*.65:r()*.25)+'"/>'}
+for(let k=0;k<4;k++){let d='M0 500';for(let x=0;x<1020;x+=10)d+='L'+x+' '+(432+k*24+22*Math.cos(.016*x+k*2)+12*Math.sin(.04*x-k)-r()*12-25*(x/1000));a+='<path fill="'+(D.f===0?['#35587c','#1e4064','#152f51','#081c36']:['#a7ceae','#85b397','#61987e','#336c58'])[k]+'" opacity=".76" d="'+d+'V510H0Z"/>'}
+for(let k=0;k<60;k++){let x=r()*1000,size=(.3+Math.abs(x-470)/510)*(.4+r());a+='<path transform="translate('+x+' 503)scale('+size+')" fill="'+(D.f===0?'#06162a':'#265b4a')+'" d="M0 0h-14l8-15h-5l7-13h-4l8-21 8 21H4l7 13H6l8 15Z"/>'}
+}else if(D.f===1){a='<path d="M38 0V500M0 36H1000M0 462H1000" fill="none" stroke="currentColor" opacity=".25"/><circle cx="885" cy="82" r="170" fill="var(--sky)" opacity=".35"/>';for(let j=0;j<180;j++)a+='<circle cx="'+r()*1000+'" cy="'+r()*500+'" r=".75" opacity=".2"/>'}
+else a='<defs><pattern id="b" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" stroke="#ffffff27" stroke-width=".7" fill="none"/></pattern></defs><rect width="100%" height="100%" fill="url(#b)"/><path d="M560 500 960 0h20L580 500z" fill="#ffffff09"/>';
+return '<svg class="sky" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">'+a+'</svg>'}
+const svg=(a,b='0 0 360 360')=>'<svg viewBox="'+b+'" class="ring" aria-hidden="true">'+a+'</svg>',label=(s)=>'<span class="figcap">'+s+'</span>';
+function dial(){
+let a='<circle cx="180" cy="180" r="131" fill="var(--soft)" stroke="var(--muted)" opacity=".45"/><circle cx="180" cy="180" r="114" fill="none" stroke="var(--muted)" opacity=".32" stroke-dasharray="1 5"/><ellipse rx="183" ry="76" cx="180" cy="180" transform="rotate(-35 180 180)" stroke="var(--muted)" opacity=".44" fill="none"/><circle cx="180" cy="180" r="131" fill="none" stroke="var(--accent)" stroke-width="3" pathLength="100" stroke-dasharray="'+(D.a*100/D.n)+' 100" transform="rotate(-90 180 180)"/>';
+for(let j=0;j<D.n;j++){let x=180+153*Math.sin(j*Math.PI*2/D.n),y=180-153*Math.cos(j*Math.PI*2/D.n),z=Math.min(7,255/D.n);a+='<g transform="translate('+x+' '+y+')"><circle r="'+z+'" fill="'+(j<D.a?'var(--accent)':'none')+'" stroke="'+(j<D.a?'var(--accent)':'var(--muted)')+'"/>'+(j<D.a&&D.f===0?'<circle r="'+z*1.8+'" fill="var(--accent)" opacity=".13"/>':'')+'</g>'}
+return svg(a)+'<div class="value"><strong>'+v()+'</strong><span>'+D.a+' / '+D.n+' 人到場</span></div>'}
+function seats(){let k=Math.ceil(Math.sqrt(D.n*1.5));return '<div class="panel"><div class="room"><div class="seats" style="grid-template-columns:repeat('+k+', min(3.7cqw,'+(228/k)+'px))">'+Array.from({length:D.n},(_,j)=>'<i class="'+(j<D.a?'':'off')+'"></i>').join('')+'</div></div><label class="vlabel">旋轉教室　·　實心座位 '+D.a+' / '+D.n+'<input id="angle" type="range" min="-48" max="48" value="-24"></label></div>'}
+function stars(){
+let canvas=$('#lights');if(!canvas)return;let g=canvas.getContext('2d'),k=Math.ceil(Math.sqrt(D.n)),rows=Math.ceil(D.n/k),gap=480/k,a=D.a,fg=cx(),grey=getComputedStyle($('#stage')).getPropertyValue('--muted'),t=performance.now();function frame(now){if(!canvas.isConnected)return;
+g.clearRect(0,0,600,600);for(let j=0;j<D.n;j++){let x=300+(j%k-(k-1)*.5)*gap,y=300+(Math.floor(j/k)-(rows-1)*.5)*gap,z=gap*.35,lit=j<a&&(reduced()||now-t>j*920/D.n);g.fillStyle=g.strokeStyle=lit?fg:grey;g.lineWidth=2;g.shadowBlur=lit?19:0;g.shadowColor=fg;g.beginPath();for(let h=0;h<8;h++){let b=h*Math.PI/4;let rr=z*(h%2?.32:1);g.lineTo(x+rr*Math.cos(b),y+rr*Math.sin(b))}g.closePath();if(lit)g.fill();else g.stroke()}if(!reduced()&&now-t<1020)requestAnimationFrame(frame)}requestAnimationFrame(frame)}
+function visual(){
+let {a,n,t}=D;
+switch(t){
+case 0:return dial();
+case 1:return '<div class="panel"><div class="split">報名　<b>'+n+' 人</b></div><div class="split">到場　<b>'+a+' 人</b></div><div class="big">'+v()+'</div></div>';
+case 2:return '<div class="panel"><div class="reveal">'+(step?a:'?')+' ÷ '+n+'</div><div class="big">'+(step>1?v():'?')+'</div><button id="unfold">'+['揭曉到場人數','算出到場率','再猜一次'][step]+'</button></div>';
+case 3:return '<div class="panel"><div class="zoom '+(shift?'focus':'')+'"><div class="big">'+(shift?v():n+' 人')+'</div>'+label(shift?a+' 位到場者占全體的比例':'所有報名者')+'</div><button id="focus">'+(shift?'返回全體':'聚焦到場者')+'</button></div>';
+case 4:return '<div class="panel"><div class="big" id="rate">'+v()+'</div><label class="vlabel">試著改變到場人數　<span id="live">'+a+'</span> / '+n+'<input aria-label="試算到場人數" id="range" type="range" min="0" max="'+n+'" value="'+a+'"></label><span class="figcap">試算不會改寫原始資料</span></div>';
+case 5:return '<div class="bars">'+label('報名　'+n+' 人')+'<i style="width:100%"></i>'+label('到場　'+a+' 人')+'<i style="width:'+v()+'"></i><div class="big">'+v()+'</div></div>';
+case 6:return '<div class="panel"><div class="big">'+v()+'</div>'+svg('<path d="M20 35H340" stroke="currentColor"/><path d="M20 35H'+(20+320*a/n)+'" stroke="var(--accent)" stroke-width="3"/><circle cx="'+(20+320*a/n)+'" cy="35" r="10" fill="var(--accent)"/><g fill="currentColor" font-size="15"><text x="20" y="65">0%</text><text x="180" y="65" text-anchor="middle">50%</text><text x="340" y="65" text-anchor="end">100%</text></g>','0 0 360 76')+label('分子 '+a+'　／　分母 '+n)+'</div>';
+case 7:return '<canvas width="600" height="600" id="lights" aria-label="'+n+' 顆星有 '+a+' 顆亮起"></canvas><button id="replay">重播　·　'+v()+'</button>';
+case 8:return seats()}}
+function show(){
+let el=$('#stage'),{n,a,t}=D;if(!D.solo&&el.closest('#book')&&recolorRoom(el))return;if(el.closest('#book')){el.className='stage '+f()[0];el.innerHTML=background()+'<div class="figure">'+visual()+'</div>';stars();if(!D.solo)openRoom(el);return}el.className='stage '+f()[0];let h=['到場率，<br>能代表學習成效嗎？','先看清楚<br>分母是誰。','你會怎麼寫<br>這次的成果？','要知道學會了沒，<br>還要看什麼？'][p];
+let body=['這次有 <b>'+n+' 人</b>報名，'+(t===2?'先猜猜會有多少人到場。':'其中 <b>'+a+' 人</b>到場。想一想，這些數字能證明什麼？'),'問的是「報名者中有多少人到場」，所以分母是全體報名者。','你只有報名與到場紀錄。選出目前資料能支持的一句話。','安排一個學員必須獨立完成的新任務，事先說清楚評分標準，再蒐集表現。'][p];
+let art=p===0?visual():p===1?'<div class="panel"><div class="reveal">'+a+' ÷ '+n+'</div><div class="big">'+v()+'</div>'+label('到場人數 ÷ 報名人數')+'</div>':p===2?'<div class="panel">'+[v()+' 的報名者已學會',v()+' 的報名者有到場','未到場的人都因為排班缺席'].map((x,i)=>'<button data-answer="'+i+'" class="'+(selected===i?'selected '+(i===1?'right':'retry'):'')+'">'+'ABC'[i]+'　'+x+'</button>').join('')+'<p role="status" class="answer '+(selected<0?'':selected===1?'right':'retry')+'">'+(selected<0?'先想一想，再選答案。':['再想一下。資料只記錄到場，沒有測量學習表現。','✓ 答對了。分母和測量項目都吻合。','再想一下。目前沒有缺席原因的資料。'][selected])+'</p></div>':'<div class="panel"><div class="split">已知　<b>到場率 '+v()+'</b></div><div class="split">待蒐集　<b>獨立實作表現</b></div></div>';
+el.innerHTML=background()+'<div class="content"><div><div class="tag">'+esc(D.title)+'</div><h3>'+h+'</h3><p>'+body+'</p></div><div class="figure">'+art+'</div></div><div class="foot">BOB　/　教學用虛構資料　　 '+String(p+1).padStart(2,'0')+'　·　04</div>';
+el.scrollTop=0;stars();if(!D.solo)openRoom(el);$('#prev').disabled=!p;$('#next').textContent=p===3?'↺':'→';$('#next').ariaLabel=p===3?'回第一頁':'下一頁';$('#page').textContent=['01　提問','02　計算','03　測驗','04　反思'][p]+'　/ 04';$('#dots').innerHTML=Array.from({length:4},(_,i)=>'<button data-page="'+i+'" aria-current="'+(p===i)+'" aria-label="第 '+(i+1)+' 頁"></button>').join('')}
+function navigate(to){p=(to+4)%4;step=shift=0;show()}
+document.addEventListener('input',e=>{let b=e.target;if(b.id==='range'){$('#rate').textContent=ratio(+b.value);$('#live').textContent=b.value}if(b.id==='angle'){b.closest('.panel').querySelector('.seats').style.transform='perspective(640px) rotateX(48deg) rotateZ('+b.value+'deg)';if(!D.solo)sayRoom({angle:+b.value})}});
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let k=b.id,d=b.dataset;
+if(k==='next')navigate(p+1);if(k==='prev'&&p)navigate(p-1);if(d.page!=null)navigate(+d.page);
+if(d.answer!=null){selected=+d.answer;show();$('#stage').classList.add('still');$('[data-answer="'+selected+'"]').focus({preventScroll:true})}
+if(k==='unfold'){step=(step+1)%3;show();$('#unfold').focus({preventScroll:true})}
+if(k==='focus'){shift=1-shift;show();$('#focus').focus({preventScroll:true})}if(k==='replay')stars();
+if(k==='play'||k==='exit')present(k==='play')
+});
+let ownFull=false;
+function present(a){document.body.classList.toggle('present',a);ppt=a;if(a)$('#next').focus({preventScroll:true});else $('#play').focus({preventScroll:true});fullStage(a)}
+// 播放時試著進全螢幕。瀏覽器不允許時，照樣放大在視窗裡。
+function fullStage(on){
+  if(D.solo)return;
+  const root=document.documentElement;
+  if(on&&!document.fullscreenElement&&root.requestFullscreen){
+    root.requestFullscreen().then(()=>{
+      if(ppt)ownFull=true;
+      else document.exitFullscreen().catch(()=>{});
+    }).catch(()=>{});
+  }
+  if(!on&&ownFull){
+    ownFull=false;
+    if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  }
+}
+document.addEventListener('fullscreenchange',()=>{
+  if(!ownFull||document.fullscreenElement)return;
+  ownFull=false;
+  if(ppt)present(false);
+});
+// 正在打字或選選單時不翻頁。滑桿例外：簡報筆的 PageDown、PageUp 照樣翻頁，左右鍵留給滑桿。
+const typing=e=>{
+  const box=e.target.closest('input,select,textarea,summary');
+  return !!box&&!(box.type==='range'&&['PageDown','PageUp'].includes(e.key));
+};
+// 播放時焦點常停在翻頁按鈕上，這時空白鍵也算翻頁。作答、揭曉這類按鈕保留自己的空白鍵。
+const spaceTurns=e=>e.key===' '&&(D.solo||ppt)&&(!!e.target.closest('#next,#prev,[data-page]')||!e.target.closest('button,a,input,select,textarea,summary'));
+// 有些瀏覽器放開空白鍵才按下按鈕，這裡一起擋掉，免得翻兩次。
+document.addEventListener('keyup',e=>{if(spaceTurns(e))e.preventDefault()});
+document.addEventListener('keydown',e=>{if(!D.solo&&!document.body.classList.contains('studio'))return;if(e.altKey||e.ctrlKey||e.metaKey||typing(e))return;if(e.key==='Escape'&&ppt&&!D.solo)present(false);
+if(spaceTurns(e)){e.preventDefault();if(!e.shiftKey)navigate(p+1);else if(p)navigate(p-1);return}
+if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();navigate(p+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();if(p)navigate(p-1)}});
+if(D.solo){document.body.classList.add('solo');present(true);document.title=D.title;show()}
+function saveFile(filename,body){
+const owner=bridge?window.parent.document:document;let a=owner.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:filename.endsWith('.html')?'text/html;charset=utf-8':'text/plain;charset=utf-8'}));a.download=filename;owner.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function standalone(){
+const code=$('script').textContent.split('function saveFile(')[0].replace(/^\s*const FACTORY=.*?;\n/,'const FACTORY='+JSON.stringify({...D,solo:true}).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('$','$$$$')+';\n');
+return '<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(D.title)+'</title><style>'+$('style').textContent+'</style></head><body><main><section><div class="viewer"><div id="stage" class="stage"></div>'+$('.bar').outerHTML+'</div></section></main><script>'+code+'<\/script></body></html>'}
+// Three.js 教室放在另一個檔案 seats-3d.html，用 iframe 嵌入。
+// 收到 ready 才換上；畫不出來或四秒沒回應，就留著 CSS 立體示意。
+let room=null;
+const roomLive=()=>!!room&&room.live&&room.frame.isConnected&&D.t===8;
+function sayRoom(data){if(roomLive())room.frame.contentWindow.postMessage({type:'seats-3d',...data},'*')}
+const roomColors=el=>({accent:f()[3],ink:getComputedStyle(el).color});
+function tagRoom(){
+  if($('#roomTag'))$('#roomTag').innerHTML=runTag(8);
+  if($('#roomDrag'))$('#roomDrag').hidden=!roomLive();
+  if($('#roomMode'))$('#roomMode').textContent=roomMode();
+  if(D.t===8)$('#desc').textContent=roomMode()+'　·　'+m()[3];
+}
+const roomMode=()=>roomLive()?'真的在跑，Three.js 立體教室，可以直接拖動':'網頁模擬，CSS 立體示意';
+function closeRoom(){
+  if(!room)return;
+  clearTimeout(room.timer);
+  room.frame.remove();
+  room.box.classList.remove('live');
+  room=null;
+  tagRoom();
+}
+function openRoom(el){
+  if(room){clearTimeout(room.timer);room=null}
+  const box=D.t===8&&el.querySelector('.room');
+  if(!box){tagRoom();return}
+  const frame=document.createElement('iframe');
+  frame.title='立體教室座位';
+  frame.tabIndex=-1;
+  frame.src='seats-3d.html?'+new URLSearchParams({embed:1,lang:pageLang(),n:D.n,a:D.a,...roomColors(el)});
+  room={frame,box,live:false,timer:setTimeout(closeRoom,4000)};
+  box.append(frame);
+  tagRoom();
+}
+// 換配色時不重開 iframe，只換背景和顏色。
+function recolorRoom(el){
+  if(!roomLive()||!el.contains(room.frame))return false;
+  el.className='stage '+f()[0];
+  el.querySelector('.sky').outerHTML=background();
+  sayRoom(roomColors(el));
+  return true;
+}
+function hearRoom(e){
+  if(!room||e.source!==room.frame.contentWindow||e.data?.type!=='seats-3d')return;
+  const {state,angle}=e.data,slider=room.box.parentElement.querySelector('#angle');
+  if(state==='failed')closeRoom();
+  if(state==='ready'&&!room.live){
+    clearTimeout(room.timer);
+    room.live=true;
+    room.box.classList.add('live');
+    Object.assign(slider,{min:-180,max:180});
+    sayRoom({angle:+slider.value});
+    tagRoom();
+  }
+  if(state==='turn'&&Number.isFinite(angle))slider.value=angle;
+  // 拖完把焦點還給課程，左右鍵才能繼續翻頁。
+  if(state==='done')(document.body.classList.contains('studio')?$('#next'):book).focus({preventScroll:true});
+}
+const pageLang=()=>document.documentElement.lang.startsWith('en')?'en':'zh';
+// 單獨下載的檔案旁邊沒有這一頁，所以寫明要在網站上開。
+const fourLink=()=>'<a class="siteLink" href="four-languages.html?lang='+pageLang()+'" target="_blank" rel="noopener">同一題，四種語言（C++、Java、Python、JavaScript）'+(location.protocol==='file:'?'，需要在網站上開':'')+'&nbsp;↗</a>';
+// 字數上限，草稿檢查和所有輸入框共用。
+const LIMITS={activity:40,first:60,heading:80,choice:120,note:300};
+const longFields=['lead','detail','why','summary'],choiceFields=['question','right','wrong'];
+const maxOf=k=>longFields.includes(k)?LIMITS.note:choiceFields.includes(k)?LIMITS.choice:LIMITS.heading;
+function source(){
+let {a,n,t,title}=D,bg=f()[2],fg=D.f===3?'#123e38':D.f===1?'#332b23':'#f4f6fe',accent=f()[3],tx=esc(title),desc=a+' / '+n+' = '+v(),end='到場紀錄只說明參與情形。若要評估學習成效，還需蒐集獨立實作表現。';
+const pre='<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+tx+'</title>',style='body{background:'+bg+';color:'+fg+';font:clamp(18px,3vw,38px)/1.55 system-ui;text-align:center;margin:0} b{color:'+accent+'}',finish='<\/script></body></html>';
+if(t===0)return pre+'\n<style>'+style+' html{scroll-snap-type:y proximity} section{min-height:100vh;display:grid;align-content:center;scroll-snap-align:start;padding:0 8%}strong{font:15vw Georgia;color:'+accent+'}</style>\n<body>\n<section><h2>'+tx+'</h2><strong>'+v()+'</strong><p>到場 '+a+' 人，報名 '+n+' 人</p>↓</section>\n<section><h2>分母是誰？</h2><b>'+desc+'</b></section>\n<section><h2>能推論有多少人學會嗎？</h2></section>\n<section>'+end+'</section></body></html>';
+if(t===1)return '---\nmarp: true\ntheme: default\npaginate: true\nstyle: |\n  section { background: '+bg+'; color: '+fg+'; }\n  h1, strong { color: '+accent+'; }\n---\n\n# '+title+'\n\n報名 '+n+' 人，到場 '+a+' 人。\n\n---\n\n# 到場率\n\n**'+desc+'**\n\n---\n\n# 問題\n\n能從到場率推論學習成效嗎？\n\n---\n\n# 反思\n\n'+end;
+if(t===2)return pre+'\n<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css"><style>'+style+' .reveal-viewport{background:'+bg+';color:'+fg+'} .reveal{font-size:42px} .reveal .controls{color:'+fg+'}</style>\n<body><div class="reveal"><div class="slides">\n<section><h1>'+tx+'</h1><p>報名 '+n+' 人</p><p class="fragment">到場 '+a+' 人</p><b class="fragment">'+v()+'</b></section>\n<section>'+desc+'</section>\n<section>能推論學習成效嗎？</section>\n<section>'+end+'</section>\n</div></div><script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"><\/script>\n<script>Reveal.initialize({hash:true});'+finish;
+if(t===3)return pre+'<style>'+style+' .step{width:840px;font-size:42px} .past,.future{opacity:.15}</style>\n<body><div id="impress">\n<div class="step" data-x="0" data-y="0"><h1>'+tx+'</h1>報名 '+n+' 人</div>\n<div class="step" data-x="60" data-y="175" data-scale=".28">到場 '+a+' 人</div>\n<div class="step" data-x="400" data-y="90" data-scale=".33"><b>'+desc+'</b></div>\n<div class="step" data-x="1100" data-y="100">'+end+'</div>\n</div><script src="https://cdn.jsdelivr.net/gh/impress/impress.js@2.0.0/js/impress.js"><\/script><script>impress().init();'+finish;
+if(t===4)return '---\ntheme: default\n---\n\n# '+title+'\n\n<script setup>\nimport { ref } from "vue"\nconst n = '+n+'\nconst a = ref('+a+')\n<\/script>\n\n<div style="background:'+bg+';color:'+fg+';padding:32px">\n  <label>到場 {{ a }} / {{ n }} 人 <input type="range" min="0" :max="n" v-model.number="a"></label>\n  <h2 style="color:'+accent+'">{{ +(100*a/n).toFixed(1) }}%</h2>\n</div>\n\n---\n\n# 到場率\n\n'+desc+'\n\n---\n\n# 能推論學習成效嗎？\n\n---\n\n'+end;
+if(t===5||t===6){
+let code=t===5?'import matplotlib.pyplot as plt\nn, a = '+n+', '+a+'\nfig, ax = plt.subplots(figsize=(7,3))\nax.barh(["Registered", "Attended"], [n, a], color=["'+fg+'","'+accent+'"])\nax.invert_yaxis()\nfig.patch.set_facecolor("'+bg+'")\nax.set_facecolor("'+bg+'")\nax.tick_params(colors="'+fg+'")\nax.set_title(f"{100*a/n:.1f}%", color="'+fg+'")\nplt.show()':'n <- '+n+'\na <- '+a+'\npar(bg="'+bg+'", fg="'+fg+'", col.axis="'+fg+'", col.main="'+fg+'")\nplot(100*a/n, 1, xlim=c(0,100), ylim=c(.8,1.2), yaxt="n", pch=19, cex=3, col="'+accent+'", xlab="", ylab="", main=sprintf("%.1f%%  (%d/%d)",100*a/n,a,n))';
+return '---\ntitle: '+JSON.stringify(title)+'\nformat:\n  revealjs:\n    embed-resources: true\n'+(t===5?'jupyter: python3\n':'')+'execute:\n  echo: false\n---\n\n## 報名與到場\n\n```{'+(t===5?'python':'r')+'}\n'+code+'\n```\n\n## 能推論學習成效嗎？\n\n## 下一步\n\n'+end}
+if(t===7)return pre+'<style>'+style+' h2,p{margin:.4em 5vw} canvas{width:min(90vw,48vh);display:block;margin:auto}</style><body>\n<h2>'+tx+'</h2><canvas width="600" height="600" id="lights" aria-label="'+desc+'"></canvas><div>'+desc+'</div><p>'+end+'</p>\n<script>const $=q=>document.querySelector(q),D={a:'+a+',n:'+n+'},cx=()=>"'+accent+'",reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;\n'+stars.toString().replace("getComputedStyle($('#stage')).getPropertyValue('--muted')",JSON.stringify(fg))+'\nstars();'+finish;
+return pre+'<style>'+style+' h2,p{margin:.4em 5vw} canvas{display:block;margin:auto;width:min(480px,96vw,50vh)!important;height:auto!important;touch-action:none}</style><body><h2>'+tx+'</h2>拖曳旋轉　'+desc+'<div id="scene"></div><p>'+end+'</p>\n<script type="module">\nimport * as T from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";\nconst scene=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.1,100),renderer=new T.WebGLRenderer({alpha:true,antialias:true});\nrenderer.setSize(480,480);document.querySelector("#scene").append(renderer.domElement);\nconst n='+n+',a='+a+',cols=Math.ceil(Math.sqrt(n*1.4)),rows=Math.ceil(n/cols);\nfor(let k=0;k<n;k++){let seat=new T.Mesh(new T.BoxGeometry(.77,.54,.76),new T.MeshStandardMaterial({color:k<a?"'+accent+'":"'+fg+'",wireframe:k>=a}));seat.position.set(k%cols-cols/2+.5,0,Math.floor(k/cols)-rows/2+.5);scene.add(seat)}\nscene.add(new T.HemisphereLight(0xffffff,0x888888,2));const far=Math.hypot(cols,rows)*1.45;cam.position.set(0,far*.7,far*.7);cam.lookAt(0,0,0);\nfunction draw(){renderer.render(scene,cam)}draw();\nlet x=null;renderer.domElement.onpointerdown=e=>{x=e.clientX;e.target.setPointerCapture(e.pointerId)};renderer.domElement.onpointermove=e=>{if(x!==null){scene.rotation.y+=(e.clientX-x)*.01;x=e.clientX;draw()}};renderer.domElement.onpointerup=renderer.domElement.onpointercancel=()=>x=null;\n'+finish
+}
+function promptText(){return '你是護理教育工作坊的簡報設計師。請用 '+m()[0]+' 製作「'+D.title+'」四頁繁體中文簡報，採用'+f()[1]+'風格（背景 '+f()[2]+'、重點 '+f()[3]+'）。\n虛構資料為 '+D.n+' 人報名、'+D.a+' 人到場。用「'+m()[1]+'」示範到場率。\n第 1 頁讓學員先猜，第 2 頁呈現分子、分母與算式，第 3 頁設計一題選擇題與理由，第 4 頁說明要判斷學習成效還缺什麼證據。不要虛構滿意度或成績。\n交付可修改的完整原始碼、執行方式與相依套件，標出需要連網的地方。用手機直著看時，改成一頁一頁往下捲動，字也要夠大。支援鍵盤左右鍵、PageDown 和 PageUp，並兼顧對比與減少動態效果。請核對 '+D.a+' ÷ '+D.n+' 的百分比，最多留一位小數。'}
+async function copy(x){try{await navigator.clipboard.writeText(x);toast('已複製')}catch{let t=document.createElement('textarea');t.value=x;$('#work').append(t);t.focus();t.select();toast('已選取文字，可手動複製')}}
+function galleryWork(){
+$('#tabs').innerHTML=['AI 生成','修改內容','驗收成果','看原始碼'].map((s,i)=>'<button aria-pressed="'+(tab===i)+'" data-tab="'+i+'" class="'+(tab===i?'active':'')+'">'+s+'</button>').join('');
+let html;
+if(!tab)html='<h3>入門　／　請 AI 做第一版</h3><p>先試著切換技術和風格，提示詞會跟著更新。複製後可貼到慣用的 AI 工具，這裡不會自動送出。</p><textarea aria-label="提示詞" id="prompt">'+esc(promptText())+'</textarea><div class="row"><button class="solid" id="copy">複製提示詞</button><button data-tab="1" class="line">自己改一版 →</button></div>';
+if(tab===1)html='<h3>實作　／　換一組人數再算一次</h3><p>修改下方資料，按「套用」更新四頁簡報與程式範例。只用虛構資料，不填姓名或個資。</p><form id="edit"><div class="form"><label class="field">活動名稱<input maxlength="'+LIMITS.activity+'" name="title" required value="'+esc(D.title)+'"></label><label class="field">報名人數（1 至 60）<input type="number" name="n" required min="1" max="60" value="'+D.n+'"></label><label class="field">到場人數<input type="number" name="a" required min="0" max="60" value="'+D.a+'"></label></div><div role="alert" id="msg"></div><div class="row"><button type="submit" class="solid">套用並回第一頁</button><button type="button" class="line" data-tab="2">開始驗收 →</button></div></form>';
+if(tab===2)html='<h3>驗收　／　這份簡報可以上課了嗎？</h3><p>正確數字是 '+D.a+' ÷ '+D.n+' = '+v()+'。請在播放模式逐頁核對，再勾選符合的項目。</p>'+['資料說的是報名者的到場率，沒有聲稱這是學會的比例。','第三頁的三個選項都有回饋，選錯後能再試。','手機上能讀完所有內容，鍵盤左右鍵和簡報筆也能切換四頁。'].map((x,i)=>'<label class="item"><input type="checkbox" data-ck="'+i+'" '+(okChecks[i]?'checked':'')+'>'+x+'</label>').join('')+'<div class="row"><b id="result">'+okChecks.filter(Boolean).length+' / 3 已檢查</b><button class="line" id="play2">播放核對</button><button id="save2" class="solid">下載離線教學版</button></div>';
+if(tab===3)html='<h3>進階　／　'+m()[0]+' 的核心範例</h3><p>這份原始碼示範核心效果。不想安裝，或想直接播放四頁，就按上方的「下載離線教學版」。</p><p class="howto">'+m()[6]+'</p><div class="row"><button id="copy" class="solid">複製原始碼</button><button id="src" class="line">下載 lesson.'+m()[5]+'</button></div><pre tabindex="0"><code>'+esc(source())+'</code></pre>';
+$('#work').innerHTML=html;
+if($('#edit'))$('#edit').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),n=+f.get('n'),a=+f.get('a'),title=f.get('title').trim();if(!title||/[<>{}`\\\[\]#$*_&~|%!]/.test(title)||title.startsWith('---')){$('#msg').textContent='請使用簡短的純文字活動名稱，避免特殊標記。';return}if(a>n){$('#msg').textContent='到場人數不能超過報名人數，請再確認。';return}Object.assign(D,{n,a,title});selected=-1;okChecks.fill(false);navigate(0);$('#msg').textContent='已套用。到場率為 '+v()+'。';$('#stage').scrollIntoView({block:'nearest'})}}
+function refresh(){
+let nav='',sel='';methods.forEach((l,i)=>{let j=[0,2,5,7].indexOf(i);if(j>=0)nav+='<div class="group"><span>0'+(j+1)+'</span>'+groups[j]+'</div>';nav+='<button data-tech="'+i+'" aria-pressed="'+(D.t===i)+'"><span class="badge">'+l[2]+'</span><span>'+l[0]+'<small>'+l[1]+'</small></span></button>';sel+='<option value="'+i+'">'+l[0]+' · '+l[1]+'</option>'});$('#menu').innerHTML=nav;$('#choose').innerHTML=sel;$('#choose').value=D.t;
+$('#name').textContent=m()[0]+'　／　'+m()[1];$('#srcDeck').textContent='下載 '+m()[0]+' 原始碼';$('#themes').innerHTML=colors.map((l,i)=>'<button data-color="'+i+'" aria-pressed="'+(D.f===i)+'"><i class="sw" style="background:linear-gradient(130deg,'+l[2]+' 57%,'+l[3]+' 58%)"></i>'+l[1]+'</button>').join('');
+$('#desc').textContent=(D.t===7?'原生 Canvas':D.t===0?'HTML + CSS 與 SVG':D.t===8?roomMode():'原生網頁模擬')+'　·　'+m()[3];$('#four').innerHTML=fourLink();$('#doc').href=m()[4];show();galleryWork()}
+function change(t){D.t=t;step=shift=selected=0;selected=-1;p=0;okChecks.fill(false);refresh()}
+$('#choose').onchange=e=>change(+e.target.value);
+document.addEventListener('change',e=>{let x=e.target.dataset.ck;if(x!=null){okChecks[+x]=e.target.checked;$('#result').textContent=okChecks.filter(Boolean).length+' / 3 已檢查'}});
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset,k=b.id;
+if(d.tech!=null)change(+d.tech);
+if(d.color!=null){D.f=+d.color;okChecks.fill(false);refresh()}
+if(d.tab!=null){tab=+d.tab;galleryWork()}
+if(k==='play2')present(true);
+if(k==='copy')copy(tab===3?source():$('#prompt').value);
+if(k==='reset'){D={...FACTORY};tab=0;change(0)}
+if(k==='saveDeck'||k==='save2')saveFile('教學簡報_'+D.title+'_'+f()[1]+'.html',standalone());
+if(k==='src'||k==='srcDeck')saveFile('lesson.'+m()[5],source())});
+refresh();
+
+// 課程與展示館共用視覺元件，下載範例時只帶入放映程式。
+const school=$('#school'),book=$('#book'),trail=$('#trail'),mapBox=$('#map'),pop=$('#popup');
+function nightfall(){
+let seed=612,c=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),i=x=>Math.round(x),s='',fir='';
+for(let a=1;a<17;a++){let y=a*6,w=(2.5+a*1.55)*(.77+.4*c());fir+='M0 '+(y-10)+'l-'+w+' 21 6 -3 -2 4 '+(w-4)+' -7 '+(w-3)+' 6 -4 -6 7 4z'}
+s+='<svg viewBox="0 0 1600 970" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="heaven" x2="0" y2="1"><stop stop-color="#07192e"/><stop offset=".32" stop-color="#104367"/><stop offset=".55" stop-color="#468a94"/><stop offset=".73" stop-color="#ffcc89"/><stop offset="1" stop-color="#07373a"/></linearGradient><radialGradient id="halo"><stop stop-color="#ffeab0" stop-opacity=".72"/><stop offset=".33" stop-color="#ffe5a7" stop-opacity=".23"/><stop offset="1" stop-color="#ffedcd" stop-opacity="0"/></radialGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#9bbab0"/><stop offset="1" stop-color="#0a4353"/></linearGradient><g id="tree"><path d="'+fir+'M-1 25h2l2 93h-6z" fill="currentColor"/></g><path id="spark" d="M0 -10Q.9 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10" fill="#fff4cb"/></defs><path fill="url(#heaven)" d="M0 0h1600v970H0z"/>';
+for(let j=0;j<680;j++){let x=i(c()*1600),y=i(c()*575),r=c()**5;s+='<circle cx="'+x+'" cy="'+y+'" r="'+(.42+r*1.43).toFixed(1)+'" opacity="'+(.11+.82*c()).toFixed(2)+'" fill="#f8edcf"/>';if(j%37===0)s+='<use href="#spark" transform="translate('+x+' '+y+')scale('+(.5+r)+')"/>'}
+s+='<circle cx="1220" cy="341" r="321" fill="url(#halo)"/><circle cx="1220" cy="341" r="95" fill="#ffe5ac"/><g fill="none" stroke="#fff3c5" stroke-width="1"><circle cx="1220" cy="341" r="109" opacity=".4"/><circle cx="1220" cy="341" r="160" opacity=".29" stroke-dasharray="3 10"/><path d="M725 495Q1046 -45 1610 285M844 520Q1168 150 1530 118" opacity=".25"/><path d="M826 256 899 216 942 277 1020 243 1068 165" opacity=".5"/></g>';
+for(let [x,y] of [[826,256],[899,216],[942,277],[1020,243],[1068,165],[1450,285],[1393,151],[1166,114],[802,390]])s+='<use href="#spark" x="'+x+'" y="'+y+'"/><circle cx="'+x+'" cy="'+y+'" r="19" fill="url(#halo)"/>';
+for(let j=0;j<19;j++){let x=i(c()*1660),y=394+i(c()*204),w=40+i(c()*230);s+='<path d="M'+x+' '+y+'q'+w/2+' -18 '+w+' -5l-'+w+' 8Z" fill="#ffdeb0" opacity=".12"/>'}
+for(let [k,col] of ['#416986','#285770','#164859'].entries()){let path='M0 900',r=0;for(let x=0;x<=1600;x+=8){r=r*.82+(c()-.5)*15;let y=i(539+63*k+Math.cos(x*.015+1.3*k)*38-Math.abs(926-x)*.085+r+16*Math.cos(x*.035));path+='L'+x+' '+y}s+='<path d="'+path+'V900Z" fill="'+col+'"/>'}
+s+='<path fill="#72a5a3" opacity=".67" d="M647 513L769 406 795 433 827 404 905 504 830 447 846 474 784 451 741 464 756 439Z"/><path d="M0 680H1600V970H0Z" fill="url(#water)"/>';
+for(let j=0;j<145;j++){let x=460+i(c()*860),y=686+i(c()*205);s+='<path d="M'+x+' '+y+'h'+i(c()*110+6)+'" stroke="'+(x>870&&x<1090?'#ffe09e':'#b5e4d7')+'" opacity="'+(.06+c()*.6).toFixed(2)+'" stroke-width="'+(1+c()*2)+'"/>'}
+function trees(l,h,y,size,num,col){for(let j=0;j<num;j++){let x=l+c()*(h-l),z=size*(.32+c()*.82);s+='<use href="#tree" color="'+col+'" transform="translate('+i(x)+' '+i(y(x)-109*z)+')scale('+z.toFixed(2)+')"/>'}}
+trees(0,1600,()=>682,.45,420,'#154955');
+s+='<path fill="#0b3941" d="M921 732Q1090 682 1175 623T1600 563V818Q1390 731 921 732"/>';
+trees(1030,1250,x=>710-(x-1030)*.46,.76,39,'#0c3b42');trees(1340,1605,x=>609-(x-1340)*.22,1.78,59,'#0a3339');
+s+='<g transform="translate(1130 398)"><path fill="#11303a" d="M0 241v-83l51-31 39 19V90h109v131l-135 35z"/><path fill="#436967" d="M91 92h108v105H91z"/><path fill="#1e494f" d="M137 91h62v110h-62z"/><path fill="#142835" d="M90 96a55 55 0 0 1 110 0z"/><path fill="#86b7a3" d="M90 92a54 54 0 0 1 54-53q-27 13-24 53Z"/><path fill="#437672" d="M145 39q32 11 30 53h-48q-3-37 18-53"/><g transform="translate(147 59) rotate(-31)"><path fill="#112d3a" d="M0 -10h86v20H0z"/><path d="M23 -9h54v5H23z" fill="#508a85"/><path d="M78-14h13v28H78z" fill="#102e37"/><path d="M79-14h3v28h-3z" fill="#f5cc8d"/></g><path d="M82 91h125v9H82zM82 124h125v7H82zM-10 159l54-40h63l45 40z" fill="#0c2732"/><path fill="#416060" d="M-3 160l48-31 45 31v61l-93 17z"/><path fill="#112b34" d="M-9 164l54-40 53 40-6 6-47-34-50 34z"/><path fill="#ffe4a2" d="M19 172h11v21H19zM34 172h10v21H34zM58 166h14v37H58zM108 168h16v18h-16zM102 106h21v12h-21zM133 106h21v12h-21zM164 106h21v12h-21zM161 145h14v29h-14z"/><circle cx="44" cy="182" r="77" fill="url(#halo)"/><circle cx="149" cy="113" r="66" fill="url(#halo)"/></g>';
+s+='<path d="M904 811Q1024 717 1198 611Q1480 535 1600 570V970H1330Z" fill="#0e3938"/><path d="M1197 600Q1169 632 1242 653T1188 716Q1035 767 1294 830L1426 875H1519Q1018 764 1250 713T1241 645Q1184 625 1197 600" fill="#bc995d"/>';
+trees(920,1148,x=>815-(x-920)*.68,1.35,49,'#0a3337');trees(1345,1605,x=>702-.32*(x-1345),2.06,78,'#072e32');
+s+='<path d="M0 647Q421 613 834 780L661 802 0 891Z" fill="#0b424c"/>';trees(0,791,x=>668+x*.16,.98,150,'#0c4149');
+s+='<path d="M0 777Q327 714 833 856T1600 704V970H0Z" fill="#04242c"/>';trees(0,855,x=>765+x*.14,1.36,180,'#05272f');trees(1340,1610,x=>858-(x-1340)*.5,2.9,71,'#04262b');trees(0,220,x=>848+x*.2,3.1,30,'#04242c');
+for(let j=0;j<29;j++){let x=658+i(c()*938),y=736+i(c()*160);s+='<circle cx="'+x+'" cy="'+y+'" r="13" fill="url(#halo)"/><circle cx="'+x+'" cy="'+y+'" r="2" fill="#ffe5a0"/>'}
+return s+'</svg>'}
+
+
+const methodsGuide=[
+['HTML 與 CSS','把一個數字放在視線中央','HTML 標示「這是標題、這是數字」，CSS 決定它們的大小與位置。範例再用 SVG 畫圓環，把到場者標成實心。','先數空心圓。24 人中有 6 人沒來，亮起的 18 個圓點對應 75%。切換紙本，看看數字讀起來是否更清楚。','strong { font-size: 15vw; }','vw 依視窗寬度換算。把 15 改成 10，數字就會縮小。下載的原始碼示範大字與捲動分頁，圓環保留在展示館。','原生 HTML、CSS、SVG'],
+['Marp','把筆記拆成一頁一個重點','Markdown 用文字記號表示標題與段落，例如 # 代表標題。Marp 會把筆記轉成投影片，適合已經在 Obsidian 整理好講稿的人。','讀完「報名、到場」兩行再看比例。打開原始碼，找出哪一行把問題和答案放在不同頁。','# 問題\n\n到場幾人？\n\n---\n\n# 答案\n\n18 人','檔案開頭第一對 --- 包住設定，正文中單獨一行 --- 才會換頁。在最後再加一條分隔線與討論題，預覽應多出一頁。','原生網頁模擬筆記排版'],
+['Reveal.js','先讓觀眾猜，再揭曉答案','上課先給報名人數，請學員猜到場人數。接著公布實際人數，最後才計算比例。這個先後順序能留出思考時間。','先按「揭曉到場人數」，再按「算出到場率」。每次只出現一個新資訊。','<p class="fragment">到場 18 人</p>\n<b class="fragment">75%</b>','fragment 讓元素等待下一次操作。把第一行的 class 屬性拿掉，開場就會看到 18 人。原始碼使用方向鍵依序顯示。','原生網頁模擬逐步揭曉'],
+['impress.js','讓觀眾看見部分與全體','先在大畫面放全部報名者，再把鏡頭拉近到有來的人。適合用來說明「這群人是全體的一部分」。','按「聚焦到場者」，再回到全體。試著說出這個百分比的分母。投影時若有人容易暈動，改用逐步揭曉。','<div class="step" data-x="60"\n  data-y="175" data-scale=".28">\n  到場 18 人\n</div>','x、y 指定座標，scale 指定這一區在畫布上的尺寸。把 .28 改成 .65，進入這一區時需要的放大幅度會變小。','原生網頁模擬聚焦'],
+['Slidev','讓學員自己改變條件','Slidev 的投影片也是用 Markdown 寫，還能放進可以操作的小工具。拉動滑桿，百分比就重算，學員馬上看到結果。','把到場人數拖到報名人數的一半，再拖到最大。試算不會覆蓋原始資料。','<input type="range" min="0"\n  :max="n" v-model.number="a">\n{{ +(100*a/n).toFixed(1) }}%','n 是報名人數，a 是滑桿當下的數字。v-model.number 讓 a 跟著滑桿更新。把小數位從 1 改成 2，觀察 17 ÷ 24。','原生網頁模擬即時試算'],
+['Python + Quarto','用程式重新畫一張圖','Quarto 會在製作簡報時執行 Python。先把報名與到場人數填進變數，讓同一份資料決定長條和百分比。','比較兩條長度。進展示館的「修改內容」，改成 30 人報名、21 人到場。第二條會縮成第一條的七成。','n, a = 24, 18\nax.barh(["Registered", "Attended"], [n, a])\nax.invert_yaxis()','n 與 a 的順序要對應兩個標籤。invert_yaxis 讓報名排在上面。將數值改為 30 與 21 後重新 render，標題應顯示 70.0%。瀏覽已產生的投影片時不會重新跑 Python。','網頁模擬長條圖'],
+['R + Quarto','讓一個點說清楚比例','點圖把一個比例標在固定的 0 到 100% 刻度。當你要比較兩場人數不同的活動，保留各自的分子與分母，觀眾才能知道每一點代表多少人。','先找 50% 的位置，再看圓點。若改成 9 人到場、12 人報名，圓點會移動嗎？進展示館驗證。','n <- 24\na <- 18\nplot(100*a/n, 1, xlim=c(0,100))','xlim 固定橫軸範圍。9 ÷ 12 和 18 ÷ 24 的位置相同，但人數差了一倍。圖說務必保留人數。','原生網頁模擬統計圖'],
+['Canvas','一顆星代表一個人','Canvas 是瀏覽器裡的畫布。JavaScript 依序畫出每個報名者，再點亮到場者。用這種對應關係，觀眾就能讀懂動畫。','按「重播」，看哪些星星亮了。就算關掉動畫，最後停住的畫面也要看得懂。','const lit = j < a && now - t > j * 920 / n','j 從 0 開始，每一顆星都晚一點亮起。把 920 改成 500，點亮速度會變快。範例也會依裝置的減少動態效果設定直接畫出結果。','原生 Canvas 動畫'],
+['Three.js','從不同方向看同一間教室','Three.js 可以建立三維物件、相機與光源。這裡用一個座位表示一位報名者，實心座位表示到場。','拖動旋轉滑桿，找出最容易看清空位的角度。若座位互相遮住，平面的點圖可能更適合這項任務。','scene.rotation.y += (e.clientX - x) * .01','相鄰兩次指標的水平距離決定旋轉量。.01 控制靈敏度。原始碼版可拖動模型，需要支援 WebGL。','CSS 立體示意']
+];
+const lessons=['從零開始做 HTML 簡報','HTML 簡報是什麼？','認識三個基本工具','先想清楚要教什麼','請 AI 做第一版','存成第一個 HTML 檔','HTML 決定內容','CSS 改變外觀','JavaScript 加入互動','帶走第一份小作品','第一關，找出要改的位置','九種做法怎麼選？',...methodsGuide.map(x=>x[0]+' · '+x[1]),'第二關，選對工具','寫下你的四頁故事','讓重點一眼就能看見','加入問題與回饋','預演自己的作品','上台前的檢查','交付與常見問題','帶走作品與學習紀錄'];
+const parts=['從零做第一頁','探索九種技術','完成自己的作品'],starts=[1,11,22],num=n=>String(n).padStart(2,'0'),part=()=>ix<11?0:ix<22?1:2;
+// 四頁作品的預填內容。兩組都是虛構資料。
+const SAMPLES=[
+  {
+    title:'讀懂一場工作坊的到場率',
+    lead:'24 人報名，18 人到場。我們可以說有多少人學會了嗎？',
+    point:'先確認分母是誰',
+    detail:'18 ÷ 24 = 75%。這次的分母是全體報名者，分子是有到場的人。',
+    question:'哪一句話有資料支持？',
+    right:'75% 的報名者有到場。',
+    wrong:'75% 的報名者已經學會。',
+    why:'只有出席紀錄，還不知道學員能否獨立實作。',
+    action:'換你試一次',
+    summary:'請設計一項學員能獨立完成的任務，並寫出一條判斷學會與否的標準。',
+  },
+  {
+    title:'新進護理師的壓力，什麼時候最高？',
+    lead:'我想知道新進護理師到職後第 1、3、6 個月，壓力分數有沒有不同。（本例為虛構示範）',
+    point:'示範研究：第 3 個月分數最高',
+    detail:'40 位新進護理師在第 1、3、6 個月的平均壓力分數是 20、26、22 分。（示範作者，虛構年份；這不是真的文獻）',
+    question:'哪一句話有這份資料支持？',
+    right:'這 40 人在第 3 個月的平均分數最高。',
+    wrong:'第 3 個月的排班讓壓力變高。',
+    why:'資料只有三個時間點的分數，沒有測量排班，還不能說明原因。',
+    action:'請老師幫忙決定',
+    summary:'追蹤到第 6 個月就好，還是延長到第 12 個月？請老師選一個，並告訴我理由。',
+  }
+];
+let ix=0,lastLab=0,opened=0,activeTab=0,frame=0,visited=new Set(),theme=0,marking={},picked={},mini={title:'今天有多少人到場？',color:'#ffda94',size:40},promptCache='',promptNotes='',promptTab=0,quizTab=0,work={...SAMPLES[0]};
+const names={title:'封面標題',lead:'開場的情境',point:'第二頁的重點',detail:'解釋或證據',question:'第三頁的問題',right:'正確選項',wrong:'容易混淆的選項',why:'作答後的解釋',action:'第四頁的標題',summary:'請學員完成的任務'};
+
+// Only known fields are restored. Never evaluate an imported project as markup.
+const draftKey='bob-slide-lesson-v3',bridge=(()=>{try{return location.hash==='#forest'&&window.parent!==window?window.parent.forestSlides:null}catch{return null}})();
+let passed=new Set(),finished=0,storageOK=true,imported=null,position=1,whyWrong='',saveBlocked=false;
+const copyDraft=()=>({version:3,ix:ix||opened,visited:[...visited],big:school.classList.contains('large'),theme,work:{...work},mini:{...mini},reflection,marking:{...marking},picked:{...picked},passed:[...passed],finished,position,whyWrong,promptCache,promptNotes,example:{n:D.n,a:D.a,title:D.title,f:D.f,t:lastLab}});
+function normalize(raw){
+ const n=(v,lo,hi)=>{if(!Number.isInteger(v)||v<lo||v>hi)throw Error('number');return v};
+ const string=(v,max)=>{if(typeof v!=='string'||v.length>max)throw Error('text');return v};
+ if(raw?.version!==3||!Array.isArray(raw.visited)||!Array.isArray(raw.passed))throw Error('format');
+ let d={version:3,ix:n(raw.ix,0,28),visited:[...new Set(raw.visited.map(x=>n(x,1,28)))],big:!!raw.big,theme:n(raw.theme,0,3),position:n(raw.position,0,1),work:{},marking:{},picked:{},passed:[...new Set(raw.passed.filter(x=>x===10||x===21))],finished:n(raw.finished,0,8640000000000000),reflection:string(raw.reflection,3000),whyWrong:string(raw.whyWrong,LIMITS.note),promptCache:string(raw.promptCache,10000),promptNotes:string(raw.promptNotes??'',10000)};
+ for(const k of Object.keys(names))d.work[k]=string(raw.work[k],maxOf(k));
+ for(let j=0;j<5;j++)d.marking[j]=raw.marking?.[j]===true;
+ for(let j of [10,21])if(raw.picked?.[j]!=null)d.picked[j]=n(raw.picked[j],0,2);
+ if(!['#ffda94','#a2f2cf','#ffffff'].includes(raw.mini.color))throw Error('color');
+ d.mini={title:string(raw.mini.title,LIMITS.first),color:raw.mini.color,size:n(raw.mini.size,24,58)};
+ let x=raw.example;
+ d.example={title:string(x.title,LIMITS.activity),n:n(x.n,1,60),a:n(x.a,0,x.n),t:n(x.t,0,8),f:n(x.f,0,3)};
+ if(/[<>{}\x60\\\[\]#$*_&~|%!\r\n]/.test(x.title)||x.title.startsWith('---'))throw Error('title');
+ if(d.passed.length!==2||!Object.values(d.marking).every(Boolean)||Object.values(d.work).some(s=>!s.trim())||d.work.right.trim()===d.work.wrong.trim())d.finished=0;
+ return d
+}
+function restoreData(d){
+ opened=d.ix;visited=new Set(d.visited);passed=new Set(d.passed);school.classList.toggle('large',d.big);
+ ({theme,work,mini,reflection,marking,picked,finished,position,whyWrong,promptCache,promptNotes}=d);
+ lastLab=d.example.t;Object.assign(D,d.example);
+}
+// 英文頁由 tools/build-english.mjs 產生，不要手改。沒改過的預設文字存檔時一律用中文（下表寫成 \u，產生英文頁時不會被換掉），
+// 換語言就會跟著換；學員自己打的字不動。改 SAMPLES、mini 或 FACTORY 的中文時，這張表要一起改，test-studio.cjs 會檢查。
+const EN=pageLang()==='en';
+const ZH_WORK=[
+ '\u8b80\u61c2\u4e00\u5834\u5de5\u4f5c\u574a\u7684\u5230\u5834\u7387',
+ '24 \u4eba\u5831\u540d\uff0c18 \u4eba\u5230\u5834\u3002\u6211\u5011\u53ef\u4ee5\u8aaa\u6709\u591a\u5c11\u4eba\u5b78\u6703\u4e86\u55ce\uff1f',
+ '\u5148\u78ba\u8a8d\u5206\u6bcd\u662f\u8ab0',
+ '18 \u00f7 24 = 75%\u3002\u9019\u6b21\u7684\u5206\u6bcd\u662f\u5168\u9ad4\u5831\u540d\u8005\uff0c\u5206\u5b50\u662f\u6709\u5230\u5834\u7684\u4eba\u3002',
+ '\u54ea\u4e00\u53e5\u8a71\u6709\u8cc7\u6599\u652f\u6301\uff1f',
+ '75% \u7684\u5831\u540d\u8005\u6709\u5230\u5834\u3002',
+ '75% \u7684\u5831\u540d\u8005\u5df2\u7d93\u5b78\u6703\u3002',
+ '\u53ea\u6709\u51fa\u5e2d\u7d00\u9304\uff0c\u9084\u4e0d\u77e5\u9053\u5b78\u54e1\u80fd\u5426\u7368\u7acb\u5be6\u4f5c\u3002',
+ '\u63db\u4f60\u8a66\u4e00\u6b21',
+ '\u8acb\u8a2d\u8a08\u4e00\u9805\u5b78\u54e1\u80fd\u7368\u7acb\u5b8c\u6210\u7684\u4efb\u52d9\uff0c\u4e26\u5beb\u51fa\u4e00\u689d\u5224\u65b7\u5b78\u6703\u8207\u5426\u7684\u6a19\u6e96\u3002',
+ '\u65b0\u9032\u8b77\u7406\u5e2b\u7684\u58d3\u529b\uff0c\u4ec0\u9ebc\u6642\u5019\u6700\u9ad8\uff1f',
+ '\u6211\u60f3\u77e5\u9053\u65b0\u9032\u8b77\u7406\u5e2b\u5230\u8077\u5f8c\u7b2c 1\u30013\u30016 \u500b\u6708\uff0c\u58d3\u529b\u5206\u6578\u6709\u6c92\u6709\u4e0d\u540c\u3002\uff08\u672c\u4f8b\u70ba\u865b\u69cb\u793a\u7bc4\uff09',
+ '\u793a\u7bc4\u7814\u7a76\uff1a\u7b2c 3 \u500b\u6708\u5206\u6578\u6700\u9ad8',
+ '40 \u4f4d\u65b0\u9032\u8b77\u7406\u5e2b\u5728\u7b2c 1\u30013\u30016 \u500b\u6708\u7684\u5e73\u5747\u58d3\u529b\u5206\u6578\u662f 20\u300126\u300122 \u5206\u3002\uff08\u793a\u7bc4\u4f5c\u8005\uff0c\u865b\u69cb\u5e74\u4efd\uff1b\u9019\u4e0d\u662f\u771f\u7684\u6587\u737b\uff09',
+ '\u54ea\u4e00\u53e5\u8a71\u6709\u9019\u4efd\u8cc7\u6599\u652f\u6301\uff1f',
+ '\u9019 40 \u4eba\u5728\u7b2c 3 \u500b\u6708\u7684\u5e73\u5747\u5206\u6578\u6700\u9ad8\u3002',
+ '\u7b2c 3 \u500b\u6708\u7684\u6392\u73ed\u8b93\u58d3\u529b\u8b8a\u9ad8\u3002',
+ '\u8cc7\u6599\u53ea\u6709\u4e09\u500b\u6642\u9593\u9ede\u7684\u5206\u6578\uff0c\u6c92\u6709\u6e2c\u91cf\u6392\u73ed\uff0c\u9084\u4e0d\u80fd\u8aaa\u660e\u539f\u56e0\u3002',
+ '\u8acb\u8001\u5e2b\u5e6b\u5fd9\u6c7a\u5b9a',
+ '\u8ffd\u8e64\u5230\u7b2c 6 \u500b\u6708\u5c31\u597d\uff0c\u9084\u662f\u5ef6\u9577\u5230\u7b2c 12 \u500b\u6708\uff1f\u8acb\u8001\u5e2b\u9078\u4e00\u500b\uff0c\u4e26\u544a\u8a34\u6211\u7406\u7531\u3002'
+];
+const ZH_MINI='\u4eca\u5929\u6709\u591a\u5c11\u4eba\u5230\u5834\uff1f',ZH_LAB='\u8b77\u7406\u6559\u5b78\u5de5\u4f5c\u574a';
+const MINI_TITLE=mini.title;
+function translate(d,save){
+ const swap=(x,here,zh)=>save?(x===here?zh:x):(x===zh?here:x);
+ const keys=Object.keys(names),work={...d.work};
+ SAMPLES.forEach((one,j)=>keys.forEach((k,i)=>{work[k]=swap(work[k],one[k],ZH_WORK[j*keys.length+i])}));
+ return {...d,work,mini:{...d.mini,title:swap(d.mini.title,MINI_TITLE,ZH_MINI)},example:{...d.example,title:swap(d.example.title,FACTORY.title,ZH_LAB)}};
+}
+const stored=()=>translate(copyDraft(),true),opening=raw=>translate(normalize(raw),false);
+function switchLang(){
+ persist();
+ if(!storageOK){popup('換語言前，請先下載草稿','<p>無法寫入瀏覽器，換語言後這次的修改會不見。</p>'+btns(act('下載草稿','backupDraft','leadbtn'),act('仍要換語言','langAnyway')));return}
+ openLang();
+}
+function openLang(){
+ try{localStorage.setItem('bob-forest-lang',EN?'zh':'en')}catch{}
+ if(bridge){bridge.at=ix;bridge.lang(EN?'zh':'en')}else location.href=(EN?'slides.html':'slides-en.html')+'?page='+(ix+1);
+}
+function read(){
+ let data;
+ try{data=bridge?bridge.read():JSON.parse(localStorage.getItem(draftKey)||'null');if(data)restoreData(opening(data))}
+ catch{storageOK=false;saveBlocked=true}
+}
+function persist(){
+ if(!saveBlocked)try{
+  let d=stored();if(bridge)storageOK=bridge.save(d);else{localStorage.setItem(draftKey,JSON.stringify(d));storageOK=true;outdated=false}
+ }catch{storageOK=false}
+ const b=$('#draftBtn');
+ b.textContent=storageOK?'作品夾':'⚠ 暫存';b.title=storageOK?'作品、閱讀進度與備份':'無法寫入瀏覽器，請下載草稿';
+ if(!storageOK&&!b.dataset.warn){toast('僅暫存本次修改，離開前請從作品夾下載草稿。');b.dataset.warn='1'}
+}
+function draftShelf(){
+ const done1=passed.has(10),done2=passed.has(21),progress=Object.values(marking).filter(Boolean).length;
+ popup('我的作品夾','<div class="draftCover"><small>四頁作品　／　'+colors[theme][1]+'風格</small><h3>'+esc(work.title||'尚未命名')+'</h3><span>讀過 '+visited.size+' / 28 頁　·　'+(finished?'已完成作品驗收':'已通過 '+passed.size+' / 2 關')+'</span></div>'+btns(goB('編輯作品',22),goB('預演與下載',25),act('下載學習筆記','saveNotes'))+
+ '<h3>下次繼續做</h3><p>'+(storageOK?'目前自動保存在這個瀏覽器。':'此頁無法保存到瀏覽器，請先下載草稿。')+'匯出 JSON 草稿可換裝置編輯，包含文字、答案、筆記和進度。成品 HTML 用於播放，請妥善保管草稿。</p>'+
+ btns(act('下載草稿','backupDraft','leadbtn'),act('匯入草稿','loadDraft'))+'<div id="fileMessage" role="status"></div><h3>完成條件</h3><div class="stepsV3">'+[goB((done1?'✓ ':'○ ')+'第一關　字級與樣式',10),goB((done2?'✓ ':'○ ')+'第二關　選用互動工具',21),goB((progress===5?'✓ ':'○ ')+'上台前檢查　'+progress+' / 5',26),goB('最後一步　完成作品',28)].join('')+'</div><h3>要把電腦交給別人？</h3>'+btns(act('換人使用：清除這堂課的紀錄','clearDraft')))
+}
+// 換人使用：只清這堂課的紀錄，分兩步確認。
+let blank=null;
+// 另一個分頁改過或清掉草稿後，這一頁關閉時不再寫回舊資料。
+let outdated=false;
+function askClear(){
+  popup('先把要留的帶走','<p>清除後，這堂課的作品、答案、筆記和進度都會不見。想保留的話，先下載草稿。</p><p>其他課程不受影響。</p>'+btns(act('下載草稿','backupDraft','leadbtn'),act('下一步','clearAgain'),act('取消','closePop')));
+}
+// 同一台電腦上，森林裡和單獨開啟時各存一份草稿。清空過的草稿不算。
+const readable=k=>JSON.parse(localStorage.getItem(k)||'null');
+function otherDraft(){
+  try{
+    if(!bridge)return !!readable('bob-forestdemo-v3')?.p?.slides?.draft?.visited?.length;
+    return Object.keys(localStorage).some(k=>k.startsWith(draftKey+'-unreadable-'))||!!readable(draftKey)?.visited?.length;
+  }catch{return !!bridge}
+}
+function otherNote(){
+  if(!otherDraft())return '';
+  if(!bridge)return '<p>從森林打開這堂課時，另外存了一份紀錄。請從森林再進來這堂課，清一次。</p>';
+  return '<div class="checklist"><label><input type="checkbox" id="clearOther"><span>這台電腦另外有一份單獨開啟這堂課時存的草稿，也一起清除。沒勾的話，下一個人還看得到。</span></label></div>';
+}
+function askClearAgain(){
+  popup('確定要清除嗎？','<p>清除後無法復原。</p>'+otherNote()+btns(act('確定清除','clearNow','warnbtn'),act('取消','closePop','leadbtn')));
+}
+function clearLesson(){
+  const mine=!bridge||!!$('#clearOther')?.checked;
+  const old=[bridge&&'bob-forestdemo-v3-slides-unreadable-',mine&&draftKey+'-unreadable-'].filter(Boolean);
+  try{
+    Object.keys(localStorage).filter(k=>old.some(x=>k.startsWith(x))||mine&&k===draftKey).forEach(k=>localStorage.removeItem(k));
+  }catch{}
+  saveBlocked=false;
+  imported=null;
+  frame=promptTab=quizTab=0;
+  restoreData(normalize(JSON.parse(JSON.stringify(blank))));
+  course(0);
+  if(storageOK)toast('已清除這堂課的紀錄');
+  else popup('沒有清除成功','<p>瀏覽器不讓這一頁寫入資料。請到瀏覽器設定清除這個網站的資料。</p>');
+}
+function graduate(){
+ if(!valid())return;
+ if(passed.size!==2||Object.values(marking).filter(Boolean).length!==5){draftShelf();return}
+ finished=finished||Date.now();persist();course(28,false);
+ popup('完成了你的第一份簡報','<p>你已通過兩關，也完成五項檢查。'+(bridge&&storageOK?'可以回到「我的背包」查看成果與下載筆記。':'下載作品用來播放，另存草稿可以繼續修改。')+'</p>'+btns(act('下載四頁作品','saveWork','leadbtn'),act('下載草稿','backupDraft'),bridge?act('回到背包','goForest'):''))
+}
+function leaveStudio(){
+ persist();
+ if(storageOK)bridge.leave();else popup('目前只能暫存','<p>無法寫入瀏覽器，請先下載草稿。若直接離開，本次修改可能遺失。</p>'+btns(act('下載草稿','backupDraft','leadbtn'),act('仍要離開','exitAnyway')))
+}
+function invalidate(){marking={};finished=0}
+function previewAnswers(){return position?[work.wrong,work.right]:[work.right,work.wrong]}
+const panel=(j,html)=>'<div data-panel="'+j+'" '+(quizTab===j?'':'hidden')+'>'+html+'</div>';
+function answerPlan(){
+ return '<label>正確答案放在<select id="answerAt"><option value="0" '+(!position?'selected':'')+'>選項 A</option><option value="1" '+(position?'selected':'')+'>選項 B</option></select></label><label>答錯時的提示（選填）<textarea id="retryText" maxlength="'+LIMITS.note+'" rows="2" placeholder="例如，試著找找有沒有測驗成績。">'+esc(whyWrong)+'</textarea></label>'
+}
+function checkpoint(){
+ return '<div class="stepsV3">'+goB((passed.has(10)?'✓':'○')+'　第一關　排版',10)+goB((passed.has(21)?'✓':'○')+'　第二關　互動',21)+goB('上台前檢查　'+Object.values(marking).filter(Boolean).length+' / 5',26)+'</div>'+btns(act(finished?'查看完成紀錄':'完成作品驗收','finishStudio','leadbtn'),act('下載草稿','backupDraft'))
+}
+function installV3(){
+ blank=JSON.parse(JSON.stringify(copyDraft()));
+ if(bridge)$('#homeForest').hidden=false;
+ $('#lang').textContent=EN?'\u4e2d\u6587':'English';$('#lang').lang=EN?'zh-Hant':'en';
+ const file=$('#draftFile');file.onchange=async()=>{
+  let f=file.files[0];file.value='';if(!f)return;
+  try{
+   if(f.size>250000)throw Error('size');
+   let data=JSON.parse(await f.text());if(data.type!=='bob-slide-draft')throw Error('type');
+   imported=opening(data.data);
+   popup('載入這份草稿？','<p>「'+esc(imported.work.title)+'」會取代本課的作品、進度和筆記。可先下載目前的草稿，其他課程不受影響。</p>'+btns(act('先下載目前草稿','backupDraft'),act('確定載入','confirmDraft','leadbtn'),act('取消','closePop')))
+  }catch{popup('無法載入草稿','<p>請選擇本課匯出的 JSON 草稿。原本的作品和進度都已保留。</p>')}
+ };
+ school.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b)return;
+ switch(b.id){
+ case 'draftBtn':draftShelf();break;
+ case 'backupDraft':saveFile('簡報創作課_可編輯草稿.json',JSON.stringify({type:'bob-slide-draft',data:stored()},null,2));break;
+ case 'loadDraft':file.click();break;
+ case 'confirmDraft':if(imported){if(saveBlocked&&!bridge)try{const old=localStorage.getItem(draftKey);if(old)localStorage.setItem(draftKey+'-unreadable-'+Date.now(),old);saveBlocked=false}catch{}else if(saveBlocked)saveBlocked=false;restoreData(imported);imported=null;course(opened||1);persist();toast('已載入草稿')}break;
+ case 'lang':switchLang();break;
+ case 'langAnyway':openLang();break;
+ case 'clearDraft':askClear();break;
+ case 'clearAgain':askClearAgain();break;
+ case 'clearNow':clearLesson();break;
+ case 'finishStudio':graduate();break;
+ case 'goForest':case 'homeForest':leaveStudio();break;
+ case 'exitAnyway':bridge.leave();break
+ }
+ if(b.dataset.design!=null||b.dataset.ink||b.dataset.palette!=null||b.id==='restoreAI')persist()
+ });
+ school.addEventListener('input',e=>{
+  let b=e.target;
+  if(b.id==='answerAt'){position=+b.value;invalidate()}
+  if(b.id==='retryText'){whyWrong=b.value;invalidate()}
+  if(b.dataset.check!=null&&!b.checked)finished=0;
+  if(b.matches('[data-work],[data-check],#answerAt,#retryText,#reflection,#firstTitle,#size,#promptDraft'))persist()
+ });
+ document.addEventListener('click',e=>{if(document.body.classList.contains('studio')&&e.target.closest('button')){lastLab=D.t;persist()}});
+ document.addEventListener('submit',()=>{if(document.body.classList.contains('studio'))persist()});
+ window.addEventListener('message',hearRoom);
+ window.addEventListener('storage',e=>{if(e.key===draftKey||e.key===null)outdated=true});
+ // 按瀏覽器「上一頁」回來時，記憶體裡是舊的內容，重新讀一次才不會蓋掉後來存的。
+ window.addEventListener('pageshow',e=>{if(e.persisted&&!bridge){outdated=true;location.replace(location.pathname+'?page='+(ix+1))}});
+ window.addEventListener('pagehide',()=>{if(!bridge&&!outdated)persist()})
+}
+const button=(text,attr,cls='outline')=>'<button class="'+cls+'" '+attr+'>'+text+'</button>',goB=(name,i,cls)=>button(name,'data-go="'+i+'"',cls),act=(name,id,cls)=>button(name,'id="'+id+'"',cls),labB=(name,id='last')=>button(name,'data-lab="'+id+'"','leadbtn');
+const box=(html,style='')=>'<div class="figbox '+style+'">'+html+'</div>',over=s=>'<div class="over">'+s+'</div>',task=(t,b='動手試試')=>'<div class="task"><b>'+b+'</b>'+t+'</div>',desc=s=>'<p class="desc">'+s+'</p>',hint=s=>'<p class="hint">'+s+'</p>',btns=(...a)=>'<div class="buttons">'+a.join('')+'</div>',code=(s,hot='')=>'<pre><code>'+(hot?esc(s).replace(esc(hot),'<mark>'+esc(hot)+'</mark>'):esc(s))+'</code></pre>',rows=a=>'<div class="rows">'+a.map(([x,y],i)=>'<div><i>'+num(i+1)+'</i><div><b>'+x+'</b><span>'+y+'</span></div></div>').join('')+'</div>',cap=()=>'<div class="cap">第'+['一','二','三'][part()]+'章　／　'+parts[part()]+'</div>',spread=(title,left,right,cl='')=>'<div class="sheet spread '+cl+'"><div>'+cap()+'<h2>'+title+'</h2>'+left+'</div><div>'+right+'</div></div>';
+function swatches(index,key){return '<div class="swatches">'+colors.map((x,j)=>button('<i class="sw" style="background:linear-gradient(125deg,'+x[2]+' 59%,'+x[3]+' 60%)"></i>'+x[1],'data-'+key+'="'+j+'" aria-pressed="'+(index===j)+'"','')).join('')+'</div>'}
+let quiz=null;
+const verdict=(chosen,correct)=>chosen==null?'':chosen===correct?'right':'retry';
+const quizReply=(chosen,{feedback,correct})=>chosen==null?'請選一個答案。':(chosen===correct?'✓ 答對了。':'再想一下。')+feedback[chosen];
+function problem(q,choices,feedback,correct){
+  const chosen=picked[ix];
+  quiz={feedback,correct};
+  const options=choices.map((t,j)=>button('<b>'+'ABC'[j]+'</b>'+t,'data-pick="'+j+'" aria-pressed="'+(j===chosen)+'"',j===chosen?verdict(chosen,correct):'')).join('');
+  return box(over('小測驗　／　選完可以再試')+'<h3>'+q+'</h3><div class="answers">'+options+'</div><div class="feedback '+verdict(chosen,correct)+'" role="status">'+quizReply(chosen,quiz)+'</div>','white');
+}
+// 只更新選項和說明，不重畫整頁。
+function showPick(chosen){
+  const state=verdict(chosen,quiz.correct),reply=$('#book .feedback');
+  book.querySelectorAll('[data-pick]').forEach((el,j)=>{
+    el.setAttribute('aria-pressed',String(j===chosen));
+    el.className=j===chosen?state:'';
+  });
+  reply.className='feedback '+state;
+  reply.textContent=quizReply(chosen,quiz);
+  // 手機上說明可能在底部列後面，捲到看得到的地方。只捲這一頁，不動外層的森林頁面。
+  const hidden=reply.getBoundingClientRect().bottom+20-trail.getBoundingClientRect().top;
+  if(hidden>0)window.scrollBy({top:hidden,behavior:reduced()?'auto':'smooth'});
+}
+function checklist(items){return box(over('上台前逐項確認')+'<div class="checklist">'+items.map((x,i)=>'<label><input type="checkbox" data-check="'+i+'" '+(marking[i]?'checked':'')+'>'+x+'</label>').join('')+'</div><div class="hint" role="status" id="tally">'+Object.values(marking).filter(Boolean).length+' / '+items.length+' 已確認</div>')}
+function notesPrompt(){
+  return `請把我貼上的研究筆記，做成一份四頁的繁體中文 HTML 簡報。從 <!doctype html> 到 </html>，只給我程式碼，前後不要加 \`\`\` 符號。
+
+第 1 頁寫我的研究問題。
+第 2 頁寫一個有出處的發現。
+第 3 頁放一題判斷題，要有兩個選項、解釋與重試。答對用綠色加「✓ 答對了」，答錯用橘色加「再想一下」。
+第 4 頁寫要請老師決定的事。
+
+內容只能用我貼上的筆記，不要加新的資訊。每個發現後面都要寫作者和年份。筆記裡沒有的，寫「筆記裡沒有」，不要猜。
+
+採用深藍星空背景，暖白大字。CSS 和 JavaScript 都寫在同一份檔案，不依賴網路或外部字型。要有上一頁、下一頁和目前頁碼，支援鍵盤左右鍵、PageDown 和 PageUp。用手機直著看時，改成一頁一頁往下捲動，字也要夠大。
+
+我的筆記：
+（把筆記貼在這裡，先刪掉姓名、病歷號和其他個資。）`;
+}
+const promptNow=()=>promptTab?promptNotes||notesPrompt():promptCache||manual();
+function setPrompt(text){
+ // 沒改過就不存，換語言時才會跟著換。
+ if(promptTab)promptNotes=text===notesPrompt()?'':text;else promptCache=text===manual()?'':text;
+}
+function segment(items,key,on){
+  const tabs=items.map((name,j)=>button(name,'data-'+key+'="'+j+'" aria-pressed="'+(on===j)+'"','')).join('');
+  return '<div class="segment">'+tabs+'</div>';
+}
+const pressOnly=(key,on)=>book.querySelectorAll('[data-'+key+']').forEach((el,j)=>el.setAttribute('aria-pressed',String(j===on)));
+const showPanel=on=>book.querySelectorAll('[data-panel]').forEach(el=>el.hidden=+el.dataset.panel!==on);
+const sampleAt=()=>SAMPLES.findIndex(one=>Object.keys(names).every(k=>one[k]===work[k]));
+function samplePicker(){
+  return '<div class="picker"><b>換一組範例（都是虛構資料）</b>'+segment(['工作坊到場率','研究發現'],'sample',sampleAt())+'</div>';
+}
+function useSample(j){
+  work={...SAMPLES[j]};
+  whyWrong='';
+  position=1;
+  invalidate();
+  book.querySelectorAll('[data-work]').forEach(el=>el.value=work[el.dataset.work]);
+  pressOnly('sample',j);
+  persist();
+}
+function pickSample(j){
+  if(sampleAt()===j&&!whyWrong)return;
+  if(sampleAt()>=0&&!whyWrong){useSample(j);return}
+  popup('換成這組範例？','<p>你寫的四頁文字和答錯提示會被取代。想保留的話，先下載草稿。</p>'+btns(act('先下載目前草稿','backupDraft'),button('確定換掉','data-samplego="'+j+'"','leadbtn'),act('取消','closePop')));
+}
+function manual(){return '我想教第一次做簡報的同學讀懂到場率。請直接輸出一份繁體中文 HTML 完整檔案，從 <!doctype html> 到 </html>。只給我程式碼，前後不要加 ``` 符號。\n\n第 1 頁先讓人猜，24 人報名、18 人到場，到場率是多少？\n第 2 頁點按鈕才顯示 18 ÷ 24 = 75%。\n第 3 頁問「可以說 75% 的人學會了嗎？」提供兩個選項、解釋與重試。答對用綠色加「✓ 答對了」，答錯用橘色加「再想一下」。\n第 4 頁請學員想一個測量學習表現的方法。請勿編造成績。\n\n採用深藍星空背景，暖白大字。CSS 和 JavaScript 都寫在同一份檔案，不依賴網路或外部字型。要有上一頁、下一頁和目前頁碼，支援鍵盤左右鍵、PageDown 和 PageUp。用手機直著看時，改成一頁一頁往下捲動，字也要夠大。請在原始碼註解標示標題、顏色及答案的修改位置。'}
+function tiny(){return '<!doctype html>\n<html lang="zh-Hant">\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'+esc(mini.title)+'</title>\n<style>\nbody{background:#0a263d;color:white;font:22px/1.65 system-ui;margin:0;display:grid;place-items:center;min-height:100vh}\nmain{width:min(83vw,900px);padding:24px 0;overflow-wrap:anywhere}\nh1{color:'+mini.color+';font-size:'+mini.size+'px;line-height:1.35}\nbutton{padding:12px 20px;font:inherit;border-radius:10px;border:0;cursor:pointer}\n</style>\n<main>\n  <h1>'+esc(mini.title)+'</h1>\n  <p>24 人報名，18 人到場。</p>\n  <button id="ask" aria-expanded="false">揭曉到場率</button>\n  <p id="answer" hidden>18 ÷ 24 = 75%</p>\n</main>\n<script>\nconst btn = document.querySelector("#ask");\nconst answer = document.querySelector("#answer");\nbtn.onclick = () => {\n  answer.hidden = !answer.hidden;\n  btn.textContent = answer.hidden ? "揭曉到場率" : "收起答案";\n  btn.setAttribute("aria-expanded", String(!answer.hidden));\n};\n<\/script>\n</html>'}
+function widget(tap=false){return '<div class="sample"><h3 id="tinyTitle" style="font-size:'+mini.size+'px;color:'+mini.color+'">'+esc(mini.title)+'</h3><p>24 人報名，18 人到場。</p>'+(tap?act('揭曉到場率','askMini','')+'<p hidden id="answerMini" role="status">18 ÷ 24 = 75%</p>':'')+'</div>'}
+function questionEditor(keys){return keys.map(k=>{let long=longFields.includes(k)||choiceFields.includes(k)&&window.innerWidth<=800;return '<label>'+names[k]+(long?'<textarea rows="2" maxlength="'+maxOf(k)+'" data-work="'+k+'">'+esc(work[k])+'</textarea>':'<input maxlength="'+maxOf(k)+'" data-work="'+k+'" value="'+esc(work[k])+'">')+'</label>'}).join('')}
+const runsLive=[0,7];
+function runTag(j){return runsLive.includes(j)||j===8&&roomLive()?'<span class="runTag live">真的在跑</span>':'<span class="runTag">網頁模擬</span>'}
+// Python 那頁有兩個畫面：真的由 Python 畫好的圖，和能換配色的網頁模擬。
+let pyTab=0;
+const pyTag=()=>pyTab?runTag(5):'<span class="runTag live">程式畫的</span>';
+function pyBox(demo){
+  const chart='<div class="pyChart"><img id="pyImg" src="img/python-attendance.webp" width="1200" height="810" alt="Python 畫的長條圖：報名 24 人，到場 18 人，到場率 75%">'+hint('<b>這張圖由 Python 畫出</b>，先畫好再放進網頁。固定用 24 人報名、18 人到場，教學用虛構資料。換了中文標籤和配色，畫法和「拆解原始碼」相同。')+'</div>';
+  const show=(j,html)=>'<div data-py="'+j+'" '+(pyTab===j?'':'hidden')+'>'+html+'</div>';
+  return segment(['Python 畫的圖','網頁模擬'],'pytab',pyTab)+show(0,chart)+show(1,demo);
+}
+function pickPy(j){
+  pyTab=j;
+  pressOnly('pytab',j);
+  book.querySelectorAll('[data-py]').forEach(el=>el.hidden=+el.dataset.py!==j);
+  $('#pyTag').innerHTML=pyTag();
+}
+function drawTech(j){let [title,goal,principle,exercise,raw,note,mode]=methodsGuide[j];if(j===0)exercise='先數空心圓。'+D.n+' 人中有 '+(D.n-D.a)+' 人沒來，亮起的 '+D.a+' 個圓點對應 '+v()+'。切換紙本，比較數字是否更清楚。';if(j===4)exercise='把到場人數先拖到 0，再拖到最大，看看百分比如何變化。試算不會覆蓋原始資料。';if(j===6)exercise='找出圓點的位置。再到展示館試兩組數字，先填 24 人報名、18 人到場，再填 12 人報名、9 人到場。圓點會移動嗎？';if(j===8)exercise='拖動滑桿，找出最容易看清空位的角度。<span id="roomDrag" hidden>也可以直接拖動教室。</span>若座位互相遮住，平面的點圖可能更適合這項任務。';const demo='<div id="stage" class="stage night" aria-label="互動示範"></div>'+swatches(D.f,'palette')+hint((j===8?'<span id="roomMode">'+roomMode()+'</span>':mode)+'　／　'+D.n+' 人報名，'+D.a+' 人到場');return spread(title+(j===8?'<span id="roomTag">'+runTag(j)+'</span>':j===5?'<span id="pyTag">'+pyTag()+'</span>':runTag(j))+'<br><em>'+goal+'</em>',desc(principle)+task(exercise)+btns(labB('開啟完整範例',j),act('拆解原始碼','seeCode'))+(j===8?hint(fourLink()):''),'<div class="techbox">'+(j===5?pyBox(demo):demo)+'</div>','handsOn tech')}
+function current(){
+if(ix===0)return '<div class="heroArt">'+nightfall()+'</div><div class="heroCopy"><div class="cap">做東西　／　簡報創作課</div><h1>做出你的第一份<br><span>HTML 簡報</span></h1><p>從一行標題開始，加上顏色和互動。<br>最後帶走一份能離線播放的四頁作品。</p><div class="buttons">'+goB('從頭開始　→',1,'cta')+(opened?goB('接續第 '+num(opened)+' 頁',opened,'jump'):goB('先看成品',25,'jump'))+'</div></div>';
+if(ix>=12&&ix<=20)return drawTech(ix-12);
+switch(ix){
+case 1:return spread('一個網頁檔，<br>也能當簡報？',desc('可以。瀏覽器開啟 HTML 檔案後，會依照裡面的文字、樣式與操作指令，把內容呈現在螢幕上。')+task('點一下「揭曉到場率」，再按一次收起答案。這個小動作就是你今天要做的第一個互動。')+hint('用下方按鈕或鍵盤左右鍵翻頁。想放大內容，點上方的 A＋。'),box(over('親手操作　／　虛構教學資料')+widget(true)+hint('同一張投影片可以先提問，等大家想好再顯示解答。'),'white'),'handsOn');
+case 2:return spread('開始前，<br>準備哪些工具？',desc('先在桌面新增「我的簡報」資料夾，把每次下載的練習檔放進去。這堂課會用到三種工具。')+task('現在只有手機也能完成課內練習。若要直接修改檔案裡的原始碼，用電腦會比較方便。','手機也能跟著做'),box(rows([['瀏覽器','用 Chrome 或 Edge 開啟 .html，檢查簡報是否能播放。'],['純文字編輯器','Windows 用記事本，Mac 用「文字編輯」，兩種電腦都能用 VS Code。Word 的文件格式不適合這個練習。'],['你慣用的 AI 工具','把第 4 頁的提示詞貼進去，取得初稿。也可以直接使用本課提供的範例。']])));
+case 3:return spread('先決定聽眾要學會什麼',desc('想像你要對同學報告一場工作坊。24 人報名，18 人到場。你希望大家能判斷哪些結論有資料支持。')+task('先問「到場率 75%，可以說有 75% 的人學會嗎？」讓同學回答後，再翻到解釋。','試著口頭開場'),box(over('四頁故事草稿')+rows([['提問','24 人報名，18 人到場。能看出什麼？'],['解釋','18 ÷ 24 = 75%，分母是全部報名者。'],['練習','「有到場」和「已學會」，哪一句有證據？'],['應用','設計一個能觀察實作表現的任務。']]),'white'));
+case 4:return spread('讓 AI 知道你要教誰',desc('把教學對象、每頁任務、視覺和播放條件寫清楚。這樣拿到檔案後，就能逐項驗收。')+task('把「深藍星空」換成自己喜歡的風格，按複製，再貼入慣用的 AI 工具。提示詞會存於此瀏覽器，請使用虛構資料。')+task('選「用我的研究筆記做四頁」，把 Obsidian 筆記貼在最後，再交給 AI。','已經有研究筆記')+hint('這裡只提供提示詞，不會傳送資料。沒有開 AI 也可以直接往下做。'),box(segment(['到場率示範','用我的研究筆記做四頁'],'prompt',promptTab)+'<label>可編輯的提示詞<textarea id="promptDraft" maxlength="10000" rows="10">'+esc(promptNow())+'</textarea></label>'+btns(act('複製提示詞','copyAI','leadbtn'),act('還原提示詞','restoreAI')),'white'),'handsOn');
+case 5:return spread('把收到的程式碼<br>存成網頁',desc('如果 AI 已提供 .html 檔，下載後直接開啟。若收到的是一段文字，照著這三步把它存成檔案。')+btns(act('下載練習檔','saveMini','leadbtn'),act('看完整程式碼','readMini'))+hint('下載的是本課單頁範例。直接用瀏覽器開啟，就能測試答案按鈕。'),box(rows([['複製完整內容','從 <!doctype html> 複製到 </html>。如果前後有 ``` 這三個符號，不要一起複製。'.replaceAll('<','&lt;')],['存成 first.html','Windows 用記事本另存新檔，選「所有檔案」，編碼選 UTF-8。Mac 用「文字編輯」，先選「格式 → 製作純文字格式」，再存成 first.html。'],['打開來試試看','連按兩下，或按右鍵選「開啟檔案」再選瀏覽器。修改後記得儲存，再按 Ctrl＋R（Mac 按 ⌘＋R）重新整理。']])));
+case 6:return spread('HTML 讓瀏覽器<br>認得標題',desc('HTML 是標記語言。&lt;h1&gt; 表示主標題的開始，&lt;/h1&gt; 表示結束。兩個標記包住的文字，就是觀眾看到的標題。')+task('試著輸入「這堂課的到場率是多少？」下方程式碼會一起變動，標記仍然保留。')+hint('這三頁的修改會帶進第 9 頁的下載檔。'),box('<label>改寫標題<input id="firstTitle" maxlength="'+LIMITS.first+'" value="'+esc(mini.title)+'"></label><div id="htmlCode">'+code('<h1>'+mini.title+'</h1>',mini.title)+'</div>'+widget(),'white'),'handsOn');
+case 7:return spread('CSS 決定字有多大、<br>用什麼顏色',desc('CSS 是樣式語言。先選定 h1，再用 color 指定文字顏色、font-size 指定字級。px 是這裡使用的尺寸單位。')+task('拖動滑桿，把標題放大到 48 px，再換一個顏色。若換行後不好讀，可以回上一頁縮短標題。'),box('<label>標題大小　<span id="px">'+mini.size+' px</span><input id="size" type="range" min="24" max="58" value="'+mini.size+'"></label><div class="swatches">'+['#ffda94','#a2f2cf','#ffffff'].map((x,j)=>button(['暖金','薄荷','白色'][j],'data-ink="'+x+'" aria-pressed="'+(mini.color===x)+'"','')).join('')+'</div><div id="cssCode">'+styleSample()+'</div>'+widget(),'white'),'handsOn');
+case 8:return spread('JavaScript 讓按鈕<br>有反應',desc('JavaScript 是程式語言。先找到按鈕和答案，再告訴瀏覽器，按下按鈕時要改變答案的顯示狀態。')+task('按兩次按鈕，觀察 hidden 的值。true 代表隱藏，false 代表顯示。驚嘆號會把目前的值反轉。'),box(widget(true)+code('btn.onclick = () => {\n  answer.hidden = !answer.hidden;\n};','!answer.hidden')+'<div id="stateMini" aria-live="polite">目前 hidden = true，答案隱藏中。</div>','white'),'handsOn');
+case 9:return spread('你的第一張<br>互動投影片',desc('這張投影片已經包含標題、配色與揭曉按鈕。下載後，用瀏覽器開啟，再用純文字編輯器開啟同一份檔案，比較兩種畫面。')+btns(act('下載我的單頁','saveMini','leadbtn'),act('查看完整程式碼','readMini'))+hint('Mac 的「文字編輯」要先到「設定 → 打開和儲存」，勾選「將 HTML 檔案顯示為 HTML 碼，而非格式文字」，才看得到程式碼。也可以改用 VS Code。')+hint('這一份只包含單頁。第三章會把四頁串起來，加入翻頁和測驗。'),box(over('目前作品　／　first.html')+widget(true)+hint('驗收時看三件事。標題有沒有改？顏色是否清楚？按鈕能不能開合？'),'white'),'handsOn');
+case 10:return spread('<small class="gate">第一關</small>該從哪裡改起？',desc('同學坐在最後一排，看不清楚標題。你想保留原本的題目和按鈕行為，只把標題放大。')+btns(goB('回顧字級練習',7)),problem('哪一處最適合修改？',['HTML 裡的標題文字','CSS 裡的 font-size','JavaScript 裡的 onclick'],['改文字會改變題目的內容。','font-size 直接控制字級。改完還要檢查有沒有換行。','onclick 控制點擊後發生的事。'],1));
+case 11:return spread('同一個問題，<br>九種呈現方式',desc('接下來都用同一組到場紀錄。每頁先看這個方法適合教什麼，再實際操作、讀一小段原始碼。')+task('語言、工具和配色可以分開選。先固定星空主題比較操作，再切換同一個範例的四種配色。','比較方法')+hint('標題旁寫「真的在跑」，就是用那個工具做的。寫「網頁模擬」，是用一般網頁模仿，真正的程式在「拆解原始碼」裡。寫「程式畫的」，是先用程式畫好再放進來的圖。')+hint(fourLink()),box(over('依照任務選擇起點')+rows([['排版與筆記','HTML + CSS、Marp'],['互動教學','Reveal.js、impress.js、Slidev'],['資料分析','Python 或 R 搭配 Quarto'],['視覺創作','Canvas、Three.js']])+btns(labB('進入簡報展示館',0)),'white'));
+case 21:return spread('<small class="gate">第二關</small>這次需要哪個工具？',desc('教室裡有人問「如果只來 12 個人呢？」你希望他自己拖動滑桿，立刻看到百分比改變。')+btns(goB('回顧滑桿範例',16)),problem('哪一個現成範例最符合？',['Marp 的分頁筆記','Quarto 的固定長條圖','Slidev 的互動元件'],['分頁適合整理講稿，這裡還需要即時改變數值。','這個圖在產生簡報時就已經畫好。','滑桿更新數值後，百分比也跟著改變。'],2));
+case 22:return spread('現在換你的題目',desc('四頁作品的前兩頁先提出問題，再給一個可查核的解釋。可以直接用預填案例，或換成自己要教的內容。')+task('把聽眾想知道的事寫進開場，接著只解釋一個重點。標題盡量短，細節留給口頭說明。')+samplePicker()+hint('上方「作品夾」可以匯出可編輯草稿。公用電腦請勿輸入私人內容或真實個案資料。'),box(questionEditor(['title','lead','point','detail']),'white'),'editor handsOn');
+case 23:return spread('先看清楚，<br>再加裝飾',desc('投影出去時，觀眾第一眼只要看到一句重點。其他說明用小一點的字，或留著口頭講。')+task('切換四種風格，觀察自己的第二頁。若必須停下來讀整段，回上一頁，把解釋濃縮成一到兩句。')+btns(goB('修改前兩頁',22)),box(over('作品預覽　／　第 2 頁')+'<div id="sampleWork">'+workSample(1)+'</div><br>'+swatches(theme,'design')+hint('選擇的風格會帶入四頁作品。'),'white'),'editor handsOn');
+case 24:return spread('加上一題能重試的測驗',desc('一個選項放正確說法，另一個放大家常有的誤解。答錯時，告訴他漏看了什麼。')+task('如果更換主題，記得一起換掉題目、選項、解釋和最後的任務。')+panel(0,answerPlan()),box(segment(['測驗題','最後任務'],'quiz',quizTab)+panel(0,questionEditor(['question','right','wrong','why']))+panel(1,questionEditor(['action','summary'])),'white'),'editor handsOn');
+case 25:return spread('把四頁串起來播放',desc('用預演檢查開場、解釋、測驗與應用。故意選一次錯誤答案，再選正確答案，確認兩種回饋都有意義。')+btns(act('預演四頁','tryWork','leadbtn'),act('下載我的簡報','saveWork'),act('翻頁怎麼做？','showPaging'))+btns(goB('修改第 1、2 頁',22),goB('修改第 3、4 頁',24))+hint('下載的 HTML 內含自己的文字、樣式和翻頁程式。瀏覽器可以離線開啟。'),box(over('點頁碼看內容')+'<div id="sampleWork">'+workSample(frame)+'</div>'+btns(...['提問','解釋','測驗','應用'].map((s,j)=>button(num(j+1)+' '+s,'data-frame="'+j+'"',frame===j?'leadbtn':'outline')))+hint('目前風格為'+colors[theme][1]+'。可回第 23 頁調整。'),'white'),'editor handsOn');
+case 26:return spread('先坐到最後一排看一次',desc('在要簡報的那台電腦上打開下載檔。調整視窗寬度，試試同一張圖在投影幕與手機上能不能看懂。')+task('可以先切斷網路再開檔，檢查圖、字和互動是否都保留。測試完記得恢復連線。')+btns(act('再預演一次','tryWork'),act('下載作品','saveWork','leadbtn')),checklist(['數字和引用已核對，沒有真實個資。','遠看標題清楚，手機直式不會截字。','用鍵盤或簡報筆能翻頁，也能選答案和重試。','下載後重新開啟，四頁都能操作。','備妥另一份檔案或靜態講義。']));
+case 27:return spread('把正確的檔案交給聽眾',desc('要看作品，分享「我的簡報.html」。要讓同學跟著上課，才分享這份完整教材。先用另一台裝置試開一次。')+task('某些通訊軟體的預覽會停用程式。先下載，再用瀏覽器開啟。如果裝置限制本機 HTML，可改在電腦開啟。','手機上看不到互動時'),box(rows([['打開都是程式碼','檢查是否存成 .html.txt，並確認使用瀏覽器開啟。Mac 要先在「文字編輯」選「格式 → 製作純文字格式」再存檔。'],['中文字變成亂碼','回到文字編輯器，以 UTF-8 編碼另存一份。'],['原始碼檔打不開','展示館的 .md 和 .qmd 需用對應工具轉成簡報。請看各頁的原始碼說明。'],['想放到個人網站','先保留本機副本，確認公開內容與圖片授權，再把成品放到獨立目錄。這堂課不會自動上傳。']]),'white'));
+case 28:return spread('把今天的成果<br>帶回去',desc('最後用自己的話說一次，這份簡報要讓誰學會什麼？如果只能保留一個互動，你會留下哪一個？')+btns(act('下載四頁作品','saveWork','leadbtn'),act('下載學習筆記','saveNotes'))+hint('筆記是 Markdown 檔，可放進 Obsidian。答對兩關並完成五項檢查，再按「完成作品驗收」。')+hint('想做自己的研究主題？研究內容可以從「從零打造自己的研究機器人」那堂課帶過來，再用下面的提示詞做成四頁。')+btns(button('用我的研究筆記做四頁','data-go="4" data-notes="1"')),box(over('學習回顧')+'<h3>已看過 '+visited.size+' / 28 頁</h3><label>我選這種做法的理由<textarea id="reflection" maxlength="3000" rows="2" placeholder="例如，先讓學員預測答案，再逐步揭曉。">'+esc(reflection)+'</textarea></label>'+checkpoint(),'white'));
+}}
+let reflection='';
+function styleSample(){return code('h1 { color: '+mini.color+'; font-size: '+mini.size+'px; }')}
+
+
+function workSample(j){
+let x=colors[theme],head=[work.title,work.point,work.question,work.action][j],sub=[work.lead,work.detail,'A　'+work.wrong+'<br>B　'+work.right,work.summary][j];
+return '<div class="sample '+([1,3].includes(theme)?'darkText':'')+'" style="background:'+x[2]+'"><b>'+num(j+1)+' / 04</b><h3>'+esc(head)+'</h3><p>'+(j===2?'A　'+esc(previewAnswers()[0])+'<br>B　'+esc(previewAnswers()[1]):esc(sub))+'</p></div>'}
+function valid(){
+let miss=Object.keys(names).find(k=>!work[k].trim());if(miss||work.wrong.trim()===work.right.trim()){let j=miss&&['title','lead','point','detail'].includes(miss)?22:24;if(j===24)quizTab=['action','summary'].includes(miss)?1:0;popup('還差一步','<p>'+(miss?'請填寫「'+names[miss]+'」。':'兩個選項的內容相同，請先修改其中一個。')+'</p>'+btns(goB('前往修改',j)));return false}return true}
+// 作品的按鍵：方向鍵、簡報筆（PageDown、PageUp）和空白鍵。輸入框和按鈕保留自己的空白鍵。
+const deckKeys=`
+document.addEventListener("keydown",e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest("input,select,textarea"))return;
+  const space=e.key===" "&&!e.target.closest("button");
+  const forward=e.key==="ArrowRight"||e.key==="PageDown"||space&&!e.shiftKey;
+  const back=e.key==="ArrowLeft"||e.key==="PageUp"||space&&e.shiftKey;
+  if(!forward&&!back)return;
+  e.preventDefault();
+  if(forward)goto(pos+1);
+  else if(pos)goto(pos-1);
+});
+`;
+function output(){
+const x=colors[theme],dark=[0,2].includes(theme);
+let deckCss='*{box-sizing:border-box}body{margin:0;font:clamp(20px,2.1vw,42px)/1.7 system-ui,sans-serif;color:'+(dark?'#fffef3':'#123a32')+';background:'+x[2]+';--accent:'+x[3]+';--on:'+x[2]+'}main{height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;isolation:isolate}svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.44;--sky:'+(dark?'#2879a5':'#ecc679')+'}.paper svg,.mint svg{opacity:.23}.slide{overflow:auto;padding:6vh 9vw;overflow-wrap:anywhere;display:flex;flex-direction:column;justify-content:safe center}.slide>*{flex-shrink:0;width:min(100%,1350px);margin-left:auto;margin-right:auto}.slide[hidden]{display:none}h1{font-family:'+(theme===0||theme===1?'Georgia,"Noto Serif CJK TC",serif':'system-ui')+';font-size:clamp(32px,5.2vw,112px);line-height:1.34;margin-block:.4em}p{margin-block:.5em;white-space:pre-wrap}.step{font-size:.8em;color:var(--accent);letter-spacing:.12em;font-weight:700}button{font:inherit;font-size:max(17px,.85em);background:'+x[2]+';color:inherit;border:1px solid currentColor;border-radius:12px;min-height:46px;cursor:pointer;padding:.45em .9em}button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:hover,button[aria-pressed=true],#forward{background:var(--accent);color:var(--on)}button:disabled{opacity:.38}nav{padding:12px 5vw;display:flex;justify-content:space-between;align-items:center;gap:4px;border-top:1px solid currentColor;background:'+x[2]+'}#count{font-size:.76em}.opt{display:grid;gap:12px}.opt button{text-align:left;white-space:normal;overflow-wrap:anywhere}.feed{font-size:.86em;min-height:3em}.opt button.right,.feed .right{background:#dcf1e3;color:#0f4a2c;border:2px solid #1c7a4c}.opt button.retry,.feed .retry{background:#fff0dd;color:#6b3200;border:2px solid #c9701a}.feed p{padding:.5em .8em;border-radius:12px}';
+let codeRun='let pos=0;const $=s=>document.querySelector(s),pages=[...document.querySelectorAll(".slide")];function goto(k){pos=(k+4)%4;pages.forEach((s,i)=>{s.hidden=i!==pos;s.scrollTop=0});$("#back").disabled=!pos;$("#forward").textContent=pos===3?"回首頁":"下一頁";$("#count").textContent=(pos+1)+" / 4";pages[pos].focus({preventScroll:true})}$("#forward").onclick=()=>goto(pos+1);$("#back").onclick=()=>goto(pos-1);'+deckKeys+'document.querySelectorAll(".opt button").forEach((el,j)=>el.onclick=()=>{document.querySelectorAll(".opt button").forEach(b=>{b.setAttribute("aria-pressed",String(el===b));b.className=""});const ok=j==='+position+';el.className=$("#feedback").className=ok?"right":"retry";$("#verdict").textContent=ok?"✓ 答對了。":"再想一下。";$("#yesText").hidden=!ok;$("#noText").hidden=ok;$("#feedback").hidden=false});goto(0);';
+let prev=D.f;D.f=theme;let sky=background();D.f=prev;
+let sections=[work.title,work.point,work.question,work.action].map((t,j)=>'<section class="slide" tabindex="-1" style="outline:none" '+(j?'hidden':'')+'><div class="step">'+num(j+1)+'　／　'+['提問','解釋','測驗','應用'][j]+'</div><h1>'+esc(t)+'</h1>'+(j===2?'<div class="opt"><button aria-pressed="false">A　'+esc(previewAnswers()[0])+'</button><button aria-pressed="false">B　'+esc(previewAnswers()[1])+'</button></div><div class="feed" role="status"><p id="feedback" hidden><b id="verdict"></b><span id="yesText">'+esc(work.why)+'</span><span id="noText">'+esc(whyWrong.trim()||work.why)+'</span></p></div>':'<p>'+esc([work.lead,work.detail,'',work.summary][j])+'</p>')+'</section>').join('\n');
+return '<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(work.title)+'</title>\n<style>'+deckCss+'</style>\n<body class="'+x[0]+'"><main>'+sky+'\n'+sections+'<nav><button id="back">上一頁</button><span id="count" aria-live="polite">1 / 4</span><button id="forward">下一頁</button></nav></main>\n<script>'+codeRun+'<\/script></body></html>'}
+function notes(){return '# '+work.title+'\n\n## 四頁講稿\n\n'+Object.entries(names).map(([k,name])=>'- '+name+'　'+work[k]).join('\n')+'\n\n## 測驗設計\n\n正確選項　'+'AB'[position]+'\n\n答錯提示　'+(whyWrong||work.why)+'\n\n## 學習回顧\n\n'+(reflection||'我選擇這種呈現方式的理由…')+'\n\n## 閱讀紀錄\n\n'+lessons.slice(1).map((t,i)=>'- ['+(visited.has(i+1)?'x':' ')+'] '+num(i+1)+' '+t).join('\n')+'\n\n## 上台前已確認 '+Object.values(marking).filter(Boolean).length+' / 5\n\n## 練習題\n\n'+[10,21].map((i,j)=>lessons[i]+'　'+(picked[i]==null?'尚未作答':picked[i]===j+1?'答對':'待複習')).join('\n\n')}
+function popup(title,html){pop.innerHTML='<div class="spreadTop"><h2>'+esc(title)+'</h2>'+act('關閉 ×','closePop','')+'</div>'+html;if(!pop.open)pop.showModal();pop.scrollTop=0}
+function closeAll(){if(pop.open)pop.close();pop.replaceChildren();if(mapBox.open)mapBox.close()}
+function contents(){mapBox.innerHTML='<div class="spreadTop"><h2>課程目錄</h2>'+act('關閉 ×','closeMap','')+'</div>'+goB('回到封面',0,'')+labB('開啟簡報展示館')+lessons.slice(1).map((x,k)=>{let i=k+1,j=starts.indexOf(i);return (j>=0?'<h3>'+num(j+1)+'　'+parts[j]+'</h3>':'')+button('<span>'+num(i)+'</span>'+x+(visited.has(i)?' ✓':''),'data-go="'+i+'" aria-current="'+(i===ix)+'"','')}).join('');mapBox.showModal();let el=mapBox.querySelector('[aria-current=true]');if(el)el.scrollIntoView({block:'center'});else mapBox.scrollTop=0}
+function freeStage(){let old=$('#offstage');if(old){$('#stage').removeAttribute('id');old.id='stage'}}
+function course(to,top=true){
+closeAll();freeStage();document.body.classList.remove('studio');ix=Math.max(0,Math.min(to,28));if(ix){opened=ix;visited.add(ix)}
+school.classList.toggle('cover',ix===0);$('#font').setAttribute('aria-pressed',String(school.classList.contains('large')));document.title=lessons[ix]+'｜Bob 的學習森林';
+let tech=ix>=12&&ix<=20;
+if(tech){D.t=ix-12;lastLab=D.t;p=step=shift=0;$('#stage').id='offstage'}
+book.innerHTML=current();if(tech)show();
+if($('#pyImg'))$('#pyImg').onerror=()=>{$('#pyImg').hidden=true;$('.pyChart .hint').innerHTML='<b>圖片沒有載入</b>。這張圖由 Python 畫出：報名 24 人，到場 18 人，到場率 75%。請在網站上看圖，或先看「網頁模擬」。'};
+trail.style.setProperty('--progress',ix/28*100+'%');
+trail.innerHTML=ix?'<div class="trackTitle"><span class="pagecount" aria-live="polite">'+num(ix)+' / 28</span><strong>'+parts[part()]+'</strong></div>'+btns(goB('← '+(ix===1?'封面':'上一頁'),ix-1,''),goB((ix===28?'回封面':ix===10||ix===21?'下一章':'下一頁')+' <span class="arrw">→</span>',ix===28?0:ix+1,'leadbtn forward')):'<div class="partnav">'+parts.map((x,k)=>goB('<i>0'+(k+1)+'</i><b>'+x+'</b><small>'+[10,11,7][k]+' 頁　↗</small>',starts[k],'')).join('')+'</div>';
+if(top){window.scrollTo(0,0);book.focus({preventScroll:true})}
+persist()}
+function enter(j){closeAll();freeStage();lastLab=j;book.replaceChildren();document.body.classList.add('studio');tab=0;change(j);window.scrollTo(0,0);$('#backLesson').focus({preventScroll:true});document.title='簡報展示館｜Bob 的學習森林'}
+$('#backLesson').onclick=()=>{lastLab=D.t;course(ix)};
+// 用 1280×720 的投影畫面量四頁，找出要捲動才看得完的頁。程式先拿掉，測驗頁連作答後的說明一起量。
+function tallPages(html,tell){
+  const frame=document.createElement('iframe');
+  frame.sandbox='allow-same-origin';
+  frame.tabIndex=-1;
+  frame.setAttribute('aria-hidden','true');
+  frame.style.cssText='position:fixed;left:-9999px;top:0;width:1280px;height:720px;border:0;visibility:hidden';
+  frame.onload=()=>{
+    try{
+      const slides=[...frame.contentDocument.querySelectorAll('.slide')];
+      frame.contentDocument.querySelector('#feedback').hidden=false;
+      frame.contentDocument.querySelector('#yesText').hidden=true;
+      const tall=slides.map((slide,j)=>{
+        slides.forEach(other=>other.hidden=other!==slide);
+        return slide.scrollHeight>slide.clientHeight+1?j+1:0;
+      });
+      tell(tall.filter(Boolean));
+    }catch{}
+    frame.remove();
+  };
+  frame.srcdoc=html.slice(0,html.lastIndexOf('<script>'));
+  document.body.append(frame);
+}
+function warnTall(list){
+  if(list.length&&$('#tallNote'))$('#tallNote').textContent='第 {n} 頁字太多，投影時要往下捲。可以縮短文字，細節留著口頭說。'.replace('{n}',list.join('、'));
+}
+function workPreview(){if(!valid())return;popup('作品預演','<p id="tallNote" role="status"></p><iframe title="我的四頁簡報" sandbox="allow-scripts" style="width:100%;height:62dvh;border:0;border-radius:12px"></iframe>'+btns(act('下載我的簡報','saveWork','leadbtn')));const html=output();pop.querySelector('iframe').srcdoc=html;tallPages(html,warnTall)}
+school.addEventListener('click',async e=>{
+let b=e.target.closest('button');if(!b)return;let d=b.dataset,k=b.id;
+if(d.go!=null){if(d.notes)promptTab=1;course(+d.go);return}
+if(d.lab!=null){closeAll();enter(d.lab==='last'?lastLab:+d.lab);return}
+if(d.prompt!=null){promptTab=+d.prompt;pressOnly('prompt',promptTab);$('#promptDraft').value=promptNow();$('#promptDraft').scrollTop=0;return}
+if(d.pytab!=null){pickPy(+d.pytab);return}
+if(d.quiz!=null){quizTab=+d.quiz;pressOnly('quiz',quizTab);showPanel(quizTab);return}
+if(d.sample!=null){pickSample(+d.sample);return}
+if(d.samplego!=null){closeAll();useSample(+d.samplego);return}
+if(d.palette!=null){D.f=+d.palette;show();book.querySelectorAll('[data-palette]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));return}
+if(d.design!=null){if(theme!==+d.design)invalidate();theme=+d.design;$('#sampleWork').innerHTML=workSample(1);book.querySelectorAll('[data-design]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));return}
+if(d.ink){mini.color=d.ink;$('#tinyTitle').style.color=d.ink;$('#cssCode').innerHTML=styleSample();book.querySelectorAll('[data-ink]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));return}
+if(d.frame!=null){frame=+d.frame;$('#sampleWork').innerHTML=workSample(frame);book.querySelectorAll('[data-frame]').forEach(el=>el.className=el===b?'leadbtn':'outline');return}
+if(d.pick!=null){picked[ix]=+d.pick;if((ix===10&&picked[ix]===1)||(ix===21&&picked[ix]===2))passed.add(ix);showPick(picked[ix]);persist();return}
+switch(k){
+case 'font':school.classList.toggle('large');b.setAttribute('aria-pressed',String(school.classList.contains('large')));persist();break;
+case 'wide':try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast('可用瀏覽器的全螢幕功能，電腦請按 F11。')}break;
+case 'contents':contents();break;
+case 'closePop':case 'closeMap':closeAll();break;
+case 'askMini':{let a=$('#answerMini');a.hidden=!a.hidden;b.textContent=a.hidden?'揭曉到場率':'收起答案';b.setAttribute('aria-expanded',String(!a.hidden));if($('#stateMini'))$('#stateMini').textContent=a.hidden?'目前 hidden = true，答案隱藏中。':'目前 hidden = false，答案已顯示。';break}
+case 'saveMini':saveFile('first.html',tiny());break;
+case 'readMini':popup('first.html 的完整內容',btns(act('下載單頁','saveMini','leadbtn'))+code(tiny()));break;
+case 'copyAI':try{await navigator.clipboard.writeText($('#promptDraft').value);toast('提示詞已複製')}catch{$('#promptDraft').focus();$('#promptDraft').select();toast('已選取提示詞，請手動複製')}break;
+case 'restoreAI':setPrompt(promptTab?notesPrompt():manual());$('#promptDraft').value=promptNow();break;
+case 'seeCode':{let j=ix-12,u=methodsGuide[j];popup(u[0]+' 的核心做法',over('語法講解　／　以 24 人報名、18 人到場為例')+code(u[4])+'<p>'+u[5]+'</p><h3>怎麼打開？</h3><p>不想安裝，或想直接播放四頁，就到展示館按「下載離線教學版」。</p><p class="howto">'+m()[6]+'</p>'+btns(act('下載 lesson.'+m()[5],'takeCode','leadbtn'),'<a href="'+m()[4]+'" target="_blank" rel="noopener">技術參考 ↗</a>')+'<p>以下是對應工具的核心範例。</p>'+code(source()));break}
+case 'takeCode':saveFile('lesson.'+m()[5],source());break;
+case 'showPaging':popup('四頁怎麼串在一起？','<p>把四段內容各放進一個 section，再交給同一組按鈕控制。先看兩頁的簡化版本。</p>'+code('<section class="slide">第一頁</section>\n<section class="slide" hidden>第二頁</section>')+'<p>程式從 0 開始數，所以第一頁的編號是 0，第二頁是 1。當 pos 等於 1，程式會隱藏其他頁，只顯示第二頁。</p>'+code('const pages = document.querySelectorAll(".slide");\nlet pos = 1;\npages.forEach((s, i) => {\n  s.hidden = i !== pos;\n});','i !== pos')+'<div id="pageDemo" class="sample"><h3>第二頁</h3>pos = 1</div>'+btns(act('模擬翻頁','switchPage','leadbtn'))+'<p>按一次觀察頁碼。四頁作品的下載檔使用同一原理。搜尋 function goto 就能找到控制翻頁的程式。</p>');break;
+case 'switchPage':{let el=$('#pageDemo');el.innerHTML=el.innerText.includes('pos = 1')?'<h3>第一頁</h3>pos = 0':'<h3>第二頁</h3>pos = 1';break}
+case 'tryWork':workPreview();break;
+case 'saveWork':if(valid())saveFile('我的簡報.html',output());break;
+case 'saveNotes':saveFile('HTML簡報學習筆記.md',notes());break;
+}});
+school.addEventListener('input',e=>{let b=e.target,v=b.value;if(b.dataset.work){work[b.dataset.work]=v;invalidate();if(ix===22)pressOnly('sample',sampleAt())}if(b.id==='reflection')reflection=v;if(b.id==='firstTitle'){mini.title=v.trim()||MINI_TITLE;$('#tinyTitle').textContent=mini.title;$('#htmlCode').innerHTML=code('<h1>'+mini.title+'</h1>',mini.title)}if(b.id==='size'){mini.size=+v;$('#tinyTitle').style.fontSize=v+'px';$('#px').textContent=v+' px';$('#cssCode').innerHTML=styleSample()}if(b.id==='promptDraft')setPrompt(v);if(b.dataset.check!=null){marking[b.dataset.check]=b.checked;$('#tally').textContent=Object.values(marking).filter(Boolean).length+' / 5 已確認'}});
+document.addEventListener('keydown',e=>{if(document.body.classList.contains('studio')||mapBox.open||pop.open||e.altKey||e.ctrlKey||e.metaKey||typing(e))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();course(Math.min(28,ix+1))}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();course(ix-1)}});
+// 網址 ?page=5 直接開到講義第 5 頁（封面算第 1 頁）。森林裡（#forest）不看這個參數，數值不合法就忽略。
+function startPage(){
+  if(location.hash==='#forest')return null;
+  const raw=new URLSearchParams(location.search).get('page')||'';
+  if(!/^\d{1,2}$/.test(raw)||+raw<1||+raw>29)return null;
+  // 用過就從網址拿掉，重新整理才會留在學員自己翻到的頁。
+  try{history.replaceState(null,'',location.pathname+location.hash)}catch{}
+  return +raw-1;
+}
+// 在森林裡換語言時留在同一頁。
+const cameFrom=bridge?.at;
+if(bridge)delete bridge.at;
+installV3();read();course(startPage()??cameFrom??(bridge&&opened?(finished?28:opened):0));
+
+
+</script></body></html>
