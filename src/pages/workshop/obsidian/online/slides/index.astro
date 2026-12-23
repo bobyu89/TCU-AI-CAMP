@@ -24,16 +24,18 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
   <body>
     <main class="deck" data-deck>
       <!-- 封面 -->
-      <section class="slide" aria-label="封面">
+      <section class="slide opening cover" aria-label="封面">
         <p class="eyebrow">{course.title}　線上課 90 分鐘</p>
-        <h1>打造你的<br />研究第二大腦</h1>
+        <h1>打造你的<br /><span>研究第二大腦</span></h1>
+        <img src={`${base}img/studio/laptop.webp`} width="764" height="506" alt="" />
         <ol class="agenda">{onlineAgenda.map(([t, w]) => <li><b>{t}</b>{w}</li>)}</ol>
       </section>
 
-      <section class="slide" aria-label="開場">
+      <section class="slide opening question" aria-label="開場">
         <p class="eyebrow">0–5 分　開場</p>
         <h2>上個月讀過的那篇文獻，<br />現在找得到嗎？</h2>
-        <div class="cards3">
+        <img src={`${base}img/studio/desk.webp`} width="764" height="506" alt="" />
+        <div class="examples">
           <div><b>下載資料夾</b><p>檔名是一串數字，<br />不知道哪篇是哪篇</p></div>
           <div><b>LINE 傳給自己</b><p>捲了半天，<br />還是找不到</p></div>
           <div><b>紙本劃了重點</b><p>重點在紙上，<br />寫報告時又要重打</p></div>
@@ -999,6 +1001,120 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
           font-size: 0.8rem;
           opacity: 0.9;
         }
+      }
+      /* 只有封面和 0–5 分的開場採用新版。 */
+      .opening {
+        --ink: #251c54;
+        --accent: #4431bc;
+        color: var(--ink);
+        background: #dcd3f7;
+        font-family: system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      }
+      .opening .eyebrow {
+        color: var(--accent);
+        font-family: inherit;
+        font-size: .9em;
+        font-weight: 700;
+        letter-spacing: .06em;
+        margin-bottom: .8em;
+      }
+      .opening h1, .opening h2 { font-weight: 800; }
+      .opening h1 { font-size: 2.8em; }
+      .opening h1 span {
+        color: var(--accent);
+        background: linear-gradient(transparent 78%, #ffdf62 78% 94%, transparent 94%);
+      }
+      .opening img {
+        position: absolute;
+        width: 42%;
+        height: auto;
+        right: 2%;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      .cover img {
+        mask-image: linear-gradient(90deg, transparent, black 10% 93%, transparent),
+          linear-gradient(transparent, black 6% 94%, transparent);
+        mask-composite: intersect;
+      }
+      .opening .agenda {
+        font-size: .87em;
+        gap: .4em;
+        color: var(--ink);
+        line-height: 1.5;
+        max-width: 56%;
+      }
+      .opening .agenda li { display: grid; grid-template-columns: 4.3em 1fr; }
+      .opening .agenda b { color: var(--accent); }
+      .question {
+        background: radial-gradient(#42379219 .8px, transparent 1px) 0 0 / 18px 18px #fffdf8;
+      }
+      .question img { width: 37%; right: 4%; top: 44%; mix-blend-mode: multiply; }
+      .question h2 { font-size: 2.05em; }
+      .examples { width: 55%; margin: .35em 0 .9em; }
+      .examples > div {
+        display: grid;
+        grid-template-columns: 7.3em 1fr;
+        font-size: .95em;
+        border-top: 1px solid #251c543d;
+        padding: .6em 0;
+      }
+      .examples p { margin: 0; }
+      .examples b { color: var(--accent); }
+      .examples br { display: none; }
+      .question .lead {
+        border-top: 2px solid;
+        padding-top: .7em;
+        margin: 0;
+        color: var(--ink);
+      }
+      .question .lead b {
+        background: linear-gradient(transparent 68%, #ffdf62 68% 94%, transparent 94%);
+      }
+      body:has(.opening.on) .hud {
+        --ink: #251c54;
+        --paper: #fffdf8;
+        --line: #cec5ea;
+        font-family: system-ui, sans-serif;
+        opacity: 1;
+      }
+      body:has(.opening.on) .hud :is(a, button) { border-radius: .4rem; }
+      @media (max-width: 48rem) {
+        .opening {
+          bottom: calc(3.25rem + max(.5rem, env(safe-area-inset-bottom)));
+          padding-block: 1.25rem;
+        }
+        .opening img {
+          position: static;
+          transform: none;
+          width: min(65%, 16rem, 27vh);
+          align-self: center;
+          margin-bottom: .5em;
+        }
+        .opening h1 { font-size: clamp(2rem, 10vw, 2.8rem); }
+        .opening h2 { font-size: clamp(1.35rem, 7vw, 2rem); }
+        .opening .agenda { max-width: none; font-size: .94em; }
+        .opening .agenda li { grid-template-columns: 3.6em 1fr; }
+        .opening .agenda b { min-width: 0; }
+        .examples { width: 100%; }
+        .question .lead { text-wrap: balance; }
+        .examples > div { grid-template-columns: 1fr; }
+        body:has(.opening.on) .hud {
+          display: flex;
+          justify-content: center;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          padding: .5rem .25rem max(.5rem, env(safe-area-inset-bottom));
+          background: #fffdf8;
+          gap: .25rem;
+        }
+        body:has(.opening.on) .hud :is(a, button) { padding: .55rem .45rem; }
+      }
+      @media (max-width: 48rem) and (max-height: 700px) {
+        .opening img { width: min(45%, 8rem); }
+        .opening .agenda { gap: .25em; }
+        .examples > div { padding-block: .4em; }
       }
       @media print {
         @page {

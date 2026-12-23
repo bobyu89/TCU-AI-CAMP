@@ -4,8 +4,9 @@ import { site } from "../data/site";
 
 interface Props {
   current?: string;
+  studio?: boolean;
 }
-const { current } = Astro.props;
+const { current, studio } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 // 選單連回 Bob 的個人網站，這個 repo 只放慈濟大學的課
 const home = "https://bobyu89.github.io/personal-website/";
@@ -18,10 +19,10 @@ const links = [
 ];
 ---
 
-<header class="top">
+<header class:list={["top", { studio }]}>
   <div class="wrap bar">
     <a class="brand" href={base} aria-label={`${site.name}，回首頁`}>
-      <Leaf size="2rem" rotate={-18} />
+      {studio ? <img src={`${base}img/studio/book.svg`} width="38" height="38" alt="" /> : <Leaf size="2rem" rotate={-18} />}
       <span>{site.name}</span>
     </a>
     <nav aria-label="主要">
@@ -92,5 +93,25 @@ const links = [
       padding: 0.15rem 0.5rem;
       font-size: 0.92rem;
     }
+  }
+
+  .studio {
+    background: #fffdf8;
+    border-bottom: 1px solid #25185522;
+  }
+  .studio .bar { padding-block: 0.85rem; }
+  .studio .brand { font-size: 1.25rem; }
+  .studio nav a { font-weight: 600; }
+  .studio nav a:hover,
+  .studio nav a[aria-current="page"] {
+    background: linear-gradient(transparent 70%, #ffdf62 70% 85%, transparent 85%);
+    color: #422eb2;
+    border-radius: 0;
+  }
+  @media (max-width: 48rem) {
+    .studio .bar { justify-content: center; padding-block: 0.4rem; }
+    .studio nav { width: 100%; }
+    .studio ul { justify-content: space-between; }
+    .studio nav a { font-size: clamp(.8rem, 3.7vw, 1rem); padding: 0.2rem 0; }
   }
 </style>
