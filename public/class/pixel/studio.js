@@ -101,7 +101,7 @@ mean(replace(months, is.na(months), 0))  # 2.4`;
     level.ariaLabel=level.dataset.rank+" "+L("查看升級裝備","View equipment");
     const content=view(i);
     root.className="frame slide-"+(i+1);
-    root.innerHTML=i?`<div class="screen"><div class="meta"><button data-px="gear">LV.${pad(stage+1)}　${levels[stage][0]}</button><span>${time(s)}</span>${s.refs.length?command("sources",L("來源","Sources")):""}</div>
+    root.innerHTML=i?`<div class="screen"><div class="meta"><button data-px="gear">LV.${pad(stage+1)}　${levels[stage][0]} · ${levels[stage][1]}</button><span>${time(s)}</span>${s.refs.length?command("sources",L("來源","Sources")):""}</div>
       <h2 tabindex="-1">${s.title}</h2><p class="lead">${s.lead}</p><div class="play">${content}</div></div>`:content;
     if(i)root.querySelector(".meta").dataset.number=pad(i+1)+" / "+slides.length;
     if(i===13 && state.reply!=null && $("[data-reply]"))$("[data-reply]").value=state.reply;
@@ -276,7 +276,7 @@ mean(replace(months, is.na(months), 0))  # 2.4`;
     script:()=>show(current().title,`<b>${time(current())}</b><p>${current().talk}</p><p class="insight">${current().cue}</p><p>${current().debrief}</p>${line(command("allNotes",L("下載逐頁講稿","Download script")))}`),
     allNotes:()=>download(L("dot-講稿.md","dot-script-en.md"),transcript()),
     sources:()=>show(L("本頁來源","Slide sources"),resourceLinks(current().refs)+command("refsAll",L("完整清單","All sources"))),
-    refsAll:()=>show(L("資料來源","Sources"),`<p>${L("產品、方案及評比引用既有教材 2026-12-11 紀錄，非即時榜單。請依帳號及原站複核。","Services and benchmarks use the 11 Dec 2026 course archive. Recheck the source and your account for changes.")}</p>`+resourceLinks(Object.values(refs))+
+    refsAll:()=>show(L("資料來源","Sources"),`<p>${L("產品、方案和評比整理於 2026-12-11，不是即時榜單。使用前請到自己的帳號和原網站再看一次。","Services, plans and benchmarks were compiled on 11 Dec 2026. This is not a live ranking. Check your account and the original sites before use.")}</p>`+resourceLinks(Object.values(refs))+
       '<p>Fusion Pixel TC · TakWolf / Press Start 2P · CodeMan38 · SIL OFL 1.1</p>'),
     pick:n=>{state.tabs[d.at]=+n;refresh("pick",n)},
     answer:n=>{state.answers[d.at]=+n;refresh("answer",n);chime(!!$(".answers .hit"))},
