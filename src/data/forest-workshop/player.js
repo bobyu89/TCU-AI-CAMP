@@ -52,16 +52,16 @@ function captions(n,selected){
  const captions={
  9:['Zotero 官網。桌面版與 Connector 分開安裝。','Zotero website. Desktop and Connector install separately.'],
  12:['左側是桌面版，右側是瀏覽器擴充功能。','Desktop download on the left, browser extension on the right.'],
- 13:['圖中是另一篇示例。請貼上本頁的 DOI。','This example uses a different record. Use the DOI on this slide.'],
+ 13:['圖中是另一篇範例。請貼上本頁的 DOI。','This example uses a different record. Use the DOI on this slide.'],
  18:['依作業系統下載，開啟後建立空白筆記庫。','Download for your system and create an empty vault.'],
  19:['名稱與位置兩欄都要確認。','Check both the name and the location.'],
  35:['版本號會改變。請認明 .xpi 副檔名。','Version numbers change. Look for the .xpi extension.'],
  36:['圖中的版本可能不同，請照選單位置操作。','Your version may differ. Follow the menu position.'],
  37:['選「研究生論文」，再按下方較長的選項。','Select the thesis option, then the longer button below.'],
  38:['選筆記庫資料夾本身。','Select the folder that holds the vault.'],
- 41:selected?['清單示例。請以自己匯入的 Hsu 書目為準。','Example list. Select the Hsu record you imported.']:['原文右邊畫線，左邊是讀者的中文註解。','The highlight is on the right. The reader’s comment is on the left.'],
+ 41:selected?['清單範例。請以自己匯入的 Hsu 書目為準。','Example list. Select the Hsu record you imported.']:['原文右邊畫線，左邊是讀者的中文註解。','The highlight is on the right. The reader’s comment is on the left.'],
  42:selected?['在工具列選單找第 5 區，再選「AI 筆記」。','Open section 5 in the toolbar menu, then AI Notes.']:['精靈示意使用其他書目。請先確認是 Hsu。','The wizard shows a different record. Check for Hsu.'],
- 43:['版面示例是另一篇研究。請用自己的筆記查核。','The layout example shows a different study. Verify your own note.']
+ 43:['版面範例是另一篇研究。請用自己的筆記查核。','The layout example shows a different study. Verify your own note.']
  }
  return (captions[n]||['',''])[lang]
 }
@@ -280,7 +280,7 @@ function controls(){
 function manual(){
  show(T('用外掛存回 AI 筆記','Save an AI note with the plugin'),`<ol>${choose(
  ['在書目上按右鍵，選 ZotMax 的「AI 筆記（複製貼上，免 API key）」。','Right-click the record. Under ZotMax, choose the copy-and-paste AI note option that requires no key.'],
- ['先檢查提示詞包含的全文、註記和筆記。只有准許分享的資料，才能貼到核准的 AI 服務。','Check the full text, annotations and notes included in the prompt. Share only permitted material with an approved service.'],
+ ['先檢查提示詞包含的全文、註解和筆記。只有准許分享的資料，才能貼到核准的 AI 服務。','Check the full text, annotations and notes included in the prompt. Share only permitted material with an approved service.'],
  ['使用外掛的完整指令。把回答連同最後的 JSON 結構化資料貼回外掛，等格式檢查通過，按「儲存 AI 筆記並同步」。','Use the full plugin prompt. Paste the whole response including the final JSON block back into the plugin. Once validation passes, choose Save AI note and sync.'],
  ['展開 Zotero 書目，查看 AI 子筆記。在 Obsidian 展開同一篇的 AI 文獻筆記，逐項核對原文。','Check the child note in Zotero. Open the same paper’s AI section in Obsidian and verify each claim.']
  ).map(s=>'<li>'+s+'</li>').join('')}</ol>`+inline(...byNum(45).shots.map((v,i)=>shotButton(v,T('操作圖 ','Example ')+(i+1))),source('setup')))
@@ -346,7 +346,7 @@ function apply(name,v,target){
  case 'sync':state.synced=true;break
  case 'prompt':state.prompt=a;break
  case 'tag':state.search=state.search===v?'':v;break
- case 'result':if(a===1)showRecord();else $('found').textContent=T('這是課堂示例。再找找有作者和年份的那篇。','That’s a practice entry. Try one with an author and year.');return
+ case 'result':if(a===1)showRecord();else $('found').textContent=T('這是課堂範例。再找找有作者和年份的那篇。','That’s a practice entry. Try one with an author and year.');return
  case 'help':show(T('我的畫線呢？','Where is my highlight?'),`<p>${words(43).help}</p>`+inline(btn('go',T('核對位置','Check path'),'btn',39),source('faq')));return
  case 'filetest':show(T('哪個檔案要裝進 Zotero？','Which file goes into Zotero?'),['Source code.zip','zotero-bridge-x.y.z.xpi','Source code.tar.gz'].map((x,k)=>btn('filepick',x,'jump',k)).join('')+'<p id="fileReply" role="status"></p>');return
  case 'filepick':$('fileReply').textContent=a===1?T('答對了。x.y.z 代表版本號，用 Zotero 開啟 .xpi。','Correct. x.y.z stands for the version. Install the .xpi inside Zotero.'):T('這是原始碼。請找 .xpi 結尾的檔案。','This is source code. Look for the .xpi extension.');return

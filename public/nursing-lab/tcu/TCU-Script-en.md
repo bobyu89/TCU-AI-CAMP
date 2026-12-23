@@ -200,7 +200,7 @@ To mail a letter to our robot you need an address as well as a name. Our address
 
 ## 20　Start with a sentence　23:30 – 24:40
 
-Markdown uses ordinary characters to organize writing. Write the thought first. Plain text works just fine. Now add two hash signs and one space before the words “My question.” Move your cursor to the next line. In Live Preview, those words become a heading. You already know enough to separate an author’s sentence from your own thinking.
+Markdown uses ordinary characters to organize writing. Write the thought first. Plain text works just fine. Now add a line above that sentence. Type two hash signs and one space, then “My question.” Move your cursor to the next line. In Live Preview, those words become a heading. You already know enough to separate an author’s sentence from your own thinking.
 
 **Show the class**　Choose “Add heading,” switch between the typed text and its appearance, and have everyone try it.
 

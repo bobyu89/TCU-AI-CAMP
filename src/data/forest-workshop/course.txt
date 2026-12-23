@@ -13,7 +13,7 @@ Phone users can take part in the exercises and download a note. They can install
 02
 「先存起來，~有空再看。」
 那陣子，我每天都在找護理師倦怠的研究。只要跟題目沾得上邊，我就把它收進來。
-想像老師剛給你一個題目，叫你先看看護理師倦怠有哪些介入方式。你打開資料庫，看一篇就多開三個分頁。這篇談正念，那篇談運動，連睡眠品質都很有意思。捨不得關掉，乾脆全都存起來。小機器人的桌子就這樣滿了。來，時間往前走一個月，老師現在只問一句，哪一篇提到瑜伽？
+想像老師剛給你一個題目，叫你先看看護理師倦怠有哪些介入方式。你打開資料庫，看一篇就多開三個分頁。這篇談正念，那篇談運動，連睡眠品質都很有意思。捨不得關掉，乾脆全都存起來。小機器人的桌子就這樣滿了。來，時間快轉一個月。老師現在只問一句，哪一篇提到瑜伽？
 按「翻到一個月後」，請大家說說會先找檔名、翻畫線，還是重新搜尋。
 靜態版請直接問「一個月後只記得瑜伽，你會怎麼找？」等兩個人回答。
 “I’ll save it now~and read it later.”
@@ -36,7 +36,7 @@ Without a comment, try searching the full text. You can add a memorable search t
 
 04
 從「我看過」到~「我知道去哪裡找」
-光看資料夾，很難知道哪篇讀完了、哪些文章談同一件事。至於那天讀了多久，更不能靠檔案數量來猜。
+光看資料夾，看不出哪篇讀完了、哪幾篇談同一件事，更猜不到那天讀了多久。
 請跟我做一個小實驗。我給你看一篇 PDF，它最後修改的時間是昨天晚上十一點。你能確定我昨天讀了兩小時嗎？當然不能，我也可能只是改了檔名。要回答不同的問題，就得留下不同的紀錄。現在選一件你最常忘記的事，我們替小機器人想一個最省事的記法。
 選一個困難，讀出對應的方法。問大家今天願意多記哪一項。
 學員若想自動算時間，說明今天只示範自己記日期和分鐘數，不會自動追蹤。
@@ -48,19 +48,19 @@ For reading time, we’ll enter the date and minutes ourselves. This exercise do
 
 05
 一則筆記，要替~明天的我留下什麼？
-小機器人把這頁夾回書裡。先看作者寫了什麼，再看自己想到什麼。下一次就能從問題接著讀。
+小機器人把這張筆記夾回書裡。先寫作者說了什麼，再寫自己想到什麼，下次就從問題接著讀。
 看看右邊這則短筆記。第一行讓我找到文章，第二行是我讀到的內容，最後那個問號是我自己的。請注意，作者提到瑜伽，不代表作者已經研究過輪班的人能不能固定出席。把這兩件事分開，未來寫論文時才不會把自己的猜想寫成研究結果。現在先幫這張紙找個放得穩的地方。
 請一位同學指出哪一句需要再查證。按「看線索」分辨出處、摘要與問題。
 有人問要不要每篇都寫很長，先示範只留一個問題和一處能回去的頁碼就好。
 What should a note~do for you tomorrow?
-The robot slips this note back into the book. First check what the authors reported. Then find the question the reader wants to pursue.
+The robot slips this note back into the book. Write what the authors said first, then what you thought. Next time, pick up from the question.
 The first line helps me find the paper. The next line says what I read. The question mark belongs to me. The fact that an article mentions yoga does not tell us whether nurses working shifts can attend a weekly class. Keeping those statements apart prevents me from presenting an idea of my own as a finding. Now let’s give the source a reliable home.
 Ask which line needs new evidence. Reveal the clues to distinguish the source, the paraphrase and the question.
 If this feels like too much work, start with one question and one precise location in the paper.
 
 06
 抽屜裡該放 PDF，~還是整理表？
-PDF 保留原文，試算表方便把不同研究並排比較。還少一件事，寫論文時，怎麼知道這份 PDF 是誰在哪一年發表的？
+PDF 保留原文，試算表方便把不同研究並排比較。可是寫論文時，要去哪裡查這份 PDF 的作者和年份？
 小機器人走進圖書館，一手拿著全文，一手拿著整理表。全文適合確認作者到底怎麼說，表格適合比較不同研究收了哪些人。到了寫論文的時候，你又需要作者、年份、期刊和 DOI。這些資料合在一起就叫書目。文獻管理工具可以把書目和 PDF 放在一起，用同一筆資料處理引用。
 點選「要核對原句」和「要插入引用」，看看要從哪裡開始。
 表格可以繼續用。請在表內留 DOI，讓比較結果也找得到來源。
@@ -108,8 +108,8 @@ If only the abstract is available, keep the record and attach a legally obtained
 
 10
 EndNote 和 Zotero，怎麼選？
-兩套都能整理書目、讀 PDF 和在 Word 插入引用。選之前，先想一想要跟誰一起寫、離校後怎麼用，還有要把筆記放在哪裡。
-如果實驗室正在用 EndNote 一起改同一份 Word 檔，我會先跟大家講好，避免中途把引用換成另一套格式。如果你正要建立第一個文獻庫，希望離校後繼續用自己的電腦整理，Zotero 很方便。請特別分清楚，Zotero 軟體免費，官方雲端存放大量附件可能要付費，這跟本機能存多少不同。
+兩套都能整理書目、讀 PDF，也能在 Word 插入引用。選之前先想：跟誰一起寫、離校後怎麼用、筆記要放哪裡？
+如果實驗室正在用 EndNote 一起改同一份 Word 檔，我會先跟大家講好，避免中途把引用換成另一套格式。如果你正要建立第一個文獻庫，希望離校後繼續用自己的電腦整理，Zotero 很方便。請特別分清楚，Zotero 軟體免費，官方雲端存放大量附件可能要付費，這跟自己電腦能存多少是兩回事。
 沿著表格從左到右讀。請一位同學說出會選 EndNote 的理由，再請另一位說出選 Zotero 的理由。
 要轉移既有文獻庫，先備份。試匯少量 RIS，逐一查附件、中文作者和註解，確認後再決定。
 Choosing between EndNote and Zotero
@@ -119,8 +119,8 @@ Read across one row. Ask for a good reason to choose each product.
 Before migrating, back up your library and test a few RIS records. Check authors, attachments, groups and comments separately.
 
 11
-我們今天選 Zotero，~是為了哪一步？
-小機器人要把畫線帶回自己的筆記本。Zotero 能保留原句和頁碼，也允許加裝外掛。離開學校後，仍能用免費桌面版整理本機資料。
+我們今天選 Zotero，~是為了哪件事？
+小機器人要把畫線帶回自己的筆記本。Zotero 能保留原句和頁碼，也能加裝外掛。離開學校後，免費的桌面版還是能整理自己電腦裡的資料。
 我們需要的基本工作，從收文獻到寫 Word 引用，兩套都能做。今天更想試的是，能不能把讀文章時畫下的線，送到一個我願意天天打開的筆記本。Zotero 的外掛讓這件事做得到。已經在用 EndNote 的同學，今天拿一篇公開文章練習就可以，不用搬整座圖書館。
 選一個情境，看看「先用一篇練習」和「直接搬整個研究室」差在哪裡。
 RIS 是交換書目資料的文字檔。保留原始庫，尤其不要刪除正在撰寫中的 Word 文件所依賴的資料。
@@ -132,7 +132,7 @@ RIS is a text format for exchanging references. Keep the original library and an
 
 12
 先裝桌面版，再裝 Connector
-在電腦開啟 Zotero 下載頁。今天用 Zotero 10，稍後的外掛需要這個版本。下載完成後打開程式，再用平常查文獻的瀏覽器安裝 Connector。
+在電腦開啟 Zotero 下載頁。今天用 Zotero 10，等一下的外掛要這一版。下載完成後打開程式，再用平常查文獻的瀏覽器安裝 Connector。
 請先看看你是 Windows 還是 Mac。Windows 下載後執行安裝程式，Mac 打開磁碟映像檔，把 Zotero 拖進「應用程式」。打開後，你會看到文獻庫。回到剛才的網頁，第二個下載項目才是瀏覽器用的 Connector。兩個圖示很像，裝好擴充功能不代表電腦版已經在執行。
 切換 Windows 和 Mac 的示意圖。請大家開啟 Zotero，從「關於 Zotero」核對版本，再找瀏覽器擴充功能。
 電腦沒有安裝權限可先用簡報練習。只有 Connector 裝不起來也能繼續，下一頁用 DOI 加入文章。
@@ -144,7 +144,7 @@ Without installation rights, use the exercises in the slides. If the Connector i
 
 13
 把今天的文章放進文獻庫
-在 Zotero 左邊選分類，點上方的魔術棒，貼上這篇文章的 DOI，再按 Enter。中間會多一筆文章，右側應該能核對作者 Hsu 和年份 2024。
+在 Zotero 左邊選分類，點上方的魔術棒，貼上這篇文章的 DOI，再按 Enter。中間會多出一筆，再看右邊，作者是 Hsu、年份是 2024 就對了。
 DOI 就像文章的固定識別碼。我們今天讀的是一篇整合多篇回顧研究的文章，主題是減輕護理師倦怠。請先在文獻庫搜尋 Hsu，已經有了就不要重複匯入。第一次做的人複製投影上的號碼，用魔術棒加入。核對標題裡的 Nurse Burnout，再展開書目。如果沒有 PDF，從公開全文頁下載，拖到這一列。
 示範複製 DOI、貼上、按 Enter。確認 PDF 縮排在書目底下，並從這裡打開。
 網路不穩可以從示範包匯入 Hsu-2024.ris。RIS 只含書目，沒有 PDF。沒有全文時先用下一頁的原句練習。
@@ -156,10 +156,10 @@ Offline, import Hsu-2024.ris from the demo pack. A RIS file contains the referen
 
 14
 哪個詞，~讓你想到瑜伽？
-點英文原詞練習。再到 Zotero 的 PDF 第 1 頁搜尋 yoga，畫下完整句子，註解寫「瑜伽」。
+先點出那個英文詞。再到 Zotero 的 PDF 第 1 頁搜尋 yoga，畫下整句，註解寫「瑜伽」。
 小機器人終於找到摘要的 Results 了。先請大家在投影片上點一個詞。接下來換到真的 PDF，用搜尋找到 yoga，在內建閱讀器把整句選起來，選黃色，再點左邊那條畫線，補上自己會用的說法。這裡列出常見介入，單看這句並不能說瑜伽最有效。我們待會還要回來查一次。
 先點錯一次，再選 yoga。放大原文截圖，指出左邊的註解與右邊的英文各是誰寫的。
-若在瀏覽器畫線，Zotero 未必會讀到。從書目底下重開 PDF，在 Zotero 內重畫並確認註記出現。
+若在瀏覽器畫線，Zotero 未必會讀到。從書目底下重開 PDF，在 Zotero 內重畫並確認註解出現。
 Which word would~you highlight?
 Choose the word for yoga. In Zotero, search page 1 for yoga, highlight the entire sentence and add a comment you will remember.
 The robot has found the Results section of the abstract. Choose a term in the slide first, then switch to the PDF in Zotero. Search for yoga, select the whole sentence and choose yellow. Click the annotation on the left and add your own words, perhaps “yoga for nurses.” This sentence identifies common interventions. On its own, it cannot tell us that yoga worked best.
@@ -168,7 +168,7 @@ A browser highlight may not appear in Zotero. Open the attachment from the libra
 
 15
 原句找到了，~我的想法放哪裡？
-「如果病房每個月都要排班，誰能每週固定來上課？」小機器人想把這句話寫在原文旁邊，免得翻完下一頁就忘了。
+「如果病房每個月都要排班，誰能每週固定來上課？」小機器人想把這句寫在原文旁邊，免得翻頁就忘了。
 請先把手從鍵盤上移開，想一想剛才讀到 yoga 的那一刻，你腦中多了什麼問題？我想到的是，如果白班換成大夜班，原先排好的瑜伽課還去得了嗎？這句問題日後可能帶我去找出席率、退出的原因，或彈性排課的研究。現在先決定它屬於哪一種紀錄。
 請大家分辨「文獻提到瑜伽」和「輪班的人能參加嗎」哪一句出自讀者。
 還沒有問題的人，可以從「這篇研究跟我的對象有哪裡不同」開始想。
@@ -191,7 +191,7 @@ Open the example folder. Identify the vault and a single note inside it.
 If someone selects a PDF, return to the vault chooser and create a new vault instead.
 
 17
-三篇筆記裡，~哪篇串起兩個主題？
+三則筆記裡，~哪一則串起兩個主題？
 機器人把同一個詞貼在不同筆記上。點「瑜伽」，再改點「睡眠品質」，看看哪一則兩次都出現。
 先不要急著分類。這三則是練習用的筆記，沒有在報告新的研究結果。A 談護理師與瑜伽，B 談輪班和睡眠，C 同時談瑜伽與睡眠。一篇文章可以跟好幾個方向有關。切換兩次標籤，哪一則把兩個方向連起來？等一下我們就用這個方法整理自己的閱讀。
 讓學員先猜，再切換標籤。請他們說出 C 為什麼出現兩次。
@@ -204,7 +204,7 @@ Sharing a topic does not establish that yoga improves sleep. We would need to ex
 
 18
 第一次啟動 Obsidian
-從官網下載對應電腦的版本。安裝後開啟 Obsidian，找「建立新的儲存庫」。已經在用的人，請另開一個練習用的筆記庫。
+從官網下載適合你電腦的版本。安裝後開啟 Obsidian，找「建立新的儲存庫」。已經在用的人，請另開一個練習用的筆記庫。
 請先看軟體名稱和圖示，它像一顆紫色的石頭。Windows 的同學執行安裝程式，Mac 的同學把圖示拖進應用程式後再開。第一次進來可能會看到登入、同步或開啟既有資料夾。今天要在這台電腦上新建一個資料夾，所以找到建立新庫的入口就可以。
 切換到對應的作業系統。確認每位同學都看得到建立新庫的選項。
 已打開舊筆記的人，可從左下角筆記庫名稱進入管理筆記庫。今天不需要購買同步服務。
@@ -216,30 +216,30 @@ If an existing notebook opens, use the vault name near the lower left to manage 
 
 19
 把新筆記庫命名為「研究筆記」
-在名稱欄打入「研究筆記」，位置選「文件」，再按「建立」。請記下完整位置。稍後要讓另一個工具把檔案送進這裡。
+在名稱欄輸入「研究筆記」，位置選「文件」，再按「建立」。記下完整位置，等一下外掛會把檔案送到這裡。
 想像要寄信給小機器人，只寫收件人的名字不夠，還要有地址。今天的地址是文件底下的研究筆記。如果你選桌面也可以，請照實記下來。打開檔案總管或 Finder，比對剛才建立的資料夾。這就是等一下要交給外掛的地址。
 讓學員指出自己的筆記庫在哪裡。可以用旁邊的練習切換路徑，第 39 頁會再用。
 若同名資料夾已存在，選另一個空資料夾或改名，別覆蓋原本的筆記。
 Name the vault “Research Notes”
-Enter “Research Notes” as the vault name, choose Documents as its location and click Create. Remember the full path. Another tool will need that exact destination later.
+Enter “Research Notes” as the vault name, choose Documents as its location and click Create. Remember the full path. The plugin will send files there later.
 To mail a letter to our robot you need an address as well as a name. Our address is the Research Notes folder inside Documents. Desktop is fine too. Just remember which one you chose. Open File Explorer or Finder and locate the folder you just created. That is the address we will give the plugin.
 Ask everyone to point to their own vault. Choose the matching practice location on screen. We will use it again.
 If the name is taken, use a new empty folder or another name. Leave existing notes intact.
 
 20
 不用背語法，先寫一句話
-在 Obsidian 按「新增筆記」，取名「閱讀練習」。先打「輪班護理師能固定參加嗎？」再到上一行輸入兩個半形井字號、一個空格和「我的問題」。
-Markdown 是用少數文字符號整理內容的寫法。先把想法寫完，完全不加符號也可以。現在請把游標放在「我的問題」前面，輸入兩個半形井字號和一個半形空格。按 Enter 移到下一行。即時預覽會把它顯示成小標題。你學到的這一招，就夠把原文和自己的想法分開。
+在 Obsidian 按「新增筆記」，取名「閱讀練習」。先打「輪班護理師能固定參加嗎？」，再到它上面加一行「## 我的問題」。井字號用半形，後面空一格。
+Markdown 是用少數文字符號整理內容的寫法。先把想法寫完，完全不加符號也可以。現在請到那句話的上面加一行，先打兩個半形井字號和一個半形空格，再打「我的問題」。打完把游標移到下一行，即時預覽就會把它顯示成小標題。你學到的這一招，就夠把原文和自己的想法分開。
 在投影上按「加上標題」，再切換寫法和結果。請學員照著輸入一次。
 符號一直顯示時，先移開游標，確認使用即時預覽或閱讀檢視，也檢查是否打成全形井字號。
 Start with a sentence
 Create a note called “Reading practice.” Type “Can shift nurses attend regularly?” On the line above, type two hash signs, a space and “My question.”
-Markdown uses ordinary characters to organize writing. Write the thought first. Plain text works just fine. Now add two hash signs and one space before the words “My question.” Move your cursor to the next line. In Live Preview, those words become a heading. You already know enough to separate an author’s sentence from your own thinking.
+Markdown uses ordinary characters to organize writing. Write the thought first. Plain text works just fine. Now add a line above that sentence. Type two hash signs and one space, then “My question.” Move your cursor to the next line. In Live Preview, those words become a heading. You already know enough to separate an author’s sentence from your own thinking.
 Choose “Add heading,” switch between the typed text and its appearance, and have everyone try it.
 If the marks stay visible, move the cursor away and check Live Preview or Reading view. Verify that there is a space after the hashes.
 
 21
-一篇讀書筆記常用的八種寫法
+讀書筆記常用的八種寫法
 從左邊選一個寫法，看看右邊的文字怎麼變。今天先會打小標題、清單和待辦事項，就可以開始整理文章。
 一個井字號用在大標題，兩個用在章節，三個再往下分。兩邊各加兩顆星號，可以把關鍵字標粗。短橫線加空格是清單。需要順序就用數字、句點和空格。要提醒自己去查全文，方括號中間要留一格。最後是引用符號，它只改變排版，還是得寫上作者和頁碼。
 請大家選待辦事項，在「回到原文」前打出空核取方塊。再試著把它勾起來。
@@ -252,7 +252,7 @@ If time is short, practise only a subheading and a task. The other examples are 
 
 22
 差一個空格，~結果大不同
-井字號後有空格，是標題。緊接著打字，是標籤。用兩組中括號把「瑜伽」包起來，則可以開啟同名的主題筆記。
+井字號後面空一格是標題，不空格就變標籤。用兩組中括號包住「瑜伽」，點了會開啟同名筆記。
 我們在同一個詞前後換幾個符號。第一種用來分段，作用只在這一頁。第二種讓 Obsidian 找出所有同標籤的筆記。第三種是在文中留一條路，點了就能前往「瑜伽」那一頁；還沒寫過，也可以現在建立。後兩種是我們在 Obsidian 裡用的功能，在別的文字編輯器裡不一定會有相同效果。
 輪流點三個寫法，再問「如果我要找所有談瑜伽的文獻，應該選哪一個？」
 若搜不到標籤，請檢查用的是半形 #，而且 # 與「瑜伽」之間沒有空白。
@@ -264,19 +264,19 @@ If a tag fails, check for an ordinary hash character and remove any space betwee
 
 23
 這兩句，~該放在同一欄嗎？
-「作者列出瑜伽」可以回到摘要核對。「夜班護理師有空上課嗎？」是讀者的疑問。把兩者分開，寫論文時才不會引用錯人。
+「作者列出瑜伽」可以回到摘要核對。「夜班護理師有空上課嗎？」是讀者的疑問。把兩者分開，寫論文時才不會把自己的疑問當成作者說的話。
 假設三個月後，你只剩一份筆記，裡面寫著「瑜伽適合夜班護理師」。這句是作者發現的，還是我自己的想法？要避免混淆，筆記可以分成原文和位置、自己整理的重點、想追問的地方。精讀時再補研究目的、方法、結果和限制。沒有讀到的先留白，或寫待查。
-請學員分辨畫面上的句子，點一下要收在哪裡。按「複製模板」保留一份空白筆記。
+請學員分辨畫面上的句子，點一下要收在哪裡。按「複製範本」保留一份空白筆記。
 如果已經把自己的意見寫進摘要，把那句剪下來放到「我的問題」，再補一個可回查的出處。
 Whose words~are these?
-“The authors listed yoga” can be checked in the abstract. “Can night nurses attend?” is the reader’s question. Keep them apart so you know whom to cite.
+“The authors listed yoga” can be checked in the abstract. “Can night nurses attend?” is the reader’s question. Keep them apart so your own question never reads as the authors’ words.
 Imagine opening a note months later that says “Yoga suits night nurses.” Did the authors find that or did I just wonder about it? I keep the quotation and its location, a paraphrase and my own questions in distinct sections. When reading more closely, I add the aim, methods, results and limitations. If I haven’t checked a detail, I mark it for follow-up.
 Ask where the statement should go. Choose a section, then copy a blank template.
 If an opinion has slipped into the summary, move it to “My question” and add a precise source for the summary.
 
 24
 為什麼我會~畫下這個詞？
-在這一頁打下問題。再把它貼到 Obsidian 的「閱讀練習」，加上標籤。稍後，機器人會帶著你的問題去找原文。
+先寫下你的問題，再貼到 Obsidian 的「閱讀練習」，加上標籤。等一下機器人會帶著它去找原文。
 現在換你當讀者。看到瑜伽，你想多知道哪一件事？可能是一次上幾分鐘、誰沒辦法參加，或研究到底追蹤了多久。請用自己的話寫一個完整問句，避開病人或同事的個人資料。按下收好問題，投影練習會暫時記住它。接著複製到自己的筆記庫，這樣即使關掉簡報也找得到。
 安靜留一分鐘。請用「複製這則筆記」，到 Obsidian 貼上，再點一次 #瑜伽。
 剪貼簿被擋時可以手動選取。沒裝好軟體的人可以繼續在簡報裡做，最後下載 .md 檔。
@@ -303,7 +303,7 @@ If no one wants to share, read the example. Keep personal notebooks off the proj
 小機器人試著替自己記一週的帳。把讀過的主題和實際分鐘數放在一起，就看得出哪些題目只碰了一下，哪些真的花了時間。
 我很想回答自己，最近到底在讀什麼？讀了多久？有時候看起來存了好多篇，真正花時間的卻是同一個主題。請看看這三筆假想的閱讀紀錄。把瑜伽的時間改成你剛才花的分鐘數。總時間變了，有閱讀紀錄的主題數也可能跟著變。這就是我想留下的學習歷程。
 把一項改成 0，讓大家看看主題數的變化。按「幫這篇文章記一筆」，示範填寫日期、閱讀進度和實際分鐘數。
-用自己的時間就好。三筆示例不會寫進下載的筆記。同一次閱讀即使包含不同主題，也只記一次。
+用自己的時間就好。三筆範例不會寫進下載的筆記。同一次閱讀即使包含不同主題，也只記一次。
 Where did my~reading time go?
 Our robot kept a reading log for a week. Minutes by topic can reveal the difference between a quick glance and a question you spent time exploring.
 I wanted to know where my attention had actually gone. A long list of saved papers might hide the fact that I spent most of my time on one topic. These three entries are examples. Change the minutes for yoga. Watch what happens to the total and to the number of topics with recorded time.
@@ -314,7 +314,7 @@ Only the personal entry goes into the downloaded note. Count each session once, 
 翻譯愈來愈方便，~我還是會忘記
 以前我逐句貼到 Google 翻譯，後來請 AI 做中英對照的 HTML 或 PDF。譯文留住了作者的意思，可是我讀到一半冒出的疑問，還是常常不見。
 以前碰到一句英文，我會先複製、翻譯，再貼回去。後來有了 AI，整份中英對照看得很快。可是等我再次打開那份檔案，眼前有兩種語言，卻少了當時那個「等一下，這跟我病房的情況不一樣」的念頭。你們剛才寫的那一句，正是我以前最容易漏掉的部分。
-按「翻開我的註記」，把譯文和讀者自己的想法放在一起，請學員指出差別。
+按「翻開我的註解」，把譯文和讀者自己的想法放在一起，請學員指出差別。
 如果學生不需要翻譯，可改問「讀摘要時，哪一個地方讓你想看全文？」。
 Translation got easier.~I still forgot.
 I used to paste sentences into Google Translate. Later I asked AI for bilingual HTML or PDF files. The translation stayed on the page. My questions often disappeared.
@@ -337,7 +337,7 @@ If you see an example, change one condition. Omit names, record numbers and deta
 29
 分散的文章，~怎麼放在一起讀？
 我有時先讀護理師倦怠，過幾天又讀睡眠品質。替文章加上共同的標籤，下次想看「瑜伽」時，就能一次找到來自不同方向的筆記。
-還記得前面的三則練習筆記嗎？我把「瑜伽」和「睡眠品質」一起選起來。如果只要有其中一個主題，三則都可能有用。若我現在只想比較同時談兩者的文章，就會縮到一則。標籤幫我決定從哪裡開始重讀。要不要引用，還是得打開文章看方法和結果。
+還記得前面的三則練習筆記嗎？我把「瑜伽」和「睡眠品質」一起選起來。如果只要有其中一個主題，三則都可能有用。如果我現在只想看兩個主題都談到的，就剩一則。標籤幫我決定從哪裡開始重讀。要不要引用，還是得打開文章看方法和結果。
 切換「符合任一個」與「兩個都符合」。請大家說出哪一則留下，以及它為什麼留下。
 若學員把這個篩選當成文獻資料庫的完整檢索，提醒他範圍只是自己已經整理好的筆記。
 Read across topics~with shared tags
@@ -348,10 +348,10 @@ The filter covers notes that you have already organized. It does not perform a c
 
 30
 隔了幾個月，~先讓 AI 幫我回想
-我想先知道這篇在問什麼、怎麼做、發現什麼。AI 的摘要可以帶我回到相關段落，再由我核對研究對象、數字和作者的限制。
-假如你只有三分鐘要準備跟老師討論，我會先看 AI 整理的問題和方法，然後找到原文。這篇的篇名寫 Umbrella Review，意思是研究者再把既有的回顧研究整理起來。如果 AI 把它寫成作者親自招募一班護理師去做瑜伽，就已經把研究設計說錯了。請先從題名和摘要把這件事查清楚。
+我想先知道這篇在問什麼、怎麼做、發現什麼。AI 的摘要可以帶我回到相關段落，再由我核對研究對象、數字和研究限制。
+假如只有三分鐘準備跟老師討論，我會先看 AI 整理的問題和方法，然後找到原文。這篇的篇名寫 Umbrella Review，意思是研究者再把既有的回顧研究整理起來。如果 AI 把它寫成作者親自招募一班護理師去做瑜伽，就已經把研究設計說錯了。請先從題名和摘要把這件事查清楚。
 請學員選出能由篇名支持的敘述。點開全文連結，指出 Umbrella Review 這兩個字。
-這裡使用準備好的回覆示例。真要輸入 AI 服務前，先確認機構規定、資料授權與隱私。
+這裡使用準備好的回覆範例。真要輸入 AI 服務前，先確認機構規定、資料授權與隱私。
 Use AI to get~your bearings
 I want a reminder of the question, methods and findings. An AI draft can point me to sections where I can check the population, numbers and limitations myself.
 Imagine you have three minutes before meeting your adviser. I’d read the draft question and methods, then open the paper. The title says “Umbrella Review.” The authors brought together existing reviews. If a summary says they personally recruited a class of nurses for yoga, it has changed the study design. Let’s check the title and abstract before we trust that account.
@@ -373,7 +373,7 @@ If people are concerned about cost, make clear that the basic sync we are about 
 32
 又多畫了一句，~要從頭整理嗎？
 第一次手動整理，要貼篇名、作者、頁碼和畫線。重讀又多畫了一句，還得找出哪份筆記要更新，哪些話是我自己寫的。
-機器人要把這疊紙從圖書館搬到書桌。我會先請它停一下。想想搬一次還好，每讀一篇都搬，還要想這段以前貼過了沒，多容易漏掉。請按「再讀一次」，想一想哪一段可以讓外掛更新。處理檔案可以重複做，判斷一篇文章適不適合你的研究，卻要靠你了解現場。
+機器人要把這疊紙從圖書館搬到書桌。我會先請它停一下。搬一次還好，可是每讀一篇都要搬，還得想這段以前貼過沒有，很容易漏掉。請按「再讀一次」，想一想哪一段可以讓外掛更新。處理檔案可以重複做，判斷一篇文章適不適合你的研究，卻要靠你了解現場。
 按「再讀一次」加入第二條線索。請學員找出哪一段應該保留原樣。
 若大家覺得只要整份覆蓋就好，指給他看自己的研究問題也會一起消失。
 What changes when~you highlight again?
@@ -408,7 +408,7 @@ This illustration cannot touch local folders. Set the real destination inside Zo
 
 35
 下載 ZotMax，找到 .xpi
-請先在 Zotero 選好 Hsu（2024）。接著打開 ZotMax 的 GitHub 發布頁，展開 Assets，下載檔名以 .xpi 結尾的檔案。保留原檔，不用解壓縮。
+請先在 Zotero 選好 Hsu（2024）。接著打開 ZotMax 的 GitHub 發布頁，展開 Assets，下載檔名以 .xpi 結尾的檔案，不用解壓縮。
 現在請把 Zotero 留在背景，因為安裝完會用到剛才那篇。打開下載頁先看網址，確認是 bobyu89 的 ZotMax 專案。每次更新，檔案中間的版本數字會變，認最後的 .xpi 就行。下面也可能有 Source code，那是程式原始碼，今天不用。下載好了，先確認它放在哪個資料夾。
 放大截圖指向 Assets。請學員在下載項目裡找出以 zotero-bridge 開頭的 .xpi 檔。
 若 Firefox 要把它裝到瀏覽器，取消後對下載連結按右鍵，選「另存連結」。若沒有管理權限，先跟著圖示走。
@@ -444,7 +444,7 @@ Reopen the setup wizard from ZotMax if needed. For quick commands, use Ctrl+Shif
 
 38
 把筆記送進 Obsidian 的筆記庫
-選 Obsidian，按選擇資料夾，找到先前建立的「研究筆記」。停在筆記庫本身，看到精靈辨識出 Obsidian vault，再按「下一步」儲存。
+選 Obsidian，按選擇資料夾，找到先前建立的「研究筆記」。選到這一層就好，不要再往裡點。看到精靈辨識出 Obsidian vault，再按「下一步」儲存。
 請拿出第十九頁記下的地址。假設研究筆記住在文件裡，就打開文件，選研究筆記。不要為了整齊又選到裡面的文獻筆記。外掛會找一個叫 .obsidian 的設定資料夾，幫你判斷這裡是不是筆記庫。它常常是隱藏的，不必自己去建立。確認後記得按下一步，這個動作才會儲存。
 請學員在精靈裡指出選擇的完整位置，核對畫面有辨識為筆記庫。
 若辨識失敗，回 Obsidian 查看目前開啟的位置。若剛建的是普通資料夾，先用 Obsidian 把它開成庫。
@@ -457,7 +457,7 @@ If recognition fails, check which folder Obsidian has open. For an ordinary fold
 39
 同名資料夾，~哪一個才對？
 小機器人看見兩個同名的「研究筆記」。比對前面的「文件」或「桌面」，再看最後是不是多選了一層。請幫它選對地址。
-我們先用簡報演練一次。上面一行是 Obsidian 真正打開的筆記庫，下面是小機器人可以選的地址。兩邊名字相同還不夠，要從前面一直比到最後。你如果剛才選了桌面，跟旁邊選文件的同學答案會不一樣。選到正確的那一層之後，再回精靈確認一次。
+我們先用簡報演練一次。上面一行是 Obsidian 真正打開的筆記庫，下面是小機器人可以選的地址。兩邊名字相同還不夠，要從前面一直比到最後。如果你剛才選了桌面，答案就會跟旁邊選文件的同學不一樣。選到正確的那一層之後，再回精靈確認一次。
 先選錯一層給大家看，再讓學員選。用剛才的路徑解釋為什麼它是正確答案。
 實際電腦的磁碟、帳號和雲端資料夾可能不同。請核對自己的完整位置，不需要跟老師的路徑一樣。
 Which folder has~the right address?
@@ -469,7 +469,7 @@ Drive names, user accounts and synced folders vary. Compare the full paths on yo
 40
 第一次同步，選「先不用 AI」
 這次只把書目和畫線整理成筆記，不需要 API 金鑰。選「先不用 AI」，按下一步。日後再決定要不要把允許分享的內容交給 AI。
-假設你才剛學會怎麼把筆記存好，我就請你申請帳號、填金鑰，大家很容易不知道卡在哪裡。今天先把基本同步做好。金鑰是讓程式以你的帳號使用服務的憑證，可能牽涉費用，千萬不要投影。私人批註、病人資料和未公開稿件也先留在自己電腦上。
+如果大家才剛學會存筆記，我就請大家申請帳號、填金鑰，很容易卡住，也不知道卡在哪裡。今天先把基本同步做好。金鑰是讓程式以你的帳號使用服務的憑證，可能牽涉費用，千萬不要投影。私人註解、病人資料和未公開稿件也先留在自己電腦上。
 指出「先不用 AI」。提醒學員停在試同步畫面，先確認下一頁要處理的文章。
 如果先前已設好 AI，不用刪掉設定。這次從選單明確選「同步但不呼叫 AI」，避免誤按重新產生。
 For the first sync, leave AI off
@@ -493,7 +493,7 @@ If the wizard shows another paper, do not use it for this exercise. Finish or ex
 42
 同步這一篇，先不呼叫 AI
 精靈裡確認是 Hsu，就按「同步這一篇」。若已離開精靈，在 ZotMax 選「5 閱讀與評讀」裡的「AI 筆記」，再選「同步但不呼叫 AI」。兩條路選一條。
-大家會在不同的畫面，請先看自己在哪裡。精靈還開著，而且文章對了，就用精靈的試同步。已經回到清單的同學，點文獻清單上方的 ZotMax。展開第五區，找到 AI 筆記，仔細選不用 AI 的那一個指令。等畫面顯示筆記位置，記住這個路徑再切換到 Obsidian。
+大家現在可能在不同的畫面，先看看自己在哪裡。精靈還開著，而且文章對了，就用精靈的試同步。已經回到清單的同學，點文獻清單上方的 ZotMax。展開第五區，找到 AI 筆記，仔細選不用 AI 的那一個指令。等畫面顯示筆記位置，記住這個路徑再切換到 Obsidian。
 切換兩條示範路線，再按「模擬同步」。接著請學員回到自己的 Zotero 真正執行一次。
 找不到選單時用快速指令搜尋「同步但不呼叫 AI」。若沒有產生檔案，先回第 39 頁核對位置和寫入權限。
 Sync one paper without calling AI
@@ -516,7 +516,7 @@ Missing highlights often mean the annotation is in another attachment. Check the
 
 44
 再同步一次，~我的問題還在嗎？
-把剛才寫的問題和標籤貼到「我的筆記」。回 Zotero 多畫一句，再同步。你應該看見新畫線，也看得見原先的問題。
+把剛才寫的問題和標籤貼到「我的筆記」。回 Zotero 多畫一句，再同步。這時會多出新的畫線，原來的問題也還在。
 請先找對地方。外掛會更新它管理的內容，自己的想法要放在「我的筆記」或外掛管理區塊外。現在讓機器人再跑一次。上方多了一筆畫線，下面的問題有改變嗎？在電腦上練習時，請用今天新建的筆記庫做，重要資料先備份。確認這件事以後，才適合把更多文章交給它整理。
 改寫一句問題，按「模擬第二次同步」，比對修改前後。請大家在實機找出「我的筆記」。
 若找不到個人區域，先存成獨立筆記。別把自己的文字打進自動產生的全文檔或外掛更新區塊。
@@ -528,10 +528,10 @@ If you cannot find the personal section, use a separate note for now. Avoid gene
 
 45
 請 AI 幫忙讀，也要知道哪裡沒寫
-試問「瑜伽每週上幾次？」只看這句，答案是沒有交代。請把 AI 回覆和原句放在一起核對，缺少的資訊就留待全文查證。
+問它「瑜伽每週上幾次？」，這句話其實沒寫。把 AI 的回覆和原句放在一起核對，沒寫到的再去全文找。
 前面我們建立的筆記已經可以使用，這是額外示範。我先請 AI 列出介入，再找英文詞，最後故意問一個這句沒有回答的問題。如果它說一週三次，我會請它指出哪幾個字支持這個數字。找不到就不能寫進結果。若你要把完整的 AI 筆記存回 ZotMax，請走外掛自己的提示詞流程。
 切換三個問題，打開「免金鑰流程」。說明正式存回時要檢查資料範圍、完整回答和最後一段 JSON。
-課堂用預寫示例，不用登入。別把單句練習貼回外掛。若 AI 漏了結構化資料，先補齊且通過格式檢查。
+課堂用預寫範例，不用登入。別把單句練習貼回外掛。若 AI 漏了結構化資料，先補齊且通過格式檢查。
 What did the AI leave out?
 Ask how often yoga sessions took place. This sentence does not say. Compare each answer with the original and mark gaps for a full-text check.
 The note we made already works. This is an optional demonstration. I’ll ask AI to list the interventions, locate a term and answer a question the sentence cannot resolve. If it says three times a week, which words support that number? Without evidence I cannot report it. To save a full AI note back to ZotMax, use the plugin’s own prompt.
@@ -540,19 +540,19 @@ Use the prepared examples without signing in. A one-sentence answer will not imp
 
 46
 我只記得「瑜伽」。~那篇文章在哪裡？
-又過了一個月。試著點「瑜伽」，再從結果裡打開護理師倦怠那一篇。也可以輸入你剛才寫下的幾個字。
+試著點「瑜伽」，再從結果裡打開護理師倦怠那一篇。也可以輸入你剛才寫下的幾個字。
 現在把篇名忘掉。想像我在走廊碰到你，問上次提到瑜伽的研究是哪一篇。你可以在這裡先用自己的詞找，再到 Obsidian 做一次。兩則筆記可能都有瑜伽，請用護理師倦怠這條線索分辨。找到了嗎？請把你自己寫的問題念給自己聽，然後回到原文。
 點標籤、選文章，打開原文截圖。實機用 Obsidian 的搜尋功能，結果應包含自己的文獻筆記。
 投影只搜尋三則練習資料。實機找不到時先查 Hsu，再確認標籤和資料夾，或回第 43 頁排錯。
 I remember yoga.~Where is the paper?
-A month has passed. Choose the yoga tag and find the record about nurse burnout. You can also search for a few words from the question you wrote earlier.
+Choose the yoga tag and find the record about nurse burnout. You can also search for a few words from the question you wrote earlier.
 Forget the title. Suppose I stop you in the hall and ask about that paper mentioning yoga. Try your own words here and then in Obsidian. Two notes might mention yoga. Use nurse burnout to identify the right one. Read your question to yourself and go back to the original sentence.
 Choose a tag, open the paper and view the source image. Repeat the search in Obsidian with your own note.
 The slide searches three practice records only. In Obsidian try Hsu first, then check the tag and vault or revisit slide 43.
 
 47
 下一篇，~要帶著什麼問題讀？
-把今天的問題變成下一次的搜尋方向。若你在意夜班，就找研究如何安排時段、多少人出席，以及誰中途退出。這些都還要另找證據。
+把今天的問題變成下一次的搜尋方向。如果你在意夜班，就查課排在什麼時段、多少人出席、誰中途退出。這些都要另外找證據。
 把今天的問題拿出來。假如我接著要找的是輪班者的出席率，明天就可以帶著這個條件選下一篇，而不用重新想一次為什麼在找瑜伽。請把一個做得到的小動作寫下來，例如查原研究的課程表。下一篇也用相同標籤，就能把兩篇放在一起比較。
 寫一項下次要查的事，再按「加入待辦」。這行會跟著第 48 頁的 Markdown 檔一起下載。
 若還沒決定題目，先用「查全文是否交代上課次數」。提醒大家這是待查事項，不能寫成結果。
@@ -565,7 +565,7 @@ A useful default is to check the full text for session frequency. A task is stil
 48
 這次，我記得自己~為什麼讀這篇了。
 把下載的 .md 檔放進 Obsidian 筆記庫。下次從自己的問題開始讀，點原文連結回去核對。謝謝大家陪小機器人走這一趟。
-離開之前，請確認你帶走了三樣東西，找到那一句的路、自己的問題、下一步要查的事。請現在就下載，或確認已經寫進自己的 Obsidian。簡報裡的練習重新整理就會消失。下次我再問你那篇文章在哪裡，希望你能打開它，還能告訴我，你當時為什麼想繼續讀。
+離開之前，請確認你帶走了三樣東西：找回那一句的路、自己的問題、下一步要查的事。請現在就下載，或確認已經寫進自己的 Obsidian。簡報裡的練習重新整理就會消失。下次我再問你那篇文章在哪裡，希望你能打開它，還能告訴我，你當時為什麼想繼續讀。
 等學員確認檔案已經存好。提醒他們練習檔連到公開全文，實際同步的頁碼才連到自己的 Zotero。
 下載受限時，選「複製筆記」貼到新筆記。不要用練習檔覆蓋已經同步好的檔案。
 Now I remember~why I saved it.
