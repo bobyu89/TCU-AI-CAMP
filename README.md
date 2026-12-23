@@ -85,6 +85,10 @@ npm run check:learning
 - 學習流程檢查涵蓋答錯重試、語言切換與閱讀位置、課堂紀錄、續課、自學版進度、勾選、專案、徽章、下載檔名、手機工具列、匯出和離線檔。離線測試只讓瀏覽器載入指定的 HTML 檔並封鎖其他請求。
 - `dist/downloads/` 有 7 套、共 14 份 HTML。建置時會把每份教材的檔案大小寫進 `dist/learn/sizes.json`，下載連結旁的大小從這裡來。簡報的樣式、翻頁、操作圖和內嵌練習跟著存進檔案。外部網站、第三方服務與進階連線示範仍需網路。個人學習地圖和背包請從網站開啟，下載的檔案不會和網站同步進度。
 
-## 還沒設定的
+## 公開網站
 
-這個 repo 沒有自動發佈網站。目前給學員的網址和 QR code 仍然是個人網站上的那一份，在這裡改，學員看到的不會變。
+網址是 `https://bobyu89.github.io/TCU-AI-CAMP/`，由 `.github/workflows/pages.yml` 建置。第一次要先到 GitHub 的 Settings → Pages，把 Source 選成 GitHub Actions。之後每次合併到 `main`，網站會自動更新，大約幾分鐘後看得到。
+
+- 海報、講義和教師交流頁的 QR code 連到個人網站上的那一份，不會連到這裡。在這裡改，掃 QR code 的人看到的不會變。
+- 兩份 Obsidian 講稿頁沒有放在選單上，但知道網址的人打得開。
+- 要暫停公開，到 Settings → Pages 按 Unpublish site，再到 Actions 停用「公開網站」。
