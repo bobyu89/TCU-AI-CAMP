@@ -7,7 +7,7 @@ const { chromium } = require("playwright");
 
 const root = path.resolve("public/nursing-lab/tcu");
 const base = "https://workshop.test/";
-const widths = [[1280,720],[1366,768],[1920,1080],[1024,768],[844,390],[768,1024],[430,932],[390,844],[360,800],[320,640]];
+const widths = [[800,600],[1280,720],[1366,768],[1920,1080],[1920,1200],[1024,768],[844,390],[768,1024],[430,932],[390,844],[360,800],[320,640]];
 const shots = process.env.TCU_CHECK_DIR;
 const read = file => fs.readFileSync(path.join(root,file));
 const act = name => '[data-act="'+name+'"]';
@@ -38,6 +38,8 @@ async function measure(withAllStates) {
       }
       test(box.right>frame.right+3||box.left<frame.left-3,cls+" edge");
       if(!t.matches("textarea,input,svg") && t.clientWidth>0) test(t.scrollWidth>t.clientWidth+4,cls+" width");
+      // On a projector nobody can scroll inside a card. The whole answer must show.
+      if(!mobile && /auto|scroll/.test(getComputedStyle(t).overflowY)) test(t.scrollHeight>t.clientHeight+2,cls+" hidden text");
     }
     if(mobile) {
       const thumb=rect(".vignette")||rect(".seal"), desc=rect(".explain");
@@ -61,7 +63,11 @@ async function measure(withAllStates) {
   if(withAllStates){
     state.question = (lang ? "What about shift workers who are home on weekends? " : "輪班的人若只有週末才有空，可以怎麼安排課程？").repeat(3).slice(0,60);
     state.todo = (lang ? "Check attendance in the supplementary tables. " : "回去確認原文的出席率和課程時間。").repeat(5).slice(0,70);
-    for(const n of [25,27,32,44,47,48]){go(n);await check("long answer")}
+    for(const n of [24,25,27,28,32,44,47,48]){
+      go(n);await check("long answer");
+      if([25,27,32].includes(n)){state.flips[n]=!state.flips[n];display();await check("long answer flipped")}
+      if(n===44){state.extra=!state.extra;display();await check("long answer synced")}
+    }
   }
   return {checks,bad:[...bad]};
 }

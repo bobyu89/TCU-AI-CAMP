@@ -332,12 +332,12 @@ function apply(name,v,target){
  case 'pick':state.picks[n]=a;break
  case 'flip':state.flips[n]=!state.flips[n];break
  case 'location':state.location=a;delete state.picks[39];break
- case 'example':state.question=sample();$('question').value=state.question;$('question').focus();return
+ case 'example':state.question=sample();$('question').value=state.question;fitField($('question'));$('question').focus();return
  case 'logbook':editReadingEntry();return
  case 'forgetTime':state.session=null;modal.close();display();return
  case 'keep':if(!state.question.trim()){$('privacy').textContent=T('請寫個問題，或點「用範例」。','Enter a question or choose “Use example.”');$('question').focus();return}
  state.saved=true;$('privacy').textContent=T('已收好。複製到筆記庫，就能長期保留。','Saved here. Copy it to your vault to keep it.');return
- case 'useTask':state.todo=taskDefault();$('todo').value=state.todo;$('todo').focus();return
+ case 'useTask':state.todo=taskDefault();$('todo').value=state.todo;fitField($('todo'));$('todo').focus();return
  case 'addTask':if(!state.todo.trim())state.todo=taskDefault();go(48);return
  case 'job':if(a===state.task)state.task++;else state.errors[state.task]=a;break
  case 'again':state.task=0;state.errors=[];break
@@ -368,8 +368,8 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{
  const el=e.target
  if(el.id==='query'){state.search=el.value;$('results').innerHTML=searchResults()}
- if(el.id==='question'){state.question=el.value;state.saved=false}
- if(el.id==='todo')state.todo=el.value
+ if(el.id==='question'){state.question=el.value;state.saved=false;fitField(el)}
+ if(el.id==='todo'){state.todo=el.value;fitField(el)}
  if(el.hasAttribute('data-check'))state.checks[el.dataset.check]=el.checked
  if(el.hasAttribute('data-minutes')){
   const v=Math.min(100,Math.max(0,Math.round(Number(el.value)||0)))

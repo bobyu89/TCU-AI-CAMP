@@ -103,8 +103,11 @@ function quiz(n,initial=''){
 function tabs(list,kind,selected){
  return `<div class="tabs">${list.map((name,k)=>`<button data-act="${kind}" data-v="${k}" aria-pressed="${selected===k}">${name}</button>`).join('')}</div>`
 }
+// Learners may fill the whole limit. Longer answers use smaller handwriting so every word stays on the slide.
+const isLong=text=>Array.from(String(text)).reduce((n,c)=>n+(c>'\u2e7f'?1:.55),0)>36
+const fitField=el=>el.classList.toggle('long',isLong(el.value))
 function field(id,text,desc,limit=60){
- return `<textarea id="${id}" rows="2" maxlength="${limit}" aria-label="${desc}" placeholder="${desc}">${escapeHTML(text)}</textarea>`
+ return `<textarea id="${id}" class="${isLong(text)?'long':''}" rows="2" maxlength="${limit}" aria-label="${desc}" placeholder="${desc}">${escapeHTML(text)}</textarea>`
 }
 function actionLabel(n){
  return ({
@@ -115,7 +118,7 @@ function actionLabel(n){
 }
 const flipped=n=>paper||state.flips[n]
 const flipBtn=n=>paper?'':btn('flip',state.flips[n]?T('回到原來的畫面','Show original'):actionLabel(n),'under')
-const hand=text=>`<p class="hand">${escapeHTML(text)}</p>`
+const hand=text=>`<p class="hand${isLong(text)?' long':''}">${escapeHTML(text)}</p>`
 const row=(label,text)=>`<div class="lineRow"><b>${label}</b><div>${text}</div></div>`
 const helper=t=>`<p class="tiny">${t}</p>`
 const bold=t=>`<p class="em">${t}</p>`
