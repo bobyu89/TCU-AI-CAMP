@@ -332,6 +332,26 @@ async function continuity(browser,root) {
       await page.locator(".tcu-more-panel [data-tcu-downloads]").click();
       assert.ok(await page.locator(".tcu-modal a[download]").count() >= 2,name);
     });
+  // The class results button must not share a name with the site-wide backpack, or wrap in the header.
+  for (const width of [320,360,1024,1280]) for (const lang of locales)
+    visit({viewport:{width,height:width < 800 ? 844 : 720}},async (page,go) => {
+      for (const query of ["?class=1&page=8","?page=8"]) {
+        await go("class/dot-lab" + (lang === "en" ? "-en" : "") + ".html" + query);
+        const name = lang + " " + query + " at " + width;
+        const wrapped = await page.evaluate(() => [...document.querySelectorAll("#shell header :is(button,a,#level)")]
+          .filter(e => e.checkVisibility() && e.textContent.trim()).filter(e => {
+            const range = document.createRange();
+            range.selectNodeContents(e);
+            return new Set([...range.getClientRects()].filter(r => r.width > 2 && r.height > 8).map(r => Math.round(r.top / 9))).size > 1;
+          }).map(e => e.textContent.trim()));
+        assert.deepEqual(wrapped,[],name);
+        const button = page.locator("#shell header [data-do=bag]");
+        assert.equal((await button.innerText()).trim(),lang === "en" ? "Results" : "課堂成果",name);
+        await button.click();
+        assert.equal(await page.locator("dialog[open] :is(h1,h2)").first().innerText(),lang === "en" ? "Class results" : "課堂成果",name);
+        assert.match(await page.locator('dialog[open] a[href*="backpack/"]').innerText(),lang === "en" ? /My backpack/ : /學習背包/);
+      }
+    });
   await together(jobs);
   console.log("✓ Bookmarks, self-study credit, reading position, no language flash, file names, phone toolbar");
 }

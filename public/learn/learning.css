@@ -213,3 +213,23 @@ body dialog.tcu-modal button:hover { background: #29197c; }
   body:not(.large) #view.lab-handoff .block.mt { margin-top: .35em; }
   html:lang(en) body:not(.large) #view.lab-handoff .paper { max-height: 82vh; }
 }
+
+/* 研究助理課的標題列：字不折行。寬度不夠時先收圖示和副標，按鈕都留著 */
+#shell .tools button, #shell #level, #shell .id { white-space: nowrap; }
+@media screen and (min-width: 781px) and (max-width: 1400px) {
+  #shell .tools { gap: 3px; }
+  #shell .tools > button { padding-inline: 8px; }
+  #shell .tools > :is([data-do=map],[data-do=bag]) svg { display: none; }
+  #shell #level { margin-right: 4px; }
+  html[data-lesson=independent] #shell .id span { display: none; }
+}
+@media screen and (min-width: 781px) and (max-width: 1200px) {
+  html[data-lesson=independent] #shell #level { display: none; }
+}
+@media screen and (max-width: 380px) {
+  #shell header .tools { gap: 2px; }
+  #shell header .tools > button { padding-inline: 4px; min-width: 40px; font-size: 13.5px; }
+}
+@media screen and (max-width: 340px) {
+  #shell header .id svg { display: none; }
+}
