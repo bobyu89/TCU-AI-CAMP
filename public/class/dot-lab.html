@@ -163,8 +163,14 @@ body.night{--page:#231d46;--pine:#382e65;--ink:#fffdf8;--line:#65589c;--tea:#d5c
 <div class="tools"><span id="level"></span><button data-do="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 5 6-3 8 3 6-3v17l-6 3-8-3-6 3zM8 2v17m8-14v17"/></svg>地圖</button><button data-do="note">筆記</button><button class="bag" data-do="bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v4H9zM9 5H5v16h14V5h-4M8.5 14l2.5 2.5 4.5-5"/></svg>課堂成果</button></div></header>
 <main id="view"></main><footer><button id="prev" data-do="prev" class="outline">← 上一頁</button><div class="progress"></div><span id="counter" aria-live="polite"></span><button id="next" class="strong" data-do="next">下一頁 →</button></footer></div>
 <dialog id="modal" aria-labelledby="dlgTitle"><div class="bar"><h2 id="dlgTitle"></h2><button class="outline" data-do="close">關閉 ×</button></div><div id="body"></div></dialog><div id="notice" role="status"></div><input id="file" type="file" accept=".json" style="display:none">
+<script src="pixel/lesson.js"></script>
+<script src="pixel/prompts.js"></script>
+<script src="pixel/robot.js"></script>
+<script src="pixel/speaker.js"></script>
+<script src="pixel/views.js"></script>
+<script src="pixel/studio.js"></script>
 <script>
-// 網址加 ?class=1 是 28 頁、100 分鐘的課堂版；其他情況（含森林裡的 iframe）是 90 頁自學版。兩版進度分開存。
+// ?class=1 opens the bilingual pixel workshop. The previous lesson remains available with &classic=1.
 const CLASS=/[?&]class\b/.test(location.search)
 let chapters=['林間小屋','研究工作桌','樹屋圖書館','地下實驗室','樹冠研究基地']
 let subs=['把問題說清楚','設定助理的規則','查文獻、讀文獻','做每週文獻週報','準備開會和交接']
@@ -688,6 +694,7 @@ function listMissing(){
  return missing.length?'<div class="mt small">還有 '+missing.length+' 站可練習</div><div class="row">'+missing.map(i=>jump(i,chapters[page(i).c-1])).join('')+'</div>':'<div class="ok"><b>五站完成 · 研究夥伴</b>'+esc(values().name)+' 已收齊五件裝備。現在可以把手冊帶回自己的研究室。</div>'
 }
 function render(focus=false){
+ if(pixel)return pixel.render(focus)
  const i=d.at,p=pages[i],k=p.kind,lead=!i||k==='scene',v=values(),view=$('#view')
  setLevel()
  const tag=CLASS?(!i?'課堂版　/　兩節課 100 分鐘':chapters[p.c-1]+'　/　約 '+p.min+' 分鐘'):!i?'CHATGPT DOT　/　研究實作':p.lab?'實作　/　'+chapters[p.c-1]:k==='scene'?'CHAPTER '+num(p.c)+'　/　'+chapters[p.c-1]:chapters[p.c-1]+'　/　'+(p.info?.gate?'成長任務':k==='quiz'?'想一想':k==='end'?'課程收尾':'第 '+num(p.u)+' 課')
@@ -729,9 +736,11 @@ function render(focus=false){
 function go(n){if(!pages[n])return;if(dialog.open)dialog.close();d.at=n;save();render(true)}
 function show(t,html){$('#dlgTitle').textContent=t;$('#body').innerHTML=html;if(!dialog.open)dialog.showModal();dialog.scrollTop=0}
 function map(){
+ if(pixel)return pixel.map()
  show('學習地圖','<div class="row">'+jump(0,'封面')+jump(legacyAt[68],'參考資料')+jump(legacyAt[69],'成果')+langBtn('outline')+'</div><div class="quickMap">'+(CLASS?[['five','五分鐘看結果'],['hand','把筆記交給助理'],['askNotes','只根據筆記回答'],['spot','抽查三句'],['final','驗收助理']]:[['trace','交辦與回饋'],['builder','組合檢索式'],['evidence','證據卡與比較'],['compare','本週文獻比對'],['minutes','會議與交接'],['final','實作驗收']]).map(([k,t])=>hop(k,t+' ↗')).join('')+'</div><small class="mt">'+(CLASS?'上課時跟著老師走，回家可以再看一次。':'可以自由選頁。答對每站最後一題，課堂成果會多一件裝備。')+'</small>'+chapters.map((ch,j)=>'<details '+(page(d.at).c===j+1?'open':'')+'><summary>'+num(j+1)+'　'+ch+(subs[j]?'・'+subs[j]:'')+'　'+(d.earned.includes(gates[j])?'✓':'')+'</summary>'+pages.map((p,i)=>p.c===j+1?'<button aria-current="'+(i===d.at)+'" data-go="'+i+'">'+num(i+1)+'　'+esc(p.title)+(p.info?.gate?'　◆':'')+(d.notes[i]?.trim()?'　✎':'')+'</button>':'').join('')+'</details>').join(''))
 }
 function bag(){
+ if(pixel)return pixel.bag()
  if(CLASS)return classBag()
  const lvl=d.earned.length
  show('課堂成果','<div class="flex">'+art([1,2,3,4,4,5][lvl],'portrait')+'<div style="overflow-wrap:anywhere"><b>'+esc(values().name)+' · '+gains[lvl]+'</b><small>通過 '+lvl+' / 5 站　·　'+Object.values(d.notes).filter(x=>x.trim()).length+' 則筆記</small></div></div><div class="stamp">'+awards.map((a,j)=>jump(gates[j],a,'')).map((x,j)=>'<button data-go="'+gates[j]+'" class="'+(d.earned.includes(gates[j])?'won':'')+'">'+art(j+1)+'<span>'+awards[j]+'</span>'+(d.earned.includes(gates[j])?'✓':'待完成')+'</button>').join('')+'</div><div class="split"><b>實作進度　'+assessed().filter(x=>x[2]).length+' / 5</b>'+hop('final','檢查成果')+'</div>'+auditList()+'<h3>研究手冊與指令</h3><small>包含目前填寫的內容、指令卡、查證表與筆記。未填欄位會使用示範值。</small><div class="row mt">'+btn('md','下載手冊 .md','strong')+btn('backup','備份 .json')+btn('restore','匯入備份')+'</div><small class="mt">'+(cache?'進度只存於目前瀏覽器。':'此瀏覽器無法自動儲存。')+'換裝置前請下載備份。請勿輸入機密、個案資料或未授權內容。</small><details><summary>查看指令卡</summary>'+cards.map((a,j)=>jump(cardPage(j),a[0],'')).join('')+'</details><details><summary>我的課堂筆記</summary>'+pages.map((p,i)=>d.notes[i]?.trim()?jump(i,num(i+1)+' '+p.title,'')+'<small style="overflow-wrap:anywhere">'+esc(d.notes[i])+'</small>':'').join('')+'<small>按每頁上方的「筆記」即可新增。</small></details>'+siteBag()+wipeRow())
@@ -741,6 +750,7 @@ function download(name,text,type='text/markdown'){
  a.href=URL.createObjectURL(new Blob([text],{type:type+';charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 function manual(){
+ if(pixel)return pixel.manual()
  const v=values()
  if(CLASS)return classManual()
  return ['# '+v.name+' 的研究手冊','森林裡的未來研究室 · '+new Date().toLocaleDateString('zh-TW')+' · 已通過 '+d.earned.length+'/5 站','課程草稿。未改寫的示範值請先核對。沒有執行外部工作或建立排程。',
@@ -795,7 +805,7 @@ document.addEventListener('click',e=>{
  else if(a.do)actions[a.do]()
 })
 document.addEventListener('keydown',e=>{
- if(dialog.open||e.target.matches('textarea,input,select')||e.ctrlKey||e.metaKey||e.altKey)return
+ if((pixel&&document.querySelector('dialog[open]'))||dialog.open||e.target.matches('textarea,input,select')||e.ctrlKey||e.metaKey||e.altKey)return
  // PageDown、PageUp 是多數簡報筆送出的按鍵
  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(d.at+1)}
  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(d.at-1)}
@@ -1041,17 +1051,20 @@ function promptPreview(){
  show('交給 dot 前先核對','<small>本機產生，只包含會前事項與目前的證據卡。請刪除不需要的資訊和未改寫的範例。確認有權分享後再自行貼上。</small><textarea id="prepTask" aria-label="會前指令草稿" rows="11">'+esc(txt)+'</textarea>'+line(deskBtn('copyTask','複製草稿','strong'),deskBtn('saveTask','下載 .md'),deskBtn('tab:3','回會前單'))+'<small id="taskState" role="status">只在此視窗暫存修改。關閉前可先下載。</small>')
 }
 
-window.TcuClass={classroom:CLASS,get page(){return d.at+1},get title(){return pages[d.at].title},go:n=>go(n-1),switchLanguage:switchLang};
+const pixel=CLASS && !new URLSearchParams(location.search).has('classic') && window.createDotStudio?.()
+window.TcuClass={pixel,classroom:CLASS,get page(){return d.at+1},get title(){return pages[d.at].title},go:n=>go(n-1),switchLanguage:switchLang};
 const lessonURL=new URL(location.href),lessonPage=Number(lessonURL.searchParams.get('page'));
 if(Number.isInteger(lessonPage)&&pages[lessonPage-1]){
  d.at=lessonPage-1;lessonURL.searchParams.delete('page');
  try{history.replaceState(null,'',lessonURL)}catch{}
  save()
 }
-mountDesk();mountView();render(true);if(host)save();if(!cache)toast('無法自動儲存，請從課堂成果下載備份。')
+if(!pixel){mountDesk();mountView()}
+render(true);if(host)save();if(!cache)toast('無法自動儲存，請從課堂成果下載備份。')
 
 </script>
 <link rel="stylesheet" href="../learn/learning.css">
+<link rel="stylesheet" href="pixel/style.css">
 <script src="../learn/catalog.js"></script>
 <script src="../learn/core.js" data-tcu="dot"></script>
 <script src="../learn/english.js"></script>

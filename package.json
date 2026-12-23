@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "export:decks": "node scripts/export-deck.cjs",
     "check:mobile": "node scripts/check-mobile.cjs",
+    "check:dot": "node scripts/check-dot.cjs",
     "check:decks": "node scripts/check-decks.cjs",
     "check:learning": "node scripts/check-learning.cjs",
     "predev": "npm run build"
@@ -21,6 +22,7 @@
     "pdf-lib": "^1.17.1"
   },
   "devDependencies": {
+    "jszip": "^3.10.2",
     "playwright": "^1.62.1",
     "pptxgenjs": "^4.0.1"
   }

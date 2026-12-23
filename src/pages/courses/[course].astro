@@ -17,7 +17,7 @@ const first = Object.values(course.units)[0];
 const focus: Record<string, [string, string]> = {
   html: ["HTML 簡報", "HTML slides"],
   literature: ["三個工具", "three tools"],
-  assistant: ["研究機器人", "research assistant"],
+  assistant: ["研究 AI Agent", "AI agent with dot"],
   obsidian: ["研究筆記課", "Obsidian"],
 };
 const accent = focus[id];
@@ -44,7 +44,7 @@ const local = (url: string) => url.startsWith("https:") ? url : base + url;
           </div>
         </div>
         <div class="cover-desk">
-          <img src={base+"img/studio/"+course.art+"-3d.webp"} alt="" width="768" height="512" fetchpriority="high" />
+          {id==="assistant" ? <div class="lab-art" aria-hidden="true" style={{backgroundImage:"url("+base+"class/pixel/stages.webp)"}} /> : <img src={base+"img/studio/"+course.art+"-3d.webp"} alt="" width="768" height="512" fetchpriority="high" />}
           <svg viewBox="0 0 600 400" aria-hidden="true" fill="none" stroke="#493ac5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M79 114q-23-22-49-20m65-8L74 58m43 16-2-23M484 306q-12 21 11 24c25 3 18-28 4-16q-16 18 34 42"/>
             <path d="m511 56 7 23 22 5-23 5-6 22-6-23-22-5 22-5Z" fill="#ffdf62"/>
@@ -100,7 +100,7 @@ const local = (url: string) => url.startsWith("https:") ? url : base + url;
           <span class="eyebrow"><Words text={["課堂小專案","CLASS PROJECT"]}/></span>
           <h2><Words text={course.project.title}/></h2>
           <p><Words text={course.project.brief}/></p>
-          <img src={base+"img/studio/"+course.art+".webp"} loading="lazy" alt="" width="460" height="460" />
+          {id==="assistant" ? <div class="lab-art" aria-hidden="true" style={{backgroundImage:"url("+base+"class/pixel/stages.webp)"}} /> : <img src={base+"img/studio/"+course.art+".webp"} loading="lazy" alt="" width="460" height="460" />}
           <p class="guide-note"><Words text={["只存在這個瀏覽器，清除網站資料後會消失。請下載留存，勿填入病人資料、個資或金鑰。","Saved in this browser only. Download a copy before clearing site data. Keep patient data, personal details and keys out of your work."]}/></p>
         </div>
         <div class="worksheet">
@@ -145,6 +145,19 @@ const local = (url: string) => url.startsWith("https:") ? url : base + url;
           </div>
         </div>
       )}
+      {id==="assistant" && <div class="material">
+        <h3><Words text={["雙語離線簡報與練習檔","Bilingual slides and practice files"]}/></h3>
+        <div class="formats"><a href={base+"files/course-decks/dot-student-kit.zip"} download>ZIP ↓</a></div>
+      </div>}
+      {id==="assistant" && <div class="material">
+        <h3><Words text={["逐頁講稿與控時表","Speaker script and timing guide"]}/></h3>
+        <div class="formats">
+          <a href={base+"class/dot-script.pdf"} download>中文 PDF ↓</a>
+          <a href={base+"class/dot-script-en.pdf"} download>English PDF ↓</a>
+          <a href={base+"class/dot-script.md"} download>中文 MD ↓</a>
+          <a href={base+"class/dot-script-en.md"} download>English MD ↓</a>
+        </div>
+      </div>}
       <a href={base+"backpack/"} class="btn btn-quiet"><Words text={["打開學習背包 →","Open my backpack →"]}/></a>
     </section>
   </div>

@@ -96,3 +96,56 @@ html[lang=en] .eg{margin-bottom:.4mm}
  .sheet h1{background:linear-gradient(transparent 75%,#ffdf62 75% 95%,transparent 95%);width:fit-content}
  .sheet:first-of-type:before{content:"";display:block;height:95px;background:url(../img/studio/robot.webp) left center/contain no-repeat;margin-bottom:10px}
 }
+
+/* Dot Lab worksheet. The six figures are static so that they also print offline. */
+:root{--pine:#211955;--tea:#3d338c;--rust:#006550;--ink:#192142;--line:#a8a5c4;--soft:#f0effd}
+.heading{display:flex;align-items:center;gap:3.6mm;border-bottom:1mm solid #20184d;padding-bottom:2mm;margin-bottom:4mm}
+.heading h2{border:0;margin:1mm 0 0;font-size:17pt;padding:0}
+.heading .bot{width:16mm;flex:none;background:#1b1249}
+.label,.heading small{color:var(--rust);font:700 10pt "Liberation Mono",monospace;letter-spacing:.06em}
+.track{display:grid;grid-template-columns:repeat(6,1fr);background:#1d1a48;color:white;padding:2mm 0;border-bottom:1.2mm solid #65e6c4}
+.track div{text-align:center;font-size:9pt}
+.track b{display:block;color:#ffda61;font:bold 10pt/1.4 "Liberation Mono",monospace}
+.track svg{width:11mm;display:block;margin:auto}
+h3{border-left:1.3mm solid #655aaf;padding-left:2mm}
+h3 small{font-variant-numeric:tabular-nums}
+table th{font-weight:700}
+table.daily td:first-child{width:15%;font-weight:700}
+table.daily td:last-child{width:29%}
+table.review th:first-child{width:49%}
+table.review th:nth-child(2){width:11%}
+.prompt,.stop{border:0;border-left:1mm solid #56469d;border-radius:0;background:#eeeffe}
+.stop{border-color:#007f68;background:#e6f7f4}
+.sheet:first-of-type:before{display:none}
+@media screen and (max-width:830px){
+ .track{grid-template-columns:repeat(3,1fr);row-gap:.9em;padding:12px 0}
+ .track div,.track b{font-size:15px}
+ .heading small,.label{font-size:13px}
+ .heading .bot{width:48px}
+ h3 small{display:block;margin:4px 0}
+ th,.w b{overflow-wrap:anywhere}
+ .w b{flex-shrink:1}
+ .name .w.wide a{width:100%}
+ .compare,.daily,.compare thead,.compare tbody,.daily thead,.daily tbody,.compare tr,.daily tr,.compare td,.daily td{display:block}
+ .compare thead,.daily thead{position:absolute;clip-path:inset(100%);width:1px;overflow:hidden}
+ .compare td,.daily td,table.daily td:first-child,table.daily td:last-child{width:100%;border:0;padding:4px 8px}
+ .compare td:first-child,.daily td:first-child{font-weight:700;background:var(--soft)}
+ .compare tr,.daily tr{margin:10px auto;border:1px solid var(--line)}
+ .compare td:last-child:before{content:"PII　"}
+ table.review th:nth-child(2){width:19%}
+ .sheet .w{align-items:start}
+ .w i{margin-top:auto;min-width:80px}
+}
+@media print,screen and (min-width:831px){
+ .sheet h1{font-size:21pt}
+ .sheet,html[lang=en] .sheet{font-size:10.95pt;line-height:1.54}
+ .sheet table,html[lang=en] .sheet table{font-size:10.15pt;line-height:1.44}
+ .sheet .w,html[lang=en] .sheet .w{min-height:10mm}
+ .sheet .ref{font-size:9.3pt}
+ .sheet .eg{font-size:9.6pt}
+ .sheet table.tall td,html[lang=en] .sheet .tall td{height:14mm}
+ .heading h2{font-size:16pt}
+ html[lang=en] .sheet h1{font-size:19pt}
+ .sheet h3{margin-top:3.3mm}
+ .sheet .ref{line-height:1.38}
+}

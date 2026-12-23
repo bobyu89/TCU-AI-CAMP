@@ -294,14 +294,14 @@ async function continuity(browser,root) {
 
   // Downloads arrive with a readable name, and show their size first.
   visit({},async (page,go) => {
-    for (const [lang,name] of [["zh",/研究機器人.* - .+\.html$/],["en",/^Build your own.* - .+\.html$/]]) {
+    for (const [index,lang] of locales.entries()) {
       await go("courses/assistant/?lang=" + lang);
       const link = page.locator("[data-deck=robot]");
       await link.locator("small").waitFor();
       assert.match(await link.innerText(),/\d\.\d MB/);
       const [file] = await Promise.all([page.waitForEvent("download"),link.click()]);
       const expected = await link.getAttribute("download");
-      assert.match(expected,name);
+      assert.equal(expected,courses.assistant.title[index]+" - "+units.robot.label[index]+".html");
       // Chromium drops Chinese file names when a test machine has no UTF-8 locale.
       assert.ok([expected,"download"].includes(file.suggestedFilename()));
     }

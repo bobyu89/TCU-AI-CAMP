@@ -201,3 +201,12 @@
   .pack-row h3 { padding-right: 4.65rem; min-height: 3.2rem; }
   .pack-row .tcu-badge { grid-column: 1; }
 }
+
+.guide[data-course=assistant] .cover-desk > svg {display:none}
+.lab-art {
+  width:min(78%, 25rem); aspect-ratio:1; margin:0 auto 1.4rem;
+  background-size:200% 300%; image-rendering:pixelated;
+  border:5px solid #20194e; box-shadow:6px 6px #8571d8;
+}
+.project-intro .lab-art {width:65%;background-position:100% 100%}
+@media(max-width:48rem) {.cover-desk .lab-art{width:11rem}}
