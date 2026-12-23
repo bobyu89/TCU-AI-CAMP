@@ -22,6 +22,18 @@ Obsidian 線上課以 90 分鐘為主，`/workshop/obsidian/#short-agenda` 保�
 - 新地圖以 `tcu.learning.v1.<course>` 保存準備清單、手動任務、書籤與小專案。背包的清除操作只處理該課新紀錄。自動任務會讀取原課堂的練習狀態，研究助理課的課堂版和自學版都算。原課堂的清除與 JSON 備份功能仍可使用，JSON 不含地圖頁另寫的小專案。
 - 不填寫病人資料、可識別個資或金鑰。教材下載檔只從建置結果產生。作品預覽、HTML 與 PDF 在目前瀏覽器產生，請自行決定是否分享。
 
+## 開場海報「今天用 AI 做三件事」
+
+依原海報順序介紹 HTML 簡報、文獻三工具與研究機器人。每堂課列出操作和作品，QR code 沿用原本個人網站的教材入口。手機看 PDF 時可以直接點每一列。
+
+| 用途 | 中文 | English |
+| --- | --- | --- |
+| A3 張貼，也可以縮印成 A4 | [PDF](public/files/agenda/today-zh.pdf) | [PDF](public/files/agenda/today-en.pdf) |
+| 群組分享 | [直式 PNG](public/files/agenda/today-zh.png) | [Portrait PNG](public/files/agenda/today-en.png) |
+| 教室投影 | [16:9 PNG](public/files/agenda/today-zh-wide.png) | [16:9 PNG](public/files/agenda/today-en-wide.png) |
+
+調整版面請改 `scripts/agenda.html`，雙語文案在 `scripts/export-agenda.cjs`。安裝 Chromium 和繁體中文字型後，先執行 `npm run build` 再執行 `node scripts/export-agenda.cjs`。程式會從 `public/class/index.html` 讀取現有 QR code。重新建置後，`dist/files/agenda/` 就有最新海報。
+
 ## 有哪些內容
 
 | 內容 | 頁面路徑 | 要改哪裡 |
