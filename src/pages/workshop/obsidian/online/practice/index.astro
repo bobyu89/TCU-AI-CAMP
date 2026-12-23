@@ -33,11 +33,14 @@ const inserts = [
 <Base title={`Markdown 練習｜${course.title}`} current="research" description="Markdown 練習頁：左邊打符號、右邊即時看結果，寫完複製貼到 Obsidian。">
   <div class="wrap">
     <p class="crumb"><a href={root}>← 回 {course.title}</a></p>
-    <header class="head">
-      <p class="eyebrow">線上課　換你做</p>
-      <h1>Markdown 練習</h1>
-      <p class="sub">左邊打符號，右邊馬上看到結果。寫完按「複製全部」，貼到 Obsidian 裡你剛建的「我的第一則筆記」。</p>
-      <p class="phone">用手機打開的話，先看就好；符號在手機上不好打，練習請用電腦。</p>
+    <header class="head course-intro">
+      <div>
+        <p class="eyebrow">線上課　換你做</p>
+        <h1>Markdown 練習</h1>
+        <p class="sub">左邊打符號，右邊馬上看到結果。寫完按「複製全部」，貼到 Obsidian 裡你剛建的「我的第一則筆記」。</p>
+        <p class="phone">用手機打開的話，先看就好；符號在手機上不好打，練習請用電腦。</p>
+      </div>
+      <img src={`${base}img/studio/slides-3d.webp`} alt="" width="768" height="512" />
     </header>
 
     <section class="card tasks" aria-label="任務">
@@ -268,7 +271,7 @@ const inserts = [
   }
   .tasks li {
     padding: 0.25rem 0.7rem;
-    border-radius: 999px;
+    border-radius: .45rem;
     border: 1.5px dashed var(--line);
     font-size: 0.95rem;
   }
@@ -276,7 +279,7 @@ const inserts = [
     margin-left: 0.4rem;
     padding: 0 0.35rem;
     border-radius: 6px;
-    background: #f2ead6;
+    background: #e9e3fc;
     font-size: 0.9em;
   }
   .phone {
@@ -296,7 +299,7 @@ const inserts = [
   .tasks li.ok {
     border-style: solid;
     border-color: var(--moss);
-    background: #3f6b4d14;
+    background: #4631bc14;
     color: var(--moss-deep);
   }
   .tasks li.ok::before {

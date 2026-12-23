@@ -54,6 +54,28 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  .tools{grid-template-columns:1fr;gap:16px}
  section{padding:32px 0}
 }
+
+:root{--ink:#251c54;--soft:#484461;--blue:#4431bc;--paper:#fffdf8;--line:#d4cde8;--serif:var(--sans)}
+body{background:radial-gradient(#42379219 .8px,transparent 1px) 0 0/18px 18px var(--paper)}
+.hero{position:relative;background:#dcd3f7;grid-template-columns:55% 45%;gap:0;padding:36px 0 36px 32px}
+.hero .art{width:100%;height:auto;mask-image:linear-gradient(90deg,transparent,#000 10% 90%,transparent),linear-gradient(transparent,#000 5% 94%,transparent);mask-composite:intersect}
+h1 .nw:last-child,h2{width:fit-content;background:linear-gradient(transparent 76%,#ffdf62 76% 94%,transparent 94%)}
+h1 .nw:last-child{color:var(--blue)}
+.btn.main{box-shadow:0 3px 0 #27187f}
+.tools>div:before{content:"";display:block;width:96px;height:96px;background:center/contain no-repeat;mix-blend-mode:multiply}
+.tools>div:nth-child(1):before{background-image:url(../../img/studio/search.webp)}
+.tools>div:nth-child(2):before{background-image:url(../../img/studio/robot.webp)}
+.tools>div:nth-child(3):before{background-image:url(../../img/studio/notes.webp)}
+@media(min-width:801px){
+ .hero{margin-bottom:4rem}
+ .qr{display:flex;align-items:center;gap:14px;position:absolute;right:0;top:100%;padding-top:8px}
+ .qr img{width:116px;height:116px;border-radius:0}
+}
+@media(max-width:800px){
+ .hero{display:flex;flex-direction:column;padding:18px}
+ .art{order:-1;max-width:270px}
+ .tools>div:before{float:left;margin-right:1em;width:72px;height:72px}
+}
 </style>
 </head>
 <body>
@@ -72,6 +94,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   </div>
   <p class="hint">手機可以直接看簡報。示範包是 ZIP 檔，請用電腦下載。</p>
  </div>
+ <img class="art" src="../../img/studio/search-3d.webp" width="768" height="512" alt="">
  <figure class="qr"><img src="./qr.svg" alt="這個頁面的 QR code" width="270" height="270"><figcaption>手機掃描，打開這一頁</figcaption></figure>
 </div>
 

@@ -2,6 +2,7 @@
 import "@fontsource/iansui/400.css";
 import "@fontsource/young-serif/400.css";
 import "../../../../../styles/global.css";
+import "../../../../../styles/deck.css";
 import { course, onlineParts, onlineAgenda, mdSyntax, compare, beforeWorkshop, trio, basbSource } from "../../../../../data/obsidian-course";
 
 // 線上課投影：90 分鐘，五段。畫面全部是實際操作或官網的截圖。
@@ -18,8 +19,8 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>線上課投影｜{course.title}</title>
-    <meta name="theme-color" content="#f1e2bf" />
-    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <meta name="theme-color" content="#dcd3f7" />
+    <link rel="icon" type="image/svg+xml" href={`${base}img/studio/book.svg`} />
   </head>
   <body>
     <main class="deck" data-deck>
@@ -45,6 +46,7 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
 
       <!-- 1 第二大腦 -->
       <section class="slide divider" aria-label="第 1 段" data-part="1">
+        <img class="chapter-art" src={`${base}img/studio/robot.webp`} alt="" />
         <span class="big-no">1</span>
         <h1>第二大腦</h1>
         <p class="lead">5–25 分　它是什麼、怎麼開始</p>
@@ -93,6 +95,7 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
 
       <!-- 2 Obsidian -->
       <section class="slide divider" aria-label="第 2 段" data-part="2">
+        <img class="chapter-art" src={`${base}img/studio/notes.webp`} alt="" />
         <span class="big-no">2</span>
         <h1>Obsidian</h1>
         <p class="lead">25–35 分　它是什麼、為什麼大家拿它當第二大腦</p>
@@ -208,6 +211,7 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
 
       <!-- 3 Markdown -->
       <section class="slide divider" aria-label="第 3 段" data-part="3">
+        <img class="chapter-art" src={`${base}img/studio/slides.webp`} alt="" />
         <span class="big-no">3</span>
         <h1>Markdown</h1>
         <p class="lead">35–60 分　用幾個符號，寫出有結構的筆記</p>
@@ -347,6 +351,7 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
 
       <!-- 4 Zotero 和 EndNote -->
       <section class="slide divider" aria-label="第 4 段" data-part="4">
+        <img class="chapter-art" src={`${base}img/studio/search.webp`} alt="" />
         <span class="big-no">4</span>
         <h1>Zotero 和 EndNote</h1>
         <p class="lead">60–80 分　文獻放哪裡、選哪一個</p>
@@ -467,6 +472,7 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
 
       <!-- 5 串起來 -->
       <section class="slide divider" aria-label="第 5 段" data-part="5">
+        <img class="chapter-art" src={`${base}img/studio/notes.webp`} alt="" />
         <span class="big-no">5</span>
         <h1>三個工具串起來</h1>
         <p class="lead">80–90 分　實體課要做的事</p>
@@ -624,7 +630,7 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
       }
       code {
         font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-        background: #fbf4e2;
+        background: #f2edff;
         border: 1px solid var(--line);
         border-radius: 6px;
         padding: 0.05em 0.3em;
@@ -659,8 +665,8 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
       .parts span {
         flex: 1;
         padding: 0.25em 0.6em;
-        border-radius: 999px;
-        background: #fbf4e2aa;
+        border-radius: .4rem;
+        background: #f2edffaa;
         color: var(--ink-soft);
         white-space: nowrap;
         overflow: hidden;
@@ -671,7 +677,7 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
         color: #fff;
       }
       .parts span.past {
-        background: #3f6b4d33;
+        background: #4631bc33;
         color: var(--moss-deep);
       }
       .divider .big-no {
@@ -715,7 +721,7 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
       .cards3 > div,
       .cards4 > div {
         background: var(--paper);
-        border-radius: 16px;
+        border-radius: .35em;
         padding: 0.8em 0.9em;
         box-shadow: var(--shadow);
       }
@@ -804,7 +810,7 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
         border-left: 4px solid var(--ginkgo);
       }
       .warn {
-        background: #b4552d14;
+        background: #ff923226;
         border-left: 4px solid var(--rust);
       }
       .shot {
@@ -878,7 +884,7 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
       }
       .mdt thead th,
       .cmp thead th {
-        background: #3f6b4d22;
+        background: #4631bc22;
         color: var(--moss-deep);
       }
       .cmp tbody th {
@@ -890,7 +896,7 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
         font-size: 0.66em;
       }
       .cmp td:nth-child(2) {
-        background: #3f6b4d0d;
+        background: #4631bc0d;
       }
       .flow {
         display: flex;
@@ -955,7 +961,7 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
         text-decoration: none;
         border: 1.5px solid var(--line);
         background: var(--paper);
-        border-radius: 999px;
+        border-radius: .4rem;
         padding: 0.2rem 0.7rem;
         cursor: pointer;
       }

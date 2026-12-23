@@ -17,10 +17,13 @@ const workshopFlow = [
 
 <Base title={`${course.title}｜Bob 的學習森林`} description={`${course.title}：${course.sub}。線上課 80 分鐘，加一場實體工作坊。`} current="research">
   <div class="wrap">
-    <header class="head">
-      <p class="eyebrow">{course.school}　線上課＋實體工作坊</p>
-      <h1>{course.title}</h1>
-      <p class="sub">{course.sub}</p>
+    <header class="head course-intro">
+      <div>
+        <p class="eyebrow">{course.school}　線上課＋實體工作坊</p>
+        <h1>{course.title}</h1>
+        <p class="sub">{course.sub}</p>
+      </div>
+      <img src={`${base}img/studio/notes-3d.webp`} alt="" width="768" height="512" />
     </header>
 
     <section class="block">
@@ -29,6 +32,7 @@ const workshopFlow = [
         {
           trio.map((t, k) => (
             <li class="card">
+              <img src={`${base}img/studio/${["search", "robot", "notes"][k]}.webp`} width="98" height="98" alt="" />
               <span class="n">{k + 1}</span>
               <b>{t.name}</b>
               <small>{t.role}</small>
@@ -180,6 +184,13 @@ const workshopFlow = [
   .trio li {
     padding: 1rem 1.2rem;
   }
+  .trio img {
+    float: right;
+    max-width: 35%;
+    height: auto;
+    margin-left: .5rem;
+    mix-blend-mode: multiply;
+  }
   .trio .n {
     display: inline-grid;
     place-items: center;
@@ -221,7 +232,7 @@ const workshopFlow = [
   .badge {
     display: inline-block;
     padding: 0.15rem 0.7rem;
-    border-radius: 999px;
+    border-radius: .45rem;
     background: var(--moss);
     color: #fff;
     font-size: 0.9rem;

@@ -15,14 +15,17 @@ const steps = nextSteps.map((s, i) => ({ ...s, i }));
 <Base title={`回家後的進階｜${course.title}`} current="research" description="Obsidian 研究筆記課的課後進階：找得回來、ZotMax 已經排好的文獻矩陣、讓 Claude Code 讀你的筆記庫。用工作坊做好的筆記庫接著練。">
   <div class="wrap">
     <p class="crumb"><a href={root}>← 回 {course.title}</a></p>
-    <header class="head">
-      <p class="eyebrow">課後自學　網頁版步驟</p>
-      <h1>回家後的進階：讓第二大腦真的用得上</h1>
-      <p class="sub">用實體工作坊做好的「研究筆記」接著練，不用重新建。每一段最後都附「想從頭弄懂」的那一堂簡報。一次做一段就好。</p>
-      <p class="links">
-        <a class="btn btn-quiet" href={`${root}workshop/`}>回實體工作坊步驟</a>
-        <span class="prog" data-prog>已完成 0／{nextSteps.length}</span>
-      </p>
+    <header class="head course-intro">
+      <div>
+        <p class="eyebrow">課後自學　網頁版步驟</p>
+        <h1>回家後的進階：讓第二大腦真的用得上</h1>
+        <p class="sub">用實體工作坊做好的「研究筆記」接著練，不用重新建。每一段最後都附「想從頭弄懂」的那一堂簡報。一次做一段就好。</p>
+        <p class="links">
+          <a class="btn btn-quiet" href={`${root}workshop/`}>回實體工作坊步驟</a>
+          <span class="prog" data-prog>已完成 0／{nextSteps.length}</span>
+        </p>
+      </div>
+      <img src={`${base}img/studio/robot-3d.webp`} alt="" width="768" height="512" />
     </header>
 
     <nav class="toc card" aria-label="目錄">
@@ -231,7 +234,7 @@ const steps = nextSteps.map((s, i) => ({ ...s, i }));
   .mac b {
     margin-right: 0.5rem;
     padding: 0.05rem 0.55rem;
-    border-radius: 999px;
+    border-radius: .45rem;
     background: var(--ink-soft);
     color: #fff;
     font-size: 0.85rem;
@@ -244,7 +247,7 @@ const steps = nextSteps.map((s, i) => ({ ...s, i }));
   .why b {
     margin-right: 0.5rem;
     padding: 0.05rem 0.55rem;
-    border-radius: 999px;
+    border-radius: .45rem;
     background: var(--moss);
     color: #fff;
     font-size: 0.85rem;
@@ -290,7 +293,7 @@ const steps = nextSteps.map((s, i) => ({ ...s, i }));
   }
   .dois code {
     font-family: ui-monospace, Menlo, Consolas, monospace;
-    background: #fbf4e2;
+    background: #f2edff;
     border: 1px solid var(--line);
     border-radius: 6px;
     padding: 0.1rem 0.35rem;
@@ -306,7 +309,7 @@ const steps = nextSteps.map((s, i) => ({ ...s, i }));
     margin-left: 0.4rem;
     border: 1.5px solid var(--line);
     background: var(--paper);
-    border-radius: 999px;
+    border-radius: .45rem;
     padding: 0.05rem 0.6rem;
     cursor: pointer;
   }
@@ -317,8 +320,8 @@ const steps = nextSteps.map((s, i) => ({ ...s, i }));
   .codebox pre {
     margin: 0;
     padding: 0.8rem 1rem;
-    background: #2b2620;
-    color: #f4ead8;
+    background: #241c47;
+    color: #faf7ff;
     border-radius: 10px;
     overflow-x: auto;
     font-size: 0.9rem;
@@ -340,7 +343,7 @@ const steps = nextSteps.map((s, i) => ({ ...s, i }));
     border-left: 4px solid var(--ginkgo);
   }
   .warn {
-    background: #b4552d14;
+    background: #ff923226;
     border-left: 4px solid var(--rust);
   }
   .shot {

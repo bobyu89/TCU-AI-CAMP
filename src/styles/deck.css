@@ -1,0 +1,60 @@
+/* 線上課與實體工作坊共用。操作圖保留原始顏色與標記。 */
+.deck .slide:not(.opening) {
+  background: var(--dots) var(--kraft);
+}
+.deck .slide.workshop-cover {
+  background: var(--lilac);
+}
+.workshop-cover h1 span {
+  background: var(--marker);
+  color: var(--moss);
+}
+.deck .workshop-cover .note { align-self: flex-start; }
+.deck .slide.divider .big-no {
+  color: var(--moss);
+  font-size: 3.3em;
+}
+.deck .divider h1 {
+  align-self: flex-start;
+  background: var(--marker);
+}
+.chapter-art {
+  position: absolute;
+  right: 8vw;
+  top: 11vh;
+  width: min(16vw, 23vh);
+  mix-blend-mode: multiply;
+}
+.deck .slide :is(.cards2, .cards3, .cards4) > div {
+  box-shadow: none;
+  border-top: .14em solid var(--lilac);
+  border-radius: 0;
+  background: #f3effe;
+}
+.deck .slide :is(.cards2, .cards3, .cards4) b { color: var(--rust-deep); }
+body .parts span { color: var(--ink-soft); }
+body .hud { opacity: .9; font-family: var(--sans); }
+@media (min-width: 48.01rem) {
+  .workshop-cover img {
+    position: absolute;
+    width: 42%;
+    right: 1.5%;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .workshop-cover :is(h1, .lead) { max-width: 58%; }
+  .deck .workshop-cover h1 { font-size: 2.24em; }
+  .deck .workshop-cover .lead { font-size: .88em; }
+}
+@media (max-width: 48rem) {
+  .chapter-art { position: static; width: 30%; align-self: center; }
+  .workshop-cover img { width: 60%; align-self: center; }
+  .deck .slide { overflow-wrap: anywhere; }
+}
+@media (min-width: 48.01rem) {
+  .deck .divider:not(:has(.part-list)) .chapter-art {
+    width: 30vw;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}

@@ -6,8 +6,8 @@
 <title>立體教室座位</title>
 <style>
 :root {
-  --pine: #103d35;
-  --tea: #166351;
+  --pine: #392998;
+  --tea: #4830bc;
   --ink: #f4f6fe;
   --accent: #ffda94;
   --serif: 'Noto Serif CJK TC', 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
@@ -16,14 +16,14 @@
 html:lang(en) { --sans: 'Segoe UI','Helvetica Neue',Arial,'Liberation Sans','Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif; --serif: Georgia,'Times New Roman','Liberation Serif','Noto Serif CJK TC','Songti TC','PMingLiU',serif; }
 * { box-sizing: border-box; }
 html { font: clamp(16px, 7px + .78vw, 23px)/1.6 var(--sans); }
-body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; color: #153b32; background: #faf6e9; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; color: #251c54; background: #fffdf8; }
 h1, p { margin: 0; }
 h1 { font: 700 clamp(1.6rem, 2.3vw, 2.5rem)/1.25 var(--serif); color: var(--pine); }
 a { color: var(--tea); font-weight: 700; text-underline-offset: 4px; }
 :focus-visible { outline: 3px solid #c5571e; outline-offset: 3px; }
 .wrap { width: min(94%, 1200px); margin: auto; padding: 12px 0; }
 .foot a { display: inline-flex; align-items: center; min-height: 48px; }
-#view { position: relative; flex: 1; min-height: 260px; background: #13294a; }
+#view { position: relative; flex: 1; min-height: 260px; background: #261f54; }
 #view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
 #view canvas:active { cursor: grabbing; }
 #sorry { padding: 2rem 6%; color: var(--ink); }
@@ -39,6 +39,11 @@ a { color: var(--tea); font-weight: 700; text-underline-offset: 4px; }
 .embed body { height: 100%; min-height: 0; background: transparent; }
 .embed, .embed #view { height: 100%; min-height: 0; background: transparent; }
 .embed .wrap { display: none; }
+
+html,html:lang(en){--serif:var(--sans)}
+html:not(.embed):not([data-embed]) body{background:radial-gradient(#42379219 .8px,transparent 1px) 0 0/18px 18px #fffdf8}
+h1{color:#251c54;width:fit-content;background:linear-gradient(transparent 76%,#ffdf62 76% 91%,transparent 91%)}
+.top{background:#e8e1ff}
 </style>
 </head>
 <body>
