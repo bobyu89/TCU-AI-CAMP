@@ -66,6 +66,10 @@ a {
 a:hover {
   color: var(--rust);
 }
+/* 只補課程連結的符號。部分英文系統字型缺少右上箭頭。 */
+.studio:lang(en) :where(.guide, .more) a {
+  font-family: system-ui, "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Segoe UI Symbol", "DejaVu Sans", sans-serif;
+}
 :focus-visible {
   outline: 3px solid var(--moss);
   outline-offset: 3px;
