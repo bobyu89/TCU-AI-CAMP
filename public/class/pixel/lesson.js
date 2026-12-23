@@ -12,6 +12,8 @@ window.pixelLesson = function (english) {
     [L("最終驗收","Final review"), L("驗收帶走","Check and take home"),"REVIEW"]
   ];
   const refs = {
+    agents: ["OpenAI · A practical guide to building AI agents","https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/"],
+    workflow: ["Anthropic · Building effective agents","https://www.anthropic.com/engineering/building-effective-agents"],
     dot: ["OpenAI · Getting started with your dot","https://help.openai.com/en/articles/20001530-getting-started-with-your-dot"],
     work: ["OpenAI · Personalize your dot","https://developers.openai.com/training/walkthroughs/personalize-your-dot"],
     entry: ["ChatGPT · dot","https://chatgpt.com/dots"],
@@ -40,16 +42,16 @@ window.pixelLesson = function (english) {
       refs:sources ? sources.split(" ").map(k=>refs[k]) : []});
     start += min;
   }
-  add(1, title,
-    L("週五要跟老師討論論文，今天先準備好文獻週報。","Get your literature brief ready for Friday’s supervisor meeting."),
-    L("先給大家一個情境，今天整堂課都用它。你剛轉任專科護理師，也在念研究所，論文想做新手的角色轉銜，週五下午要跟老師討論。老師會問兩件事，這幾篇文章是怎麼挑的？沒找到的部分，你查過哪裡？這一小時，我們就帶著 dot，準備一份答得出這兩題的文獻週報。先學會交代任務，再挑助理、帶它上手，從週一早上的雜事練起，接著準備論文，最後驗收，把指令帶回去。",
-      "Here is the story we will follow all class. You have just become a nurse practitioner, and you are also in graduate school. Your thesis is about role transition in new nurse practitioners, and you meet your supervisor on Friday afternoon. Your supervisor will ask two things. How did you choose these papers? When you found nothing, where did you look? In this hour we will use dot to prepare a brief that answers both. We start by setting a clear task. Then we choose an assistant, train it and let it practice on Monday’s small jobs. After that we prepare the thesis, check the work and take the instructions home."),
+  add(1,L("什麼是 AI Agent？","What is an AI agent?"),
+    L("週五要跟老師討論論文，請它一起準備文獻週報。","Let one help with your literature brief for Friday’s supervisor meeting."),
+    L("想一下你平常怎麼用 AI，多半是你問一句，它答一句，後面的事還是自己做。AI Agent 會把一件事接過去做。今天整堂課用同一個情境來看。你剛轉任專科護理師，也在念研究所，論文想做新手的角色轉銜，週五下午要跟老師討論。老師會問兩件事，這幾篇文章是怎麼挑的？沒找到的部分，你查過哪裡？我們就帶著一位叫 dot 的 AI Agent，準備一份答得出這兩題的文獻週報。從交代任務、挑助理、帶它上手，到準備論文、驗收帶走。",
+      "Think about how you usually use AI. You ask one thing, it answers, and the rest of the work is still yours. An AI agent takes the job over and does it. We will follow one story all class. You have just become a nurse practitioner, and you are also in graduate school. Your thesis is about role transition in new nurse practitioners, and you meet your supervisor on Friday afternoon. Your supervisor will ask two things. How did you choose these papers? When you found nothing, where did you look? We will work with an AI agent called dot to prepare a brief that answers both. We set the task, choose an assistant, train it, prepare the thesis and check the work."),
     L("請大家先想一個公開的研究主題。按「開始任務」。等級跟著課程走，五項成果要另外實作。","Ask everyone to choose a public research topic. Start the quest. Levels mark the lesson sequence. Five separate checks record practice."));
-  add(2,L("同樣是找論文，交辦方式有什麼差別？","What changes when we delegate a search?"),
-    L("週報從找論文開始。用問的，AI 回你一個答案。用交辦的，AI Agent 會選工具、做完步驟，再看結果調整。","Start with a search. Ask, and AI answers. Delegate, and an agent picks tools, acts and adjusts."),
-    L("準備週報的第一步是找論文，就拿這件事來比。你問它，角色轉銜可以用哪些英文關鍵字？它回你 role transition。答案沒錯，可是開資料庫、刪重複、找原文，全部還是你在做。現在改成交辦。請找本週新增的研究，列出檢索式和每篇的 PMID，先讓我決定要不要收。PMID 就是 PubMed 給每篇文章的編號。這一次，它會把前面的步驟接著做完，做到選文就停下來等你，中間失敗也會回報。兩種都是 AI，甚至是同一個聊天視窗，差別在你怎麼交代。跟旁邊的同學找找看，第二種講法裡，哪一句把決定權留在你手上？",
-      "The first step of the brief is finding papers, so let us compare with that. Ask for a search keyword and you get role transition. The answer is right, but you still open the database, remove duplicates and find each article yourself. Now delegate it. Find new studies this week, list the search string and each PMID, and let me decide what to include. A PMID is the number PubMed gives each paper. This time it carries on through those steps, then stops at the screening decision and waits for you. If a step fails, it says so. Both are AI, sometimes in the same chat window. The difference is how you ask. With your neighbor, find the phrase in the second request that keeps the decision with you."),
-    L("切換「問一句」和「交付任務」，請學員找出停止條件，留 20 秒討論。","Switch from Ask to Delegate. Allow 20 seconds to identify the stop rule."),"dot");
+  add(2,L("已經能跟 AI 聊天，為什麼還需要 Agent？","If AI can chat, why do we need an agent?"),
+    L("聊天機器人回答完，後面的步驟還是你做。AI Agent 會自己選工具、看結果，把步驟接著做完。","A chatbot answers and stops. An agent picks tools, checks results and keeps going."),
+    L("聊天的畫面已經很好用了，為什麼還需要 AI Agent？拿找論文來比。你問聊天機器人，角色轉銜的英文關鍵字是什麼？它回你 role transition。答案沒錯，可是開資料庫、刪重複、找原文，全部還是你做，下週再從頭來一次。換成 AI Agent，你交代一整件事。請每週找新增的研究，列出檢索式和每篇的 PMID，先讓我決定要不要收。PMID 就是 PubMed 給每篇文章的編號。它會自己選工具，看結果決定下一步，做到選文就停下來等你，失敗也會回報。差別在後面的步驟由誰做。只問一句，聊天就夠了。步驟多、每週要重做，才值得交給 Agent。有些聊天視窗也能這樣做，看它有沒有接手步驟就知道。今天我們就叫它助理。跟旁邊的同學找找看，哪一句把決定權留在你手上？",
+      "The chat window already works well, so why do we need an AI agent? Compare them on finding papers. Ask a chatbot for a search keyword and you get role transition. The answer is right, but you still open the database, remove duplicates and find each article yourself, and next week you start over. With an AI agent, you hand over the whole job. Find new studies every week, list the search string and each PMID, and let me decide what to include. A PMID is the number PubMed gives each paper. The agent picks its tools, checks each result and decides what to do next. It stops at the screening decision and waits for you. If a step fails, it says so. The difference is who does the steps after the answer. For one quick question, chat is enough. A job with many steps that comes back every week is worth giving to an agent. Some chat windows can do this too, so check whether it takes over the steps. Today we call it our assistant. With your neighbor, find the phrase that keeps the decision with you."),
+    L("切換「聊天機器人」和「AI Agent」，請學員找出停止條件，留 20 秒討論。","Switch from Chatbot to AI agent. Allow 20 seconds to identify the stop rule."),"agents workflow dot");
   add(2,L("資料庫沒回應，dot 該怎麼做？","What if the database times out?"),
     L("剛才的任務交出去了，這次 PubMed 卻連線逾時。你希望 dot 交回什麼？","You handed over that task, but this time PubMed timed out. What should dot give you back?"),
     L("清單還沒回來，PubMed 先連不上了。請大家投票，你希望 dot 交回哪一份？如果它把連不上寫成零篇，又把日期記到今天，從上次查完到今天這幾天的新文章，下次就可能直接跳過。如果它拿舊文章湊一份，看起來很完整，老師一問就露餡。我們要的是失敗紀錄。可以放心交辦的助理會照四步走，先規劃，再用工具去查，接著核對拿回來的東西，最後決定重試還是交還給人。它要記得上次成功是哪一天，也要老實說這次哪一步沒做完。",
@@ -187,7 +189,7 @@ window.pixelLesson = function (english) {
     L("打開「我的 dot 指令」，核對題目、檢索式與授權。下載手冊與備份。簡報不會自動設定 dot。","Open My dot instructions. Check question, query and permissions. Save the manual and backup. The page does not set up dot automatically."),"dot ethics");
   if (start !== 60 || slides.length !== 28) throw Error("Check the workshop timeline");
   const debrief=[
-    L("你可以全程用這個例子，也可以換成自己的題目。想好了就點一下 dot，我們從怎麼交代任務開始。","Use this example all the way through, or swap in your own topic. When you are ready, click dot and we will start with how to set a task."),
+    L("你也可以換成自己的題目。想好了就點一下 dot，先回答一個問題，已經能跟 AI 聊天了，為什麼還需要它？","You can swap in your own topic. When you are ready, click dot and we will take the first question. If AI can chat, why do we need an agent?"),
     L("答案是「先讓我決定要不要收」。把「幫我找文獻」寫完整，就像這樣，星期五前交三筆 PubMed 連結，找不到就留下完整的查詢紀錄，選文由我決定。那要是它查到一半失敗了呢？我們看下一頁。","The answer is “let me decide what to include”. Written out in full, “find papers” becomes this. By Friday, return three PubMed links. If you cannot find them, leave me the full search log. I choose the papers. But what if the search fails halfway? Let us look at the next slide."),
     L("假設上次成功是週一，週三斷線，星期五重查要從哪一天開始？從週一開始，必要時多查前一天，再用 PMID 刪掉重複。這個做法先記著，第 24 頁做每週追蹤還會用到。任務會交代了，接下來挑一位助理。","Suppose Monday worked, Wednesday failed and you search again on Friday. Which day do you start from? Start from Monday, go back one extra day if needed and remove duplicates by PMID. Keep this in mind, because we use it again on slide 24. Now that you can set a task, let us choose an assistant."),
     L("如果大家都選同一位，我再問一句。任務換成只讀公開貼文，你還會選它嗎？先說你需要哪一種資料，再說產品名稱。挑好以後，接著看用不用得起。","If everyone picked the same one, here is one more question. Change the job to reading public posts only. Would you still choose it? Name the source you need first, then the product. Once you have chosen, the next question is whether you can afford to run it."),

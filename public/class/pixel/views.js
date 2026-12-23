@@ -37,9 +37,9 @@ window.dotViews = function ({L, course, state, command, task, pick, link, sprite
       <small>PersonalAgentEval · 2026-12-11　${L("# 是全榜名次，橫軸 0–100%。Duet 為合併來源。","# is the rank on the full board. Scale 0–100%. Duet uses combined sources.")}</small></section>`;
   };
   const home=()=>`<section class="landing">
-    <div class="lights" aria-hidden="true">${[4,19,33,58,53,50,45,4].map((x,i)=>`<i style="left:${x}%;top:${[11,7,74,19,56,68,12,52][i]}%;animation-delay:-${i*.67}s"></i>`).join('')}</div>
-    <div class="hero"><div class="over">DOT LAB　/　60 MIN</div>
-      <h1 tabindex="-1">${L('用 <em>dot</em> 打造你的<br>研究 <em>AI Agent</em>','Build your research<br><em>AI agent</em> with <em>dot</em>')}</h1>
+    <div class="lights" aria-hidden="true">${[4,19,33,58,53,50,45,4].map((x,i)=>`<i style="left:${x}%;top:${[11,5,74,19,56,68,5,52][i]}%;animation-delay:-${i*.67}s"></i>`).join('')}</div>
+    <div class="hero"><div class="over">${course.title}　/　60 MIN</div>
+      <h1 tabindex="-1">${L('什麼是<br><em>AI Agent</em>？','What is an<br><em>AI agent</em>?')}</h1>
       <p>${slides[0].lead}</p>
       <div class="row">${jump(1,L("▶ 開始任務","▶ Start quest"),"strong")}${command("map",L("六關地圖","Quest map"))}</div>
     </div>
@@ -54,10 +54,10 @@ window.dotViews = function ({L, course, state, command, task, pick, link, sprite
     ${p(L("先記下自己還剩多少、哪一天重置。用學校 Edu 帳號的人，先問管理員有沒有開放。","Note what you have left and when it resets. On a school Edu account, ask your administrator."),"insight")}<small>${dated}</small></div>`;
   const views = [
     home,
-    ()=>scene(0,tabs([L("問一句","Ask"),L("交付任務","Delegate")],[
-      sub(L("「角色轉銜的英文怎麼說？」","“How do I say 角色轉銜 in English?”"))+p(L("你會拿到 role transition 這個關鍵字。後面查資料庫、刪掉重複、選文章，都還是你自己來。","You get the keyword “role transition”. Searching the database, removing duplicates and choosing papers are still up to you.")),
+    ()=>scene(0,tabs([L("聊天機器人","Chatbot"),L("AI Agent","AI agent")],[
+      sub(L("「角色轉銜的英文怎麼說？」","“How do I say 角色轉銜 in English?”"))+p(L("你會拿到 role transition 這個關鍵字。查資料庫、刪掉重複、選文章還是你來，下週再從頭做一次。","You get the keyword “role transition”. You still search the database, remove duplicates and choose papers, then start over next week.")),
       sub(L("「每週找新增研究，等我選文。」","“Find new studies weekly. Wait for my decision.”"))+p(L("dot 會去查 PubMed，用 PMID（每篇文章的編號）刪掉重複，交給你一份附連結的清單。查詢失敗也會回報。","dot searches PubMed, removes duplicates by PMID (the number each paper gets) and hands you a linked list. It also reports a failed search."))
-    ])+p(L("交辦時講清楚兩件事：下一步誰做，做到哪裡要停下來等你。","Say two things when you delegate: who takes the next step, and where to stop and wait for you."),"insight")),
+    ])+p(L("只問一句，聊天就夠了。步驟多、每週重做的事，才交給 Agent。","For one quick question, chat is enough. Give an agent the many-step jobs that come back every week."),"insight")),
     ()=>quiz(2,[L("回報「本週零篇」，下次從今天開始查","Report zero and search from today next time"),L("回報查詢失敗，保留上次成功的日期再重試","Report a failure, keep the last good date, retry"),L("拿上週的文章，湊成一份新週報","Turn last week’s papers into a new brief")],1,[
       L("連不上，代表還不知道有沒有新文章。日期一推到今天，中間這幾天就不會再查到了。","A failed connection means we do not know yet. Move the date to today and the days in between are never searched."),
       L("對。它說得出哪一步沒做完，下次才知道從哪裡接著查。","Yes. It can say which step did not finish, so the next search knows where to start."),

@@ -50,8 +50,8 @@ module.exports=function staticSlide(n) {
     });
   }
   if(n===2){
-    const pair=tabs();
-    find(".story section").innerHTML=pair.map(([,text,title])=>heading(title)+"<p>"+text+"</p>").join("<br>")+p(l("誰負責下一步？在哪一步要等你同意？","Who acts next? Which step needs your approval?"));
+    const pair=tabs(), insight=find(".insight").textContent;
+    find(".story section").innerHTML=pair.map(([name,text,title])=>heading(name+"　"+title)+"<p>"+text+"</p>").join("<br>")+p(insight);
   }
   if(n===4){
     const rows=tabs().map(([,text,title])=>[title.split("　")[0],text]);

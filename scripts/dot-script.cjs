@@ -13,8 +13,8 @@ module.exports = async function script(browser, projector, en) {
   const number=n=>String(n).padStart(2,"0");
   const span=(a,b)=>number(a)+":00–"+number(b)+":00";
   const speaker=l("講者手冊","Instructor guide");
-  const goal=l(["分辨回答與交辦","讀懂任務評比","試跑與核對權限","晨報、信件與差旅","選題到口試與投稿","驗收、安全與排程"],
-    ["Answers and actions","Compare task scores","Check permissions","Brief, inbox and travel","Topic to submission","Audit and schedule"]);
+  const goal=l(["認識 AI Agent","讀懂任務評比","試跑與核對權限","晨報、信件與差旅","選題到口試與投稿","驗收、安全與排程"],
+    ["Meet the AI agent","Compare task scores","Check permissions","Brief, inbox and travel","Topic to submission","Audit and schedule"]);
   const pages=[];
   const sheet=(caption,content,cl="")=>pages.push(`<section class="sheet ${cl}">
     <header><b>DOT LAB　/　${speaker}</b><span>${esc(caption)}</span></header>

@@ -2,21 +2,25 @@
 
 60 minutes, 28 slides. Times run from the start of class.
 
-## 01　00:00–01:00　Build your research AI agent with dot
+## 01　00:00–01:00　What is an AI agent?
 
-Here is the story we will follow all class. You have just become a nurse practitioner, and you are also in graduate school. Your thesis is about role transition in new nurse practitioners, and you meet your supervisor on Friday afternoon. Your supervisor will ask two things. How did you choose these papers? When you found nothing, where did you look? In this hour we will use dot to prepare a brief that answers both. We start by setting a clear task. Then we choose an assistant, train it and let it practice on Monday’s small jobs. After that we prepare the thesis, check the work and take the instructions home.
+Think about how you usually use AI. You ask one thing, it answers, and the rest of the work is still yours. An AI agent takes the job over and does it. We will follow one story all class. You have just become a nurse practitioner, and you are also in graduate school. Your thesis is about role transition in new nurse practitioners, and you meet your supervisor on Friday afternoon. Your supervisor will ask two things. How did you choose these papers? When you found nothing, where did you look? We will work with an AI agent called dot to prepare a brief that answers both. We set the task, choose an assistant, train it, prepare the thesis and check the work.
 
 **Cue**　Ask everyone to choose a public research topic. Start the quest. Levels mark the lesson sequence. Five separate checks record practice.
 
-Use this example all the way through, or swap in your own topic. When you are ready, click dot and we will start with how to set a task.
+You can swap in your own topic. When you are ready, click dot and we will take the first question. If AI can chat, why do we need an agent?
 
-## 02　01:00–03:00　What changes when we delegate a search?
+## 02　01:00–03:00　If AI can chat, why do we need an agent?
 
-The first step of the brief is finding papers, so let us compare with that. Ask for a search keyword and you get role transition. The answer is right, but you still open the database, remove duplicates and find each article yourself. Now delegate it. Find new studies this week, list the search string and each PMID, and let me decide what to include. A PMID is the number PubMed gives each paper. This time it carries on through those steps, then stops at the screening decision and waits for you. If a step fails, it says so. Both are AI, sometimes in the same chat window. The difference is how you ask. With your neighbor, find the phrase in the second request that keeps the decision with you.
+The chat window already works well, so why do we need an AI agent? Compare them on finding papers. Ask a chatbot for a search keyword and you get role transition. The answer is right, but you still open the database, remove duplicates and find each article yourself, and next week you start over. With an AI agent, you hand over the whole job. Find new studies every week, list the search string and each PMID, and let me decide what to include. A PMID is the number PubMed gives each paper. The agent picks its tools, checks each result and decides what to do next. It stops at the screening decision and waits for you. If a step fails, it says so. The difference is who does the steps after the answer. For one quick question, chat is enough. A job with many steps that comes back every week is worth giving to an agent. Some chat windows can do this too, so check whether it takes over the steps. Today we call it our assistant. With your neighbor, find the phrase that keeps the decision with you.
 
-**Cue**　Switch from Ask to Delegate. Allow 20 seconds to identify the stop rule.
+**Cue**　Switch from Chatbot to AI agent. Allow 20 seconds to identify the stop rule.
 
 The answer is “let me decide what to include”. Written out in full, “find papers” becomes this. By Friday, return three PubMed links. If you cannot find them, leave me the full search log. I choose the papers. But what if the search fails halfway? Let us look at the next slide.
+
+- [OpenAI · A practical guide to building AI agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/)
+
+- [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
 
 - [OpenAI · Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
 

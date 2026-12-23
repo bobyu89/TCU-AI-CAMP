@@ -154,7 +154,7 @@ html.pixel {
   body.home #shell #view.frame{background:var(--bg);align-items:stretch}
   .landing{position:relative;isolation:isolate;background:url(lab.webp) center 60%/cover no-repeat;image-rendering:pixelated;width:100%}
   .hero{position:absolute;left:7.2%;top:12.8%;width:55%}
-  .hero .over{font:400 .7em/1.5 DotStart,monospace;color:var(--mint);letter-spacing:.05em}
+  .hero .over{font:400 1em/1.5 var(--mono);color:var(--mint)}
   .hero h1{font:400 3.63em/1.17 var(--mono);color:#fff5d8;margin:.32em 0 .23em;text-shadow:.055em .065em #372278;white-space:nowrap}
   .hero h1 em{font-style:normal;color:var(--gold)}
   .hero p{font-size:1em;max-width:96%;color:#e0e1ff;line-height:1.5;text-shadow:1px 2px #121131}
