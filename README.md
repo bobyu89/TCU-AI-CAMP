@@ -87,8 +87,12 @@ npm run check:learning
 
 ## 公開網站
 
-網址是 `https://bobyu89.github.io/TCU-AI-CAMP/`，由 `.github/workflows/pages.yml` 建置。第一次要先到 GitHub 的 Settings → Pages，把 Source 選成 GitHub Actions。之後每次合併到 `main`，網站會自動更新，大約幾分鐘後看得到。
+網址是 `https://tcu-ai-camp.pages.dev/`，由 Cloudflare Pages 讀取這個 repo 的 `main` 建置，不使用 GitHub Actions。每次合併到 `main`，網站會自動更新，大約幾分鐘後看得到。其他分支不會公開。
 
+- 專案在 Cloudflare 的 Workers & Pages，名稱是 `tcu-ai-camp`。建置指令 `npm run build`，輸出資料夾 `dist`，環境變數有 `NODE_VERSION`、`SITE_URL`、`BASE_PATH`、`PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD`。
+- Cloudflare 會把網址結尾的 `.html` 拿掉，例如 `/class/slides.html` 會轉到 `/class/slides`。原本的網址照樣打得開，後面的參數也會保留。
+- 打錯網址時會看到首頁，不會出現找不到頁面的訊息。
 - 海報、講義和教師交流頁的 QR code 連到個人網站上的那一份，不會連到這裡。在這裡改，掃 QR code 的人看到的不會變。
 - 兩份 Obsidian 講稿頁沒有放在選單上，但知道網址的人打得開。
-- 要暫停公開，到 Settings → Pages 按 Unpublish site，再到 Actions 停用「公開網站」。
+- 單一檔案不能超過 25 MB。
+- 要停止自動更新，到專案的 Settings → Build → Branch control，關掉 Enable automatic production branch deployments。要讓網站下線，刪除這個 Pages 專案。
