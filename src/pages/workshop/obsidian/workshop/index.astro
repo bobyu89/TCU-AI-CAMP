@@ -1,0 +1,397 @@
+---
+import Base from "../../../../layouts/Base.astro";
+import { course } from "../../../../data/obsidian-course";
+import { wsParts, wsSteps, wsRules, demoDois, dailyFlow, wsCheck, openrouterIntro } from "../../../../data/obsidian-course/workshop";
+import sizes from "../../../../data/obsidian-course/img.json";
+
+// 實體工作坊的網頁版步驟：跟投影同一份資料，學員可以自己慢慢對、打勾。
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const root = `${base}workshop/${course.slug}/`;
+const pic = (n = "", from?: string) => `${base}img/${from === "zm" ? "zotmax" : "obsidian-course"}/${n}.webp`;
+const dim = (n = "") => (sizes as Record<string, number[]>)[n] || [1200, 800];
+// 同一張圖在查核的兩步都用到，網頁版只放一次
+const seen = new Set<string>();
+const steps = wsSteps.map((s, i) => {
+  const show = !!s.img && !seen.has(s.img);
+  if (s.img) seen.add(s.img);
+  return { ...s, i, show };
+});
+---
+
+<Base title={`實體工作坊｜${course.title}`} current="research" description="Obsidian 研究筆記課實體工作坊：從下載到 AI 寫好第一份讀書筆記，每一步都有截圖。">
+  <div class="wrap">
+    <p class="crumb"><a href={root}>← 回 {course.title}</a></p>
+    <header class="head">
+      <p class="eyebrow">實體工作坊　網頁版步驟</p>
+      <h1>把 Zotero、ZotMax、Obsidian 串起來</h1>
+      <p class="sub">跟上課的投影同一份內容。每做完一步就打勾，卡住了往回看截圖。紅框和編號就是要按的地方。</p>
+      <p class="links">
+        <a class="btn btn-primary" href={`${root}workshop/slides/`}>投影頁</a>
+        <span class="prog" data-prog>已完成 0／{wsSteps.length}</span>
+      </p>
+    </header>
+
+    <section class="rules" aria-label="三條規則">
+      {wsRules.map((r, k) => (
+        <div class="card"><span class="n">{k + 1}</span><b>{r.t}</b><p>{r.d}</p></div>
+      ))}
+    </section>
+
+    <nav class="toc card" aria-label="目錄">
+      <ol>{wsParts.map((p) => <li><a href={`#part-${p.no}`}>{p.title}</a></li>)}</ol>
+    </nav>
+
+    {
+      wsParts.map((p) => (
+        <section class="part" id={`part-${p.no}`}>
+          <h2><span class="pn">{p.no}</span>{p.title}</h2>
+          {p.no === 3 && (
+            <div class="card intro">
+              <h3>OpenRouter 是什麼？</h3>
+              <p>像一張<b>悠遊卡</b>：一張卡，就能搭很多家公司的車，有些路線還免費。</p>
+              <dl class="kv">{openrouterIntro.what.map((w) => <><dt>{w.k}</dt><dd>{w.d}</dd></>)}</dl>
+              <h3>為什麼用它？</h3>
+              <dl class="kv">{openrouterIntro.why.map((w) => <><dt>{w.k}</dt><dd>{w.d}</dd></>)}</dl>
+              <p class="warn">{openrouterIntro.caution}</p>
+              <p class="src">{openrouterIntro.source}</p>
+            </div>
+          )}
+          {steps
+            .filter((s) => s.part === p.no)
+            .map((s) => (
+              <article class="card step" id={`s${s.i + 1}`}>
+                <div class="step-h">
+                  <h3><small>步驟 {s.i + 1}</small>{s.title}</h3>
+                  <label class="done"><input type="checkbox" data-step={String(s.i + 1)} />做完了</label>
+                </div>
+                <p class="why"><b>為什麼</b>{s.why}</p>
+                <ol class="do">{s.do.map((t) => <li>{t}</li>)}</ol>
+                {s.dois && (
+                  <ul class="dois">
+                    {demoDois.map((d) => (
+                      <li>
+                        <code>{d.doi}</code>
+                        <button type="button" class="cp" data-copy={d.doi}>複製</button>
+                        <small>{d.what}</small>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {s.code && (
+                  <div class="codebox">
+                    <pre>{s.code}</pre>
+                    <button type="button" class="cp" data-copy={s.code}>複製</button>
+                  </div>
+                )}
+                {s.note && <p class="note">{s.note}</p>}
+                {s.warn && <p class="warn">{s.warn}</p>}
+                {s.mac && <p class="mac"><b>Mac</b>{s.mac}</p>}
+                {s.show && (
+                  <figure class="shot" style={`max-width:${Math.min(56, Math.max(22, dim(s.img)[0] / 18))}rem`}>
+                    <a href={pic(s.img, s.from)} target="_blank" rel="noopener" aria-label="開大圖">
+                      <img src={pic(s.img, s.from)} alt={s.title} width={dim(s.img)[0]} height={dim(s.img)[1]} loading="lazy" decoding="async" />
+                    </a>
+                  </figure>
+                )}
+              </article>
+            ))}
+        </section>
+      ))
+    }
+
+    <section class="part">
+      <h2>每天的流程</h2>
+      <ol class="daily card">{dailyFlow.map((t) => <li>{t}</li>)}</ol>
+    </section>
+
+    <section class="part">
+      <h2>做完了嗎？</h2>
+      <ul class="check card">{wsCheck.map((t) => <li>{t}</li>)}</ul>
+      <p class="note">打勾只存在這台電腦的瀏覽器。回家後 key 存好；不用了就到 OpenRouter 的 Keys 頁刪掉。</p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const KEY = "forest-obsidian-workshop";
+  let done: string[] = [];
+  try {
+    done = JSON.parse(localStorage.getItem(KEY) || "[]");
+    if (!Array.isArray(done)) done = [];
+  } catch {}
+  const boxes = Array.from(document.querySelectorAll<HTMLInputElement>("[data-step]"));
+  const prog = document.querySelector<HTMLElement>("[data-prog]")!;
+  const paint = () => {
+    boxes.forEach((b) => b.closest(".step")!.classList.toggle("is-done", b.checked));
+    prog.textContent = `已完成 ${boxes.filter((b) => b.checked).length}／${boxes.length}`;
+  };
+  boxes.forEach((b) => {
+    b.checked = done.includes(b.dataset.step!);
+    b.addEventListener("change", () => {
+      done = boxes.filter((x) => x.checked).map((x) => x.dataset.step!);
+      try {
+        localStorage.setItem(KEY, JSON.stringify(done));
+      } catch {}
+      paint();
+    });
+  });
+  paint();
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy!);
+        b.textContent = "已複製";
+        setTimeout(() => (b.textContent = "複製"), 1500);
+      } catch {}
+    }),
+  );
+</script>
+
+<style>
+  .crumb {
+    margin: 1.4rem 0 0.6rem;
+  }
+  .head h1 {
+    font-size: clamp(1.9rem, 5vw, 3rem);
+    margin: 0.3rem 0;
+  }
+  .sub {
+    color: var(--ink-soft);
+    max-width: 46rem;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+  }
+  .prog {
+    color: var(--moss-deep);
+    font-weight: 700;
+  }
+  .rules {
+    display: grid;
+    gap: 0.8rem;
+    margin: 1.4rem 0;
+  }
+  @media (min-width: 46rem) {
+    .rules {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .rules .card {
+    padding: 0.9rem 1.1rem;
+  }
+  .rules p {
+    margin: 0.3rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .n,
+  .pn {
+    display: inline-grid;
+    place-items: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    background: var(--ginkgo);
+    font-family: var(--display);
+    margin-right: 0.5rem;
+  }
+  .toc {
+    padding: 0.8rem 1.2rem;
+  }
+  .toc ol {
+    margin: 0;
+    padding-left: 1.4rem;
+    columns: 2;
+    column-gap: 2rem;
+  }
+  .part {
+    margin-top: 2.2rem;
+  }
+  .part h2 {
+    font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+  }
+  .step {
+    padding: 1rem 1.2rem;
+    margin-top: 1rem;
+  }
+  .step.is-done {
+    border-left: 6px solid var(--moss);
+  }
+  .step-h {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: baseline;
+  }
+  .step h3 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+  .step h3 small {
+    display: block;
+    color: var(--rust);
+    font-size: 0.8rem;
+  }
+  .done {
+    flex: none;
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
+    color: var(--moss-deep);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .done input {
+    width: 1.2rem;
+    height: 1.2rem;
+    accent-color: var(--moss);
+  }
+  .mac {
+    margin: 0.5rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .mac b {
+    margin-right: 0.5rem;
+    padding: 0.05rem 0.55rem;
+    border-radius: 999px;
+    background: var(--ink-soft);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 400;
+  }
+  .why {
+    margin: 0.5rem 0 0;
+    color: var(--ink-soft);
+  }
+  .why b {
+    margin-right: 0.5rem;
+    padding: 0.05rem 0.55rem;
+    border-radius: 999px;
+    background: var(--moss);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 400;
+  }
+  .intro {
+    padding: 1rem 1.2rem;
+    margin-top: 1rem;
+  }
+  .intro h3 {
+    margin: 0.4rem 0 0.3rem;
+    font-size: 1.15rem;
+  }
+  .kv {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.35rem 1rem;
+    margin: 0.4rem 0 0.6rem;
+  }
+  .kv dt {
+    color: var(--rust);
+    font-weight: 700;
+  }
+  .kv dd {
+    margin: 0;
+  }
+  .src {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .do {
+    margin: 0.6rem 0 0;
+    padding-left: 1.3rem;
+    display: grid;
+    gap: 0.3rem;
+  }
+  .dois {
+    list-style: none;
+    margin: 0.6rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .dois code {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    background: #fbf4e2;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 0.1rem 0.35rem;
+    word-break: break-all;
+  }
+  .dois small {
+    display: block;
+    color: var(--ink-soft);
+  }
+  .cp {
+    font: inherit;
+    font-size: 0.85rem;
+    margin-left: 0.4rem;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    border-radius: 999px;
+    padding: 0.05rem 0.6rem;
+    cursor: pointer;
+  }
+  .codebox {
+    position: relative;
+    margin: 0.6rem 0 0;
+  }
+  .codebox pre {
+    margin: 0;
+    padding: 0.8rem 1rem;
+    background: #2b2620;
+    color: #f4ead8;
+    border-radius: 10px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+  }
+  .codebox .cp {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+  .note,
+  .warn {
+    margin: 0.7rem 0 0;
+    padding: 0.45rem 0.8rem;
+    border-radius: 0 10px 10px 0;
+    font-size: 0.95rem;
+  }
+  .note {
+    background: #f3cf6340;
+    border-left: 4px solid var(--ginkgo);
+  }
+  .warn {
+    background: #b4552d14;
+    border-left: 4px solid var(--rust);
+  }
+  .shot {
+    margin: 0.9rem 0 0;
+  }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 2px solid var(--line);
+    background: #fff;
+  }
+  .daily,
+  .check {
+    padding: 1rem 1.2rem 1rem 2.4rem;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .check {
+    list-style: none;
+    padding-left: 1.2rem;
+  }
+  .check li::before {
+    content: "☐ ";
+    color: var(--moss);
+  }
+</style>

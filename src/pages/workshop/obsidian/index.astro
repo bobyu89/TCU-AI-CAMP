@@ -1,0 +1,305 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { course, trio, onlineHomeAgenda, beforeWorkshop } from "../../../data/obsidian-course";
+import { afterLessons } from "../../../data/obsidian-course/workshop";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const root = `${base}workshop/${course.slug}/`;
+const workshopFlow = [
+  "下載安裝：Obsidian、Zotero 10",
+  "裝 ZotMax（Zotero 的外掛）",
+  "申請 OpenRouter 的 API key，跑完 ZotMax 設定精靈",
+  "在 Zotero 按右鍵，請 AI 寫讀書筆記，在 Obsidian 打開",
+  "自己查核：可引用句、數字、結論一句一句對回原文",
+  "把第二大腦自動備份到 GitHub 私人儲存庫（Git＋GitHub Desktop）",
+];
+---
+
+<Base title={`${course.title}｜Bob 的學習森林`} description={`${course.title}：${course.sub}。線上課 80 分鐘，加一場實體工作坊。`} current="research">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">{course.school}　線上課＋實體工作坊</p>
+      <h1>{course.title}</h1>
+      <p class="sub">{course.sub}</p>
+    </header>
+
+    <section class="block">
+      <h2>三個工具，各做一件事</h2>
+      <ol class="trio">
+        {
+          trio.map((t, k) => (
+            <li class="card">
+              <span class="n">{k + 1}</span>
+              <b>{t.name}</b>
+              <small>{t.role}</small>
+              <p>{t.what}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="flow">PubMed → <b>Zotero</b> → <b>ZotMax</b>（＋AI）→ <b>Obsidian</b></p>
+    </section>
+
+    <section class="block">
+      <div class="card part">
+        <div class="part-h">
+          <span class="badge">線上課</span>
+          <h2>打造你的研究第二大腦</h2>
+          <small>80 分鐘・講師示範</small>
+        </div>
+        <table>
+          <tbody>
+            {
+              onlineHomeAgenda.map(([t, w]) => (
+                <tr>
+                  <th scope="row">{t} 分</th>
+                  <td>{w}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <p class="links">
+          <a class="btn btn-primary" href={`${root}online/slides/`}>投影頁</a>
+          <a class="btn btn-quiet" href={`${root}online/practice/`}>Markdown 練習頁</a>
+        </p>
+        <p class="note">線上課人來就好。Markdown 練習頁課後自己做；想先裝的，到 obsidian.md 下載 Obsidian。</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="card part">
+        <div class="part-h">
+          <span class="badge">實體工作坊</span>
+          <h2>把 Zotero、ZotMax、Obsidian 串起來</h2>
+          <small>一個下午，約 3 小時・帶大家一步一步做完</small>
+        </div>
+        <ol class="steps">{workshopFlow.map((t) => <li>{t}</li>)}</ol>
+        <p class="links">
+          <a class="btn btn-primary" href={`${root}workshop/slides/`}>投影頁</a>
+          <a class="btn btn-quiet" href={`${root}workshop/`}>網頁版步驟（可以打勾）</a>
+        </p>
+        <p class="note">API key 用 OpenRouter 的免費模型，不用綁信用卡。</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="card part">
+        <div class="part-h">
+          <span class="badge">課程結尾</span>
+          <h2>個人 AI 助理星系圖</h2>
+          <small>Claude Duet、OpenAI Dots、Grok Bot、Meta Muse：跑分、官方資料、老師怎麼開始用</small>
+        </div>
+        <p>AI 助理開始替人「把事情辦完」：回信、排行事曆、訂位、追蹤。用公開跑分和各家官方資料，看四個助理各擅長什麼、弱點在哪裡，以及老師可以從哪裡開始用。</p>
+        <p class="links">
+          <a class="btn btn-primary" href={`${base}files/obsidian-course/ai-agents/`}>打開星系圖簡報</a>
+        </p>
+        <p class="note">電腦上用 ← → 翻頁；手機直著看會變成一頁一頁往下捲。</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="card part">
+        <div class="part-h">
+          <span class="badge">回家後</span>
+          <h2>進階：讓第二大腦真的用得上</h2>
+          <small>課後自學・用工作坊做好的筆記庫接著練</small>
+        </div>
+        <ol class="steps">
+          <li>找得回來：快速切換、搜尋、概念卡片、書籤</li>
+          <li>ZotMax 已經幫你排好的文獻矩陣：核對 AI 填的欄位，加上你自己的「對我的問題」</li>
+          <li>讓 Claude Code 讀你的筆記庫：寫一份 CLAUDE.md，每一句都附出處</li>
+        </ol>
+        <p class="links">
+          <a class="btn btn-primary" href={`${root}next/`}>網頁版步驟（可以打勾）</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>課後想再多學：17 堂簡報</h2>
+      <p class="note">上課示範過的功能，每一個都有一堂簡報可以慢慢看。需要的時候再看，不用全部看完。</p>
+      <div class="after">
+        {
+          afterLessons.modules.map((m) => (
+            <div class="card">
+              <h3>{m.name}</h3>
+              <ol start={m.items[0][0]}>
+                {m.items.map(([n, t]) => (
+                  <li>
+                    <a href={`${afterLessons.base}${n}/`} rel="noopener">
+                      {t}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>實體工作坊前，請先做好</h2>
+      <ul class="prep">{beforeWorkshop.map((t) => <li class="card">{t}</li>)}</ul>
+      <p class="note">裝不起來沒關係，工作坊一開始一起處理。任何病人資料都不要放進筆記，也不要送給 AI。</p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .head {
+    padding-block: 1.6rem 0.4rem;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    margin: 0.3rem 0 0.2rem;
+  }
+  .sub {
+    color: var(--rust);
+    font-size: 1.15rem;
+  }
+  .block {
+    margin-top: clamp(1.8rem, 5vw, 2.8rem);
+  }
+  .block h2 {
+    font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+  }
+  .trio {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 46rem) {
+    .trio {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .trio li {
+    padding: 1rem 1.2rem;
+  }
+  .trio .n {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--ginkgo);
+    font-family: var(--display);
+    margin-right: 0.4rem;
+  }
+  .trio b {
+    font-size: 1.25rem;
+  }
+  .trio small {
+    display: block;
+    color: var(--rust);
+    margin-top: 0.3rem;
+  }
+  .trio p {
+    margin: 0.4rem 0 0;
+    color: var(--ink-soft);
+  }
+  .flow {
+    margin-top: 0.8rem;
+    color: var(--ink-soft);
+  }
+  .flow b {
+    color: var(--moss-deep);
+  }
+  .part {
+    padding: 1.2rem 1.4rem;
+  }
+  .part-h h2 {
+    margin: 0.4rem 0 0.1rem;
+  }
+  .part-h small {
+    color: var(--ink-soft);
+  }
+  .badge {
+    display: inline-block;
+    padding: 0.15rem 0.7rem;
+    border-radius: 999px;
+    background: var(--moss);
+    color: #fff;
+    font-size: 0.9rem;
+  }
+  .badge.soon {
+    background: var(--rust);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.8rem;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 0.35rem 0.4rem;
+    border-bottom: 1px dashed var(--line);
+    vertical-align: top;
+  }
+  th {
+    font-weight: 400;
+    white-space: nowrap;
+    color: var(--ink-soft);
+    width: 5.5rem;
+  }
+  .steps {
+    margin: 0.8rem 0 0;
+    padding-left: 1.3rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0 0;
+  }
+  .note {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    margin: 0.7rem 0 0;
+  }
+  .after {
+    display: grid;
+    gap: 0.8rem;
+    margin-top: 0.8rem;
+  }
+  @media (min-width: 46rem) {
+    .after {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .after .card {
+    padding: 0.9rem 1.2rem;
+  }
+  .after h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1.1rem;
+    color: var(--moss-deep);
+  }
+  .after ol {
+    margin: 0;
+    padding-left: 1.8rem;
+    display: grid;
+    gap: 0.2rem;
+  }
+  .prep {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .prep li {
+    padding: 0.7rem 1rem;
+  }
+  .prep li::before {
+    content: "☐ ";
+    color: var(--moss);
+  }
+</style>

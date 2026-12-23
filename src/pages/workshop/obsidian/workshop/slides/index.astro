@@ -1,0 +1,765 @@
+---
+import "@fontsource/iansui/400.css";
+import "@fontsource/young-serif/400.css";
+import "../../../../../styles/global.css";
+import { course, trio } from "../../../../../data/obsidian-course";
+import { wsParts, wsSteps, wsRules, demoDois, dailyFlow, wsCheck, openrouterIntro } from "../../../../../data/obsidian-course/workshop";
+import sizes from "../../../../../data/obsidian-course/img.json";
+
+// 實體工作坊投影：帶學員一步一步做完。畫面都是實際操作的截圖。
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const pic = (n = "", from?: string) => `${base}img/${from === "zm" ? "zotmax" : "obsidian-course"}/${n}.webp`;
+const dim = (n?: string) => (sizes as Record<string, number[]>)[n] || [1200, 800];
+const wide = (n?: string) => !!n && dim(n)[0] / dim(n)[1] > 1.9;
+const total = wsSteps.length;
+const flow = wsParts.flatMap((p) => [
+  { kind: "part" as const, p },
+  ...wsSteps.map((s, i) => ({ s, i })).filter((x) => x.s.part === p.no).map((x) => ({ kind: "step" as const, s: x.s, i: x.i })),
+]);
+---
+
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>實體工作坊投影｜{course.title}</title>
+    <meta name="theme-color" content="#f1e2bf" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+  </head>
+  <body>
+    <main class="deck" data-deck>
+      <section class="slide" aria-label="封面">
+        <p class="eyebrow">{course.title}　實體工作坊</p>
+        <h1>把 Zotero、ZotMax、<br />Obsidian 串起來</h1>
+        <p class="lead">從下載到 AI 幫你寫好第一份讀書筆記，一步一步一起做。<br />每一頁都是實際的畫面，紅框和編號就是要按的地方。</p>
+        <p class="note">卡住了就舉手，或打開網頁版的步驟自己慢慢對。</p>
+      </section>
+
+      <section class="slide" aria-label="今天的地圖">
+        <p class="eyebrow">今天的地圖</p>
+        <h2>書櫃、小幫手、筆記本</h2>
+        <div class="cards3">{trio.map((t) => <div><b>{t.name}</b><small>{t.role}</small><p>{t.what}</p></div>)}</div>
+        <div class="flow">
+          <span>PubMed</span><b>→</b><span>Zotero<small>書櫃</small></span><b>→</b><span class="zm">ZotMax<small>小幫手＋OpenRouter</small></span><b>→</b><span>Obsidian<small>第二大腦</small></span>
+        </div>
+        <ol class="agenda">{wsParts.map((p) => <li><b>{p.no}</b>{p.title}</li>)}</ol>
+      </section>
+
+      <section class="slide" aria-label="三條規則">
+        <p class="eyebrow">開始之前</p>
+        <h2>三條規則</h2>
+        <div class="cards3">{wsRules.map((r, k) => <div><span class="tag">{k + 1}</span><b>{r.t}</b><p>{r.d}</p></div>)}</div>
+      </section>
+
+      {
+        flow.map((x) =>
+          x.kind === "part" ? (
+            <>
+              <section class="slide divider" aria-label={`第 ${x.p.no} 段`} data-part={x.p.no}>
+                <span class="big-no">{x.p.no}</span>
+                <h1>{x.p.title}</h1>
+                <ol class="part-list">
+                  {wsSteps.filter((s) => s.part === x.p.no).map((s) => (
+                    <li>{s.title}</li>
+                  ))}
+                </ol>
+              </section>
+              {x.p.no === 3 && (
+                <>
+                  <section class="slide" aria-label="OpenRouter 是什麼" data-part="3">
+                    <div class="side">
+                      <div>
+                        <p class="eyebrow">先認識</p>
+                        <h2>OpenRouter 是什麼？</h2>
+                        <p class="lead">像一張<b>悠遊卡</b>：一張卡，就能搭很多家公司的車，有些路線還免費。</p>
+                        <dl class="kv">{openrouterIntro.what.map((w) => <><dt>{w.k}</dt><dd>{w.d}</dd></>)}</dl>
+                      </div>
+                      <figure class="shot"><img src={pic("ws-or-home")} alt="OpenRouter 首頁：The future is multi-model，600+ models" /></figure>
+                    </div>
+                  </section>
+                  <section class="slide" aria-label="為什麼用 OpenRouter" data-part="3">
+                    <div class="side">
+                      <div>
+                        <p class="eyebrow">先認識</p>
+                        <h2>為什麼用它？</h2>
+                        <dl class="kv">{openrouterIntro.why.map((w) => <><dt>{w.k}</dt><dd>{w.d}</dd></>)}</dl>
+                        <p class="warn">{openrouterIntro.caution}</p>
+                      </div>
+                      <figure class="shot"><img src={pic("ws-or-free")} alt="OpenRouter 的免費模型路由 openrouter/free，ZotMax 預設用它" /><figcaption class="src">{openrouterIntro.source}</figcaption></figure>
+                    </div>
+                  </section>
+                </>
+              )}
+            </>
+          ) : (
+            <section class="slide" aria-label={x.s.title} data-part={x.s.part}>
+              <div class={wide(x.s.img) ? "stack" : x.s.img ? "side" : "solo"}>
+                <div class={wide(x.s.img) ? "txt" : ""}>
+                  <div>
+                    <span class="num">步驟 {x.i + 1}／{total}</span>
+                    <h2>{x.s.title}</h2>
+                    <p class="why"><b>為什麼</b>{x.s.why}</p>
+                  </div>
+                  <div>
+                    <ol class="do">{x.s.do.map((t) => <li>{t}</li>)}</ol>
+                    {x.s.dois && (
+                      <ul class="dois">
+                        {demoDois.map((d) => (
+                          <li>
+                            <code>{d.doi}</code>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {x.s.code && <pre class="code">{x.s.code}</pre>}
+                    {x.s.note && <p class="note">{x.s.note}</p>}
+                    {x.s.warn && <p class="warn">{x.s.warn}</p>}
+                    {x.s.mac && <p class="mac"><b>Mac</b>{x.s.mac}</p>}
+                  </div>
+                </div>
+                {x.s.img && (
+                  <figure class="shot">
+                    <img src={pic(x.s.img, x.s.from)} alt={x.s.title} width={dim(x.s.img)[0]} height={dim(x.s.img)[1]} />
+                  </figure>
+                )}
+              </div>
+            </section>
+          ),
+        )
+      }
+
+      <section class="slide" aria-label="每天的流程" data-part="7">
+        <p class="eyebrow">之後怎麼用</p>
+        <h2>每天的流程</h2>
+        <ol class="do big">{dailyFlow.map((t) => <li>{t}</li>)}</ol>
+      </section>
+
+      <section class="slide" aria-label="做完了嗎">
+        <p class="eyebrow">做完了嗎？</p>
+        <h2>五個打勾，今天就完成了</h2>
+        <ul class="check">{wsCheck.map((t) => <li>{t}</li>)}</ul>
+        <p class="note">回家後 key 存好；不用了就到 OpenRouter 的 Keys 頁刪掉。</p>
+      </section>
+
+      <section class="slide" aria-label="最後一個問題">
+        <p class="eyebrow">最後一個問題</p>
+        <h2>AI 寫的讀書筆記裡，<br />你改掉的第一句是什麼？</h2>
+        <p class="lead">寫在「✍️ 我的筆記」裡。這就是你的第二大腦開始長出來的地方。</p>
+      </section>
+    </main>
+
+    <div class="parts" aria-hidden="true" data-parts>
+      {wsParts.map((p) => <span data-p={p.no}>{p.no}　{p.title}</span>)}
+    </div>
+
+    <nav class="hud" aria-label="換頁">
+      <button type="button" data-prev aria-label="上一頁">←</button>
+      <span data-count>1</span>
+      <button type="button" data-next aria-label="下一頁">→</button>
+      <button type="button" data-full aria-label="全螢幕">全螢幕</button>
+      <a href={`${base}files/obsidian-course/workshop-slides.pdf`} download="Obsidian實體工作坊.pdf">下載 PDF</a>
+      <a href={`${base}files/obsidian-course/workshop-slides.pptx`} download="Obsidian實體工作坊.pptx">下載 PPT</a>
+    </nav>
+
+    <script>
+      const slides = Array.from(document.querySelectorAll<HTMLElement>(".slide"));
+      const count = document.querySelector<HTMLElement>("[data-count]")!;
+      let i = 0;
+      const go = (n: number) => {
+        i = Math.max(0, Math.min(slides.length - 1, n));
+        slides.forEach((s, k) => s.classList.toggle("on", k === i));
+        count.textContent = `${i + 1} / ${slides.length}`;
+        history.replaceState(null, "", `#${i + 1}`);
+        const cur = Number(slides[i].dataset.part || 0);
+        document.querySelectorAll<HTMLElement>("[data-p]").forEach((el) => {
+          const n = Number(el.dataset.p);
+          el.classList.toggle("now", n === cur);
+          el.classList.toggle("past", cur > 0 && n < cur);
+        });
+        (document.querySelector("[data-parts]") as HTMLElement).style.visibility = cur ? "visible" : "hidden";
+      };
+      const toggleFull = () => {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else document.documentElement.requestFullscreen?.();
+      };
+      document.addEventListener("keydown", (e) => {
+        if (["ArrowRight", "PageDown", " "].includes(e.key)) (e.preventDefault(), go(i + 1));
+        if (["ArrowLeft", "PageUp"].includes(e.key)) (e.preventDefault(), go(i - 1));
+        if (e.key === "Home") go(0);
+        if (e.key === "End") go(slides.length - 1);
+        if (e.key === "f" || e.key === "F") toggleFull();
+      });
+      document.querySelector("[data-prev]")!.addEventListener("click", () => go(i - 1));
+      document.querySelector("[data-next]")!.addEventListener("click", () => go(i + 1));
+      document.querySelector("[data-full]")!.addEventListener("click", toggleFull);
+      let x0 = 0;
+      addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+      addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1));
+      });
+      go((parseInt(location.hash.slice(1)) || 1) - 1);
+      addEventListener("hashchange", () => go((parseInt(location.hash.slice(1)) || 1) - 1));
+    </script>
+
+    <style>
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        overflow: hidden;
+      }
+      .slide {
+        position: fixed;
+        inset: 0;
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        padding: 6vh 6vw 9vh;
+        background-color: var(--kraft);
+        font-size: clamp(1rem, min(2.05vw, 3.6vh), 3rem);
+      }
+      .slide.on {
+        display: flex;
+        animation: in 0.5s ease;
+      }
+      @keyframes in {
+        from {
+          opacity: 0;
+          translate: 0 14px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .slide.on {
+          animation: none;
+        }
+      }
+      h1 {
+        font-size: 2.5em;
+        line-height: 1.2;
+        margin-bottom: 0.4em;
+      }
+      h2 {
+        font-size: 1.7em;
+        line-height: 1.3;
+        margin: 0 0 0.5em;
+        text-wrap: balance;
+      }
+      .eyebrow {
+        font-size: 0.72em;
+      }
+      .lead {
+        color: var(--ink-soft);
+        line-height: 1.7;
+      }
+      .lead b {
+        color: var(--ink);
+      }
+      code {
+        font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+        background: #fbf4e2;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 0.05em 0.3em;
+        font-size: 0.9em;
+        white-space: pre-wrap;
+      }
+      .agenda {
+        list-style: none;
+        margin: 0.6em 0 0;
+        padding: 0;
+        display: grid;
+        gap: 0.35em;
+        font-size: 0.85em;
+        color: var(--ink-soft);
+      }
+      .agenda b {
+        display: inline-block;
+        min-width: 4.2em;
+        color: var(--rust);
+        font-family: var(--display);
+        font-weight: 400;
+      }
+      .parts {
+        position: fixed;
+        top: 2.2vh;
+        left: 6vw;
+        right: 6vw;
+        display: flex;
+        gap: 0.5vw;
+        font-size: clamp(0.6rem, 1.1vw, 1.2rem);
+      }
+      .parts span {
+        flex: 1;
+        padding: 0.25em 0.6em;
+        border-radius: 999px;
+        background: #fbf4e2aa;
+        color: var(--ink-soft);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .parts span.now {
+        background: var(--moss);
+        color: #fff;
+      }
+      .parts span.past {
+        background: #3f6b4d33;
+        color: var(--moss-deep);
+      }
+      .divider .big-no {
+        font-family: var(--display);
+        font-size: 4.2em;
+        line-height: 1;
+        color: var(--ginkgo-deep);
+      }
+      .quote {
+        margin: 0 0 0.6em;
+        font-size: 2em;
+        line-height: 1.4;
+        border-left: 6px solid var(--ginkgo);
+        padding-left: 0.7em;
+      }
+      .src {
+        margin: 1em 0 0;
+        font-size: 0.6em;
+        color: var(--ink-soft);
+      }
+      .src a {
+        color: inherit;
+      }
+      .cards2,
+      .cards3,
+      .cards4 {
+        display: grid;
+        gap: 1.4vw;
+        margin: 0.4em 0 0.8em;
+      }
+      .cards2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .cards3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .cards4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .cards2 > div,
+      .cards3 > div,
+      .cards4 > div {
+        background: var(--paper);
+        border-radius: 16px;
+        padding: 0.8em 0.9em;
+        box-shadow: var(--shadow);
+      }
+      .cards2 b,
+      .cards3 b,
+      .cards4 b {
+        display: block;
+        font-size: 1.1em;
+      }
+      .cards2 p,
+      .cards3 p,
+      .cards4 p {
+        margin: 0.35em 0 0;
+        font-size: 0.78em;
+        line-height: 1.55;
+        color: var(--ink-soft);
+      }
+      .cards3 small,
+      .cards4 small {
+        color: var(--rust);
+        font-size: 0.7em;
+      }
+      .tag {
+        display: inline-grid;
+        place-items: center;
+        width: 1.7em;
+        height: 1.7em;
+        border-radius: 50%;
+        background: var(--ginkgo);
+        font-family: var(--display);
+        margin-bottom: 0.3em;
+      }
+      .side {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr);
+        gap: 3vw;
+        align-items: center;
+        min-height: 0;
+      }
+      .side h2 {
+        font-size: 1.5em;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+      .stack {
+        display: grid;
+        gap: 2vh;
+        min-height: 0;
+      }
+      .stack .txt {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+        gap: 0 3vw;
+        align-items: start;
+      }
+      .stack h2 {
+        margin: 0;
+      }
+      .do {
+        margin: 0;
+        padding-left: 1.3em;
+        display: grid;
+        gap: 0.35em;
+        line-height: 1.45;
+      }
+      .do li::marker {
+        color: var(--rust);
+        font-family: var(--display);
+      }
+      .do.inline3 {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.4em 2.4vw;
+        font-size: 0.8em;
+        margin-top: 0.6em;
+      }
+      .note,
+      .warn {
+        margin: 0.8em 0 0;
+        padding: 0.4em 0.7em;
+        border-radius: 0 10px 10px 0;
+        font-size: 0.75em;
+        line-height: 1.5;
+      }
+      .note {
+        background: #f3cf6340;
+        border-left: 4px solid var(--ginkgo);
+      }
+      .warn {
+        background: #b4552d14;
+        border-left: 4px solid var(--rust);
+      }
+      .shot {
+        margin: 0;
+        display: grid;
+        place-items: center;
+        min-height: 0;
+      }
+      .shot img,
+      .pair img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        border-radius: 10px;
+        border: 2px solid var(--line);
+        background: #fff;
+        box-shadow: var(--shadow);
+      }
+      .shot img {
+        max-height: 72vh;
+        width: auto;
+      }
+      .stack .shot img {
+        max-height: 56vh;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2.4vw;
+        align-items: start;
+      }
+      .pair figure {
+        margin: 0;
+        display: grid;
+        gap: 0.3em;
+        justify-items: center;
+      }
+      .pair figcaption {
+        font-size: 0.7em;
+        color: var(--rust);
+        font-family: var(--display);
+      }
+      .pair img {
+        width: 100%;
+        max-height: 44vh;
+        object-fit: contain;
+        object-position: top;
+      }
+      .pair.price img {
+        max-height: 50vh;
+      }
+      .mdt,
+      .cmp {
+        border-collapse: collapse;
+        width: 100%;
+        background: var(--paper);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        font-size: 0.72em;
+      }
+      .mdt th,
+      .mdt td,
+      .cmp th,
+      .cmp td {
+        text-align: left;
+        padding: 0.45em 0.7em;
+        border-bottom: 1px dashed var(--line);
+        vertical-align: top;
+        line-height: 1.45;
+      }
+      .mdt thead th,
+      .cmp thead th {
+        background: #3f6b4d22;
+        color: var(--moss-deep);
+      }
+      .cmp tbody th {
+        white-space: nowrap;
+        color: var(--rust);
+        font-weight: 400;
+      }
+      .cmp {
+        font-size: 0.66em;
+      }
+      .cmp td:nth-child(2) {
+        background: #3f6b4d0d;
+      }
+      .flow {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4em;
+        font-size: 0.85em;
+      }
+      .flow span {
+        padding: 0.3em 0.7em;
+        border-radius: 12px;
+        background: var(--paper);
+        border: 2px solid var(--line);
+        text-align: center;
+      }
+      .flow span small {
+        display: block;
+        font-size: 0.65em;
+        color: var(--ink-soft);
+      }
+      .flow .zm {
+        border-color: var(--moss);
+      }
+      .flow b {
+        color: var(--rust);
+      }
+      .check {
+        list-style: none;
+        margin: 0.4em 0 0;
+        padding: 0;
+        display: grid;
+        gap: 0.5em;
+      }
+      .check li::before {
+        content: "☐ ";
+        color: var(--moss);
+      }
+      .url {
+        margin: 0.8em 0 0;
+        font-size: 0.6em;
+        color: var(--ink-soft);
+        word-break: break-all;
+      }
+      .hud {
+        position: fixed;
+        right: 2vw;
+        bottom: 2vh;
+        display: flex;
+        gap: 0.4rem;
+        align-items: center;
+        font-size: 0.9rem;
+        opacity: 0.55;
+        transition: opacity 0.2s;
+      }
+      .hud:hover {
+        opacity: 1;
+      }
+      .hud a,
+      .hud button {
+        font: inherit;
+        color: var(--ink);
+        text-decoration: none;
+        border: 1.5px solid var(--line);
+        background: var(--paper);
+        border-radius: 999px;
+        padding: 0.2rem 0.7rem;
+        cursor: pointer;
+      }
+      .num {
+        display: inline-block;
+        font-family: var(--display);
+        color: var(--rust);
+        font-size: 0.7em;
+        margin-bottom: 0.3em;
+      }
+      .part-list {
+        margin: 0.4em 0 0;
+        padding-left: 1.3em;
+        color: var(--ink-soft);
+        columns: 2;
+        column-gap: 4vw;
+        font-size: 0.85em;
+        line-height: 1.7;
+      }
+      .dois {
+        list-style: none;
+        margin: 0.6em 0 0;
+        padding: 0;
+        display: grid;
+        gap: 0.3em;
+        font-size: 0.72em;
+      }
+      .solo {
+        max-width: 44em;
+      }
+      .solo .do {
+        font-size: 1.05em;
+      }
+      .code {
+        margin: 0.5em 0 0;
+        padding: 0.5em 0.8em;
+        background: #2b2620;
+        color: #f4ead8;
+        border-radius: 8px;
+        font-size: 0.55em;
+        line-height: 1.5;
+        white-space: pre-wrap;
+      }
+      .mac {
+        margin: 0.5em 0 0;
+        font-size: 0.7em;
+        color: var(--ink-soft);
+        line-height: 1.5;
+      }
+      .mac b {
+        display: inline-block;
+        margin-right: 0.5em;
+        padding: 0 0.5em;
+        border-radius: 999px;
+        background: var(--ink-soft);
+        color: #fff;
+        font-size: 0.85em;
+        font-weight: 400;
+      }
+      .why {
+        margin: -0.2em 0 0.7em;
+        font-size: 0.82em;
+        color: var(--ink-soft);
+        line-height: 1.5;
+      }
+      .why b {
+        display: inline-block;
+        margin-right: 0.5em;
+        padding: 0 0.5em;
+        border-radius: 999px;
+        background: var(--moss);
+        color: #fff;
+        font-size: 0.8em;
+        font-weight: 400;
+      }
+      .kv {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.5em 1em;
+        margin: 0.8em 0 0;
+      }
+      .kv dt {
+        color: var(--rust);
+        font-family: var(--display);
+      }
+      .kv dd {
+        margin: 0;
+      }
+      .do.big {
+        font-size: 1.1em;
+        gap: 0.6em;
+      }
+      .agenda {
+        display: block;
+        columns: 2;
+        column-gap: 4vw;
+        font-size: 0.72em;
+        margin-top: 0.8em;
+      }
+      .agenda li {
+        margin-bottom: 0.2em;
+      }
+      /* 手機直著看：一頁一頁往下捲，字放大 */
+      @media (max-width: 48rem) {
+        [data-full] {
+          display: none;
+        }
+        .parts {
+          display: none;
+        }
+        .slide {
+          overflow-y: auto;
+          justify-content: flex-start;
+          padding: 6vh 5vw 12vh;
+          font-size: 1.05rem;
+        }
+        .side,
+        .pair,
+        .cards2,
+        .cards3,
+        .cards4,
+        .stack .txt,
+        .do.inline3 {
+          grid-template-columns: 1fr !important;
+        }
+        .shot img,
+        .pair img {
+          max-height: none !important;
+          width: 100% !important;
+        }
+        .quote {
+          font-size: 1.5em;
+        }
+        .cmp,
+        .mdt {
+          font-size: 0.8em;
+        }
+        .cmp tbody th {
+          white-space: normal;
+        }
+        .hud {
+          font-size: 0.8rem;
+          opacity: 0.9;
+        }
+      }
+      @media print {
+        @page {
+          size: 1920px 1080px;
+          margin: 0;
+        }
+        html,
+        body {
+          height: auto;
+          overflow: visible;
+        }
+        .hud,
+        .parts {
+          display: none !important;
+        }
+        .slide {
+          display: flex !important;
+          position: relative;
+          inset: auto;
+          width: 1920px;
+          height: 1080px;
+          break-after: page;
+          animation: none !important;
+        }
+      }
+    </style>
+  </body>
+</html>

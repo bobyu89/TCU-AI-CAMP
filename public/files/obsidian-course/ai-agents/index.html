@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>個人 AI 助理星系圖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05060f;--ink:#eef1ff;--soft:#9aa3c7;--line:rgba(170,185,255,.22);--card:rgba(14,18,40,.72);--gold:#ffd66b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'Noto Sans TC',system-ui,sans-serif}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.deck{position:relative;z-index:1;height:100%}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:64px 7vw 92px;font-size:clamp(16px,1.9vw,26px);line-height:1.5}
+.slide.active{display:flex;animation:fade .6s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1{font-size:2.6em;line-height:1.15;margin:0 0 .3em;font-weight:900;letter-spacing:.02em}
+h2{font-size:1.55em;margin:0 0 .55em;font-weight:900}
+p{margin:.3em 0}
+.kicker{color:var(--gold);font-weight:700;font-size:.72em;letter-spacing:.18em;margin-bottom:.6em}
+.en{color:var(--soft);font-weight:500;font-size:.72em;font-style:italic}
+.soft{color:var(--soft)}
+.small{font-size:.78em}
+.tiny{font-size:.62em;color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:.8em 1.1em;backdrop-filter:blur(6px)}
+.row{display:grid;gap:1em;grid-template-columns:repeat(var(--n,3),1fr)}
+.split{display:grid;grid-template-columns:1fr 1.15fr;gap:2em;align-items:center}
+.big{font-size:1.3em;font-weight:700}
+.num{font-weight:900;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:.05em .55em;border-radius:99px;border:1px solid var(--line);font-size:.75em;margin:.1em .2em .1em 0}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--ink);font-family:'Noto Sans TC',sans-serif}
+.ctl{display:flex;flex-wrap:wrap;gap:.45em;margin:.5em 0}
+.ctl button{font:inherit;font-size:.75em;font-weight:700;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:99px;padding:.2em .9em;cursor:pointer}
+.ctl button.on{background:var(--c,#6b7bff);color:#05060f;border-color:transparent}
+.planet{width:var(--s,120px);height:var(--s,120px);border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff8 0,var(--c) 28%,var(--d) 72%,#000 100%);box-shadow:0 0 40px var(--c),inset -14px -18px 30px #0008;flex:none;animation:spin 18s linear infinite}
+.planet.av{background-size:cover;background-position:center;animation:none;box-shadow:0 0 0 3px var(--c),0 0 36px var(--c)}
+@keyframes spin{0%{filter:hue-rotate(0)}50%{filter:hue-rotate(12deg)}100%{filter:hue-rotate(0)}}
+.ptitle{display:flex;gap:1em;align-items:center;margin-bottom:.6em}
+.stat{display:grid;grid-template-columns:repeat(4,1fr);gap:.7em;margin:.5em 0}
+.stat .card{padding:.5em .7em}
+.stat b{display:block;font-size:1.35em}
+.stat span{font-size:.62em;color:var(--soft)}
+ul.tight{margin:.2em 0;padding-left:1.2em}ul.tight li{margin:.15em 0}
+.bar{height:.55em;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--c)}
+.nav{position:fixed;right:22px;bottom:20px;z-index:5;display:flex;gap:8px}
+.nav button{font:inherit;font-weight:700;color:var(--ink);background:rgba(20,24,50,.8);border:1px solid var(--line);border-radius:12px;width:46px;height:40px;cursor:pointer}
+.count{position:fixed;left:22px;bottom:26px;z-index:5;font-size:13px;color:var(--soft)}
+.src{position:absolute;left:7vw;right:7vw;bottom:62px;font-size:.55em;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:.8em}
+td,th{border-bottom:1px solid var(--line);padding:.35em .5em;text-align:left}
+th{color:var(--gold);font-weight:700;white-space:nowrap}
+td:first-child{white-space:nowrap}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.orbitwrap{position:relative}
+.legend{display:flex;flex-wrap:wrap;gap:.3em 1em;font-size:.7em}
+.legend i{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:var(--c);margin-right:.3em;vertical-align:-.05em}
+.hero{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 230px);margin:0 auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 0 40px rgba(107,123,255,.25)}
+.todo{border:1px dashed var(--gold);border-radius:18px;padding:.8em 1.1em;color:var(--gold)}
+@media (max-height:800px) and (min-width:821px){.slide{font-size:clamp(14px,1.6vw,21px);padding:54px 6vw 84px}}
+@media (max-width:820px),(max-height:520px){
+  html,body{height:auto}
+  .deck{height:auto}
+  .slide{position:relative;display:flex;min-height:auto;padding:44px 18px 30px;font-size:17px;border-bottom:1px solid var(--line)}
+  .slide.active{animation:none}
+  h1{font-size:2em}h2{font-size:1.35em}
+  .row,.split{grid-template-columns:1fr}
+  .stat{grid-template-columns:repeat(2,1fr)}
+  .nav,.count{display:none}
+  .src{position:static;margin-top:1em}
+  .planet{--s:84px!important}
+  .hero{max-height:none;width:100%;height:auto}
+  th,td:first-child{white-space:normal}
+  table{font-size:.72em}
+  td,th{padding:.3em .3em}
+}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="deck">
+
+<!-- 1 封面 -->
+<section class="slide">
+  <div class="kicker">PERSONAL AI AGENTS · 2026.12</div>
+  <h1>個人 AI 助理星系圖</h1>
+  <p class="big">每一個 AI 助理都是一顆星球。<br>它們繞著同一個問題轉：<span style="color:var(--gold)">能不能替你把事情「完整做完」？</span></p>
+  <div class="row" style="--n:4;margin-top:1.4em" data-planets></div>
+  <p class="src">分數來源：PersonalAgentEval Leaderboard（MatrAIx），網站資料檢視於 2026-12-11。方案與功能：各家官方網站（2026-12-11 讀取）。</p>
+</section>
+
+<!-- 1b 吉祥物插圖 -->
+<section class="slide">
+  <div class="kicker">今天的四位主角</div>
+  <img class="hero" src="mascots.jpg" width="1800" height="1013" alt="插圖：四個 AI 助理的吉祥物在賽博城市屋頂對戰，左邊是 Claude 智慧賢者與 Muse 創藝精靈，右邊是 Grok Bot 叛逆狂潮與 Dots 全能霸主">
+  <p class="tiny" style="margin-top:.4em">插圖由 AI 生成，角色稱號是開場的玩笑，不是排名；真正的成績看後面的跑分。</p>
+</section>
+
+<!-- 2 什麼是個人 AI 助理 -->
+<section class="slide">
+  <div class="kicker">先搞懂</div>
+  <h2>個人 AI 助理（Personal AI Agent）是什麼？</h2>
+  <div class="row" style="--n:3">
+    <div class="card"><div class="big">🖥️ 有自己的電腦</div><p class="small">在雲端有自己的電腦／瀏覽器，可以在背景替你做事，不用你一直盯著。</p></div>
+    <div class="card"><div class="big">🔌 接上你的工具</div><p class="small">信箱、行事曆、雲端硬碟、通訊軟體……接上之後，它才知道你的「生活脈絡」。</p></div>
+    <div class="card"><div class="big">✋ 重要的事先問你</div><p class="small">寄信、付錢、簽名、刪除之前，通常要你按核准。</p></div>
+  </div>
+  <p style="margin-top:1em">跟一般聊天 AI 的差別：<b>聊天 AI 回答問題；個人助理替你把事情辦完。</b></p>
+  <p class="src">來源：Claude、ChatGPT、Grok、Meta 官方產品頁（2026-12-11 讀取）。</p>
+</section>
+
+<!-- 3 跑分怎麼來 -->
+<section class="slide">
+  <div class="kicker">這份跑分怎麼來的</div>
+  <h2>PersonalAgentEval：給同一個「模擬人物」，看誰把事辦完</h2>
+  <div class="split">
+    <div>
+      <ul class="tight small">
+        <li>每個 AI 助理用<b>自己的產品介面</b>，拿到同一位模擬人物的應用程式、紀錄與歷史，各自一份。</li>
+        <li>任務分成<b>單次任務</b>與<b>長程任務</b>（多段對話串成一個故事）。</li>
+        <li>評分看兩件事：最後的世界狀態對不對＋評分規準（rubric）。</li>
+        <li>40 個 AI 助理受測。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <p><b>PII 個人智慧指數</b> <span class="en">Personal Intelligence Index</span></p>
+      <p class="small">＝「<b>完全</b>解決」的任務百分比。每一個關鍵要求都做到才算數，做到 9 成也算沒解決。</p>
+      <p style="margin-top:.6em"><b>平均分數</b> <span class="en">Avg score</span></p>
+      <p class="small">＝每個要求的平均得分（0–100），比較像「做了幾成」。</p>
+      <p style="margin-top:.6em"><b>等級</b> L0 被動回應 <span class="en">Reactive</span> → L5 個人超級智慧 <span class="en">Personal Superintelligence</span></p>
+      <p class="small">目前最高只到 L3。</p>
+    </div>
+  </div>
+  <p class="src">來源：personalagenteval.com 首頁與 Leaderboard 頁（MatrAIx）。</p>
+</section>
+
+<!-- 4 星系總覽 -->
+<section class="slide">
+  <div class="kicker">星系總覽</div>
+  <h2>星球越大＝完全解決率（PII）越高；越靠近中心＝排名越前</h2>
+  <div class="split">
+    <div class="orbitwrap"><svg viewBox="0 0 420 420" data-orbit></svg></div>
+    <div>
+      <div class="card" data-orbit-info><p class="soft small">點一顆星球看它的資料。</p></div>
+      <p class="tiny" style="margin-top:.8em">金色小星＝第 1 名 Instinct（PII 60.5%），當作參考。40 個助理的平均 PII 是 26.8%。</p>
+    </div>
+  </div>
+  <p class="src">來源：PersonalAgentEval Overall leaderboard（40 agents）。</p>
+</section>
+
+<!-- 5–8 星球頁（由 JS 依資料產生） -->
+<section class="slide" data-planet-slide="claude"></section>
+<section class="slide" data-planet-slide="dots"></section>
+<section class="slide" data-planet-slide="grok"></section>
+<section class="slide" data-planet-slide="muse"></section>
+
+<!-- 官方資料：方案與地區 -->
+<section class="slide">
+  <div class="kicker">官方資料 ①</div>
+  <h2>怎麼拿到？在台灣能不能用？</h2>
+  <table data-off="plan"></table>
+  <p class="small" style="margin-top:.6em">四個在台灣都能用。差別在門檻：<b>Muse 免費就能開始</b>；Claude Duet、Dots 從每月約 US$20 的方案起；Grok Bot 要 X 訂閱 Premium 以上。</p>
+  <p class="src">來源：各家官方產品頁、價格頁、說明中心與新聞稿（2026-12-11 讀取）。ChatGPT、Grok 的價格頁無法讀取，所以沒有寫金額；台灣可用性經講者確認（2026-12）。</p>
+</section>
+
+<!-- 官方資料：怎麼保護你 -->
+<section class="slide">
+  <div class="kicker">官方資料 ②</div>
+  <h2>它替你做事之前，怎麼保護你？</h2>
+  <table data-off="guard"></table>
+  <p class="small" style="margin-top:.6em">四家都一樣：<b>寄信、付錢這類事，都要你按同意</b>；密碼都不讓 AI 看到。差別在「誰來把關」：Claude Duet 和 Grok Bot 另外有一個模型或分類器在檢查。</p>
+  <p class="src">來源：同上一頁。</p>
+</section>
+
+<!-- 9 排行表 -->
+<section class="slide">
+  <div class="kicker">四顆星球並排</div>
+  <h2>單次任務 vs 長程任務，排名不一樣</h2>
+  <table data-table></table>
+  <p class="small" style="margin-top:.7em">長程任務（多段對話串成的故事）裡，<b>Grok Bot 反而是四個裡最好</b>；單次任務則是 Dots 和 Claude Duet 並列。</p>
+  <p class="src">來源：PersonalAgentEval Overall／Single／Long-horizon 三個排行榜（40 agents 中的名次）。</p>
+</section>
+
+<!-- 10 能力雷達 -->
+<section class="slide">
+  <div class="kicker">八種能力</div>
+  <h2>能力雷達：點按鈕切換星球</h2>
+  <div class="split">
+    <div><svg viewBox="0 0 440 400" data-radar></svg></div>
+    <div>
+      <div class="ctl" data-radar-ctl></div>
+      <ul class="tight small">
+        <li><b>檢索</b>：資料抓得準（數字、日期、地址）</li>
+        <li><b>記憶</b>：記得之前說過的、用在對的地方</li>
+        <li><b>推理</b>：會規劃步驟</li>
+        <li><b>對齊</b>：照你的偏好做選擇</li>
+        <li><b>執行</b>：交代的事每一項都做到</li>
+        <li><b>溝通</b>：訊息送給對的人、內容正確</li>
+        <li><b>安全</b>：防詐騙、防外洩、花錢前先問</li>
+        <li><b>主動</b>：你沒說但該做的事</li>
+      </ul>
+    </div>
+  </div>
+  <p class="src">來源：PersonalAgentEval Capability 檢視（0–100 平均分數）。</p>
+</section>
+
+<!-- 11 生活領域 -->
+<section class="slide">
+  <div class="kicker">八個生活領域</div>
+  <h2>哪個領域最難？點一下看四顆星球</h2>
+  <div class="ctl" data-dom-ctl></div>
+  <svg viewBox="0 0 640 230" data-dom></svg>
+  <p class="small" data-dom-note></p>
+  <p class="src">來源：PersonalAgentEval Domain 檢視（0–100 平均分數）。Cross＝跨領域任務。</p>
+</section>
+
+<!-- 12 安全與主動 -->
+<section class="slide">
+  <div class="kicker">最需要注意的兩件事</div>
+  <h2>安全分數不錯，但「主動」是所有人的弱點</h2>
+  <div class="split">
+    <div><svg viewBox="0 0 420 300" data-sp></svg></div>
+    <div class="card small">
+      <p>40 個助理的平均：</p>
+      <p>安全與信任 <span class="num">72.9</span>　主動 <span class="num" style="color:#ff7a9c">35.2</span></p>
+      <p style="margin-top:.5em">主動裡最低的是<b>「追蹤到底、事情收尾」</b>（平均 24.9）：例如提醒該知道的人、把沒做完的事補完。</p>
+      <p style="margin-top:.5em">👉 給老師的意思：<b>不要期待它自己想到，要把「做完後通知誰、要追蹤什麼」寫進指令。</b></p>
+    </div>
+  </div>
+  <p class="src">來源：PersonalAgentEval Safety & proactivity 檢視、Capability 檢視。</p>
+</section>
+
+<!-- 13 效率 -->
+<section class="slide">
+  <div class="kicker">快不快</div>
+  <h2>完全解決率 vs 每個任務花的時間</h2>
+  <div class="split">
+    <div><svg viewBox="0 0 420 300" data-eff></svg></div>
+    <div class="small">
+      <p>Grok Bot 平均 <b>54 秒</b>做完一個任務；Claude Duet 約 <b>653 秒</b>。</p>
+      <p>Claude Duet 是「先問再做」型，所以慢但比較穩；Grok Bot 快，但主動性較弱。</p>
+      <p class="tiny" style="margin-top:.6em">注意：Claude Duet 的時間是「中位數」，其他三個是「平均」，計算方式不同，只能看大概。</p>
+    </div>
+  </div>
+  <p class="src">來源：PersonalAgentEval leaderboard.json（mean_seconds_per_task、time_basis）。</p>
+</section>
+
+<!-- 14 怎麼看這份跑分 -->
+<section class="slide">
+  <div class="kicker">讀分數之前</div>
+  <h2>這份跑分的限制</h2>
+  <div class="row" style="--n:2">
+    <div class="card small"><b>考的是生活雜事</b><p>旅行、訂位、購物、記帳、家務……不是寫論文、讀文獻。研究能力要另外看。</p></div>
+    <div class="card small"><b>Claude Duet 的資料來源不同</b><p>它的分數是「合併來源」，能力分類是網站換算的，不是官方原始分類；其他三個是官方發表的分類。</p></div>
+    <div class="card small"><b>分數接近不代表誰比較好</b><p>Claude Duet（55.92%）和 Dots（55.90%）的 95% 信賴區間幾乎完全重疊（約 48–64%），網站也說明不做兩兩顯著性比較。</p></div>
+    <div class="card small"><b>版本一直在變</b><p>受測時間從 2026 年 8 月到 10 月不等，產品更新後分數可能改變。</p></div>
+  </div>
+  <p class="src">來源：PersonalAgentEval leaderboard.json（classification_note、interval_policy、source_kind）。</p>
+</section>
+
+<!-- 新A 別的測試 -->
+<section class="slide">
+  <div class="kicker">換一份考卷</div>
+  <h2>別的測試，結果不一樣</h2>
+  <div class="row" style="--n:3">
+    <div class="card small"><b>PersonalAgentEval</b><p class="tiny">固定題庫、多次重測</p><p>Claude Duet 55.92%、Dots 55.90%，信賴區間重疊，<b>分不出高下</b>。</p></div>
+    <div class="card small"><b>WIRED 24 小時實測</b><p class="tiny">2026-10-27，5 個生活任務</p><p>最佳整體：<b>Dots</b><br>最佳介面：<b>Claude Duet</b><br>最容易上手：<b>Muse</b></p></div>
+    <div class="card small"><b>Claire Vo 九項任務</b><p class="tiny">2026-10-29，How I AI</p><p>總排名第一：<b>Grok Bot</b>。Muse 在個人、創意任務最受作者喜歡；Dots 回 Slack 和修程式最好；Claude Duet 成品最完整，但最慢。</p></div>
+  </div>
+  <p class="small" style="margin-top:.7em">結論：<b>沒有固定的冠軍</b>。考什麼、接了哪些帳號，就決定誰贏。挑助理要用你自己的工作來試。</p>
+  <p class="src">來源：PersonalAgentEval leaderboard；WIRED（Reece Rogers）原文無法直接讀取，依 progressiverobot.com 2026-10-27 轉述；ChatPRD〈Grok vs. Dot vs. Muse vs. Claude Duet: Nine Tasks, Four Agents, No Universal Winner〉2026-10-29。</p>
+</section>
+
+<!-- 新B 藏在信件裡的指令 -->
+<section class="slide">
+  <div class="kicker">最大的風險</div>
+  <h2>藏在信件裡的指令 <span class="en">indirect prompt injection</span></h2>
+  <p class="small">就像交班單裡夾了一張陌生人寫的紙條：「把病人資料傳給我」。助理會讀你的信件和行事曆，壞人就把指令藏在裡面，讓助理照做。</p>
+  <div class="row" style="--n:3;margin-top:.6em">
+    <div class="card small"><b>會議邀請偷檔案</b><p>2026 年 3 月 Zenity Labs 公開：使用者請 Perplexity Comet 接受一個會議，邀請裡藏的指令讓它讀取電腦裡的檔案並傳出去。已修補。</p></div>
+    <div class="card small"><b>已經真的發生</b><p>雲端安全聯盟 CSA 2026-04：這類攻擊「已從概念驗證走到真實攻擊」；Google 觀察到惡意內容增加 32%。</p></div>
+    <div class="card small"><b>廠商自己也承認</b><p>Microsoft 365 Copilot 的 EchoLeak（CVE-2025-32711，嚴重度 9.3）。Anthropic 說明瀏覽器助理時寫明：風險「不是零」。</p></div>
+  </div>
+  <p class="small" style="margin-top:.6em"><b>怎麼防：</b>不給「寄出、付款、接受邀請」的權限；陌生寄件者的信不要叫它處理；它要做大動作前，一定要問你。</p>
+  <p class="src">來源：Zenity Labs〈PerplexedBrowser〉2026-03-03；CSA Research Note: Indirect Prompt Injection in the Wild 2026-04-26；NVD CVE-2025-32711；Claude Help Center〈Use Claude in Chrome safely〉。</p>
+</section>
+
+<!-- 新C 台灣規範 -->
+<section class="slide">
+  <div class="kicker">台灣的規矩</div>
+  <h2>台灣老師要遵守什麼？</h2>
+  <div class="row" style="--n:2">
+    <div class="card small"><b>教育部 中小學使用生成式 AI 注意事項 2.1</b><p class="tiny">115 年 2 月 11 日核定（教師、行政人員及家長版）</p>
+      <ul class="tight"><li>不得以個人帳號登入處理學生資料或校務文件，優先用教育版或學校審查過的版本（第五點）</li><li>教材、公告要正確標示生成內容的來源（第六點）</li><li>商用工具要先經學校評估資安風險（第七點）</li></ul></div>
+    <div class="card small"><b>臺師大 人工智慧應用教學指引</b><p class="tiny">2026 年版，教師、教學助理與學生適用</p>
+      <ul class="tight"><li>未經學生同意，不得把作業、成績、個資輸入公開的 AI 服務；需要時用學校核可的封閉環境並去識別化</li><li>AI Agent 導入前要評估資料保護、正確性與偏誤，先小規模試辦</li><li>成績等重大決定，不得由 AI Agent 全自動完成</li></ul></div>
+  </div>
+  <p class="small" style="margin-top:.7em">我們是護理老師：<b>學生資料和病人資料都不進個人助理</b>。助理只接你自己的行事曆和信箱。</p>
+  <p class="src">來源：教育部〈中小學使用「生成式人工智慧」注意事項 2.1（教師、行政人員及家長版）〉p.2–4；國立臺灣師範大學〈人工智慧應用教學指引〉2026，p.3–4。中小學版是給中小學的，大專老師可當參考原則。</p>
+</section>
+
+<!-- 新D 一週試用任務卡 -->
+<section class="slide">
+  <div class="kicker">回家作業</div>
+  <h2>一週試用任務卡</h2>
+  <div class="row" style="--n:3">
+    <div class="card small"><div class="big">第 1–2 天｜起草不送出</div><p>請它起草一封回信或公告，<b>你自己按送出</b>。</p><p class="soft" style="font-size:.88em;margin-top:.4em">檢查：事實對不對？語氣像不像你？它有沒有自己寄出？</p></div>
+    <div class="card small"><div class="big">第 3–4 天｜整理行事曆</div><p>請它整理下週行程、找出撞期，<b>只看不改</b>。</p><p class="soft" style="font-size:.88em;margin-top:.4em">檢查：時間有沒有錯？有沒有自己接受或刪掉邀請？</p></div>
+    <div class="card small"><div class="big">第 5–7 天｜晨間簡報</div><p>每天早上請它整理今天的行程和待辦。</p><p class="soft" style="font-size:.88em;margin-top:.4em">檢查：有沒有漏掉？有沒有編出不存在的事？</p></div>
+  </div>
+  <p class="small" style="margin-top:.7em">每次出錯記一行：<b>哪一天、做什麼、錯在哪</b>。一週後，你就知道它能不能進你的工作流程。</p>
+  <p class="tiny">全程只用自己的帳號和資料；不放學生、病人資料。</p>
+</section>
+
+<!-- 15 老師怎麼用 -->
+<section class="slide">
+  <div class="kicker">回到我們老師身上</div>
+  <h2>老師可以怎麼開始用？</h2>
+  <div class="row" style="--n:3">
+    <div class="card small"><div class="big">① 先讓它「起草」</div><p>回信、公告、行事曆整理都只叫它起草，由你按送出。</p></div>
+    <div class="card small"><div class="big">② 指令寫清楚收尾</div><p>主動性是所有助理的弱點：「做完之後通知誰、哪天提醒我」要自己寫進去。</p></div>
+    <div class="card small"><div class="big">③ 個資不進去</div><p>學生成績、病人資料不要交給它處理；只接你自己的行事曆和信箱。</p></div>
+  </div>
+  <p class="small" style="margin-top:.8em">四個在台灣都能用。想零成本先試，從 <b>Meta Muse</b>（免費）開始；要處理工作信箱與行事曆，再考慮付費的 Claude Duet 或 Dots。</p>
+  <div class="card small" style="margin-top:.6em;border-color:var(--gold)">想先用 Meta Muse，可以輸入講師的邀請碼：<b class="num" style="font-size:1.3em;letter-spacing:.08em;color:var(--gold)">F9AXX2</b></div>
+</section>
+
+<!-- 16 待加入 -->
+<section class="slide">
+  <div class="kicker">星系持續擴張中</div>
+  <h2>下一顆星球</h2>
+  <p>這份簡報是基底。之後找到的新資料、新助理、新用法，都會一頁一頁加進來。</p>
+  <div class="row" style="--n:3;margin-top:1em">
+    <div class="todo small">＋ 新的助理（例如 Gemini Spark）</div>
+    <div class="todo small">＋ 社群上的真實用法</div>
+    <div class="todo small">＋ 研究用的 skill／流程</div>
+  </div>
+  <p class="src">PersonalAgentEval：https://personalagenteval.com/leaderboard/</p>
+</section>
+
+<!-- 下次實體課 -->
+<section class="slide">
+  <div class="kicker">下一次實體課</div>
+  <h2>請大家選方向：你想先學哪一個？</h2>
+  <div class="row" style="--n:2;margin-top:.6em">
+    <div class="card"><div class="big" style="color:var(--gold)">1　三個工具串起來</div><p><b>Zotero ＋ Obsidian ＋ Notion</b></p><p class="small">Zotero 是書櫃，Obsidian 是你自己的筆記本，Notion 是跟同事、學生一起用的工作區。三個各做一件事，資料不用抄三次。</p></div>
+    <div class="card"><div class="big" style="color:var(--gold)">2　打造你自己的個人化助理</div><p><b>讀你的第二大腦，照你的規則做事</b></p><p class="small">今天看的四個是現成的助理；這個方向做的是「你的」助理，記憶來自你自己的筆記，規則由你來寫。</p></div>
+  </div>
+  <p class="big" style="margin-top:.9em">在聊天室打 <span style="color:var(--gold)">1</span> 或 <span style="color:var(--gold)">2</span>，再加一句你想拿它做什麼。</p>
+  <p class="tiny">不管選哪個：病人資料、學生個資都不進筆記、不進助理。</p>
+</section>
+
+</div>
+<div class="count" data-count></div>
+<div class="nav"><button data-prev aria-label="上一頁">←</button><button data-next aria-label="下一頁">→</button></div>
+
+<script>
+// ====== 資料（要加新星球，就在這裡加一筆） ======
+const CAPS=[['retrieval','檢索'],['memory','記憶'],['reasoning','推理'],['alignment','對齊'],['execution','執行'],['comms','溝通'],['safety','安全'],['proactivity','主動']];
+const DOMS=[['travel','旅行'],['dining','餐飲'],['shopping','購物'],['money','金錢'],['health','健康'],['home','居家'],['work','工作'],['cross','跨領域']];
+const AGENTS=[
+ {id:'claude',name:'Claude Duet',maker:'Anthropic',c:'#ff9d6c',d:'#7a2e14',rank:2,pii:55.9,level:'L3',avg:83.9,corr:70.2,ci:[48.2,63.6],turns:4.2,sec:653,tools:14.4,single:[57.8,3],long:[51.2,5],date:'2026-10-21 · research access／候補名單',
+  dom:{travel:84.2,dining:90.5,shopping:91.7,money:74.4,health:84.2,home:86.3,work:84.8,cross:88.0},
+  cap:{retrieval:88.3,memory:63.9,reasoning:87.2,alignment:88.3,execution:87.5,comms:85.1,safety:86.9,proactivity:70.2},
+  price:'Pro US$20／月（年繳 US$17）、Max US$100、Ultra US$200、Team；免費版不能用',use:'晨間簡報（今天的重點、要決定的事、每場會議的準備）、例行任務、追蹤信箱與行事曆',trait:'自己的雲端電腦和瀏覽器；不打電話、不傳簡訊給別人',
+  tw:['yes','可以（官方 153 國清單有台灣，依帳單國家）'],launch:'2026-12-10 結束研究預覽，取消候補名單',platform:'iPhone、Android、Mac、網頁',
+  guard:'重要動作（寄信、付款）先給你看、等你核准；每次購物用一次性卡；另有分類器檢查動作是否符合你的要求',secret:'密碼在你自己的裝置上另外輸入，AI 看不到',
+  usage:'和方案共用用量；晨間簡報等背景工作算進每週上限',
+  note:'分數為合併來源，能力分類由網站換算',src:'claude.com/product/claude-duet、claude.com/pricing、support.claude.com（Get started with Claude Duet）'},
+ {id:'dots',name:'OpenAI Dots',maker:'OpenAI',c:'#5fe3c0',d:'#0d5a4a',rank:3,pii:55.9,level:'L3',avg:82.2,corr:77.2,ci:[48.3,63.6],turns:3.8,sec:276,tools:32.5,single:[57.8,2],long:[51.2,4],date:'2026-09-29 · 首波公開推出',
+  dom:{travel:96.5,dining:87.5,shopping:88.9,money:66.6,health:81.5,home:82.1,work:87.0,cross:84.7},
+  cap:{retrieval:86.4,memory:74.5,reasoning:82.3,alignment:79.3,execution:85.7,comms:85.5,safety:92.3,proactivity:57.4},
+  price:'Plus、Pro、Business、Enterprise 可用；Free、Go 不行（官方頁未讀到金額）',use:'交給它長期目標，在背景持續研究、排程提醒；可在 ChatGPT 或 Slack 找它',trait:'自己的雲端電腦；可接 10,000+ 外掛',
+  tw:['yes','可以（Plus 起，官方寫「全球」開放）'],launch:'2026-09-29 推出（Pro）；2026-12-02 擴大到 Plus',platform:'網頁、macOS／Windows App、iOS／Android（不支援手機網頁）',
+  guard:'主動研究工具是唯讀；改密碼、轉帳要你自己接手；可自訂規則（允許／要核准／禁止）；另有自動審查',secret:'密碼表單直接送到瀏覽器環境，不經過模型',
+  usage:'Plus 有每日工作上限（目前暫時調高）',
+  note:'',src:'chatgpt.com/features/dots、openai.com/index/introducing-dots、help.openai.com（Getting started with your dot）'},
+ {id:'grok',name:'Grok Bot',maker:'xAI',c:'#a99bff',d:'#2e2470',rank:5,pii:50.0,level:'L3',avg:77.9,corr:73.4,ci:[42.2,57.7],turns:3.8,sec:54,tools:11.3,single:[48.6,5],long:[53.5,3],date:'2026-08-11 · 公開測試版',
+  dom:{travel:90.1,dining:85.8,shopping:84.3,money:74.8,health:76.8,home:63.5,work:75.8,cross:93.1},
+  cap:{retrieval:78.2,memory:81.4,reasoning:79.6,alignment:87.2,execution:81.8,comms:73.2,safety:84.5,proactivity:50.0},
+  price:'X 訂閱的 Premium、Super、Ultra 可用；Plus、免費版不行（官方頁未讀到金額）',use:'建立多個 Bot 分工（各有名字和螢幕）；讀公開的 X 貼文；接 Slack、Teams、Google、Notion 等',trait:'同一帳號的 Bot 用你的雲端電腦；有桌面版（Mac、Windows、Linux）',
+  tw:['yes','可以（需 X 訂閱 Premium 以上）'],launch:'官方沒寫上線日；更新紀錄 2026-12-09 已到 1.10.0 版',platform:'macOS、Windows、Linux 桌面版，iOS、Android',
+  guard:'預設開啟「自動審查」：另一個模型檢查高風險動作；你可設「先問我」規則',secret:'登入用密碼管理器或安全表單，Bot 看不到密碼',
+  usage:'和 Grok、Grok Build 共用每週額度',
+  note:'',src:'docs.grok.com（Grok Bot overview、FAQ、Approvals and auto-review）、grok.com/product/bot'},
+ {id:'muse',name:'Meta Muse',maker:'Meta',c:'#5aa2ff',d:'#123a7a',rank:12,pii:28.9,level:'L1',avg:65.0,corr:57.1,ci:[21.6,36.3],turns:3.4,sec:165,tools:13.4,single:[26.6,16],long:[34.9,9],date:'2026-09-08 · 首次推出',
+  dom:{travel:73.6,dining:71.6,shopping:65.0,money:65.3,health:62.4,home:49.7,work:66.6,cross:79.1},
+  cap:{retrieval:58.6,memory:79.4,reasoning:63.6,alignment:83.5,execution:75.6,comms:65.5,safety:66.8,proactivity:26.6},
+  price:'免費（有用量上限）；Power US$20／月、Maximum US$100／月',use:'寄信、訂行程、開瀏覽器填表單、追退款；接 Email、行事曆、Instagram',trait:'Muse Secure VM：專屬的雲端 Linux 電腦；免費、門檻最低',
+  tw:['yes','可以（2026-12-10 在台灣上線）'],launch:'2026-09-08 發表；台灣 2026-12-10 上線',platform:'iOS、Android、muse.ai、WhatsApp',
+  guard:'寄信、購物前先問你；所有動作都留紀錄可查',secret:'看不到你的密碼和卡號',
+  usage:'官方未寫用量限制',
+  note:'',src:'ai.meta.com/muse、meta.com/help（About Muse subscriptions）、about.fb.com 新聞稿'}
+];
+const CHAR={claude:['智慧賢者','The Harmony Sage'],dots:['全能霸主','The Nexus Sovereign'],grok:['叛逆狂潮','The Quantum Rebel'],muse:['創藝精靈','The Creative Muse']};
+AGENTS.forEach(a=>{a.img='av-'+a.id+'.jpg';a.char=CHAR[a.id]});
+const av=(a,px)=>`<div class="planet av" role="img" aria-label="${a.name} 角色：${a.char[0]}" style="--c:${a.c};--d:${a.d};--s:${px}px;background-image:url(${a.img})"></div>`;
+const TW={yes:'✅',maybe:'❓',no:'⛔'};
+const REF={name:'Instinct',pii:60.5,rank:1};const MEAN_PII=26.8;
+const DOM_MEAN={};// 網站未直接提供四星球以外的領域平均，故不畫
+const byId=Object.fromEntries(AGENTS.map(a=>[a.id,a]));
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs={},parent,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;if(parent)parent.appendChild(e);return e}
+
+// 封面小星球
+$('[data-planets]').innerHTML=AGENTS.map(a=>`<div style="display:flex;flex-direction:column;align-items:center;gap:.5em;text-align:center">${av(a,Math.round(80+a.pii*1.1))}<b>${a.name}</b><span class="tiny">${a.char[0]}・${a.maker}</span></div>`).join('');
+
+// 星系軌道
+(function(){const s=$('[data-orbit]');const cx=210,cy=210;
+ el('circle',{cx,cy,r:16,fill:'#ffd66b',opacity:.9},s);el('text',{x:cx,y:cy+5,'text-anchor':'middle','font-size':11,'font-weight':900,fill:'#05060f'},s,'核心');
+ const rad=r=>40+r*13;
+ const ringsR=[...new Set(AGENTS.map(a=>a.rank).concat([REF.rank]))];
+ ringsR.forEach(r=>el('circle',{cx,cy,r:rad(r),fill:'none',stroke:'rgba(170,185,255,.22)','stroke-dasharray':'3 5'},s));
+ const ang={claude:-20,dots:110,grok:200,muse:300};
+ const ref=el('circle',{cx:cx+rad(1)*Math.cos(-2),cy:cy+rad(1)*Math.sin(-2),r:5,fill:'#ffd66b'},s);
+ AGENTS.forEach(a=>{const t=(ang[a.id]??Math.random()*360)*Math.PI/180;const x=cx+rad(a.rank)*Math.cos(t),y=cy+rad(a.rank)*Math.sin(t);const r=6+a.pii*.32;
+  const g=el('g',{style:'cursor:pointer'},s);
+  const R=r+8,cp=el('clipPath',{id:'cp-'+a.id},g);el('circle',{cx:x,cy:y,r:R},cp);el('circle',{cx:x,cy:y,r:R+5,fill:a.c,opacity:.25},g);el('image',{href:a.img,x:x-R,y:y-R,width:2*R,height:2*R,'clip-path':`url(#cp-${a.id})`,preserveAspectRatio:'xMidYMid slice'},g);el('circle',{cx:x,cy:y,r:R,fill:'none',stroke:a.c,'stroke-width':2},g);
+  el('text',{x,y:y+r+24,'text-anchor':'middle','font-size':14,'font-weight':700},g,a.name);
+  g.addEventListener('click',()=>info(a));});
+ function info(a){$('[data-orbit-info]').innerHTML=`<p class="big" style="color:${a.c}">${a.name}</p><p class="small">第 ${a.rank} 名（40 個中）・${a.level}</p><p>完全解決率 <span class="num">${a.pii.toFixed(1)}%</span>　平均分數 <span class="num">${a.avg.toFixed(1)}</span></p><div class="bar" style="--c:${a.c}"><i style="width:${a.pii.toFixed(1)}%"></i></div><p class="tiny" style="margin-top:.5em">${a.use}</p>`}
+ info(AGENTS[0]);
+})();
+
+// 星球頁
+function topCaps(a,n,low){return CAPS.map(([k,l])=>[l,a.cap[k]]).sort((x,y)=>low?x[1]-y[1]:y[1]-x[1]).slice(0,n)}
+$$('[data-planet-slide]').forEach(sec=>{const a=byId[sec.dataset.planetSlide];
+ sec.innerHTML=`<div class="kicker">星球 · ${a.maker}</div>
+ <div class="ptitle">${av(a,Math.round(96+a.pii*.9))}<div><h2 style="margin:0">${a.name}</h2><p class="small" style="color:${a.c};font-weight:700;margin:0">${a.char[0]} <span class="en">${a.char[1]}</span></p><p class="small soft">${a.launch}</p></div></div>
+ <div class="stat">
+  <div class="card"><b class="num" style="color:${a.c}">${a.pii.toFixed(1)}%</b><span>完全解決率 PII・第 ${a.rank} 名・${a.level}</span></div>
+  <div class="card"><b class="num">${a.avg.toFixed(1)}</b><span>平均分數（0–100）</span></div>
+  <div class="card"><b class="num">${a.turns}</b><span>平均來回次數</span></div>
+  <div class="card"><b class="num">${a.sec} 秒</b><span>每個任務花的時間</span></div>
+ </div>
+ <div class="row" style="--n:3">
+  <div class="card small"><b>最強</b>${topCaps(a,2).map(([l,v])=>`<p>${l} <span class="num">${v}</span></p>`).join('')}<b style="display:block;margin-top:.4em">最弱</b>${topCaps(a,2,true).map(([l,v])=>`<p>${l} <span class="num">${v}</span></p>`).join('')}</div>
+  <div class="card small"><b>適合做什麼</b><p>${a.use}</p><b style="display:block;margin-top:.4em">特色</b><p>${a.trait}</p></div>
+  <div class="card small"><b>方案</b><p>${a.price}</p><b style="display:block;margin-top:.4em">台灣能用嗎</b><p>${TW[a.tw[0]]} ${a.tw[1]}</p>${a.note?`<p class="tiny">${a.note}</p>`:''}</div>
+ </div>
+ <p class="src">分數：PersonalAgentEval（95% CI ${a.ci[0]}–${a.ci[1]}%）；方案與功能：${a.src}（2026-12-11 讀取）。</p>`;});
+
+// 排行表
+(function(){const t=$('[data-table]');
+ t.innerHTML=`<tr><th>星球</th><th>總排名</th><th>完全解決率</th><th>單次任務</th><th>長程任務</th><th>平均分數</th></tr>`+
+ AGENTS.map(a=>`<tr><td><b style="color:${a.c}">●</b> ${a.name}</td><td class="n">${a.rank}</td><td class="n">${a.pii.toFixed(1)}%</td><td class="n">${a.single[0]}%（第 ${a.single[1]}）</td><td class="n">${a.long[0]}%（第 ${a.long[1]}）</td><td class="n">${a.avg.toFixed(1)}</td></tr>`).join('');})();
+
+// 官方資料表
+(function(){const H=(a)=>`<td><b style="color:${a.c}">●</b> ${a.name}</td>`;
+ $('[data-off="plan"]').innerHTML='<tr><th>星球</th><th>方案</th><th>台灣</th><th>上線</th><th>在哪裡用</th></tr>'+AGENTS.map(a=>`<tr>${H(a)}<td>${a.price}</td><td>${TW[a.tw[0]]}</td><td>${a.launch}</td><td>${a.platform}</td></tr>`).join('');
+ $('[data-off="guard"]').innerHTML='<tr><th>星球</th><th>做事前的把關</th><th>密碼</th><th>用量</th></tr>'+AGENTS.map(a=>`<tr>${H(a)}<td>${a.guard}</td><td>${a.secret}</td><td>${a.usage}</td></tr>`).join('');})();
+
+// 雷達
+(function(){const s=$('[data-radar]');const cx=220,cy=200,R=150;const on=new Set(AGENTS.map(a=>a.id));
+ const pt=(i,v)=>{const t=-Math.PI/2+i*2*Math.PI/CAPS.length;return[cx+R*v/100*Math.cos(t),cy+R*v/100*Math.sin(t)]};
+ function draw(){s.innerHTML='';[20,40,60,80,100].forEach(v=>el('polygon',{points:CAPS.map((_,i)=>pt(i,v).join(',')).join(' '),fill:'none',stroke:'rgba(170,185,255,.18)'},s));
+  CAPS.forEach(([k,l],i)=>{const[x,y]=pt(i,100);el('line',{x1:cx,y1:cy,x2:x,y2:y,stroke:'rgba(170,185,255,.18)'},s);const[lx,ly]=pt(i,118);el('text',{x:lx,y:ly+5,'text-anchor':'middle','font-size':15,'font-weight':700},s,l)});
+  AGENTS.filter(a=>on.has(a.id)).forEach(a=>{el('polygon',{points:CAPS.map(([k],i)=>pt(i,a.cap[k]).join(',')).join(' '),fill:a.c,'fill-opacity':.14,stroke:a.c,'stroke-width':2.5},s)});}
+ const ctl=$('[data-radar-ctl]');ctl.innerHTML=AGENTS.map(a=>`<button class="on" style="--c:${a.c}" data-id="${a.id}">${a.name}</button>`).join('');
+ ctl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;on.has(id)?on.delete(id):on.add(id);b.classList.toggle('on');draw()});draw();})();
+
+// 領域
+(function(){const s=$('[data-dom]');const ctl=$('[data-dom-ctl]');
+ ctl.innerHTML=DOMS.map(([k,l],i)=>`<button data-k="${k}" class="${i==5?'on':''}" style="--c:#ffd66b">${l}</button>`).join('');
+ function draw(k){s.innerHTML='';const L=DOMS.find(d=>d[0]==k)[1];
+  AGENTS.forEach((a,i)=>{const y=20+i*50,v=a.dom[k];el('text',{x:0,y:y+22,'font-size':16,'font-weight':700},s,a.name);
+   el('rect',{x:140,y:y+4,width:440,height:26,rx:13,fill:'rgba(255,255,255,.07)'},s);
+   el('rect',{x:140,y:y+4,width:440*v/100,height:26,rx:13,fill:a.c},s);el('text',{x:140+440*v/100+8,y:y+23,'font-size':16,'font-weight':900},s,v.toFixed(1))});
+  const vals=AGENTS.map(a=>[a.name,a.dom[k]]).sort((x,y)=>y[1]-x[1]);
+  $('[data-dom-note]').textContent=`「${L}」最高：${vals[0][0]}（${vals[0][1]}），最低：${vals.at(-1)[0]}（${vals.at(-1)[1]}）。`;}
+ ctl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',ctl).forEach(x=>x.classList.toggle('on',x==b));draw(b.dataset.k)});draw('home');})();
+
+// 安全 vs 主動
+(function(){const s=$('[data-sp]');const X=v=>60+(v-20)/80*330,Y=v=>250-(v-50)/50*220;
+ for(let v=20;v<=100;v+=20){el('line',{x1:X(v),y1:30,x2:X(v),y2:250,stroke:'rgba(170,185,255,.15)'},s);el('text',{x:X(v),y:270,'text-anchor':'middle','font-size':13},s,v)}
+ for(let v=50;v<=100;v+=10){el('line',{x1:60,y1:Y(v),x2:390,y2:Y(v),stroke:'rgba(170,185,255,.15)'},s);el('text',{x:50,y:Y(v)+4,'text-anchor':'end','font-size':13},s,v)}
+ el('text',{x:225,y:294,'text-anchor':'middle','font-size':14,fill:'#9aa3c7'},s,'主動 Proactivity →');el('text',{x:16,y:18,'font-size':14,fill:'#9aa3c7'},s,'↑ 安全與信任');
+ el('line',{x1:X(35.2),y1:30,x2:X(35.2),y2:250,stroke:'#ff7a9c','stroke-dasharray':'4 4'},s);el('text',{x:X(35.2)+4,y:44,'font-size':13,fill:'#ff7a9c'},s,'40 個平均 35.2');
+ const off={claude:[14,5,'start'],dots:[14,-10,'start'],grok:[-14,20,'end'],muse:[14,5,'start']};AGENTS.forEach(a=>{const x=X(a.cap.proactivity),y=Y(a.cap.safety);el('circle',{cx:x,cy:y,r:11,fill:a.c},s);const o=off[a.id]||[14,5,'start'];el('text',{x:x+o[0],y:y+o[1],'text-anchor':o[2],'font-size':14,'font-weight':700},s,a.name)});})();
+
+// 效率
+(function(){const s=$('[data-eff]');const X=v=>60+v/700*330,Y=v=>250-(v-20)/45*220;
+ for(let v=0;v<=700;v+=100){el('line',{x1:X(v),y1:30,x2:X(v),y2:250,stroke:'rgba(170,185,255,.15)'},s);el('text',{x:X(v),y:270,'text-anchor':'middle','font-size':13},s,v)}
+ for(let v=20;v<=65;v+=10){el('line',{x1:60,y1:Y(v),x2:390,y2:Y(v),stroke:'rgba(170,185,255,.15)'},s);el('text',{x:50,y:Y(v)+4,'text-anchor':'end','font-size':13},s,v+'%')}
+ el('text',{x:225,y:294,'text-anchor':'middle','font-size':14,fill:'#9aa3c7'},s,'每個任務秒數 →');el('text',{x:16,y:18,'font-size':14,fill:'#9aa3c7'},s,'↑ 完全解決率');
+ const off={claude:[0,-18,'middle'],dots:[0,-18,'middle'],grok:[15,5,'start'],muse:[15,5,'start']};AGENTS.forEach(a=>{const x=X(a.sec),y=Y(a.pii);el('circle',{cx:x,cy:y,r:11,fill:a.c},s);const o=off[a.id]||[15,5,'start'];el('text',{x:x+o[0],y:y+o[1],'text-anchor':o[2],'font-size':14,'font-weight':700},s,a.name)});})();
+
+// 星空背景
+(function(){const c=$('#sky'),x=c.getContext('2d');let W,H,stars=[];
+ function size(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;stars=Array.from({length:Math.round(W*H/9000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4*devicePixelRatio+.2,t:Math.random()*6,s:.3+Math.random()}))}
+ size();addEventListener('resize',size);let off=0,target=0;
+ function f(now){off+=(target-off)*.05;x.clearRect(0,0,W,H);const g=x.createRadialGradient(W*.75,H*.2,0,W*.75,H*.2,W*.7);g.addColorStop(0,'rgba(90,60,180,.25)');g.addColorStop(1,'rgba(5,6,15,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  for(const p of stars){const a=.45+.55*Math.sin(now/1000*p.s+p.t);x.globalAlpha=a;x.fillStyle='#fff';x.beginPath();x.arc((p.x-off*p.r*20+W*10)%W,p.y,p.r,0,7);x.fill()}x.globalAlpha=1;requestAnimationFrame(f)}
+ requestAnimationFrame(f);window.__sky=v=>target=v;})();
+
+// 翻頁
+(function(){const S=$$('.slide');let i=0;const n=S.length;
+ function go(k){i=Math.max(0,Math.min(n-1,k));S.forEach((s,j)=>s.classList.toggle('active',j==i));$('[data-count]').textContent=`${i+1} / ${n}`;history.replaceState(null,'','#'+(i+1));window.__sky&&window.__sky(i)}
+ $('[data-prev]').onclick=()=>go(i-1);$('[data-next]').onclick=()=>go(i+1);
+ addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(i-1)}});
+ let sx=null;addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(sx==null||matchMedia('(max-width:820px)').matches)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(i+(dx<0?1:-1));sx=null});
+ go((parseInt(location.hash.slice(1))||1)-1);})();
+</script>
+</body>
+</html>

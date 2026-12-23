@@ -1,0 +1,450 @@
+---
+import Base from "../../../../../layouts/Base.astro";
+import { course, mdSyntax } from "../../../../../data/obsidian-course";
+
+// 線上課的 Markdown 練習頁：左邊打符號，右邊即時顯示結果；寫完複製貼到 Obsidian 的「我的第一則筆記」。
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const root = `${base}workshop/${course.slug}/`;
+const starter = `在這裡開始寫。不知道符號怎麼打，按上面的按鈕插入，再改成你的內容。
+`;
+const tasks = [
+  { k: "h1", t: "一個大標題", sym: "#" },
+  { k: "h2", t: "兩個中標題", sym: "##" },
+  { k: "list", t: "一個清單", sym: "-" },
+  { k: "bold", t: "一個粗體", sym: "**字**" },
+  { k: "table", t: "一個兩欄的表格", sym: "|" },
+  { k: "todo", t: "一個待辦", sym: "- [ ]" },
+];
+const inserts = [
+  { label: "# 大標題", text: "# 標題\n" },
+  { label: "## 中標題", text: "## 中標題\n" },
+  { label: "### 小標題", text: "### 小標題\n" },
+  { label: "- 清單", text: "- 項目\n" },
+  { label: "1. 編號", text: "1. 第一步\n" },
+  { label: "**粗體**", text: "**重點**" },
+  { label: "==螢光==", text: "==螢光筆==" },
+  { label: "> 引用", text: "> 貼上原文\n" },
+  { label: "- [ ] 待辦", text: "- [ ] 還沒做的事\n" },
+  { label: "表格", text: "| 項目 | 分數 |\n| --- | --- |\n| 跌倒史 | 0 或 25 |\n" },
+  { label: "[[連結]]", text: "[[另一則筆記]]" },
+];
+---
+
+<Base title={`Markdown 練習｜${course.title}`} current="research" description="Markdown 練習頁：左邊打符號、右邊即時看結果，寫完複製貼到 Obsidian。">
+  <div class="wrap">
+    <p class="crumb"><a href={root}>← 回 {course.title}</a></p>
+    <header class="head">
+      <p class="eyebrow">線上課　換你做</p>
+      <h1>Markdown 練習</h1>
+      <p class="sub">左邊打符號，右邊馬上看到結果。寫完按「複製全部」，貼到 Obsidian 裡你剛建的「我的第一則筆記」。</p>
+      <p class="phone">用手機打開的話，先看就好；符號在手機上不好打，練習請用電腦。</p>
+    </header>
+
+    <section class="card tasks" aria-label="任務">
+      <h2>完成這六件事</h2>
+      <ul>{tasks.map((x) => <li data-task={x.k}>{x.t}<code class="sym">{x.sym}</code></li>)}</ul>
+      <p class="done" data-alldone hidden>六件都做到了。按「複製全部」，貼進你的 Obsidian 吧。</p>
+    </section>
+
+    <div class="tools" role="toolbar" aria-label="插入語法">
+      {inserts.map((x) => <button type="button" class="ins" data-ins={x.text}><code>{x.label}</code></button>)}
+    </div>
+
+    <div class="editor">
+      <label class="pane">
+        <span class="pane-h">你打的</span>
+        <textarea data-src spellcheck="false" aria-label="Markdown 原始文字">{starter}</textarea>
+      </label>
+      <div class="pane">
+        <span class="pane-h">顯示出來</span>
+        <div class="out" data-out aria-live="polite"></div>
+      </div>
+    </div>
+
+    <p class="actions">
+      <button type="button" class="btn btn-primary" data-copy>複製全部</button>
+      <button type="button" class="btn btn-quiet" data-dl>下載成檔案（.md）</button>
+      <button type="button" class="btn btn-quiet" data-reset>全部清掉</button>
+      <span class="msg" data-msg role="status"></span>
+    </p>
+    <p class="note">打的字只存在這台電腦的瀏覽器。不要寫病人資料。</p>
+
+    <section class="block">
+      <h2>今天的符號</h2>
+      <table class="syn">
+        <thead><tr><th>你打的</th><th>意思</th></tr></thead>
+        <tbody>{mdSyntax.map((m) => <tr><td><code>{m.type}</code></td><td>{m.means}</td></tr>)}</tbody>
+      </table>
+      <p class="note">格式沒出來？先檢查：符號後面有沒有空一格、是不是打成全形的符號（＃、＊）。</p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const KEY = "forest-obsidian-md-practice";
+  const src = document.querySelector<HTMLTextAreaElement>("[data-src]")!;
+  const out = document.querySelector<HTMLElement>("[data-out]")!;
+  const msg = document.querySelector<HTMLElement>("[data-msg]")!;
+  const starter = src.value;
+  try {
+    const saved = localStorage.getItem(KEY);
+    if (saved !== null) src.value = saved;
+  } catch {}
+
+  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const inline = (s: string) =>
+    esc(s)
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>")
+      .replace(/==([^=]+)==/g, "<mark>$1</mark>")
+      .replace(/\[\[([^\]]+)\]\]/g, '<span class="wl">$1</span>')
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+
+  const cells = (line: string) =>
+    line
+      .trim()
+      .replace(/^\|/, "")
+      .replace(/\|$/, "")
+      .split("|")
+      .map((c) => c.trim());
+
+  // 只處理練習會用到的語法：標題、清單、待辦、引用、表格、分隔線、段落
+  const render = (md: string) => {
+    const lines = md.replace(/\r/g, "").split("\n");
+    const html: string[] = [];
+    let i = 0;
+    while (i < lines.length) {
+      const l = lines[i];
+      if (!l.trim()) {
+        i++;
+        continue;
+      }
+      let m: RegExpMatchArray | null;
+      if ((m = l.match(/^(#{1,6}) (.*)$/))) {
+        html.push(`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`);
+        i++;
+      } else if (/^(-{3,}|\*{3,})\s*$/.test(l)) {
+        html.push("<hr>");
+        i++;
+      } else if (/^> ?/.test(l)) {
+        const q: string[] = [];
+        while (i < lines.length && /^> ?/.test(lines[i])) q.push(inline(lines[i++].replace(/^> ?/, "")));
+        html.push(`<blockquote>${q.join("<br>")}</blockquote>`);
+      } else if (/^\|.*\|\s*$/.test(l) && i + 1 < lines.length && /^\|?\s*:?-{3,}/.test(lines[i + 1])) {
+        const head = cells(l);
+        i += 2;
+        const rows: string[][] = [];
+        while (i < lines.length && /^\|.*\|\s*$/.test(lines[i])) rows.push(cells(lines[i++]));
+        html.push(
+          `<table><thead><tr>${head.map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${rows
+            .map((r) => `<tr>${head.map((_, k) => `<td>${inline(r[k] || "")}</td>`).join("")}</tr>`)
+            .join("")}</tbody></table>`,
+        );
+      } else if (/^[-*+] /.test(l)) {
+        const items: string[] = [];
+        while (i < lines.length && /^[-*+] /.test(lines[i])) {
+          const t = lines[i++].replace(/^[-*+] /, "");
+          const task = t.match(/^\[( |x|X)\] (.*)$/);
+          items.push(
+            task
+              ? `<li class="task"><input type="checkbox" disabled${task[1] !== " " ? " checked" : ""}> ${inline(task[2])}</li>`
+              : `<li>${inline(t)}</li>`,
+          );
+        }
+        html.push(`<ul>${items.join("")}</ul>`);
+      } else if (/^\d+\. /.test(l)) {
+        const items: string[] = [];
+        while (i < lines.length && /^\d+\. /.test(lines[i])) items.push(`<li>${inline(lines[i++].replace(/^\d+\. /, ""))}</li>`);
+        html.push(`<ol>${items.join("")}</ol>`);
+      } else {
+        const p: string[] = [];
+        while (i < lines.length && lines[i].trim() && !/^(#{1,6} |> ?|[-*+] |\d+\. |\|)/.test(lines[i])) p.push(inline(lines[i++]));
+        if (!p.length) p.push(inline(lines[i++]));
+        html.push(`<p>${p.join("<br>")}</p>`);
+      }
+    }
+    return html.join("");
+  };
+
+  const checks: Record<string, (s: string) => boolean> = {
+    h1: (s) => /^# \S/m.test(s),
+    h2: (s) => (s.match(/^## \S/gm) || []).length >= 2,
+    list: (s) => /^[-*+] (?!\[[ xX]\])\S/m.test(s),
+    bold: (s) => /\*\*[^*]+\*\*/.test(s),
+    table: (s) => /^\|.*\|\s*\n\|?\s*:?-{3,}/m.test(s),
+    todo: (s) => /^[-*+] \[[ xX]\] \S/m.test(s),
+  };
+
+  const update = () => {
+    const s = src.value;
+    out.innerHTML = render(s);
+    let all = true;
+    document.querySelectorAll<HTMLElement>("[data-task]").forEach((li) => {
+      const ok = checks[li.dataset.task!](s);
+      li.classList.toggle("ok", ok);
+      if (!ok) all = false;
+    });
+    (document.querySelector("[data-alldone]") as HTMLElement).hidden = !all;
+    try {
+      localStorage.setItem(KEY, s);
+    } catch {}
+  };
+  src.addEventListener("input", update);
+
+  document.querySelectorAll<HTMLButtonElement>("[data-ins]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const t = b.dataset.ins!;
+      const a = src.selectionStart,
+        z = src.selectionEnd;
+      const before = src.value.slice(0, a);
+      // 區塊語法要從新的一行開始
+      const block = /\n$/.test(t) && before && !before.endsWith("\n") ? "\n" : "";
+      src.setRangeText(block + t, a, z, "end");
+      src.focus();
+      update();
+    }),
+  );
+
+  const say = (t: string) => {
+    msg.textContent = t;
+    setTimeout(() => (msg.textContent = ""), 2500);
+  };
+  document.querySelector("[data-dl]")!.addEventListener("click", () => {
+    const first = (src.value.match(/^# (.+)$/m) || [, "我的筆記"])[1]!.replace(/[\\/:*?"<>|]/g, "").trim() || "我的筆記";
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([src.value], { type: "text/markdown;charset=utf-8" }));
+    a.download = `${first}.md`;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    say(`已下載「${first}.md」`);
+  });
+  document.querySelector("[data-copy]")!.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(src.value);
+      say("複製好了，貼到 Obsidian 的「我的第一則筆記」");
+    } catch {
+      src.select();
+      say("請按 Ctrl＋C 複製");
+    }
+  });
+  document.querySelector("[data-reset]")!.addEventListener("click", () => {
+    if (src.value !== starter && !confirm("全部清掉？你打的字會不見。")) return;
+    src.value = starter;
+    update();
+  });
+  update();
+</script>
+
+<style>
+  .crumb {
+    margin: 1.4rem 0 0.6rem;
+  }
+  .head h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin: 0.3rem 0;
+  }
+  .sub {
+    color: var(--ink-soft);
+    max-width: 46rem;
+  }
+  .tasks {
+    padding: 1rem 1.2rem;
+    margin: 1.2rem 0;
+  }
+  .tasks h2 {
+    font-size: 1.2rem;
+    margin: 0 0 0.5rem;
+  }
+  .tasks ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.6rem;
+  }
+  .tasks li {
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    border: 1.5px dashed var(--line);
+    font-size: 0.95rem;
+  }
+  .tasks .sym {
+    margin-left: 0.4rem;
+    padding: 0 0.35rem;
+    border-radius: 6px;
+    background: #f2ead6;
+    font-size: 0.9em;
+  }
+  .phone {
+    margin: 0.3rem 0 0;
+    font-size: 0.95rem;
+    color: var(--rust);
+  }
+  @media (min-width: 64rem) {
+    .phone {
+      display: none;
+    }
+  }
+  .tasks li::before {
+    content: "☐ ";
+    color: var(--ink-soft);
+  }
+  .tasks li.ok {
+    border-style: solid;
+    border-color: var(--moss);
+    background: #3f6b4d14;
+    color: var(--moss-deep);
+  }
+  .tasks li.ok::before {
+    content: "✓ ";
+    color: var(--moss);
+  }
+  .done {
+    margin: 0.7rem 0 0;
+    color: var(--moss-deep);
+    font-weight: 700;
+  }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.6rem;
+  }
+  .ins {
+    font: inherit;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    border-radius: 10px;
+    padding: 0.2rem 0.55rem;
+    cursor: pointer;
+  }
+  .ins:hover {
+    border-color: var(--moss);
+  }
+  code {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+  .editor {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 52rem) {
+    .editor {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .pane {
+    display: grid;
+    gap: 0.3rem;
+    align-content: start;
+  }
+  .pane-h {
+    font-size: 0.9rem;
+    color: var(--rust);
+    font-weight: 700;
+  }
+  textarea {
+    width: 100%;
+    min-height: 24rem;
+    resize: vertical;
+    font: 1rem/1.7 ui-monospace, "SFMono-Regular", Menlo, Consolas, "Noto Sans Mono CJK TC", monospace;
+    padding: 0.9rem 1rem;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    background: #fffdf7;
+    color: var(--ink);
+  }
+  .out {
+    min-height: 24rem;
+    padding: 0.9rem 1.2rem;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    overflow-x: auto;
+    line-height: 1.7;
+    font-family: system-ui, "Noto Sans TC", sans-serif;
+  }
+  .out :global(h1) {
+    font-size: 1.8rem;
+    margin: 0.2em 0 0.4em;
+  }
+  .out :global(h2) {
+    font-size: 1.4rem;
+    margin: 0.8em 0 0.3em;
+  }
+  .out :global(h3) {
+    font-size: 1.15rem;
+    margin: 0.7em 0 0.3em;
+  }
+  .out :global(h1),
+  .out :global(h2),
+  .out :global(h3) {
+    font-family: system-ui, "Noto Sans TC", sans-serif;
+    font-weight: 700;
+  }
+  .out :global(mark) {
+    background: #fde68a;
+  }
+  .out :global(blockquote) {
+    margin: 0.6em 0;
+    padding-left: 0.9em;
+    border-left: 3px solid #8b6cf6;
+    color: #444;
+  }
+  .out :global(table) {
+    border-collapse: collapse;
+    margin: 0.6em 0;
+  }
+  .out :global(th),
+  .out :global(td) {
+    border: 1px solid #ccc;
+    padding: 0.25em 0.6em;
+    text-align: left;
+  }
+  .out :global(.wl) {
+    color: #7c5ce0;
+    text-decoration: underline;
+  }
+  .out :global(li.task) {
+    list-style: none;
+    margin-left: -1.2em;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin: 1rem 0 0.3rem;
+  }
+  .msg {
+    color: var(--moss-deep);
+  }
+  .note {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .block {
+    margin-top: 2rem;
+  }
+  .block h2 {
+    font-size: 1.4rem;
+  }
+  .syn {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  .syn th,
+  .syn td {
+    text-align: left;
+    padding: 0.4rem 0.5rem;
+    border-bottom: 1px dashed var(--line);
+  }
+  .syn td:first-child {
+    white-space: nowrap;
+  }
+</style>

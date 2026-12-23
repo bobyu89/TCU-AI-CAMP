@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>一篇文獻，三個工具｜慈濟大學教師交流</title>
+<meta name="description" content="慈濟大學教師交流的簡報與示範資料：用 Zotero、ZotMax 和 Obsidian，從 PDF 畫線到 AI 文獻筆記。">
+<!-- 活動資料頁：不放在主選單，也不讓搜尋引擎收錄，用 QR code 或網址分享 -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="./Bob-Yu-C.png">
+<style>
+@font-face{font-family:Tai;src:url(./serif.woff);font-weight:700;font-display:swap}
+:root{--ink:#0a122c;--soft:#3c4663;--blue:#143de2;--paper:#fbf5ec;--line:#e3dccf;--serif:Georgia,Tai,"Noto Serif TC","Noto Serif CJK TC",serif;--sans:Arial,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 var(--sans);overflow-wrap:anywhere}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible{outline:3px solid #0696cf;outline-offset:3px}
+h1,h2,p,ol{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.top{padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:.08em}
+.brand img{height:40px;width:auto}
+.nw{white-space:nowrap}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:center;padding:40px 0 44px}
+.meta{color:var(--soft);font-weight:700;font-size:16px}
+h1{font:700 clamp(34px,5vw,56px)/1.22 var(--serif);margin:12px 0 16px}
+.lead{color:var(--soft);max-width:35em}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border:1.5px solid var(--blue);border-radius:10px;font-weight:700;text-decoration:none}
+.btn.main{background:var(--blue);color:#fff}
+.hint{margin-top:14px;font-size:15px;color:var(--soft)}
+.qr{margin:0;text-align:center}
+.qr img{display:block;width:270px;height:270px;border-radius:14px}
+.qr figcaption{margin-top:10px;font-weight:700}
+section{padding:40px 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(25px,3vw,32px)/1.35 var(--serif);margin-bottom:18px}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.tools b{display:block;font-size:20px}
+.tools p{color:var(--soft)}
+ol{padding-left:1.4em}
+li{padding:6px 0 6px 4px}
+li::marker{font-weight:700;color:var(--blue)}
+li a,.ref a{display:inline-block;padding:8px 0}
+.ref{color:var(--soft)}
+.ref p+p{margin-top:12px}
+footer{padding:24px 0 44px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:800px){
+ .wrap{padding:0 16px}
+ .hero{display:block;padding:28px 0 34px}
+ .qr{display:none}
+ .btn{width:100%}
+ .tools{grid-template-columns:1fr;gap:16px}
+ section{padding:32px 0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="https://bobyu89.github.io/personal-website/nursing-lab/"><img src="./Bob-Yu-C.png" alt="" width="530" height="404">Bob 的護理研究室</a></header>
+<main>
+<div class="hero">
+ <div>
+  <p class="meta">慈濟大學教師交流　2026.12.25</p>
+  <h1><span class="nw">一篇文獻，</span><span class="nw">三個工具</span></h1>
+  <p class="lead">上週讀到「瑜伽」的那句話在哪裡？用 Zotero 畫線、ZotMax 同步，再從 Obsidian 找回原文。</p>
+  <div class="actions">
+   <a class="btn main" href="./slides/">打開簡報</a>
+   <a class="btn" href="./TCU-demo.zip" download>下載示範包</a>
+   <a class="btn" href="./TCU-Tools.pdf">PDF 版簡報</a>
+  </div>
+  <p class="hint">手機可以直接看簡報。示範包是 ZIP 檔，請用電腦下載。</p>
+ </div>
+ <figure class="qr"><img src="./qr.svg" alt="這個頁面的 QR code" width="270" height="270"><figcaption>手機掃描，打開這一頁</figcaption></figure>
+</div>
+
+<section>
+ <h2>三個工具各做一件事</h2>
+ <div class="tools">
+  <div><b>Zotero</b><p>收文章和 PDF，在原句上畫線、寫註解。</p></div>
+  <div><b>ZotMax</b><p>把書目和畫線同步成一份筆記檔。</p></div>
+  <div><b>Obsidian</b><p>用自己的詞搜尋筆記，再點頁碼回到原文。</p></div>
+ </div>
+</section>
+
+<section>
+ <h2>回去自己試一次</h2>
+ <ol>
+  <li>安裝 <a href="https://www.zotero.org/download/">Zotero</a>、<a href="https://obsidian.md/download">Obsidian</a>，再下載 <a href="https://github.com/bobyu89/ZotMax/releases/latest">ZotMax 外掛</a>。</li>
+  <li>解壓縮示範包，先讀「00-開始使用.txt」。</li>
+  <li>匯入書目，附上 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11918503/">公開全文 PDF</a>，畫一句、同步一次。</li>
+  <li>卡住時，看 <a href="https://github.com/bobyu89/ZotMax/blob/main/docs/guide/setup.md">設定指南</a> 或 <a href="https://github.com/bobyu89/ZotMax/blob/main/docs/guide/faq.md">常見問題</a>。</li>
+ </ol>
+</section>
+
+<section class="ref">
+ <h2>示範用的文獻</h2>
+ <p>Hsu, H.-C., Lee, H.-F., Hung, H.-M., Chen, Y.-L., Yen, M., Chiang, H.-Y., Chow, L.-H., Fetzer, S. J., &amp; Mu, P.-F. (2024). Effectiveness of individual-based strategies to reduce nurse burnout: An umbrella review. <i>Journal of Nursing Management, 2024</i>, Article 8544725. <a href="https://doi.org/10.1155/2024/8544725">https://doi.org/10.1155/2024/8544725</a></p>
+ <p>把文字貼給網頁 AI 之前，請先確認內容可以分享。病人資料、私人批註和未公開的稿件不要貼。</p>
+</section>
+</main>
+<footer><a href="https://bobyu89.github.io/personal-website/nursing-lab/teaching/">更多教學與工作坊 →</a></footer>
+</div>
+</body>
+</html>

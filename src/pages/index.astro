@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import { course } from "../data/obsidian-course";
+
+// 這個 repo 的入口：慈濟大學的兩份教材
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+
+<Base title="慈濟大學課程｜Bob 的學習森林" description="Bob 在慈濟大學的教材：Obsidian 研究筆記課，以及 2026 年 12 月 25 日的教師交流。" current="research">
+  <div class="wrap">
+    <h1>慈濟大學課程</h1>
+    <section class="card">
+      <h2>{course.title}</h2>
+      <p>{course.sub}。線上課、實體工作坊，加上課後自學。</p>
+      <p><a class="btn btn-primary" href={`${base}workshop/${course.slug}/`}>進入課程</a></p>
+    </section>
+    <section class="card">
+      <h2>一篇文獻，三個工具</h2>
+      <p>2026 年 12 月 25 日教師交流。用 Zotero 畫線、ZotMax 同步，再從 Obsidian 找回原文。</p>
+      <p><a class="btn btn-primary" href={`${base}nursing-lab/tcu/index.html`}>打開資料頁</a></p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  h1 {
+    margin: 2rem 0 1rem;
+  }
+  .card {
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1.2rem;
+  }
+  .card h2 {
+    margin-top: 0;
+  }
+</style>
