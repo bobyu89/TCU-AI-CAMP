@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title></title>
+<style>
+@page { size: A3 portrait; margin: 0 }
+@font-face { font-family:Young; src:url("{{numberFont}}") }
+* { box-sizing:border-box; margin:0; print-color-adjust:exact; -webkit-print-color-adjust:exact }
+:root { --ink:#241c54; --blue:#4833bd; --lilac:#dcd3f7; --yellow:#ffdf62; --paper:#fffdf8 }
+body { font: 26px/1.5 "Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif; color:var(--ink) }
+main { width:1122px; height:1586px; display:grid; grid-template-rows:509px 1fr 94px; background:radial-gradient(#5144891c 1.15px,transparent 1.35px) 0 0/20px 20px var(--paper) }
+header { position:relative; background:var(--lilac); isolation:isolate; padding:47px 67px }
+.brand { display:flex; gap:16px; align-items:center; font-size:28px; font-weight:700; letter-spacing:.08em }
+.brand img { width:44px }
+.brand small { font:700 16px/1.3 Arial,sans-serif; letter-spacing:.17em; color:var(--blue); border-left:2px solid #958bc8; padding-left:16px }
+h1 { font-size:109px; font-weight:900; letter-spacing:-.045em; line-height:1.14; margin:43px 0 0 -5px }
+h1 span { display:block; color:var(--blue); position:relative; width:fit-content }
+h1 span:after { content:""; position:absolute; inset:72% -2% 0; z-index:-1; background:var(--yellow); clip-path:polygon(1% 23%,96% 3%,100% 9%,98% 72%,99% 91%,3% 99%,0 90%,2% 66%) }
+.instruction { font-size:26px; margin-top:32px; font-weight:500; letter-spacing:.02em }
+.desk { width:618px; position:absolute; z-index:-2; right:12px; top:58px }
+.desk img { width:100%; display:block; mask-image:radial-gradient(ellipse 51% 51%,#000 65%,transparent 100%) }
+.sketch { position:absolute; inset:0; width:100%; fill:none; stroke:var(--blue); stroke-width:3.6; stroke-linecap:round; stroke-linejoin:round }
+.edge { position:absolute; width:100%; height:29px; left:0; bottom:-1px; fill:var(--paper) }
+section { display:grid; padding:0 61px; grid-template-rows:repeat(3,1fr) }
+a { display:grid; grid-template-columns:204px 1fr 179px; align-items:center; gap:30px; text-decoration:none; color:inherit; position:relative }
+a+a { border-top:2px dashed #cbc2e2 }
+.art { width:100%; aspect-ratio:1; mix-blend-mode:multiply }
+h2 { display:flex; align-items:center; gap:17px; font-size:41px; line-height:1.26; letter-spacing:-.03em }
+h2 b { display:inline-block; font:normal 33px/1 Young,serif; color:var(--blue); position:relative; letter-spacing:-.025em; transform:rotate(-5deg); padding:0 5px }
+h2 b:before { content:""; background:var(--yellow); position:absolute; z-index:-1; inset:52% -2% -1%; clip-path:polygon(5% 18%,100% 0,95% 90%,0 100%) }
+.copy p { font-size:26px; margin:17px 0 19px; color:#3e385e; line-height:1.52; white-space:pre-line; text-wrap:pretty }
+.outcome { color:var(--blue); font-size:25px; font-weight:700; display:flex; align-items:center; gap:11px }
+.outcome svg { width:28px; height:28px; fill:none; stroke:currentColor; stroke-width:2.6; flex-shrink:0 }
+.code { width:100%; background:white; border:2px solid #382775; box-shadow:5px 5px var(--lilac); border-radius:11px; padding:1px }
+.code svg { display:block; width:100% }
+footer { color:white; background:var(--ink); display:flex; align-items:center; justify-content:space-between; padding:0 64px; font-size:23px; font-weight:500 }
+footer strong { color:var(--yellow); letter-spacing:.035em }
+footer .by { font-size:21px; font-weight:700 }
+:lang(en) body { font-family:Arial,"Liberation Sans",sans-serif }
+:lang(en) h1 { font-size:80px; line-height:1.05; margin-top:55px }
+:lang(en) .desk path:first-child { display:none }
+:lang(en) .instruction { font-size:24px }
+:lang(en) h2 { font-size:38px }
+:lang(en) .copy p { line-height:1.34 }
+:lang(en) .brand { font-size:24px; letter-spacing:.04em }
+:lang(en) .brand small { display:none }
+/* Only the projection is horizontal. The printable version keeps the QR codes aligned vertically. */
+main.wide { width:1920px; height:1080px; grid-template-columns:673px 1fr; grid-template-rows:1fr 94px }
+.wide header { padding:70px 0 0 69px }
+.wide h1 { margin-top:71px; font-size:124px }
+.wide .instruction { margin-top:32px; font-size:28px }
+.wide .desk { top:auto; bottom:22px; width:620px; right:36px }
+.wide .edge { height:30px; width:986px; transform-origin:0 100%; transform:rotate(-90deg); left:100%; bottom:0 }
+.wide section { padding:0 67px 0 46px }
+.wide a { grid-template-columns:212px 1fr 205px; gap:34px }
+.wide h2 { font-size:47px }
+.wide h2 b { font-size:38px }
+.wide .copy p { font-size:30px; margin-block:16px }
+.wide .outcome { font-size:30px }
+.wide footer { grid-column:1/-1; font-size:29px; padding-inline:70px }
+.wide .by { font-size:26px }
+:lang(en) .wide h1 { font-size:99px }
+:lang(en) .wide .instruction { font-size:26px }
+:lang(en) .wide h2 { font-size:45px }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><img src="{{book}}" alt=""><span></span><small>TZU CHI UNIVERSITY</small></div>
+    <h1></h1>
+    <p class="instruction"></p>
+    <div class="desk">
+      <img src="{{laptop}}" alt="">
+      <svg class="sketch" viewBox="0 0 618 410" aria-hidden="true">
+        <path d="M72 155q-24-5-45 11m57-39-48-12m65-16L73 68"/>
+        <path fill="#ffdf62" d="M540 48q2 25 23 27-20 5-23 30-6-24-23-26 19-10 23-31zM115 301q1 14 16 20-14 1-16 19-4-17-17-18 12-6 17-21z"/>
+        <path d="M554 320q-5-22-21-23 18-5 20-22 4 19 22 22-18 4-21 23z"/>
+        <path d="M270 37c6-21 42-26 52-16 15 15-17 29-10 8 4-11 19-18 36-20"/>
+      </svg>
+    </div>
+    <svg class="edge" viewBox="0 0 1122 32" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10Q170 32 321 16T629 13Q798 29 937 14T1122 6V32H0Z"/></svg>
+  </header>
+  <section></section>
+  <footer><p><strong></strong>　<span></span></p><div class="by"></div></footer>
+</main>
+<template>
+  <a>
+    <img class="art" alt="">
+    <div class="copy">
+      <h2><b></b><span></span></h2>
+      <p></p>
+      <div class="outcome">
+        <svg viewBox="0 0 32 32" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H5v22h22V13M10 15l6 6L29 4"/></svg>
+        <span></span>
+      </div>
+    </div>
+    <div class="code"></div>
+  </a>
+</template>
+</body>
+</html>
