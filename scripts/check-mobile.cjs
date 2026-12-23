@@ -14,15 +14,14 @@
  */
 const fs = require("node:fs");
 const path = require("node:path");
-const { spawn, spawnSync } = require("node:child_process");
-const { chromium, devices } = require("playwright");
+const { withSite } = require("./browser.cjs");
+const { devices } = require("playwright");
 
-const PORT = 4398;
 const arg = (k, d) => {
   const i = process.argv.indexOf(k);
   return i > -1 ? process.argv[i + 1] : d;
 };
-const BASE = arg("--base", "/").replace(/\/?$/, "/");
+const BASE = arg("--base", process.env.BASE_PATH || "/").replace(/\/?$/, "/");
 const OUT = ".mobile-check";
 const SKIP = [/^files\//, /^img\//, /^_astro\//];
 
@@ -39,29 +38,18 @@ const pages = [];
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-(async () => {
-  spawn("npx", ["astro", "preview", "--port", String(PORT)], { stdio: "ignore", shell: true });
-  let up = false;
-  for (let t = 0; t < 120 && !up; t++) {
-    try {
-      up = (await fetch(`http://localhost:${PORT}${BASE}`)).ok;
-    } catch {
-      await wait(500);
-    }
-  }
-  if (!up) throw new Error("astro preview 沒有起來");
-
+withSite(async (browser, root) => {
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
-  const browser = await chromium.launch();
   const ctx = await browser.newContext({ ...devices["iPhone 13"] });
+  await ctx.route("https://**", route => route.abort());
   const problems = [];
 
   for (const rel of pages) {
     const page = await ctx.newPage();
     const errs = [];
     page.on("pageerror", (e) => errs.push(e.message));
-    const url = `http://localhost:${PORT}${BASE}${rel}`;
+    const url = root + rel;
     await page.goto(url, { waitUntil: "networkidle" });
     const h = await page.evaluate(() => document.documentElement.scrollHeight);
     for (let y = 0; y < h; y += 500) {
@@ -104,12 +92,10 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     await page.close();
   }
 
-  await browser.close();
-  spawnSync("npx", ["astro", "preview", "stop"], { stdio: "ignore", shell: true });
+  await ctx.close();
   console.log(`\n手機直式檢查：${pages.length} 頁，${problems.length} 頁有問題。截圖在 ${OUT}/`);
-  process.exit(problems.length ? 1 : 0);
-})().catch((e) => {
+  process.exitCode = problems.length ? 1 : 0;
+}, BASE).catch((e) => {
   console.error(e);
-  spawnSync("npx", ["astro", "preview", "stop"], { stdio: "ignore", shell: true });
   process.exit(1);
 });

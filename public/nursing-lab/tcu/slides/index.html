@@ -107,7 +107,7 @@ body{background:#241d4b}
 nav{background:#281e55;color:#fff;border-color:#554389}
 @media screen and (min-aspect-ratio:6/5),print{
  #deck .sculpt{width:33%;height:68%;left:auto;right:5%;top:16%}
- #deck .cover .sculpt,#deck .closing .sculpt{width:49%;height:auto;right:1%;top:50%;transform:translateY(-50%)}
+ #deck .cover .sculpt,#deck .closing .sculpt{width:49%;height:auto;right:1%;top:50%;translate:0 -50%}
  #deck .closing .sculpt{width:39%;right:3%}
 }
 @media screen and (max-aspect-ratio:6/5){
@@ -169,6 +169,17 @@ async function copy(key){
 const result=$('found').innerHTML
 function find(){
  const val=$('term').value.trim().toLowerCase()
+ if(document.documentElement.lang==='en'){
+  const terms='Mindfulness-based stress reduction, yoga, professional competence education'
+  const corpus=('Hsu 2024 nursing nurse burnout 護理師倦怠 正念減壓 瑜伽 專業能力教育 '+terms+' '+data.quote).toLowerCase()
+  if(!val||!corpus.includes(val)){$('found').textContent='No match in this example. Try yoga or mindfulness.';return}
+  $('found').innerHTML=result
+  const line=$('found').querySelector('p'),i=terms.toLowerCase().indexOf(val)
+  line.textContent='My annotation · '
+  if(i<0)line.append(terms)
+  else{const mark=document.createElement('mark');mark.textContent=terms.slice(i,i+val.length);line.append(terms.slice(0,i),mark,terms.slice(i+val.length))}
+  return
+ }
  $('found').innerHTML=val&&('hsu 2024 nursing 護理師倦怠 正念減壓 瑜伽 專業能力教育 '+data.quote.toLowerCase()).includes(val)?result.replace('<mark>瑜伽</mark>','瑜伽').replace(/正念減壓、瑜伽、專業能力教育/,x=>x.includes(val)?x.replace(val,'<mark>'+val+'</mark>'):x):'<p>這筆示範資料找不到這個詞。試試「瑜伽」或 yoga。</p>'
 }
 async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{tell('請使用瀏覽器的全螢幕功能。')}}
@@ -201,4 +212,13 @@ document.addEventListener('touchstart',e=>touch=modal.open||e.target.closest('a,
 document.addEventListener('touchend',e=>{if(!touch)return;let x=e.changedTouches[0].clientX-touch.clientX,y=e.changedTouches[0].clientY-touch.clientY;if(Math.abs(x)>65&&Math.abs(x)>2*Math.abs(y))x<0?next():go(idx-1);touch=null},{passive:true})
 choose(0);go((parseInt(location.hash.slice(1))||1)-1);html.classList.add('live')
 
-</script></body></html>
+</script>
+<link rel="stylesheet" href="../../../learn/learning.css">
+<script src="../../../learn/catalog.js"></script>
+<script src="../../../learn/core.js" data-tcu="talk"></script>
+<script src="../../../learn/english.js"></script>
+<script src="../../../learn/translate.js"></script>
+<script src="../../../learn/downloads.js"></script>
+<script src="../../../learn/coach.js"></script>
+<script src="../../../learn/learning.js"></script>
+</body></html>

@@ -617,8 +617,11 @@ const swap=(lab,from,to)=>Object.fromEntries(Object.entries(lab).map(([k,x])=>[k
 const stored=space=>JSON.stringify({...d,lab:swap(d.lab,1,0)},null,space)
 // 換語言：進度先存好，再打開另一個語言的同一課
 function switchLang(){
- const to=EN?'zh':'en';flush();try{localStorage.setItem('bob-forest-lang',to)}catch{}
- if(host&&host.lang)host.lang();else location.href=(EN?'dot-lab.html':'dot-lab-en.html')+location.search
+ const to=EN?'zh':'en';flush()
+ if(!cache&&!confirm('This browser cannot save. Download a backup first. Switch languages and lose this session?'))return
+ try{localStorage.setItem('bob-forest-lang',to)}catch{}
+ if(window.TCU?.offline){location.search='?lang='+to+'&class='+(CLASS?1:0)+'&page='+(d.at+1);return}
+ if(host&&host.lang)host.lang();else{const params=new URLSearchParams(location.search);params.set('page',d.at+1);location.href=(EN?'dot-lab.html':'dot-lab-en.html')+'?'+params}
 }
 const langBtn=cl=>'<button class="'+cl+'" data-do="lang" lang="'+(EN?'zh-Hant':'en')+'">'+(EN?'\u4e2d\u6587':'English')+'</button>'
 if(host){document.body.classList.add('paired');$('.tools').insertAdjacentHTML('beforeend','<button id="forestExit">Back to Forest Backpack ↗</button>');$('#forestExit').onclick=()=>{flush();host.leave()}}
@@ -657,7 +660,8 @@ function quizBody(p){
 // 換人使用：只清這堂課的這一版
 const wipeRow=()=>'<div class="line"><b>Change user</b><small>On a shared computer, clear your record for this course before you leave. This clears the self-study and class versions. Your other courses are not affected.</small><div class="row mt">'+btn('wipe','Clear this course record')+'</div></div>'
 function wipe(){
- if(!confirm('This will clear your progress, notes, references and weekly reports for this course in this browser, in both the self-study and class versions. You cannot undo it. If you need them, press “Back up .json” first. Clear now?'))return
+ if(!confirm('This will clear your progress, notes, references and weekly reports for this course in this browser, in both the self-study and class versions. You cannot undo it. If you need them, press “Back up .json” first. Download your separate course project from the TCU backpack too. Clear now?'))return
+ if(!host&&!window.TCU?.offline)window.TCU?.forget('assistant')
  clearTimeout(saveTimer);saveTimer=0;d=fresh();for(const o of [miss,peek])for(const k in o)delete o[k]
  try{for(const k of ['bob-forest-dot-d1','bob-forest-dot-d2','bob-forest-dot-class1'])localStorage.removeItem(k)}catch{}
  if(host)host.wiped?.();else{cache=true;try{
@@ -1034,6 +1038,22 @@ function promptPreview(){
  show('Check before you give it to dot','<small>Made on this device. It contains only your meeting items and current evidence cards. Delete information you do not need and any examples you have not rewritten. Paste it only after you confirm that you have the right to share it.</small><textarea id="prepTask" aria-label="Draft meeting prompt" rows="11">'+esc(txt)+'</textarea>'+line(deskBtn('copyTask','Copy draft','strong'),deskBtn('saveTask','Download .md'),deskBtn('tab:3','Back to meeting sheet'))+'<small id="taskState" role="status">Your edits are kept only in this window. Download them before you close it.</small>')
 }
 
+window.TcuClass={classroom:CLASS,get page(){return d.at+1},get title(){return pages[d.at].title},go:n=>go(n-1),switchLanguage:switchLang};
+const lessonURL=new URL(location.href),lessonPage=Number(lessonURL.searchParams.get('page'));
+if(Number.isInteger(lessonPage)&&pages[lessonPage-1]){
+ d.at=lessonPage-1;lessonURL.searchParams.delete('page');
+ try{history.replaceState(null,'',lessonURL)}catch{}
+ save()
+}
 mountDesk();mountView();render(true);if(host)save();if(!cache)toast('Autosave is not working. Download a backup from your backpack.')
 
-</script></body></html>
+</script>
+<link rel="stylesheet" href="../learn/learning.css">
+<script src="../learn/catalog.js"></script>
+<script src="../learn/core.js" data-tcu="dot"></script>
+<script src="../learn/english.js"></script>
+<script src="../learn/translate.js"></script>
+<script src="../learn/downloads.js"></script>
+<script src="../learn/coach.js"></script>
+<script src="../learn/learning.js"></script>
+</body></html>

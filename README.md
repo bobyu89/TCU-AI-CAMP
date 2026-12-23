@@ -2,6 +2,26 @@
 
 Bob 在慈濟大學的教材，從 [個人網站](https://bobyu89.github.io/personal-website/) 抽出來，可以單獨打開和修改。
 
+## 從這裡上課
+
+從首頁選一堂課，先看課綱、準備工具與這堂課會完成的作品。進度條記錄已完成的任務，書籤另外記錄讀到哪一頁。遇到困難可以按「我跟不上」，先試著排錯，再複製問題問老師或自己選擇的 AI 工具。按複製只會把文字放到剪貼簿。
+
+| 課程介紹與地圖 | 小專案 |
+| --- | --- |
+| `/courses/html/` | 四頁互動簡報，沿用作品夾、兩關測驗與五項上台前檢查 |
+| `/courses/literature/` | 可回到原文的文獻卡，可選用 Hsu 等人（2024）的公開文章 |
+| `/courses/assistant/` | 第一份文獻週報，可帶入研究助理課堂版的練習 |
+| `/courses/obsidian/` | 筆記庫導覽，可從 Markdown 練習帶入標題與概念連結 |
+
+Obsidian 線上課以 90 分鐘為主，`/workshop/obsidian/#short-agenda` 保留 80 分鐘參考大綱。完整四堂課共 22 個任務。完成一堂課的所有任務和專案後，會在 `/backpack/` 看到該課的徽章、續課入口和作品下載。
+
+### 語言與紀錄
+
+- 頁首或投影工具列可切換 English／中文。共用頁面也可加 `?lang=en` 或 `?lang=zh`。原本有獨立英文檔的課程仍使用下表的網址。教師講稿與講者備註保留原文，操作截圖、文獻引用和學員的輸入也保留原樣。
+- 個人進度儲存在這台裝置的瀏覽器，沒有登入、雲端同步或全班即時進度。清除網站資料、換網域或換裝置都可能看不到原紀錄。使用共用電腦時請先下載個人作品，離開前分別處理背包和原課堂的資料。
+- 新地圖以 `tcu.learning.v1.<course>` 保存準備清單、手動任務、書籤與小專案。背包的清除操作只處理該課新紀錄。自動任務會讀取原課堂的練習狀態。原課堂的清除與 JSON 備份功能仍可使用，JSON 不含地圖頁另寫的小專案。
+- 不填寫病人資料、可識別個資或金鑰。教材下載檔只從建置結果產生。作品預覽、HTML 與 PDF 在目前瀏覽器產生，請自行決定是否分享。
+
 ## 有哪些內容
 
 | 內容 | 頁面路徑 | 要改哪裡 |
@@ -24,24 +44,46 @@ Bob 在慈濟大學的教材，從 [個人網站](https://bobyu89.github.io/pers
 | 研究機器人講義 | `/class/dot-handout.html`，英文 `/class/dot-handout-en.html` | `public/class/dot-handout*.html`、`dot-handout.css` |
 | 三堂課海報 | `/class/index.html` | `public/class/index.html` |
 
-- 投影的 PDF 和 PPT 在 `public/files/obsidian-course/`，教師交流的在 `public/nursing-lab/tcu/`。
+- Obsidian 投影的 PDF 和 PPTX 在 `public/files/obsidian-course/`，教師交流的 PDF 和示範包在 `public/nursing-lab/tcu/`，其他投影 PDF 在 `public/files/course-decks/`。
 - `public/class/` 是和個人網站相同的成品：一個 HTML 檔就是一整堂課，樣式和程式都寫在裡面，有些檔案快 1 MB。中文版和英文版是分開的檔案，改一邊記得改另一邊。
 - 海報上的 QR code 和連結都指向個人網站。
 - 課後參考的 17 堂簡報沒有放進來，頁面上的連結連到[原本的網站](https://bobyu89.github.io/obsidian-research-notes/)。
 
 ## 在自己電腦打開
 
-需要 Node.js 22 以上。
+需要符合 Astro 版本要求的 Node.js。這個版本使用 Node.js 24 驗證。
 
 ```bash
-npm install
+npm ci
 ```
 
 ```bash
 npm run dev
 ```
 
-打開 http://localhost:4321 。
+開啟 [本機入口](http://localhost:4321/)。啟動開發伺服器前會先建置一次，讓下載連結也能用。投影修改後請重跑建置，更新離線檔。正式輸出為 `dist/`，可用 `npm run preview` 在本機檢視。若要測子路徑，請讓建置與檢查使用相同的 `BASE_PATH`，例如 `/TCU-AI-CAMP/`。
+
+## 修改與驗證教材
+
+設計規範見 [DESIGN.md](DESIGN.md)。`src/data/campus.ts` 集中管理四堂課的大綱、教材路徑、頁碼、任務與小專案。新頁面由 `src/pages/courses/[course].astro` 和 `src/pages/backpack.astro` 產生。原本的靜態 HTML 和 Astro 共用 `public/learn/` 的互動程式。
+
+修改教材文字時要核對 `public/learn/english.js` 的對應翻譯，以及 `public/learn/coach.js` 的分頁提問。簡報創作課的網址第 1 頁是封面，網址第 2 頁對應畫面上的第 1 頁。不要改原有的瀏覽器存檔格式、操作截圖和正式網站 QR code。
+
+檢查與匯出會在本機開啟 Playwright。可用 `npx playwright install chromium` 安裝瀏覽器，或設定 `CHROMIUM_PATH` 指向已安裝的 Chromium。投影或講義調整後依序執行下列指令。
+
+```bash
+npm run build
+npm run export:decks
+npm run build
+npm run check:mobile
+npm run check:decks
+npm run check:learning
+```
+
+- 第一次建置產生頁面與單檔離線 HTML。匯出指令從全新的瀏覽器環境製作雙語 PDF、PPTX 和兩份 A4 講義。第二次建置將最新檔案放到 `dist/`。只改其中一套可用 `npm run export:decks -- online` 等教材代號。
+- 手機檢查會把截圖放在 `.mobile-check/`。請檢視截圖，另開啟 `public/class/` 及 `public/files/` 中的獨立頁面。投影檢查逐頁比對兩種語言與六種尺寸，包含三種 16:9 投影尺寸。
+- 學習流程檢查涵蓋答錯重試、語言切換、課堂紀錄、續課、勾選、專案、徽章、匯出和離線檔。離線測試只讓瀏覽器載入指定的 HTML 檔並封鎖其他請求。
+- `dist/downloads/` 有 7 套、共 14 份 HTML。簡報的樣式、翻頁、操作圖和內嵌練習跟著存進檔案。外部網站、第三方服務與進階連線示範仍需網路。個人學習地圖和背包請從網站開啟，下載的檔案不會和網站同步進度。
 
 ## 還沒設定的
 

@@ -617,8 +617,11 @@ const swap=(lab,from,to)=>Object.fromEntries(Object.entries(lab).map(([k,x])=>[k
 const stored=space=>JSON.stringify({...d,lab:swap(d.lab,1,0)},null,space)
 // 換語言：進度先存好，再打開另一個語言的同一課
 function switchLang(){
- const to=EN?'zh':'en';flush();try{localStorage.setItem('bob-forest-lang',to)}catch{}
- if(host&&host.lang)host.lang();else location.href=(EN?'dot-lab.html':'dot-lab-en.html')+location.search
+ const to=EN?'zh':'en';flush()
+ if(!cache&&!confirm('這個瀏覽器無法儲存。請先下載備份。仍要切換語言並捨棄暫存內容嗎？'))return
+ try{localStorage.setItem('bob-forest-lang',to)}catch{}
+ if(window.TCU?.offline){location.search='?lang='+to+'&class='+(CLASS?1:0)+'&page='+(d.at+1);return}
+ if(host&&host.lang)host.lang();else{const params=new URLSearchParams(location.search);params.set('page',d.at+1);location.href=(EN?'dot-lab.html':'dot-lab-en.html')+'?'+params}
 }
 const langBtn=cl=>'<button class="'+cl+'" data-do="lang" lang="'+(EN?'zh-Hant':'en')+'">'+(EN?'\u4e2d\u6587':'English')+'</button>'
 if(host){document.body.classList.add('paired');$('.tools').insertAdjacentHTML('beforeend','<button id="forestExit">回森林背包 ↗</button>');$('#forestExit').onclick=()=>{flush();host.leave()}}
@@ -657,7 +660,8 @@ function quizBody(p){
 // 換人使用：只清這堂課的這一版
 const wipeRow=()=>'<div class="line"><b>換人使用</b><small>公用電腦下課前，請清除這堂課的紀錄（自學版和課堂版一起清）。其他課程不受影響。</small><div class="row mt">'+btn('wipe','清除這堂課的紀錄')+'</div></div>'
 function wipe(){
- if(!confirm('會清掉這個瀏覽器裡，這堂課的進度、筆記、書目和週報，自學版和課堂版都會清掉，不能復原。需要的話，先按「備份 .json」。確定清除？'))return
+ if(!confirm('會清掉這個瀏覽器裡，這堂課的進度、筆記、書目和週報，自學版和課堂版都會清掉，不能復原。需要的話，先按「備份 .json」，並到慈大學習背包另外下載小專案。確定清除？'))return
+ if(!host&&!window.TCU?.offline)window.TCU?.forget('assistant')
  clearTimeout(saveTimer);saveTimer=0;d=fresh();for(const o of [miss,peek])for(const k in o)delete o[k]
  try{for(const k of ['bob-forest-dot-d1','bob-forest-dot-d2','bob-forest-dot-class1'])localStorage.removeItem(k)}catch{}
  if(host)host.wiped?.();else{cache=true;try{
@@ -1034,6 +1038,22 @@ function promptPreview(){
  show('交給 dot 前先核對','<small>本機產生，只包含會前事項與目前的證據卡。請刪除不需要的資訊和未改寫的範例。確認有權分享後再自行貼上。</small><textarea id="prepTask" aria-label="會前指令草稿" rows="11">'+esc(txt)+'</textarea>'+line(deskBtn('copyTask','複製草稿','strong'),deskBtn('saveTask','下載 .md'),deskBtn('tab:3','回會前單'))+'<small id="taskState" role="status">只在此視窗暫存修改。關閉前可先下載。</small>')
 }
 
+window.TcuClass={classroom:CLASS,get page(){return d.at+1},get title(){return pages[d.at].title},go:n=>go(n-1),switchLanguage:switchLang};
+const lessonURL=new URL(location.href),lessonPage=Number(lessonURL.searchParams.get('page'));
+if(Number.isInteger(lessonPage)&&pages[lessonPage-1]){
+ d.at=lessonPage-1;lessonURL.searchParams.delete('page');
+ try{history.replaceState(null,'',lessonURL)}catch{}
+ save()
+}
 mountDesk();mountView();render(true);if(host)save();if(!cache)toast('無法自動儲存，請從背包下載備份。')
 
-</script></body></html>
+</script>
+<link rel="stylesheet" href="../learn/learning.css">
+<script src="../learn/catalog.js"></script>
+<script src="../learn/core.js" data-tcu="dot"></script>
+<script src="../learn/english.js"></script>
+<script src="../learn/translate.js"></script>
+<script src="../learn/downloads.js"></script>
+<script src="../learn/coach.js"></script>
+<script src="../learn/learning.js"></script>
+</body></html>

@@ -1,4 +1,5 @@
 ---
+import Learning from "../../../../../components/Learning.astro";
 import "@fontsource/iansui/400.css";
 import "@fontsource/young-serif/400.css";
 import "../../../../../styles/global.css";
@@ -529,8 +530,8 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
       <span data-count>1</span>
       <button type="button" data-next aria-label="下一頁">→</button>
       <button type="button" data-full aria-label="全螢幕">全螢幕</button>
-      <a href={`${base}files/obsidian-course/online-slides.pdf`} download="Obsidian線上課.pdf">下載 PDF</a>
-      <a href={`${base}files/obsidian-course/online-slides.pptx`} download="Obsidian線上課.pptx">下載 PPT</a>
+      <a data-pdf="online" href={`${base}files/obsidian-course/online-slides.pdf`} download="Obsidian線上課.pdf">下載 PDF</a>
+      <a data-ppt="online" href={`${base}files/obsidian-course/online-slides.pptx`} download="Obsidian線上課.pptx">下載 PPT</a>
     </nav>
 
     <script>
@@ -1147,5 +1148,6 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
         }
       }
     </style>
+    <Learning unit="online" />
   </body>
 </html>

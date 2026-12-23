@@ -3,6 +3,15 @@ import { contact, site } from "../data/site";
 import Pic from "./Pic.astro";
 interface Props { studio?: boolean }
 const { studio } = Astro.props;
+// 選單連回 Bob 的個人網站，這個 repo 只放慈濟大學的課
+const home = "https://bobyu89.github.io/personal-website/";
+const external = [
+  { id: "ai", label: "開始用 AI", href: `${home}#ai` },
+  { id: "research", label: "做研究", href: `${home}#research` },
+  { id: "make", label: "做東西", href: `${home}#make` },
+  { id: "tools", label: "我做的工具", href: `${home}#tools` },
+  { id: "about", label: "關於", href: `${home}#about` },
+];
 const links = contact.links.filter((l) => l.href);
 const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(contact.subject)}`;
 const year = new Date().getFullYear();
@@ -22,6 +31,7 @@ const year = new Date().getFullYear();
     <div class="wrap row">
       <p class="name">{site.name}</p>
       <ul>
+        {studio && external.map(l => <li><a href={l.href}>{l.label}</a></li>)}
         <li><a href={mailto}>寫信給我</a></li>
         {
           links.map((l) => (

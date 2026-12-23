@@ -2,6 +2,7 @@
 import "@fontsource/iansui/400.css";
 import "@fontsource/young-serif/400.css";
 import "../styles/global.css";
+import Learning from "../components/Learning.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Falling from "../components/Falling.astro";
@@ -13,10 +14,18 @@ interface Props {
   description?: string;
   current?: string;
   studio?: boolean;
+  unit?: string;
 }
 
 const { title = site.title, description = site.description, current, studio = true } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const path = Astro.url.pathname.slice(base.length).replace(/\/$/, "");
+const unit = Astro.props.unit ?? ({
+  "workshop/obsidian": "overview",
+  "workshop/obsidian/online/practice": "practice",
+  "workshop/obsidian/workshop": "workshop",
+  "workshop/obsidian/next": "next",
+} as Record<string, string>)[path] ?? "home";
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -47,6 +56,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <Footer studio={studio} />
+    <Learning unit={unit} />
     <script>
       const els = document.querySelectorAll(".reveal");
       if ("IntersectionObserver" in window) {

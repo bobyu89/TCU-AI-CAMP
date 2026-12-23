@@ -1,6 +1,6 @@
 ---
 import Base from "../../../layouts/Base.astro";
-import { course, trio, onlineHomeAgenda, beforeWorkshop } from "../../../data/obsidian-course";
+import { course, trio, onlineAgenda, onlineHomeAgenda, beforeWorkshop } from "../../../data/obsidian-course";
 import { afterLessons } from "../../../data/obsidian-course/workshop";
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
@@ -15,7 +15,7 @@ const workshopFlow = [
 ];
 ---
 
-<Base title={`${course.title}｜Bob 的學習森林`} description={`${course.title}：${course.sub}。線上課 80 分鐘，加一場實體工作坊。`} current="research">
+<Base title={`${course.title}｜Bob 的學習森林`} description={`${course.title}：${course.sub}。線上課 90 分鐘，加一場實體工作坊。`} current="research">
   <div class="wrap">
     <header class="head course-intro">
       <div>
@@ -49,8 +49,22 @@ const workshopFlow = [
         <div class="part-h">
           <span class="badge">線上課</span>
           <h2>打造你的研究第二大腦</h2>
-          <small>80 分鐘・講師示範</small>
+          <small>90 分鐘・含 Markdown 練習</small>
         </div>
+        <table>
+          <tbody>
+            {
+              onlineAgenda.map(([t, w]) => (
+                <tr>
+                  <th scope="row">{t} 分</th>
+                  <td>{w}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <details id="short-agenda">
+          <summary>參考大綱 · 80 分鐘・講師示範</summary>
         <table>
           <tbody>
             {
@@ -63,11 +77,13 @@ const workshopFlow = [
             }
           </tbody>
         </table>
+        <p class="note">線上課人來就好。Markdown 練習頁課後自己做；想先裝的，到 obsidian.md 下載 Obsidian。</p>
+        </details>
         <p class="links">
           <a class="btn btn-primary" href={`${root}online/slides/`}>投影頁</a>
           <a class="btn btn-quiet" href={`${root}online/practice/`}>Markdown 練習頁</a>
         </p>
-        <p class="note">線上課人來就好。Markdown 練習頁課後自己做；想先裝的，到 obsidian.md 下載 Obsidian。</p>
+
       </div>
     </section>
 
@@ -152,6 +168,7 @@ const workshopFlow = [
 </Base>
 
 <style>
+  summary { color: var(--moss); font-weight: 700; cursor: pointer; padding-block: .55rem; }
   .head {
     padding-block: 1.6rem 0.4rem;
   }

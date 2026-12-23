@@ -48,6 +48,7 @@ h1{color:#251c54;width:fit-content;background:linear-gradient(transparent 76%,#f
 </head>
 <body>
 <header class="wrap">
+  <a id="other" style="float:right" href="?lang=en">English</a>
   <h1 id="title"></h1>
   <p id="lead"></p>
 </header>
@@ -4486,6 +4487,10 @@ const tell = data => { if (embed) window.parent.postMessage({ type: 'seats-3d', 
 document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hant-TW';
 document.documentElement.classList.toggle('embed', embed);
 document.title = t.title;
+const otherLang = new URL(location.href);
+otherLang.searchParams.set('lang',lang === 'en' ? 'zh' : 'en');
+$('#other').href = otherLang;
+$('#other').textContent = lang === 'en' ? '中文' : 'English';
 $('#title').textContent = t.title;
 $('#lead').textContent = t.lead(n, a);
 $('#turnText').textContent = t.turn;

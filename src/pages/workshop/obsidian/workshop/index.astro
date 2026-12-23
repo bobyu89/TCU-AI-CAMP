@@ -145,7 +145,11 @@ const steps = wsSteps.map((s, i) => {
         await navigator.clipboard.writeText(b.dataset.copy!);
         b.textContent = "已複製";
         setTimeout(() => (b.textContent = "複製"), 1500);
-      } catch {}
+      } catch {
+        const pre = b.parentElement?.querySelector("pre, code");
+        if (pre) window.getSelection()?.selectAllChildren(pre);
+        b.textContent = document.documentElement.lang === "en" ? "Select and copy" : "請選取複製";
+      }
     }),
   );
 </script>

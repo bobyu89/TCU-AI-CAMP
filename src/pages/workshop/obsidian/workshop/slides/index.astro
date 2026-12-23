@@ -1,4 +1,5 @@
 ---
+import Learning from "../../../../../components/Learning.astro";
 import "@fontsource/iansui/400.css";
 import "@fontsource/young-serif/400.css";
 import "../../../../../styles/global.css";
@@ -161,8 +162,8 @@ const flow = wsParts.flatMap((p) => [
       <span data-count>1</span>
       <button type="button" data-next aria-label="下一頁">→</button>
       <button type="button" data-full aria-label="全螢幕">全螢幕</button>
-      <a href={`${base}files/obsidian-course/workshop-slides.pdf`} download="Obsidian實體工作坊.pdf">下載 PDF</a>
-      <a href={`${base}files/obsidian-course/workshop-slides.pptx`} download="Obsidian實體工作坊.pptx">下載 PPT</a>
+      <a data-pdf="lab" href={`${base}files/obsidian-course/workshop-slides.pdf`} download="Obsidian實體工作坊.pdf">下載 PDF</a>
+      <a data-ppt="lab" href={`${base}files/obsidian-course/workshop-slides.pptx`} download="Obsidian實體工作坊.pptx">下載 PPT</a>
     </nav>
 
     <script>
@@ -764,5 +765,6 @@ const flow = wsParts.flatMap((p) => [
         }
       }
     </style>
+    <Learning unit="lab" />
   </body>
 </html>

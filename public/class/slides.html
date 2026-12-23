@@ -442,30 +442,6 @@ refresh();
 
 // 課程與展示館共用視覺元件，下載範例時只帶入放映程式。
 const school=$('#school'),book=$('#book'),trail=$('#trail'),mapBox=$('#map'),pop=$('#popup');
-function nightfall(){
-let seed=612,c=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),i=x=>Math.round(x),s='',fir='';
-for(let a=1;a<17;a++){let y=a*6,w=(2.5+a*1.55)*(.77+.4*c());fir+='M0 '+(y-10)+'l-'+w+' 21 6 -3 -2 4 '+(w-4)+' -7 '+(w-3)+' 6 -4 -6 7 4z'}
-s+='<svg viewBox="0 0 1600 970" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="heaven" x2="0" y2="1"><stop stop-color="#07192e"/><stop offset=".32" stop-color="#104367"/><stop offset=".55" stop-color="#468a94"/><stop offset=".73" stop-color="#ffcc89"/><stop offset="1" stop-color="#07373a"/></linearGradient><radialGradient id="halo"><stop stop-color="#ffeab0" stop-opacity=".72"/><stop offset=".33" stop-color="#ffe5a7" stop-opacity=".23"/><stop offset="1" stop-color="#ffedcd" stop-opacity="0"/></radialGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#9bbab0"/><stop offset="1" stop-color="#0a4353"/></linearGradient><g id="tree"><path d="'+fir+'M-1 25h2l2 93h-6z" fill="currentColor"/></g><path id="spark" d="M0 -10Q.9 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10" fill="#fff4cb"/></defs><path fill="url(#heaven)" d="M0 0h1600v970H0z"/>';
-for(let j=0;j<680;j++){let x=i(c()*1600),y=i(c()*575),r=c()**5;s+='<circle cx="'+x+'" cy="'+y+'" r="'+(.42+r*1.43).toFixed(1)+'" opacity="'+(.11+.82*c()).toFixed(2)+'" fill="#f8edcf"/>';if(j%37===0)s+='<use href="#spark" transform="translate('+x+' '+y+')scale('+(.5+r)+')"/>'}
-s+='<circle cx="1220" cy="341" r="321" fill="url(#halo)"/><circle cx="1220" cy="341" r="95" fill="#ffe5ac"/><g fill="none" stroke="#fff3c5" stroke-width="1"><circle cx="1220" cy="341" r="109" opacity=".4"/><circle cx="1220" cy="341" r="160" opacity=".29" stroke-dasharray="3 10"/><path d="M725 495Q1046 -45 1610 285M844 520Q1168 150 1530 118" opacity=".25"/><path d="M826 256 899 216 942 277 1020 243 1068 165" opacity=".5"/></g>';
-for(let [x,y] of [[826,256],[899,216],[942,277],[1020,243],[1068,165],[1450,285],[1393,151],[1166,114],[802,390]])s+='<use href="#spark" x="'+x+'" y="'+y+'"/><circle cx="'+x+'" cy="'+y+'" r="19" fill="url(#halo)"/>';
-for(let j=0;j<19;j++){let x=i(c()*1660),y=394+i(c()*204),w=40+i(c()*230);s+='<path d="M'+x+' '+y+'q'+w/2+' -18 '+w+' -5l-'+w+' 8Z" fill="#ffdeb0" opacity=".12"/>'}
-for(let [k,col] of ['#416986','#285770','#164859'].entries()){let path='M0 900',r=0;for(let x=0;x<=1600;x+=8){r=r*.82+(c()-.5)*15;let y=i(539+63*k+Math.cos(x*.015+1.3*k)*38-Math.abs(926-x)*.085+r+16*Math.cos(x*.035));path+='L'+x+' '+y}s+='<path d="'+path+'V900Z" fill="'+col+'"/>'}
-s+='<path fill="#72a5a3" opacity=".67" d="M647 513L769 406 795 433 827 404 905 504 830 447 846 474 784 451 741 464 756 439Z"/><path d="M0 680H1600V970H0Z" fill="url(#water)"/>';
-for(let j=0;j<145;j++){let x=460+i(c()*860),y=686+i(c()*205);s+='<path d="M'+x+' '+y+'h'+i(c()*110+6)+'" stroke="'+(x>870&&x<1090?'#ffe09e':'#b5e4d7')+'" opacity="'+(.06+c()*.6).toFixed(2)+'" stroke-width="'+(1+c()*2)+'"/>'}
-function trees(l,h,y,size,num,col){for(let j=0;j<num;j++){let x=l+c()*(h-l),z=size*(.32+c()*.82);s+='<use href="#tree" color="'+col+'" transform="translate('+i(x)+' '+i(y(x)-109*z)+')scale('+z.toFixed(2)+')"/>'}}
-trees(0,1600,()=>682,.45,420,'#154955');
-s+='<path fill="#0b3941" d="M921 732Q1090 682 1175 623T1600 563V818Q1390 731 921 732"/>';
-trees(1030,1250,x=>710-(x-1030)*.46,.76,39,'#0c3b42');trees(1340,1605,x=>609-(x-1340)*.22,1.78,59,'#0a3339');
-s+='<g transform="translate(1130 398)"><path fill="#11303a" d="M0 241v-83l51-31 39 19V90h109v131l-135 35z"/><path fill="#436967" d="M91 92h108v105H91z"/><path fill="#1e494f" d="M137 91h62v110h-62z"/><path fill="#142835" d="M90 96a55 55 0 0 1 110 0z"/><path fill="#86b7a3" d="M90 92a54 54 0 0 1 54-53q-27 13-24 53Z"/><path fill="#437672" d="M145 39q32 11 30 53h-48q-3-37 18-53"/><g transform="translate(147 59) rotate(-31)"><path fill="#112d3a" d="M0 -10h86v20H0z"/><path d="M23 -9h54v5H23z" fill="#508a85"/><path d="M78-14h13v28H78z" fill="#102e37"/><path d="M79-14h3v28h-3z" fill="#f5cc8d"/></g><path d="M82 91h125v9H82zM82 124h125v7H82zM-10 159l54-40h63l45 40z" fill="#0c2732"/><path fill="#416060" d="M-3 160l48-31 45 31v61l-93 17z"/><path fill="#112b34" d="M-9 164l54-40 53 40-6 6-47-34-50 34z"/><path fill="#ffe4a2" d="M19 172h11v21H19zM34 172h10v21H34zM58 166h14v37H58zM108 168h16v18h-16zM102 106h21v12h-21zM133 106h21v12h-21zM164 106h21v12h-21zM161 145h14v29h-14z"/><circle cx="44" cy="182" r="77" fill="url(#halo)"/><circle cx="149" cy="113" r="66" fill="url(#halo)"/></g>';
-s+='<path d="M904 811Q1024 717 1198 611Q1480 535 1600 570V970H1330Z" fill="#0e3938"/><path d="M1197 600Q1169 632 1242 653T1188 716Q1035 767 1294 830L1426 875H1519Q1018 764 1250 713T1241 645Q1184 625 1197 600" fill="#bc995d"/>';
-trees(920,1148,x=>815-(x-920)*.68,1.35,49,'#0a3337');trees(1345,1605,x=>702-.32*(x-1345),2.06,78,'#072e32');
-s+='<path d="M0 647Q421 613 834 780L661 802 0 891Z" fill="#0b424c"/>';trees(0,791,x=>668+x*.16,.98,150,'#0c4149');
-s+='<path d="M0 777Q327 714 833 856T1600 704V970H0Z" fill="#04242c"/>';trees(0,855,x=>765+x*.14,1.36,180,'#05272f');trees(1340,1610,x=>858-(x-1340)*.5,2.9,71,'#04262b');trees(0,220,x=>848+x*.2,3.1,30,'#04242c');
-for(let j=0;j<29;j++){let x=658+i(c()*938),y=736+i(c()*160);s+='<circle cx="'+x+'" cy="'+y+'" r="13" fill="url(#halo)"/><circle cx="'+x+'" cy="'+y+'" r="2" fill="#ffe5a0"/>'}
-return s+'</svg>'}
-
-
 const methodsGuide=[
 ['HTML 與 CSS','把一個數字放在視線中央','HTML 標示「這是標題、這是數字」，CSS 決定它們的大小與位置。範例再用 SVG 畫圓環，把到場者標成實心。','先數空心圓。24 人中有 6 人沒來，亮起的 18 個圓點對應 75%。切換紙本，看看數字讀起來是否更清楚。','strong { font-size: 15vw; }','vw 依視窗寬度換算。把 15 改成 10，數字就會縮小。下載的原始碼示範大字與捲動分頁，圓環保留在展示館。','原生 HTML、CSS、SVG'],
 ['Marp','把筆記拆成一頁一個重點','Markdown 用文字記號表示標題與段落，例如 # 代表標題。Marp 會把筆記轉成投影片，適合已經在 Obsidian 整理好講稿的人。','讀完「報名、到場」兩行再看比例。打開原始碼，找出哪一行把問題和答案放在不同頁。','# 問題\n\n到場幾人？\n\n---\n\n# 答案\n\n18 人','檔案開頭第一對 --- 包住設定，正文中單獨一行 --- 才會換頁。在最後再加一條分隔線與討論題，預覽應多出一頁。','原生網頁模擬筆記排版'],
@@ -575,6 +551,7 @@ function switchLang(){
 }
 function openLang(){
  try{localStorage.setItem('bob-forest-lang',EN?'zh':'en')}catch{}
+ if(window.TCU?.offline){location.search='?lang='+(EN?'zh':'en')+'&page='+(ix+1);return}
  if(bridge){bridge.at=ix;bridge.lang(EN?'zh':'en')}else location.href=(EN?'slides.html':'slides-en.html')+'?page='+(ix+1);
 }
 function read(){
@@ -625,6 +602,7 @@ function clearLesson(){
   try{
     Object.keys(localStorage).filter(k=>old.some(x=>k.startsWith(x))||mine&&k===draftKey).forEach(k=>localStorage.removeItem(k));
   }catch{}
+  if(mine&&!window.TCU?.offline)window.TCU?.forget('html');
   saveBlocked=false;
   imported=null;
   frame=promptTab=quizTab=0;
@@ -637,7 +615,7 @@ function graduate(){
  if(!valid())return;
  if(passed.size!==2||Object.values(marking).filter(Boolean).length!==5){draftShelf();return}
  finished=finished||Date.now();persist();course(28,false);
- popup('完成了你的第一份簡報','<p>你已通過兩關，也完成五項檢查。'+(bridge&&storageOK?'可以回到「我的背包」查看成果與下載筆記。':'下載作品用來播放，另存草稿可以繼續修改。')+'</p>'+btns(act('下載四頁作品','saveWork','leadbtn'),act('下載草稿','backupDraft'),bridge?act('回到背包','goForest'):''))
+ popup('完成了你的第一份簡報','<p>你已通過兩關，也完成五項檢查。'+(bridge&&storageOK?'可以回到「我的背包」查看成果與下載筆記。':'下載作品用來播放，另存草稿可以繼續修改。')+'</p>'+btns(act('下載四頁作品','saveWork','leadbtn'),act('下載 PDF','pdfWork'),act('下載草稿','backupDraft'),bridge?act('回到背包','goForest'):''))
 }
 function leaveStudio(){
  persist();
@@ -808,10 +786,10 @@ case 21:return spread('<small class="gate">第二關</small>這次需要哪個�
 case 22:return spread('現在換你的題目',desc('四頁作品的前兩頁先提出問題，再給一個可查核的解釋。可以直接用預填案例，或換成自己要教的內容。')+task('把聽眾想知道的事寫進開場，接著只解釋一個重點。標題盡量短，細節留給口頭說明。')+samplePicker()+hint('上方「作品夾」可以匯出可編輯草稿。公用電腦請勿輸入私人內容或真實個案資料。'),box(questionEditor(['title','lead','point','detail']),'white'),'editor handsOn');
 case 23:return spread('先看清楚，<br>再加裝飾',desc('投影出去時，觀眾第一眼只要看到一句重點。其他說明用小一點的字，或留著口頭講。')+task('切換四種風格，觀察自己的第二頁。若必須停下來讀整段，回上一頁，把解釋濃縮成一到兩句。')+btns(goB('修改前兩頁',22)),box(over('作品預覽　／　第 2 頁')+'<div id="sampleWork">'+workSample(1)+'</div><br>'+swatches(theme,'design')+hint('選擇的風格會帶入四頁作品。'),'white'),'editor handsOn');
 case 24:return spread('加上一題能重試的測驗',desc('一個選項放正確說法，另一個放大家常有的誤解。答錯時，告訴他漏看了什麼。')+task('如果更換主題，記得一起換掉題目、選項、解釋和最後的任務。')+panel(0,answerPlan()),box(segment(['測驗題','最後任務'],'quiz',quizTab)+panel(0,questionEditor(['question','right','wrong','why']))+panel(1,questionEditor(['action','summary'])),'white'),'editor handsOn');
-case 25:return spread('把四頁串起來播放',desc('用預演檢查開場、解釋、測驗與應用。故意選一次錯誤答案，再選正確答案，確認兩種回饋都有意義。')+btns(act('預演四頁','tryWork','leadbtn'),act('下載我的簡報','saveWork'),act('翻頁怎麼做？','showPaging'))+btns(goB('修改第 1、2 頁',22),goB('修改第 3、4 頁',24))+hint('下載的 HTML 內含自己的文字、樣式和翻頁程式。瀏覽器可以離線開啟。'),box(over('點頁碼看內容')+'<div id="sampleWork">'+workSample(frame)+'</div>'+btns(...['提問','解釋','測驗','應用'].map((s,j)=>button(num(j+1)+' '+s,'data-frame="'+j+'"',frame===j?'leadbtn':'outline')))+hint('目前風格為'+colors[theme][1]+'。可回第 23 頁調整。'),'white'),'editor handsOn');
-case 26:return spread('先坐到最後一排看一次',desc('在要簡報的那台電腦上打開下載檔。調整視窗寬度，試試同一張圖在投影幕與手機上能不能看懂。')+task('可以先切斷網路再開檔，檢查圖、字和互動是否都保留。測試完記得恢復連線。')+btns(act('再預演一次','tryWork'),act('下載作品','saveWork','leadbtn')),checklist(['數字和引用已核對，沒有真實個資。','遠看標題清楚，手機直式不會截字。','用鍵盤或簡報筆能翻頁，也能選答案和重試。','下載後重新開啟，四頁都能操作。','備妥另一份檔案或靜態講義。']));
+case 25:return spread('把四頁串起來播放',desc('用預演檢查開場、解釋、測驗與應用。故意選一次錯誤答案，再選正確答案，確認兩種回饋都有意義。')+btns(act('預演四頁','tryWork','leadbtn'),act('下載我的簡報','saveWork'),act('下載 PDF','pdfWork'),act('翻頁怎麼做？','showPaging'))+btns(goB('修改第 1、2 頁',22),goB('修改第 3、4 頁',24))+hint('下載的 HTML 內含自己的文字、樣式和翻頁程式。瀏覽器可以離線開啟。'),box(over('點頁碼看內容')+'<div id="sampleWork">'+workSample(frame)+'</div>'+btns(...['提問','解釋','測驗','應用'].map((s,j)=>button(num(j+1)+' '+s,'data-frame="'+j+'"',frame===j?'leadbtn':'outline')))+hint('目前風格為'+colors[theme][1]+'。可回第 23 頁調整。'),'white'),'editor handsOn');
+case 26:return spread('先坐到最後一排看一次',desc('在要簡報的那台電腦上打開下載檔。調整視窗寬度，試試同一張圖在投影幕與手機上能不能看懂。')+task('可以先切斷網路再開檔，檢查圖、字和互動是否都保留。測試完記得恢復連線。')+btns(act('再預演一次','tryWork'),act('下載作品','saveWork','leadbtn'),act('下載 PDF','pdfWork')),checklist(['數字和引用已核對，沒有真實個資。','遠看標題清楚，手機直式不會截字。','用鍵盤或簡報筆能翻頁，也能選答案和重試。','下載後重新開啟，四頁都能操作。','備妥另一份檔案或靜態講義。']));
 case 27:return spread('把正確的檔案交給聽眾',desc('要看作品，分享「我的簡報.html」。要讓同學跟著上課，才分享這份完整教材。先用另一台裝置試開一次。')+task('某些通訊軟體的預覽會停用程式。先下載，再用瀏覽器開啟。如果裝置限制本機 HTML，可改在電腦開啟。','手機上看不到互動時'),box(rows([['打開都是程式碼','檢查是否存成 .html.txt，並確認使用瀏覽器開啟。Mac 要先在「文字編輯」選「格式 → 製作純文字格式」再存檔。'],['中文字變成亂碼','回到文字編輯器，以 UTF-8 編碼另存一份。'],['原始碼檔打不開','展示館的 .md 和 .qmd 需用對應工具轉成簡報。請看各頁的原始碼說明。'],['想放到個人網站','先保留本機副本，確認公開內容與圖片授權，再把成品放到獨立目錄。這堂課不會自動上傳。']]),'white'));
-case 28:return spread('把今天的成果<br>帶回去',desc('最後用自己的話說一次，這份簡報要讓誰學會什麼？如果只能保留一個互動，你會留下哪一個？')+btns(act('下載四頁作品','saveWork','leadbtn'),act('下載學習筆記','saveNotes'))+hint('筆記是 Markdown 檔，可放進 Obsidian。答對兩關並完成五項檢查，再按「完成作品驗收」。')+hint('想做自己的研究主題？研究內容可以從「從零打造自己的研究機器人」那堂課帶過來，再用下面的提示詞做成四頁。')+btns(button('用我的研究筆記做四頁','data-go="4" data-notes="1"')),box(over('學習回顧')+'<h3>已看過 '+visited.size+' / 28 頁</h3><label>我選這種做法的理由<textarea id="reflection" maxlength="3000" rows="2" placeholder="例如，先讓學員預測答案，再逐步揭曉。">'+esc(reflection)+'</textarea></label>'+checkpoint(),'white'));
+case 28:return spread('把今天的成果<br>帶回去',desc('最後用自己的話說一次，這份簡報要讓誰學會什麼？如果只能保留一個互動，你會留下哪一個？')+btns(act('下載四頁作品','saveWork','leadbtn'),act('下載 PDF','pdfWork'),act('下載學習筆記','saveNotes'))+hint('筆記是 Markdown 檔，可放進 Obsidian。答對兩關並完成五項檢查，再按「完成作品驗收」。')+hint('想做自己的研究主題？研究內容可以從「從零打造自己的研究機器人」那堂課帶過來，再用下面的提示詞做成四頁。')+btns(button('用我的研究筆記做四頁','data-go="4" data-notes="1"')),box(over('學習回顧')+'<h3>已看過 '+visited.size+' / 28 頁</h3><label>我選這種做法的理由<textarea id="reflection" maxlength="3000" rows="2" placeholder="例如，先讓學員預測答案，再逐步揭曉。">'+esc(reflection)+'</textarea></label>'+checkpoint(),'white'));
 }}
 let reflection='';
 function styleSample(){return code('h1 { color: '+mini.color+'; font-size: '+mini.size+'px; }')}
@@ -886,7 +864,7 @@ function tallPages(html,tell){
 function warnTall(list){
   if(list.length&&$('#tallNote'))$('#tallNote').textContent='第 {n} 頁字太多，投影時要往下捲。可以縮短文字，細節留著口頭說。'.replace('{n}',list.join('、'));
 }
-function workPreview(){if(!valid())return;popup('作品預演','<p id="tallNote" role="status"></p><iframe title="我的四頁簡報" sandbox="allow-scripts" style="width:100%;height:62dvh;border:0;border-radius:12px"></iframe>'+btns(act('下載我的簡報','saveWork','leadbtn')));const html=output();pop.querySelector('iframe').srcdoc=html;tallPages(html,warnTall)}
+function workPreview(){if(!valid())return;popup('作品預演','<p id="tallNote" role="status"></p><iframe title="我的四頁簡報" sandbox="allow-scripts" style="width:100%;height:62dvh;border:0;border-radius:12px"></iframe>'+btns(act('下載我的簡報','saveWork','leadbtn'),act('下載 PDF','pdfWork')));const html=output();pop.querySelector('iframe').srcdoc=html;tallPages(html,warnTall)}
 school.addEventListener('click',async e=>{
 let b=e.target.closest('button');if(!b)return;let d=b.dataset,k=b.id;
 if(d.go!=null){if(d.notes)promptTab=1;course(+d.go);return}
@@ -916,6 +894,7 @@ case 'takeCode':saveFile('lesson.'+m()[5],source());break;
 case 'showPaging':popup('四頁怎麼串在一起？','<p>把四段內容各放進一個 section，再交給同一組按鈕控制。先看兩頁的簡化版本。</p>'+code('<section class="slide">第一頁</section>\n<section class="slide" hidden>第二頁</section>')+'<p>程式從 0 開始數，所以第一頁的編號是 0，第二頁是 1。當 pos 等於 1，程式會隱藏其他頁，只顯示第二頁。</p>'+code('const pages = document.querySelectorAll(".slide");\nlet pos = 1;\npages.forEach((s, i) => {\n  s.hidden = i !== pos;\n});','i !== pos')+'<div id="pageDemo" class="sample"><h3>第二頁</h3>pos = 1</div>'+btns(act('模擬翻頁','switchPage','leadbtn'))+'<p>按一次觀察頁碼。四頁作品的下載檔使用同一原理。搜尋 function goto 就能找到控制翻頁的程式。</p>');break;
 case 'switchPage':{let el=$('#pageDemo');el.innerHTML=el.innerText.includes('pos = 1')?'<h3>第一頁</h3>pos = 0':'<h3>第二頁</h3>pos = 1';break}
 case 'tryWork':workPreview();break;
+case 'pdfWork':if(valid())window.TCU?.projectPdf();break;
 case 'saveWork':if(valid())saveFile('我的簡報.html',output());break;
 case 'saveNotes':saveFile('HTML簡報學習筆記.md',notes());break;
 }});
@@ -927,13 +906,26 @@ function startPage(){
   const raw=new URLSearchParams(location.search).get('page')||'';
   if(!/^\d{1,2}$/.test(raw)||+raw<1||+raw>29)return null;
   // 用過就從網址拿掉，重新整理才會留在學員自己翻到的頁。
-  try{history.replaceState(null,'',location.pathname+location.hash)}catch{}
+  try{const url=new URL(location.href);url.searchParams.delete('page');history.replaceState(null,'',url)}catch{}
   return +raw-1;
 }
 // 在森林裡換語言時留在同一頁。
 const cameFrom=bridge?.at;
 if(bridge)delete bridge.at;
-installV3();read();course(startPage()??cameFrom??(bridge&&opened?(finished?28:opened):0));
+// Let the course guide preview the saved work without opening a lesson or changing progress.
+window.TcuClass={get page(){return ix+1},get title(){return lessons[ix]},go:n=>course(n-1),switchLanguage:switchLang,
+  project:()=>({html:output(),work:{...work},whyWrong,position})};
+if(window!==parent&&new URLSearchParams(location.search).has('project'))read();
+else{installV3();read();course(startPage()??cameFrom??(bridge&&opened?(finished?28:opened):0));}
 
 
-</script></body></html>
+</script>
+<link rel="stylesheet" href="../learn/learning.css">
+<script src="../learn/catalog.js"></script>
+<script src="../learn/core.js" data-tcu="slides"></script>
+<script src="../learn/english.js"></script>
+<script src="../learn/translate.js"></script>
+<script src="../learn/downloads.js"></script>
+<script src="../learn/coach.js"></script>
+<script src="../learn/learning.js"></script>
+</body></html>

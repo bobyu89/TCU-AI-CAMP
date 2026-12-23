@@ -442,30 +442,6 @@ refresh();
 
 // 課程與展示館共用視覺元件，下載範例時只帶入放映程式。
 const school=$('#school'),book=$('#book'),trail=$('#trail'),mapBox=$('#map'),pop=$('#popup');
-function nightfall(){
-let seed=612,c=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),i=x=>Math.round(x),s='',fir='';
-for(let a=1;a<17;a++){let y=a*6,w=(2.5+a*1.55)*(.77+.4*c());fir+='M0 '+(y-10)+'l-'+w+' 21 6 -3 -2 4 '+(w-4)+' -7 '+(w-3)+' 6 -4 -6 7 4z'}
-s+='<svg viewBox="0 0 1600 970" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="heaven" x2="0" y2="1"><stop stop-color="#07192e"/><stop offset=".32" stop-color="#104367"/><stop offset=".55" stop-color="#468a94"/><stop offset=".73" stop-color="#ffcc89"/><stop offset="1" stop-color="#07373a"/></linearGradient><radialGradient id="halo"><stop stop-color="#ffeab0" stop-opacity=".72"/><stop offset=".33" stop-color="#ffe5a7" stop-opacity=".23"/><stop offset="1" stop-color="#ffedcd" stop-opacity="0"/></radialGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#9bbab0"/><stop offset="1" stop-color="#0a4353"/></linearGradient><g id="tree"><path d="'+fir+'M-1 25h2l2 93h-6z" fill="currentColor"/></g><path id="spark" d="M0 -10Q.9 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10" fill="#fff4cb"/></defs><path fill="url(#heaven)" d="M0 0h1600v970H0z"/>';
-for(let j=0;j<680;j++){let x=i(c()*1600),y=i(c()*575),r=c()**5;s+='<circle cx="'+x+'" cy="'+y+'" r="'+(.42+r*1.43).toFixed(1)+'" opacity="'+(.11+.82*c()).toFixed(2)+'" fill="#f8edcf"/>';if(j%37===0)s+='<use href="#spark" transform="translate('+x+' '+y+')scale('+(.5+r)+')"/>'}
-s+='<circle cx="1220" cy="341" r="321" fill="url(#halo)"/><circle cx="1220" cy="341" r="95" fill="#ffe5ac"/><g fill="none" stroke="#fff3c5" stroke-width="1"><circle cx="1220" cy="341" r="109" opacity=".4"/><circle cx="1220" cy="341" r="160" opacity=".29" stroke-dasharray="3 10"/><path d="M725 495Q1046 -45 1610 285M844 520Q1168 150 1530 118" opacity=".25"/><path d="M826 256 899 216 942 277 1020 243 1068 165" opacity=".5"/></g>';
-for(let [x,y] of [[826,256],[899,216],[942,277],[1020,243],[1068,165],[1450,285],[1393,151],[1166,114],[802,390]])s+='<use href="#spark" x="'+x+'" y="'+y+'"/><circle cx="'+x+'" cy="'+y+'" r="19" fill="url(#halo)"/>';
-for(let j=0;j<19;j++){let x=i(c()*1660),y=394+i(c()*204),w=40+i(c()*230);s+='<path d="M'+x+' '+y+'q'+w/2+' -18 '+w+' -5l-'+w+' 8Z" fill="#ffdeb0" opacity=".12"/>'}
-for(let [k,col] of ['#416986','#285770','#164859'].entries()){let path='M0 900',r=0;for(let x=0;x<=1600;x+=8){r=r*.82+(c()-.5)*15;let y=i(539+63*k+Math.cos(x*.015+1.3*k)*38-Math.abs(926-x)*.085+r+16*Math.cos(x*.035));path+='L'+x+' '+y}s+='<path d="'+path+'V900Z" fill="'+col+'"/>'}
-s+='<path fill="#72a5a3" opacity=".67" d="M647 513L769 406 795 433 827 404 905 504 830 447 846 474 784 451 741 464 756 439Z"/><path d="M0 680H1600V970H0Z" fill="url(#water)"/>';
-for(let j=0;j<145;j++){let x=460+i(c()*860),y=686+i(c()*205);s+='<path d="M'+x+' '+y+'h'+i(c()*110+6)+'" stroke="'+(x>870&&x<1090?'#ffe09e':'#b5e4d7')+'" opacity="'+(.06+c()*.6).toFixed(2)+'" stroke-width="'+(1+c()*2)+'"/>'}
-function trees(l,h,y,size,num,col){for(let j=0;j<num;j++){let x=l+c()*(h-l),z=size*(.32+c()*.82);s+='<use href="#tree" color="'+col+'" transform="translate('+i(x)+' '+i(y(x)-109*z)+')scale('+z.toFixed(2)+')"/>'}}
-trees(0,1600,()=>682,.45,420,'#154955');
-s+='<path fill="#0b3941" d="M921 732Q1090 682 1175 623T1600 563V818Q1390 731 921 732"/>';
-trees(1030,1250,x=>710-(x-1030)*.46,.76,39,'#0c3b42');trees(1340,1605,x=>609-(x-1340)*.22,1.78,59,'#0a3339');
-s+='<g transform="translate(1130 398)"><path fill="#11303a" d="M0 241v-83l51-31 39 19V90h109v131l-135 35z"/><path fill="#436967" d="M91 92h108v105H91z"/><path fill="#1e494f" d="M137 91h62v110h-62z"/><path fill="#142835" d="M90 96a55 55 0 0 1 110 0z"/><path fill="#86b7a3" d="M90 92a54 54 0 0 1 54-53q-27 13-24 53Z"/><path fill="#437672" d="M145 39q32 11 30 53h-48q-3-37 18-53"/><g transform="translate(147 59) rotate(-31)"><path fill="#112d3a" d="M0 -10h86v20H0z"/><path d="M23 -9h54v5H23z" fill="#508a85"/><path d="M78-14h13v28H78z" fill="#102e37"/><path d="M79-14h3v28h-3z" fill="#f5cc8d"/></g><path d="M82 91h125v9H82zM82 124h125v7H82zM-10 159l54-40h63l45 40z" fill="#0c2732"/><path fill="#416060" d="M-3 160l48-31 45 31v61l-93 17z"/><path fill="#112b34" d="M-9 164l54-40 53 40-6 6-47-34-50 34z"/><path fill="#ffe4a2" d="M19 172h11v21H19zM34 172h10v21H34zM58 166h14v37H58zM108 168h16v18h-16zM102 106h21v12h-21zM133 106h21v12h-21zM164 106h21v12h-21zM161 145h14v29h-14z"/><circle cx="44" cy="182" r="77" fill="url(#halo)"/><circle cx="149" cy="113" r="66" fill="url(#halo)"/></g>';
-s+='<path d="M904 811Q1024 717 1198 611Q1480 535 1600 570V970H1330Z" fill="#0e3938"/><path d="M1197 600Q1169 632 1242 653T1188 716Q1035 767 1294 830L1426 875H1519Q1018 764 1250 713T1241 645Q1184 625 1197 600" fill="#bc995d"/>';
-trees(920,1148,x=>815-(x-920)*.68,1.35,49,'#0a3337');trees(1345,1605,x=>702-.32*(x-1345),2.06,78,'#072e32');
-s+='<path d="M0 647Q421 613 834 780L661 802 0 891Z" fill="#0b424c"/>';trees(0,791,x=>668+x*.16,.98,150,'#0c4149');
-s+='<path d="M0 777Q327 714 833 856T1600 704V970H0Z" fill="#04242c"/>';trees(0,855,x=>765+x*.14,1.36,180,'#05272f');trees(1340,1610,x=>858-(x-1340)*.5,2.9,71,'#04262b');trees(0,220,x=>848+x*.2,3.1,30,'#04242c');
-for(let j=0;j<29;j++){let x=658+i(c()*938),y=736+i(c()*160);s+='<circle cx="'+x+'" cy="'+y+'" r="13" fill="url(#halo)"/><circle cx="'+x+'" cy="'+y+'" r="2" fill="#ffe5a0"/>'}
-return s+'</svg>'}
-
-
 const methodsGuide=[
 ['HTML and CSS','Focus on one number','HTML says "this is a title" or "this is a number". CSS sets the size and position. SVG draws the ring. Solid dots show who attended.','First count the empty circles. 6 of the 24 people did not come. The 18 lit dots match 75%. Switch to Paper and see if the number is easier to read.','strong { font-size: 15vw; }','vw is a unit based on window width. Change 15 to 10, and the number gets smaller. The downloaded source code shows the large number and scrolling pages. The ring is only in the Gallery.','Plain HTML, CSS, and SVG'],
 ['Marp','One point per slide','Markdown marks titles and paragraphs with symbols: # means title. Marp turns notes into slides. Good for talk notes in Obsidian.','Read "Registered" and "Attended", then the rate. In the source code, find the line that puts the question and answer on different slides.','# Question\n\nHow many people attended?\n\n---\n\n# Answer\n\n18 people','The first pair of --- at the top of the file holds the settings. In the main text, a line with only --- starts a new slide. Add one more --- line and a discussion question at the end. The preview should show one more slide.','Web simulation of note layout'],
@@ -575,6 +551,7 @@ function switchLang(){
 }
 function openLang(){
  try{localStorage.setItem('bob-forest-lang',EN?'zh':'en')}catch{}
+ if(window.TCU?.offline){location.search='?lang='+(EN?'zh':'en')+'&page='+(ix+1);return}
  if(bridge){bridge.at=ix;bridge.lang(EN?'zh':'en')}else location.href=(EN?'slides.html':'slides-en.html')+'?page='+(ix+1);
 }
 function read(){
@@ -625,6 +602,7 @@ function clearLesson(){
   try{
     Object.keys(localStorage).filter(k=>old.some(x=>k.startsWith(x))||mine&&k===draftKey).forEach(k=>localStorage.removeItem(k));
   }catch{}
+  if(mine&&!window.TCU?.offline)window.TCU?.forget('html');
   saveBlocked=false;
   imported=null;
   frame=promptTab=quizTab=0;
@@ -637,7 +615,7 @@ function graduate(){
  if(!valid())return;
  if(passed.size!==2||Object.values(marking).filter(Boolean).length!==5){draftShelf();return}
  finished=finished||Date.now();persist();course(28,false);
- popup('You finished your first slides','<p>You passed both checkpoints and completed all five checks. '+(bridge&&storageOK?'To get your notes in English, close this window and click "Download notes". Your Backpack also shows this work, but that page is in Chinese.':'Download the deck to play it. Save the draft too, so you can keep editing.')+'</p>'+btns(act('Download my slides','saveWork','leadbtn'),act('Download draft','backupDraft'),bridge?act('Back to backpack','goForest'):''))
+ popup('You finished your first slides','<p>You passed both checkpoints and completed all five checks. '+(bridge&&storageOK?'To get your notes in English, close this window and click "Download notes". Your Backpack also shows this work, but that page is in Chinese.':'Download the deck to play it. Save the draft too, so you can keep editing.')+'</p>'+btns(act('Download my slides','saveWork','leadbtn'),act('Save PDF','pdfWork'),act('Download draft','backupDraft'),bridge?act('Back to backpack','goForest'):''))
 }
 function leaveStudio(){
  persist();
@@ -808,10 +786,10 @@ case 21:return spread('<small class="gate">Checkpoint 2</small>Which tool do you
 case 22:return spread('Now use your own topic',desc('Slides 1 and 2 ask a question, then explain it with facts. Use the example or your own.')+task('Open with what your audience wants to know. Explain one key point. Keep titles short. Say details aloud.')+samplePicker()+hint('To save an editable draft, click "My work", then "Download draft". On a shared computer, do not enter private or patient data.'),box(questionEditor(['title','lead','point','detail']),'white'),'editor handsOn');
 case 23:return spread('Make it clear first,<br>then decorate',desc('On the screen, the audience should first see one key sentence. Put other notes in smaller text, or say them aloud.')+task('Try the four styles on your second slide. If you must stop to read a full paragraph, go back one page and cut it to one or two sentences.')+btns(goB('Edit slides 1 and 2',22)),box(over('Preview / Slide 2')+'<div id="sampleWork">'+workSample(1)+'</div><br>'+swatches(theme,'design')+hint('Your four-slide deck will use the style you choose.'),'white'),'editor handsOn');
 case 24:return spread('Add a quiz with retries',desc('One choice is right, one is a common mistake. For a wrong answer, say what was missed.')+task('New topic? Change the question, choices, explanation and final task too.')+panel(0,answerPlan()),box(segment(['Quiz','Final task'],'quiz',quizTab)+panel(0,questionEditor(['question','right','wrong','why']))+panel(1,questionEditor(['action','summary'])),'white'),'editor handsOn');
-case 25:return spread('Play all four slides',desc('Check the opening, explanation, quiz and task. Choose the wrong answer on purpose, then the correct one. Do both messages help?')+btns(act('Rehearse slides','tryWork','leadbtn'),act('Download my slides','saveWork'),act('How it works','showPaging'))+btns(goB('Edit slides 1 and 2',22),goB('Edit slides 3 and 4',24))+hint('The HTML file includes your text, styles and page-turning code. A browser can open it offline.'),box(over('Click a number to see the slide')+'<div id="sampleWork">'+workSample(frame)+'</div>'+btns(...['Ask','Explain','Quiz','Apply'].map((s,j)=>button(num(j+1)+' '+s,'data-frame="'+j+'"',frame===j?'leadbtn':'outline')))+hint('Current style: '+colors[theme][1]+'. You can change it on page 23.'),'white'),'editor handsOn');
-case 26:return spread('Look at it from the last row',desc('Open the file on the computer you will present with. Change the window width. Is the same picture clear on a projector and on a phone?')+task('Turn off the internet, then open the file. Check that pictures, text and buttons still work. Connect again after the test.')+btns(act('Rehearse again','tryWork'),act('Download my slides','saveWork','leadbtn')),checklist(['I checked the numbers and citations. There is no real personal data.','The title is clear from far away. No text is cut off on an upright phone.','I can use a keyboard or slide clicker to turn pages, choose answers and try again.','I opened the downloaded file again. All four slides work.','I have a second copy of the file, or a static handout.']));
+case 25:return spread('Play all four slides',desc('Check the opening, explanation, quiz and task. Choose the wrong answer on purpose, then the correct one. Do both messages help?')+btns(act('Rehearse slides','tryWork','leadbtn'),act('Download my slides','saveWork'),act('Save PDF','pdfWork'),act('How it works','showPaging'))+btns(goB('Edit slides 1 and 2',22),goB('Edit slides 3 and 4',24))+hint('The HTML file includes your text, styles and page-turning code. A browser can open it offline.'),box(over('Click a number to see the slide')+'<div id="sampleWork">'+workSample(frame)+'</div>'+btns(...['Ask','Explain','Quiz','Apply'].map((s,j)=>button(num(j+1)+' '+s,'data-frame="'+j+'"',frame===j?'leadbtn':'outline')))+hint('Current style: '+colors[theme][1]+'. You can change it on page 23.'),'white'),'editor handsOn');
+case 26:return spread('Look at it from the last row',desc('Open the file on the computer you will present with. Change the window width. Is the same picture clear on a projector and on a phone?')+task('Turn off the internet, then open the file. Check that pictures, text and buttons still work. Connect again after the test.')+btns(act('Rehearse again','tryWork'),act('Download my slides','saveWork','leadbtn'),act('Save PDF','pdfWork')),checklist(['I checked the numbers and citations. There is no real personal data.','The title is clear from far away. No text is cut off on an upright phone.','I can use a keyboard or slide clicker to turn pages, choose answers and try again.','I opened the downloaded file again. All four slides work.','I have a second copy of the file, or a static handout.']));
 case 27:return spread('Share the right file',desc('To show your work, share "my-slides.html". Share this full course only if classmates want to follow the lesson. First test the file on another device.')+task('Previews in some messaging apps turn off the code. Download the file, then open it in a browser. If the device blocks local HTML files, use a computer.','If buttons do not work on a phone'),box(rows([['You see only code','The name must not end in .html.txt. Open it in a browser. In Mac TextEdit, choose Format → Make Plain Text, then save.'],['Some characters look wrong','In the text editor, save a copy in UTF-8 encoding.'],['A source code file does not open','The .md and .qmd files in the Gallery need their own tools. In the Gallery, open "View source code" to see how.'],['You want it on your own website','Keep a copy on your computer. Check that you may publish the text and images.']]),'white'));
-case 28:return spread('Take your work<br>home',desc('Say who will learn what from these slides. Which one interactive part would you keep?')+btns(act('Download my slides','saveWork','leadbtn'),act('Download notes','saveNotes'))+hint('Notes are a Markdown file for Obsidian. Pass both checkpoints and five checks, then click "Complete final check".')+hint('Your own research topic? Bring content from "Build your own research assistant" and use this prompt.')+btns(button('Use my research notes','data-go="4" data-notes="1"')),box(over('Look back')+'<h3>Pages viewed: '+visited.size+' / 28</h3><label>Why I chose this method<textarea id="reflection" maxlength="3000" rows="2" placeholder="For example: learners guess first, then I reveal the answer step by step.">'+esc(reflection)+'</textarea></label>'+checkpoint(),'white'));
+case 28:return spread('Take your work<br>home',desc('Say who will learn what from these slides. Which one interactive part would you keep?')+btns(act('Download my slides','saveWork','leadbtn'),act('Save PDF','pdfWork'),act('Download notes','saveNotes'))+hint('Notes are a Markdown file for Obsidian. Pass both checkpoints and five checks, then click "Complete final check".')+hint('Your own research topic? Bring content from "Build your own research assistant" and use this prompt.')+btns(button('Use my research notes','data-go="4" data-notes="1"')),box(over('Look back')+'<h3>Pages viewed: '+visited.size+' / 28</h3><label>Why I chose this method<textarea id="reflection" maxlength="3000" rows="2" placeholder="For example: learners guess first, then I reveal the answer step by step.">'+esc(reflection)+'</textarea></label>'+checkpoint(),'white'));
 }}
 let reflection='';
 function styleSample(){return code('h1 { color: '+mini.color+'; font-size: '+mini.size+'px; }')}
@@ -886,7 +864,7 @@ function tallPages(html,tell){
 function warnTall(list){
   if(list.length&&$('#tallNote'))$('#tallNote').textContent='Too much text on slide {n}. You would have to scroll when projecting. Shorten the text and say the details aloud.'.replace('{n}',list.join(', '));
 }
-function workPreview(){if(!valid())return;popup('Rehearse your slides','<p id="tallNote" role="status"></p><iframe title="My four slides" sandbox="allow-scripts" style="width:100%;height:62dvh;border:0;border-radius:12px"></iframe>'+btns(act('Download my slides','saveWork','leadbtn')));const html=output();pop.querySelector('iframe').srcdoc=html;tallPages(html,warnTall)}
+function workPreview(){if(!valid())return;popup('Rehearse your slides','<p id="tallNote" role="status"></p><iframe title="My four slides" sandbox="allow-scripts" style="width:100%;height:62dvh;border:0;border-radius:12px"></iframe>'+btns(act('Download my slides','saveWork','leadbtn'),act('Save PDF','pdfWork')));const html=output();pop.querySelector('iframe').srcdoc=html;tallPages(html,warnTall)}
 school.addEventListener('click',async e=>{
 let b=e.target.closest('button');if(!b)return;let d=b.dataset,k=b.id;
 if(d.go!=null){if(d.notes)promptTab=1;course(+d.go);return}
@@ -916,6 +894,7 @@ case 'takeCode':saveFile('lesson.'+m()[5],source());break;
 case 'showPaging':popup('How do the four slides work together?','<p>Put each of the four parts in its own section. One set of buttons controls them all. First, look at a simple version with two slides.</p>'+code('<section class="slide">First slide</section>\n<section class="slide" hidden>Second slide</section>')+'<p>The code counts from 0. So the first slide is number 0 and the second slide is number 1. When pos is 1, the code hides the other slides and shows only the second one.</p>'+code('const pages = document.querySelectorAll(".slide");\nlet pos = 1;\npages.forEach((s, i) => {\n  s.hidden = i !== pos;\n});','i !== pos')+'<div id="pageDemo" class="sample"><h3>Second slide</h3>pos = 1</div>'+btns(act('Try turning the page','switchPage','leadbtn'))+'<p>Press the button once and watch the number. The four-slide file you download works the same way. Search for function goto to find the code that turns the pages.</p>');break;
 case 'switchPage':{let el=$('#pageDemo');el.innerHTML=el.innerText.includes('pos = 1')?'<h3>First slide</h3>pos = 0':'<h3>Second slide</h3>pos = 1';break}
 case 'tryWork':workPreview();break;
+case 'pdfWork':if(valid())window.TCU?.projectPdf();break;
 case 'saveWork':if(valid())saveFile('my-slides.html',output());break;
 case 'saveNotes':saveFile('html-slides-notes.md',notes());break;
 }});
@@ -927,13 +906,26 @@ function startPage(){
   const raw=new URLSearchParams(location.search).get('page')||'';
   if(!/^\d{1,2}$/.test(raw)||+raw<1||+raw>29)return null;
   // 用過就從網址拿掉，重新整理才會留在學員自己翻到的頁。
-  try{history.replaceState(null,'',location.pathname+location.hash)}catch{}
+  try{const url=new URL(location.href);url.searchParams.delete('page');history.replaceState(null,'',url)}catch{}
   return +raw-1;
 }
 // 在森林裡換語言時留在同一頁。
 const cameFrom=bridge?.at;
 if(bridge)delete bridge.at;
-installV3();read();course(startPage()??cameFrom??(bridge&&opened?(finished?28:opened):0));
+// Let the course guide preview the saved work without opening a lesson or changing progress.
+window.TcuClass={get page(){return ix+1},get title(){return lessons[ix]},go:n=>course(n-1),switchLanguage:switchLang,
+  project:()=>({html:output(),work:{...work},whyWrong,position})};
+if(window!==parent&&new URLSearchParams(location.search).has('project'))read();
+else{installV3();read();course(startPage()??cameFrom??(bridge&&opened?(finished?28:opened):0));}
 
 
-</script></body></html>
+</script>
+<link rel="stylesheet" href="../learn/learning.css">
+<script src="../learn/catalog.js"></script>
+<script src="../learn/core.js" data-tcu="slides"></script>
+<script src="../learn/english.js"></script>
+<script src="../learn/translate.js"></script>
+<script src="../learn/downloads.js"></script>
+<script src="../learn/coach.js"></script>
+<script src="../learn/learning.js"></script>
+</body></html>
