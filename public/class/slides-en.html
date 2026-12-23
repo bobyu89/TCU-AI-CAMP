@@ -2807,6 +2807,22 @@
           margin-left: -15%;
         }
       }
+    
+      /* Longer passages, desktop slides only. Everything in em so it scales with the slide. */
+      @media (min-width: 900px) {
+        #book h2 { margin-bottom: 0.3em; }
+        #book .say { max-width: none; margin: 0 0 0.7em; line-height: 1.5; font-size: 1.6em; }
+        #book :is(.sentence, .slider) p { max-width: none; line-height: 1.45; font-size: 1.52em; }
+        #book :is(.meeting, .path, .sentence, .practice, .slider, .editor) h2 { font-size: 2.97em; }
+        #book .path .route li { margin: 0; padding-block: 0; height: 2.17em; min-height: 0; }
+        #book .path .route { margin-block: 0; gap: 0.2em; }
+        #book :is(.path, .practice) .say { font-size: 1.48em; margin-bottom: 0.53em; }
+        #book .practice .paper { padding-block: 1.25em; }
+        #book .compare:not(.concept) .art { max-height: 11.7em; width: auto; object-fit: contain; }
+        #book .compare p { max-width: none; }
+        #book .audience .say { text-align: center; max-width: 41em; margin: 0.2em auto 0.6em; }
+        #book .supplies .tick { margin-block: 0; }
+      }
     </style>
   </head>
   <body>
@@ -3233,6 +3249,7 @@
           return '<button id="' + id + '" class="' + cls + '" ' + more + ">" + title + "</button>";
         }
         const sel = (i) => 'aria-pressed="' + i + '"';
+        const passage = (zh, english) => '<p class="say">' + T(zh, english) + "</p>";
         const key = (s) => '<div class="key">' + s + "</div>";
         const hand = (s) => '<div class="hand">' + s + "</div>";
         function sketch(i) {
@@ -3413,7 +3430,7 @@
             "先比對原文中的對象、數字、研究設計和限制。",
           ],
           [
-            "各選一位同學扮演教授、委員與護理長。先讀問題，邀請大家試答，再看示範。也可以延伸到病人、家屬與管理者。",
+            "先用一句話介紹虛構案例，招募 100 人，三個月後 75 人完成追蹤。再各選一位同學扮演教授、委員與護理長。先讀問題，邀請大家試答，再看示範。也可以延伸到病人、家屬與管理者。",
             "面對這位聽眾，你最希望他記得哪一句？",
             "研究資料都一樣，為什麼要調整說法？",
             "研究事實維持相同，先回答每位聽眾最關心的問題。",
@@ -3431,7 +3448,7 @@
             "可以交代將如何判讀資料。清楚標明哪些是預期結果。",
           ],
           [
-            "現在才進入虛構衛教研究。切換文字、表格和百人圖。每一排十人，橘色斜紋共 25 人，所以每四人有一人未完成。",
+            "回到第 8 頁介紹過的虛構衛教研究。切換文字、表格和百人圖。每一排十人，橘色斜紋共 25 人，所以每四人有一人未完成。",
             "圖看懂了，能用自己的話說清楚嗎？",
             "圖中的一個小人是什麼？",
             "每個圖示代表一位參與者。點表格，對照 75 和 25。",
@@ -3644,7 +3661,7 @@
             "Check participants, numbers, design and limitations against the paper.",
           ],
           [
-            "Invite three volunteers to represent the advisor, examiner and head nurse. Ask how the question changes for families or managers.",
+            "Introduce the fictional case in one sentence. It enrolled 100 people, and 75 completed follow-up at three months. Invite three volunteers to represent the advisor, examiner and head nurse. Ask how the question changes for families or managers.",
             "What one message should this listener keep?",
             "Why change my wording if the facts stay the same?",
             "Keep the facts. Prioritize the listener’s question.",
@@ -3952,6 +3969,7 @@
                 ],
               );
               return `<section class="workshop editor"><div>${key(T("研究小專案　／　作品夾", "YOUR PROJECT　 /　 WORKSPACE"))}<h2>${T("五頁，說清楚<br><mark>你的研究。</mark>", "Your study<br><mark>in five slides.</mark>")}</h2>
+ ${passage("案例練習到這裡，接下來換成你自己的研究。一次寫一欄，從題目一路寫到臨床意義。還沒有資料，就先寫預期結果。", "Now turn from the practice case to your own study. Fill in one field at a time. No data yet? Write what you expect to find.")}
  <div class="skillsList">${dims.names.map((s, i) => button("field" + i, numberLabel(i, "<span>" + s + "</span>") + '<i id="tick' + i + '">' + (draft.pages[i].trim() ? "✓" : "") + "</i>", "", sel(field === i))).join("")}</div>
  ${cardFooter(langNote())}</div>
  <div><div class="row between">${key(T("已填寫", "Written"))}<strong id="filled">${filled} / 5</strong></div>
@@ -3964,17 +3982,18 @@
             case 34: {
               const help = T(
                 [
-                  "第 1 頁放四個入口，讓老師選擇接著聽哪一段。每一頁都可以回目錄。",
+                  "第 1 頁會放四個入口，老師想先聽哪一段，就從那裡開始。每一頁都可以回到目錄，不怕找不到路。",
                   "到第 4 頁先請大家預測，再點一下揭曉你寫的研究結果。",
                   "在第 4 頁插圖上加一則補充。按圖就能看到限制或提醒。",
                 ],
                 [
-                  "Add four links to the title slide. Let the audience pick a topic and return from each slide.",
+                  "Slide 1 gets four links. Your advisor can start with any part, and every slide links back to the menu.",
                   "Ask a question on slide 4. Select Reveal to see your findings.",
                   "Attach a note to the illustration on slide 4. Tap to read a limitation or reminder.",
                 ],
               );
               return `<section class="workshop addFeature"><div>${key(T("研究小專案　／　設計互動", "YOUR PROJECT　 /　 INTERACTION"))}<h2>${T("只選一個<br><mark>用得上的互動。</mark>", "Choose <mark>one useful interaction.</mark>")}</h2>
+ ${passage("五頁的內容有了，再回想剛才看過的展示。這裡準備了三種可以直接加進作品，選一種最能幫聽眾看懂的就好。", "Your five slides have content. Think back to the demos. Three of them are ready to add here. Pick the one that best helps people follow your study.")}
  ${picks("mode", dims.modes, draft.mode)}
  ${cta(button("edit", T("回去編輯", "Edit slides"), "textBtn"))}</div>
  <div>${draft.mode === 0 ? art("rehearse") : ""}
@@ -3985,16 +4004,16 @@
             case 35:
               return `<section class="defense"><figure>${art("talk")}${hand(T("先自己回答，再看建議。", "Answer before opening the hint."))}</figure>
  <div>${key(T("研究小專案　／　模擬口試", "YOUR PROJECT　 /　 MOCK DEFENSE"))}
- <h2>${T("請 AI <mark>陪你練口試。</mark>", "Rehearse <mark>with AI.</mark>")}</h2>
+ <h2>${T("請 AI <mark>陪你練口試。</mark>", "Rehearse <mark>with AI.</mark>")}</h2>${passage("簡報做好了，接著練習被追問。這三題是口試常見的方向，先挑一題回答看看。", "Your slides are ready, so practice taking questions. Examiners often ask about these three areas. Pick one and try an answer.")}
  ${tabs("exam", T(["研究動機", "證據", "臨床應用"], ["Motivation", "Evidence", "Practice"]), role)}
  <h3>${examiners()[role][0]}</h3>
- <p>${defense ? examiners()[role][1] : T("先試答課內模擬題。想練習追問，可以複製下方需求，貼到你使用的 AI。", "Start with this practice question. For follow-ups, copy the request into your AI tool.")}</p>
+ <p>${defense ? examiners()[role][1] : T("先不要看提示，試著把答案說出口。想多練幾輪，可以複製下方的需求，貼到你使用的 AI，請它一次問你一件事。", "Say your answer aloud before you open the hint. For more rounds, copy the request below into your AI tool and have it ask one thing at a time.")}</p>
  ${cta(button("defense", defense ? T("再答一次", "Retry") : T("看提示", "Hint"), "outline"), button("prompt", icon("copy") + T("複製陪練需求", "Practice request")))}
  ${cardFooter(langNote())}</div></section>`;
             case 36:
               return `<section class="practice rehearsal"><figure>${art("rehearse")}${timerPanel()}${cta(button("preview", T("播放我的五頁", "Play my slides"), "textBtn"))}</figure>
  <div>${key(T("研究小專案　／　同學互評", "YOUR PROJECT　 /　 PEER FEEDBACK"))}<h2>${T("三分鐘，<mark>換你上台。</mark>", "Three minutes.<br><mark>Your turn.</mark>")}</h2>
- <p>${T("請同學聽完，用一句話說出你的研究重點。", "Ask a classmate to repeat your key point in one sentence.")}</p>
+ <p>${T("現在把整份簡報從頭講一次。請同學當聽眾，聽完用一句話說出你的研究重點，再和你原本想讓他記得的那一句比一比。", "Present the whole talk from the start. Ask a classmate to sum up your key point in one sentence, then compare it with the one you hoped they’d remember.")}</p>
  <h3>${T("上台前檢查", "Preflight checks")}　<span id="checked">${countChecks} / 5</span></h3>
  ${checks()
    .map(
@@ -4016,9 +4035,9 @@
                 ? button("go" + (todo[0] - 1), T("補第 " + todo[0] + " 頁", "Review slide " + todo[0]), "outline")
                 : "";
               return `<section class="closing"><div>${key(T("回到第一個問題", "BACK TO THE FIRST QUESTION"))}<h2>${T("下次報告，<br><mark>你現在會怎麼選？</mark>", "How would you <mark>present it now?</mark>")}</h2>
- <p>${pick < 0 ? T("想想這次聽眾最需要什麼。", "Think about your audience’s needs.") : T("你一開始選的是", "At the start you chose ") + labels[pick] + T("。", ".")}</p>
+ <p>${pick < 0 ? T("這堂課從這個問題開始。", "This class began with this question. ") : T("你一開始選的是", "At the start you chose ") + labels[pick] + T("。", ".")}${T("現在你做過一份自己的簡報，再想一次。工具可以換，順序可以留著：先想聽眾是誰，再想要他們帶走哪一句話，最後才選工具。", " You’ve now made slides of your own, so think again. Tools can change. Keep the order. Think of your audience, then the sentence they should take away, and choose the tool last.")}</p>
  ${labelsForClosing()}
- <p class="feedback">${closing < 0 ? T("選一種工具，跟同學說說你的理由。", "Choose a format. Explain why to a classmate.") : T("你現在選了", "Now you chose ") + [...labels, "HTML"][closing] + T("。這個選擇能幫聽眾看懂什麼？", ". What can your audience understand more easily?")}</p></div>
+ <p class="feedback">${closing < 0 ? T("再選一次，跟同學說說你的理由。和一開始一樣也沒關係。", "Choose again and tell a classmate why. The same answer is fine.") : T("你現在選了", "Now you chose ") + [...labels, "HTML"][closing] + T("。這個選擇能幫聽眾看懂什麼？", ". What can your audience understand more easily?")}</p></div>
  <div>${art("screen")}<h3>${T("我的研究簡報", "My research slides")}</h3>
  <p>${T("完成", "Written ") + filled + T(" / 5 頁　·　通過 ", " / 5　·　Quizzes ") + draft.passed.filter(Boolean).length + "/2　·　" + T("檢查 ", "Checks ") + countChecks + "/5"}</p>
  ${cta(nextStep, button("graduate", draft.finished ? T("已完成驗收 ✓", "Review passed ✓") : T("完成作品驗收", "Complete review"), "primary", todo.length || draft.finished ? "disabled" : ""))}
@@ -4286,55 +4305,55 @@
               [
                 "比較圖表",
                 "哪一組完成得比較好？",
-                "另假設甲組招募 60 人、完成 40 人，乙組招募 40 人、完成 35 人。切換人數和比例。",
+                "草稿有了，接下來看九種展示，邊看邊想，哪一種最能幫聽眾看懂你的研究。先從比較圖表開始。假設參加的人分成兩組，甲組招募 60 人、完成 40 人，乙組招募 40 人、完成 35 人。先看人數，再切到比例，你的答案會變嗎？",
                 "把兩組追蹤資料做成橫條圖。甲組完成 40/60、乙組 35/40。可切換人數與各組完成率。比例從 0 到 100%，標明各組分母，不推論因果。",
               ],
               [
                 "數字揭曉",
                 "先猜，再揭曉。",
-                "先猜三個月追蹤完成率，再依序顯示總人數、完成人數和公式。",
+                "剛才換成比例，答案就不一樣了。所以在說出一個百分比之前，先讓聽眾知道它是怎麼來的。請大家猜猜三個月的追蹤完成率，再一步一步揭曉總人數、完成人數和算式。",
                 "分三步揭曉招募 100 人、完成 75 人、75 ÷ 100 = 75%。每步由講者點擊，可重播。這是追蹤完成率。",
               ],
               [
                 "時間軸",
                 "哪一天量的，差在哪裡？",
-                "點一個時間點，看這次收集了什麼。沒有報告的數字，要讓它留白。",
+                "知道 75% 怎麼算以後，還要交代它是什麼時候量的。點一下這三個時間點，看看每一次收集到什麼。第一個月沒有紀錄，就讓它空著，不要自己補一個數字。",
                 "做一條可點選的時間軸。收案 100 人，一個月資料未提供，三個月 75 人完成追蹤。未提供處不要補值或畫趨勢線。",
               ],
               [
                 "研究流程圖",
                 "另外 25 人去了哪裡？",
-                "從收案往下看，點選兩條分支。讓聽眾看見誰有追蹤結果，誰還缺資料。",
+                "沿著時間看完，再跟著人走一次。這 100 人到了三個月，分成兩條路：75 人完成追蹤，25 人沒有。兩邊都點開來，看看我們知道什麼，又有什麼還不知道。",
                 "畫一張可點選的分支流程圖。100 人分成 75 人完成、25 人未完成。標示追蹤時間是三個月，未完成的原因不明。",
               ],
               [
                 "互動按鈕",
                 "同一頁，換個角度。",
-                "請聽眾決定先看方法、結果或限制。回答完，回到這次想討論的重點。",
+                "聽到這裡，有人想知道資料怎麼收的，有人只關心結果。你可以把方法、結果和限制做成按鈕，讓聽眾決定先看哪一個。回答完，按「回到重點」，再接著往下講。",
                 "把研究方法、結果、限制設成三個按鈕，點選後在原頁展開該段，保留回到主題的按鈕。資料只含 100 人中 75 人完成三個月追蹤。",
               ],
               [
                 "滑桿試算",
                 "距離目標還差幾人？",
-                "假設追蹤目標由你決定。改變目標，看看至少需要再完成幾人。",
+                "有人可能會接著問：「如果目標是 85% 呢？」這時候可以當場拉給他看。改變目標，畫面就會算出至少還要再完成幾人。目標是假設的，原本的 75 人不會跟著改變。",
                 "用 100 人中已完成 75 人做一個試算器。目標可從 50% 調到 100%。顯示還需人數，最小為 0，保留原始完成率，註明是假設。",
               ],
               [
                 "圖片標註",
                 "這張衛教單，先看哪裡？",
-                "點選時間、地點和聯絡方式。試著讓對方指出他會在哪裡找到答案。",
+                "有時候，你要聽眾看的是圖上的一個位置。這是一張虛構的回診提醒單，點開時間、地點和聯絡方式，再請對方指出，他會在哪裡找到答案。",
                 "用虛構的回診提醒單製作可點選的圖片標註。以日期、地點、聯絡方式為三個焦點，各配一句確認理解的問題。不放姓名或真實電話。",
               ],
               [
                 "動畫與旁白",
                 "讓資料跟著你說話。",
-                "播放 15 秒示範。停在任何一幕，請同學用自己的話解釋那個數字。",
+                "如果幾個重點要照順序出現，可以做成一段短動畫。這段 15 秒的示範分成三幕，把剛才的 100 人、75 人和 25 人再說一次。停在任何一幕，請同學用自己的話解釋那個數字。",
                 "製作三幕共 15 秒的動畫，有字幕、播放、暫停和進度控制。依序呈現招募 100 人、三個月完成 75 人、另 25 人未完成且原因未知。",
               ],
               [
                 "即時問答",
                 "「所以有 75% 的人改善了？」",
-                "這是口試模擬題。你會怎麼回應？",
+                "最後一種是即時問答，用來確認大家有沒有讀對數字。這一路我們都在看 75%，假設口試委員聽完之後這樣問你，你會怎麼回應？",
                 "用虛構的三個月追蹤案例設計一道可重試的選擇題。100 人中 75 人完成追蹤。針對每個選項給回饋，區分追蹤率和衛教成效。",
               ],
             ],
@@ -4342,55 +4361,55 @@
               [
                 "Compare groups",
                 "Which group did better?",
-                "Suppose 40 of 60 in A and 35 of 40 in B completed follow-up. Compare counts and rates.",
+                "You have a draft. Here come nine ways to show your work. As you go, ask which would best help people follow your study. We start with comparing groups. Suppose participants were in two groups. In A, 40 of 60 completed follow-up. In B, 35 of 40 did. Look at counts, then rates. Does your answer change?",
                 "Build a horizontal bar chart for 40/60 in A and 35/40 in B. Toggle counts and rates. Show denominators and a 0–100% rate scale. Avoid causal claims.",
               ],
               [
                 "Reveal a number",
                 "Predict, then reveal.",
-                "Ask for an estimate. Reveal enrollment, completions and the calculation one at a time.",
+                "Switching to rates changed the answer. So before you state a percentage, show where it comes from. Ask people to guess the three-month rate, then reveal enrollment, completions and the calculation.",
                 "Make a three-step reveal for 100 enrolled, 75 completed, and 75 ÷ 100 = 75%. Label this as follow-up. Allow replay.",
               ],
               [
                 "Timeline",
                 "When was it measured?",
-                "Select a time point. Leave missing measurements unknown.",
+                "Now that we know how 75% was calculated, say when it was measured. Open each time point to see what was collected. Month 1 has no record, so leave it blank. Don’t fill in a number.",
                 "Build a timeline. Enroll 100. No data at one month. At three months, 75 completed follow-up. Do not impute missing values or draw a trend.",
               ],
               [
                 "Study flow",
                 "What about the other 25?",
-                "Select both paths to explore whose three-month data we have and whose we lack.",
+                "We followed the timeline. Now follow the people. At three months, the 100 split into two paths. 75 completed follow-up and 25 did not. Open both to see what we know and what we don’t.",
                 "Draw a clickable study flow. Of 100 enrolled, 75 completed three-month follow-up and 25 did not. We do not know why.",
               ],
               [
                 "Interactive buttons",
                 "One slide, multiple angles.",
-                "Let the audience pick methods, results or limitations. Come back to your main point.",
+                "By now, some people want to know how the data were collected. Others only want the results. Turn methods, results and limits into buttons and let them choose. Then return to your main point.",
                 "Add buttons to explore methods, results and limits. Let me return to the main point. We only know that 75 of 100 completed three-month follow-up.",
               ],
               [
                 "Live calculation",
                 "How far from the target?",
-                "Adjust a hypothetical target. How many more completions would it take?",
+                "Someone may ask, “What if the target were 85%?” Show them on the spot. Move the target to see how many more completions it would take. The target is hypothetical, so the original 75 stays the same.",
                 "Keep the reference at 75 of 100. Add a hypothetical goal slider from 50% to 100%. Show how many more are needed, with a minimum of zero.",
               ],
               [
                 "Image notes",
                 "Where would you look first?",
-                "Explore date, place and contact details. Ask someone to show you where to look.",
+                "Sometimes you want people to look at one spot on a picture. This is a fictional follow-up reminder. Open the date, place and contact, then ask someone to show you where they’d find the answer.",
                 "Create a fictional follow-up reminder with clickable date, location and contact. Ask one question at each spot to check understanding. Use no real patient or contact details.",
               ],
               [
                 "Animation and narration",
                 "Tell it in three scenes.",
-                "Play the 15-second clip. Pause and ask a classmate what the number means.",
+                "When points need to appear in order, try a short animation. This 15-second example retells the 100, 75 and 25 in three scenes. Pause anywhere and ask a classmate to explain the number.",
                 "Make a 15-second captioned animation. Show 100 enrolled, 75 completing three-month follow-up and 25 with unknown reasons for noncompletion. Include play, pause and seek.",
               ],
               [
                 "Live quiz",
                 "“So 75% improved?”",
-                "A mock defense question. How would you respond?",
+                "The last one is a live quiz, to check that everyone read the number correctly. We’ve been looking at 75% all along. If an examiner asked you this, how would you respond?",
                 "Build a repeatable quiz with tailored feedback. In a fictional study, 75 of 100 completed three-month follow-up. Distinguish completion from improvement.",
               ],
             ],
@@ -4556,8 +4575,8 @@
                 ) +
                 "</h1><p>" +
                 T(
-                  "假設老師沒有限定格式，你會選哪一種？",
-                  "If your instructor left the format up to you, what would you choose?",
+                  "今天這 100 分鐘，我們要把一份研究，從想講的一句話，做成五頁可以上台的簡報。<br>動手之前，先聊聊你平常的習慣：如果老師沒有限定格式，你會選哪一種？",
+                  "In the next 100 minutes, you’ll take a study from one key sentence to five slides you can present.<br>Let’s start with your habits. If your instructor left the format up to you, what would you choose?",
                 ) +
                 '</p><div class="formats">' +
                 tools()
@@ -4589,6 +4608,7 @@
                 "<h2>" +
                 title +
                 "</h2>" +
+                passage(pick < 1 ? "說到報告，很多人第一個想到的就是 PowerPoint。它很方便，不過每個人用它的理由不太一樣。想想你上一次報告，比較接近哪一種？" : "同樣是報告，每個人選工具的理由不太一樣。想想你上一次這樣報告，比較接近哪一種？", pick < 1 ? "For many people, a presentation means PowerPoint. It’s handy, but people use it for different reasons. Which is closest to yours last time?" : "People choose the same format for different reasons. Which is closest to yours last time?") +
                 choices(
                   T(
                     ["習慣了，大家都這樣做。", "準備的時候，我比較能整理想法。", "報告的時候，大家比較容易跟上。"],
@@ -4611,7 +4631,7 @@
                       "Could someone arriving halfway through tell what you were explaining?",
                     ],
                   ),
-                  T("選一個最接近的理由，或說說自己的想法。", "Pick the closest reason, or share your own."),
+                  T("沒有標準答案。選一個最接近的，或說說你自己的理由。", "There’s no right answer. Pick the closest, or share your own reason."),
                 ) +
                 "</div></section>";
               break;
@@ -4624,6 +4644,7 @@
                 "<h2>" +
                 T("一份簡報，<br>幫了<mark>誰的忙？</mark>", "Who benefits<br>from <mark>slides?</mark>") +
                 "</h2>" +
+                passage("剛才的理由大致可以分成兩種：有人是為了自己好準備，有人是為了讓台下好理解。這兩種人的感受，我們各聽一次。", "Those reasons fall into two groups. Some help the presenter prepare, and some help the audience follow. Let’s hear from each side.") +
                 tabs("side", T(["準備報告的我", "台下的聽眾"], ["As a presenter", "As a listener"]), side) +
                 "<h3>" +
                 T(
@@ -4660,13 +4681,13 @@
                 T("你想讓聽眾<br><mark>看懂什麼？</mark>", "What should your<br><mark>audience see?</mark>") +
                 "</h2><p>" +
                 T(
-                  "簡報幫我把想法整理好，也讓聽眾看見我為什麼這樣想。",
-                  "Slides help me organize my thinking and let my audience follow the reasoning.",
+                  "整理簡報的時候，我們同時在做兩件事：把自己的想法理清楚，也讓聽眾看見我們為什麼這樣想。這兩件事都從同一個地方開始，就是先知道自己要說什麼。",
+                  "Preparing slides does two things. It helps you sort out your own thinking, and it lets your audience see how you got there. Both start with knowing what you want to say.",
                 ) +
                 "</p><h3>" +
                 T(
-                  "下次打開簡報軟體前，<br>先寫下想讓大家帶走的一句話。",
-                  "Before opening a slide editor, write the one sentence people should remember.",
+                  "所以下次打開簡報軟體之前，<br>先寫下你想讓大家帶走的那一句話。",
+                  "So before you open a slide editor, write the one sentence you want people to remember.",
                 ) +
                 "</h3></div><figure>" +
                 art("screen") +
@@ -4679,12 +4700,13 @@
               html =
                 '<section class="meeting quiz"><figure>' +
                 art("slides") +
-                hand(T("剛才那一頁在講什麼？", "What was that slide about?")) +
+                hand(T("「剛才那一頁在講什麼？」", "“What was that slide about?”")) +
                 "</figure><div>" +
                 key(T("研究簡報表達力　／　聽眾的角度", "FROM THE AUDIENCE")) +
                 "<h2>" +
                 T("你曾在哪一刻<br><mark>跟不上報告？</mark>", "When did you<br><mark>lose the thread?</mark>") +
                 "</h2>" +
+                passage("接著換你坐到台下。回想一下，上次聽報告聽到恍神，是從哪裡開始的？很多時候，問題出在那一頁沒有帶你跟上。", "Now take a seat in the audience. Think of the last talk where your mind wandered. When did it start? Often, a slide simply didn’t bring you along.") +
                 choices(
                   T(
                     ["字太多，還沒讀完就翻頁了。", "圖表很複雜，不知道先看哪裡。", "每頁都看懂，聽完卻說不出結論。"],
@@ -4708,8 +4730,8 @@
                     ],
                   ),
                   T(
-                    "點一個你遇過的狀況，換到台上想想怎麼改。",
-                    "Choose a moment. What would you change as the speaker?",
+                    "點一個你遇過的狀況，再想想換成你在台上，可以怎麼改。",
+                    "Choose one you’ve been through. What would you change as the speaker?",
                   ),
                 ) +
                 "</div></section>";
@@ -4753,10 +4775,12 @@
                 key(T("研究簡報表達力　／　五個能力", "FIVE PRESENTATION SKILLS")) +
                 "<h2>" +
                 T(
-                  "一份好的研究簡報，<br><mark>你做了哪些決定？</mark>",
-                  "What makes a<br><mark>good research talk?</mark>",
+                  "想讓聽眾跟得上，<br><mark>要先做五個決定。</mark>",
+                  "To keep people with you,<br><mark>make five decisions first.</mark>",
                 ) +
-                '</h2><div class="skillsList">' +
+                "</h2>" +
+                passage("剛才那三種狀況，準備的時候就可以避開。做投影片之前，先回答這五個問題。點開來，看看每一題放在研究報告裡是什麼樣子。", "You can prevent all three problems while you prepare. Answer these five questions before you make a slide. Open each one to see how it works in a research talk.") +
+                '<div class="skillsList">' +
                 labels
                   .map((s, i) =>
                     button(
@@ -4794,7 +4818,7 @@
                   "AI can make slides.<br><mark>What’s my job?</mark>",
                 ) +
                 "</h2><p>" +
-                T("選一個你想交給 AI 的工作。", "Choose a task you would give to AI.") +
+                T("這五個決定，AI 都能幫上一點忙。它可以很快整理出摘要、排好順序，連口試可能被問什麼都先列給你。不過它交出來的東西對不對、適不適合今天的聽眾，還是要你來判斷。", "AI can help a little with all five. It can summarize papers, suggest an order and list likely defense questions. You still judge whether the result is right, and right for today’s audience.") +
                 "</p>" +
                 choices(
                   T(
@@ -4814,7 +4838,7 @@
                       "Answer in your own words and check the data. Which questions remain open?",
                     ],
                   ),
-                  T("每項工作都留給你一個重要的判斷。", "Each task leaves you with a decision."),
+                  T("點一項你想交給 AI 的工作，看看你還要負責什麼。", "Choose a task for AI and see what remains your job."),
                 ) +
                 "</div></section>";
               break;
@@ -4838,6 +4862,7 @@
               );
               html = `<section class="audience"><div class="top">${key(T("研究簡報表達力　／　認識聽眾", "KNOW YOUR AUDIENCE"))}${hand(T("換誰來聽？", "Pick a listener!"))}</div>
  <h2>${T("同一份研究，<mark>你要說給誰聽？</mark>", "Same study. <mark>Who’s listening?</mark>")}</h2>
+ ${passage("AI 不知道今天台下坐的是誰，但你知道。我們用一個虛構案例來試：一項衛教研究招募了 100 人，三個月後有 75 人完成追蹤。同一份結果，這三個人會問你不一樣的問題。", "AI doesn’t know who is in the room, but you do. Try it with a fictional case. A patient education study enrolled 100 people, and 75 completed follow-up at three months. Each listener will ask something different.")}
  <div class="actors">${T(["指導教授", "口試委員", "護理長"], ["Advisor", "Examiner", "Head nurse"])
    .map((s, i) => button("role" + i, avatar(i) + "<span>" + s + "</span>", "", sel(aud === i)))
    .join("")}</div>
@@ -4849,7 +4874,7 @@
               html = `<section class="dialogue sentence"><figure>${art("think")}${hand(T("先想好一句話。", "Start with one sentence."))}</figure>
  <div>${key(T("研究簡報表達力　／　核心訊息", "ONE TAKEAWAY"))}
  <h2>${T("只記得一句話，<br><mark>你希望是哪一句？</mark>", "If they remember <mark>one thing,</mark> what should it be?")}</h2>
- <p>${T("想像明天，對方把你的報告轉述給同學。", "Imagine a classmate retelling your talk tomorrow.")}</p>
+ <p>${T("聽眾關心的事不同，但每一場報告，都要有一句最想留下的話。想像明天，聽過你報告的人要轉述給同學聽，他會怎麼說？把你希望他說的那一句寫下來。", "Your listeners care about different things, but every talk needs one sentence to leave behind. Tomorrow, someone who heard you retells it to a classmate. Write down what you hope they’ll say.")}</p>
  ${inputBox("sentence", T("我想讓聽眾記得……", "I want my audience to remember…"), draft.sentence, T("例如，研究追蹤了多久，會影響我們能回答的問題。", "For example, follow-up length affects what we can conclude."), 150, 3)}
  ${cardFooter(langNote())}${doneBox(0)}</div></section>`;
               break;
@@ -4866,7 +4891,9 @@
                   "怎麼講，才能讓人<br><mark>一路聽懂？</mark>",
                   "How can listeners<br><mark>follow your thinking?</mark>",
                 ) +
-                '</h2><ol class="route">' +
+                "</h2>" +
+                passage("有了那一句話，接著要安排怎麼帶大家走到那裡。研究報告可以照這六個問題往下講，回答完一題，正好帶出下一題。", "You have your one sentence. Now plan how to lead people to it. A research talk can follow these six questions, each answer opening the way to the next.") +
+                '<ol class="route">' +
                 T(
                   [
                     "在臨床上，你注意到什麼問題？",
@@ -4912,15 +4939,15 @@
                 T("同一組資料，<br><mark>哪種方式</mark>最清楚？", "Same findings.<br><mark>Which view</mark> helps?") +
                 "</h2><p>" +
                 T(
-                  "三個月後，平均每四人有幾人未完成追蹤？",
-                  "At three months, how many out of every four people missed follow-up?",
+                  "順序排好了，講到結果時，還要決定怎麼呈現。回到剛才的衛教研究：招募 100 人，三個月後 75 人完成追蹤。切換這三種方式，看看哪一種最快讓你發現，每四人就有一人沒有完成。",
+                  "Your order is set. When you reach the results, decide how to show them. Back to our study. It enrolled 100 people, and 75 completed follow-up at three months. Which view shows you fastest that one in four did not?",
                 ) +
                 "</p>" +
                 tabs("view", T(["文字", "表格", "百人圖"], ["Text", "Table", "100 icons"]), format) +
                 "<h3>" +
                 T(
-                  ["要說清楚背景，文字很有用。", "要查確切人數，表格很方便。", "每個小人代表一人，橘色代表未完成。"],
-                  ["Text gives context.", "Tables give exact counts.", "One icon per person shows the share."],
+                  ["文字能把來龍去脈說完整，只是聽眾要花時間讀。", "要查確切的人數，表格很方便，比例就得自己算。", "每個小人代表一人，橘色是未完成的人，一眼就看得出占了四分之一。"],
+                  ["Text tells the whole story but takes time to read.", "Tables give exact counts. You work out the share.", "One icon is one person. Orange, a quarter of them, did not complete."],
                 )[format] +
                 "</h3></div>" +
                 (format === 0
@@ -4936,6 +4963,7 @@
               html = `<section class="practice"><figure>${art("rehearse")}${timerPanel()}</figure><div>
  ${key(T("研究簡報表達力　／　虛構練習", "REHEARSAL　 /　 FICTIONAL DATA"))}
  <h2>${T("看著剛才的圖，<br><mark>用 30 秒說明。</mark>", "Explain that chart <mark>in 30 seconds.</mark>")}</h2>
+ ${passage("自己看得懂圖，和說給別人聽懂，是兩回事。請旁邊的同學當你的指導教授，看著百人圖講 30 秒。講到卡住的時候，就照這三個問題往下說。", "Reading a chart is one thing. Explaining it is another. Ask a classmate to be your advisor and talk for 30 seconds. If you get stuck, use these three questions.")}
  <div class="paper"><h3>${T("老師，這次追蹤的情形是……", "“Here’s what we know…”")}</h3>
  <p>${model ? T("我們招募了 100 人。三個月後有 75 人完成追蹤，還缺 25 人的資料。我想先確認聯繫紀錄，再跟您討論下一步。", "Of 100 participants, 75 completed follow-up at three months. For the remaining 25 we lack data. I’d like to check contact records and discuss next steps.") : T("① 一開始有多少人？<br>② 三個月後，還缺幾人的資料？<br>③ 你希望老師協助決定什麼？", "① How many enrolled?<br>② How many are missing at three months?<br>③ What decision do you need help with?")}</p>
  ${button("model", model ? T("回到三個問題", "Show questions") : T("看一段示範", "Sample answer"), "textBtn")}</div>
@@ -4969,7 +4997,7 @@
                   ],
                 ],
               );
-              html = `<section class="skills toolbox"><div>${key(T("選擇簡報工具　／　使用情境", "CHOOSING A FORMAT"))}<h2>${T("換個任務，<br><mark>你還會選一樣的嗎？</mark>", "Different task.<br><mark>Same choice?</mark>")}</h2>${picks("format", formats, view)}</div>
+              html = `<section class="skills toolbox"><div>${key(T("選擇簡報工具　／　使用情境", "CHOOSING A FORMAT"))}<h2>${T("換個任務，<br><mark>你還會選一樣的嗎？</mark>", "Different task.<br><mark>Same choice?</mark>")}</h2>${passage("要說什麼、說給誰聽、怎麼排順序，剛才都想過了，現在才輪到選工具。每一種都有它順手的時候，點開來看看，再想想你一開始的選擇。", "You know what to say, who is listening and what order to use. Now it’s time to choose a tool. Each has its strengths. Open them, then think back to your first choice.")}${picks("format", formats, view)}</div>
  <div>${[2, 1, 0, 3, 4][view] === 4 ? art("slides") : sketch([2, 1, 0, 3][view])}${paper(...uses[view])}</div></section>`;
               break;
             }
@@ -4989,9 +5017,9 @@
               );
               html = `<section class="compare concept"><div>${key(T("網頁與簡報　／　認識 HTML", "WEB PAGES AND SLIDES"))}
  <h2>${T("你每天都在用<br><mark>HTML。</mark>", "You use <mark>HTML</mark><br>every day.")}</h2>
- <p>${T("HTML 的中文是「超文字標記語言」。它用來安排網頁裡的標題、段落和圖片。", "HTML stands for HyperText Markup Language. It gives a web page its structure, including headings, paragraphs and images.")}</p>
+ <p>${T("剛才最後一種工具是「網頁」。學校的課程網站、醫院的衛教頁面都是網頁，背後用的就是 HTML。它的中文叫「超文字標記語言」，負責安排網頁裡的標題、段落和圖片。", "The last tool was a web page. Course sites and hospital education pages are web pages, and they are built with HTML. It stands for HyperText Markup Language and arranges headings, paragraphs and images.")}</p>
  <h3>${T("打開網頁，要用瀏覽器。", "A browser opens web pages.")}</h3>
- <p>${T("電腦或手機上的 Chrome、Safari 和 Edge 都是瀏覽器。", "Chrome, Safari and Edge are browsers on computers and phones.")}</p></div>
+ <p>${T("你電腦或手機上的 Chrome、Safari 和 Edge 都是瀏覽器。等一下做好的簡報，也是用它打開。", "Chrome, Safari and Edge on your computer or phone are browsers. You’ll use one to open the slides you make today.")}</p></div>
  <div><div class="window">${browserBar(example[meaning])}<div class="exampleBrowser">${art(["paper", "search", "robot"][meaning])}<div><h3>${content[meaning]}</h3><p>${sub[meaning]}</p></div></div></div>
  ${labels("website", T(["學校", "醫院", "學習平台"], ["Campus", "Hospital", "Learning"]), meaning)}
  ${hand(T("換個網頁看看。", "Explore the examples."))}</div></section>`;
@@ -5009,8 +5037,8 @@
                 ) +
                 "</h2><p>" +
                 T(
-                  "從 75 人拉到 85 人，還缺幾人的資料？",
-                  "In the case, 75 people completed follow-up. Move to 85. How many are still missing?",
+                  "網頁不只能看，還能當場算給你看。假設老師問：「如果再多追蹤到 10 個人呢？」你不用另外做一張圖，拉動滑桿就好。從 75 人拉到 85 人，看看還缺幾人的資料。",
+                  "A web page can also do the math on the spot. Suppose your advisor asks, “What if you reached 10 more?” No new chart needed. Drag from 75 to 85. How many are still missing?",
                 ) +
                 '</p><label for="range">' +
                 T("假設完成人數（共 100 人）", "Simulated completions out of 100") +
@@ -5047,8 +5075,8 @@
                 T("你剛才操作的，<br>就是 <mark>HTML 簡報</mark>。", "You just used<br><mark>HTML slides.</mark>") +
                 "</h2><p>" +
                 T(
-                  "HTML 簡報是用網頁做的投影片。用 Chrome 或 Safari 打開 .html 檔，就能操作設計好的圖表。",
-                  "HTML slides are web pages. Open the .html file in Chrome or Safari to present and interact with built-in charts.",
+                  "剛才那一頁能拉也能算，因為它本來就是網頁。HTML 簡報就是用網頁做的投影片，用 Chrome 或 Safari 打開 .html 檔，就能翻頁，也能操作裡面的圖表。",
+                  "That slide could move and calculate because it was a web page all along. HTML slides are web pages. Open the .html file in Chrome or Safari to turn the slides and use the charts.",
                 ) +
                 '</p></div><div><div class="tabs">' +
                 button("ppt", T("PowerPoint 範例", "PowerPoint example"), "", sel(ppt)) +
@@ -5080,8 +5108,8 @@
                       "PowerPoint is handy for co-editing and presenting in sequence. You can plan interactions with animations and buttons, too.",
                     )
                   : T(
-                      "點選問題，讓聽眾決定先談哪一面。需要依現場提問重新計算、更新圖表時，HTML 很方便。",
-                      "Pick a question above. The audience can steer the discussion. HTML is useful when live input needs to update a calculation or chart.",
+                      "上面三個問題，聽眾想先知道哪一個，就先點哪一個。如果報告時常要依現場的提問重新計算、更新圖表，HTML 會很方便。",
+                      "Open whichever question your audience asks first. If your talks often need new calculations or charts on the spot, HTML is handy.",
                     )) +
                 "</p></div></section>";
               break;
@@ -5091,20 +5119,20 @@
               const options = T(["追蹤時間", "研究圖表", "衛教註記"], ["Timeline", "Chart", "Image notes"]);
               const examples = T(
                 [
-                  ["改變觀察時間", "點兩個時間點，分清楚招募人數和完成追蹤的人數。"],
-                  ["換一種讀法", "切換人數和比例。母數固定為 100，這兩種寫法表達同一件事。"],
-                  ["在圖上找重點", "點圖上的編號。請照護團隊說明衛教單上哪裡最容易被忽略。"],
+                  ["改變觀察時間", "收案時有 100 人，三個月後剩下 75 人有資料。分成兩個時間點來看，聽眾比較不會把這兩個數字混在一起。"],
+                  ["換一種讀法", "切換人數和比例。因為總共剛好 100 人，75 人和 75% 說的是同一件事。"],
+                  ["在圖上找重點", "點圖上的編號，請照護團隊說說看，衛教單上哪裡最容易被忽略。"],
                 ],
                 [
-                  ["Change the time point", "Compare enrollment with the number who completed follow-up."],
+                  ["Change the time point", "We enrolled 100 people and had data from 75 at three months. Seeing them as two time points makes them harder to mix up."],
                   [
                     "Read the same data two ways",
-                    "Switch between counts and percentages. Both refer to the 100 enrolled.",
+                    "Switch between counts and percentages. With exactly 100 people, 75 and 75% say the same thing.",
                   ],
-                  ["Point out a detail", "Select a number on the handout. Ask which detail people may miss."],
+                  ["Point out a detail", "Select a number. Ask the care team which detail on the handout people are most likely to miss."],
                 ],
               );
-              html = `<section class="applications"><div>${dataLabel()}<h2>${T("研究報告裡，<br><mark>哪裡需要互動？</mark>", "Where could <mark>interaction</mark> help?")}</h2>
+              html = `<section class="applications"><div>${dataLabel()}<h2>${T("研究報告裡，<br><mark>哪裡需要互動？</mark>", "Where could <mark>interaction</mark> help?")}</h2>${passage("能互動，不代表每一頁都要互動。先找出聽眾可能誤會的地方，再決定要不要讓他動手。這裡有三個例子，切換看看。", "Not every slide needs interaction. Find the point people might misread, then decide whether to let them try it. Here are three examples.")}
  ${tabs("use", options, question)}<h3>${examples[question][0]}</h3><p>${examples[question][1]}</p></div><div>
  ${question === 0 ? timeline() : question === 1 ? bars() : hotspot()}</div></section>`;
               break;
@@ -5139,7 +5167,7 @@
                   ],
                 ],
               );
-              html = `<section class="skills exploration"><div>${dataLabel()}<h2>${T("委員追問時，<br><mark>你想先談哪一面？</mark>", "A question comes up.<br><mark>Where do you turn?</mark>")}</h2>${picks("angle", angles(), branch)}</div>
+              html = `<section class="skills exploration"><div>${dataLabel()}<h2>${T("委員追問時，<br><mark>你想先談哪一面？</mark>", "A question comes up.<br><mark>Where do you turn?</mark>")}</h2>${passage("委員不一定會照你準備的順序問。你可以先把這五個面向準備好，他問到哪裡，就打開哪裡，回答完再回到原本的主線。", "Examiners may not follow your order. Prepare these five topics, open the one they ask about, then return to your main point.")}${picks("angle", angles(), branch)}</div>
  <div>${art(["talk", "paper", "slides", "tools", "search"][branch])}${paper(...responses[branch])}${cta(button("thesis", T("回到研究主線", "Back to the main point"), "textBtn"))}</div></section>`;
               break;
             }
@@ -5147,14 +5175,14 @@
             case 18: {
               const scenarios = T(
                 [
-                  "小組要分工修改，照系上範本上台報告。",
-                  "老師想現場改人數，看比例怎麼變。",
-                  "教室可以操作，會後要交固定版面的講義。",
+                  "小組要分工修改內容，最後照系上的範本上台報告。",
+                  "老師想在現場改人數，馬上看到比例怎麼變。",
+                  "上課時可以在教室操作，會後還要交一份版面固定的講義。",
                 ],
                 [
-                  "A team needs to edit the department’s slide template.",
-                  "Your advisor wants to change counts and see the rate update.",
-                  "You need a live demo and a fixed-layout handout.",
+                  "Your team will divide the editing, then present with the department’s template.",
+                  "Your advisor wants to change a count and see the rate update right away.",
+                  "You can demonstrate in class, and you also need to hand in a fixed-layout copy.",
                 ],
               );
               const feedback = T(
@@ -5170,7 +5198,7 @@
                 ],
               );
               html = `<section class="meeting decision"><figure>${art("tools")}${hand(T("想想聽眾要做什麼。", "What will people need to do?"))}</figure>
- <div>${key(T("工具選擇　／　換你判斷", "CHOOSE A FORMAT"))}<h2>${T("這一次，<mark>你選哪一種？</mark>", "Which would <mark>you choose?</mark>")}</h2>
+ <div>${key(T("工具選擇　／　換你判斷", "CHOOSE A FORMAT"))}<h2>${T("這一次，<mark>你選哪一種？</mark>", "Which would <mark>you choose?</mark>")}</h2>${passage("工具都看過了，換你來判斷。這裡有三種報告的情況，先想想聽眾要做什麼，再選一種合適的。", "You’ve seen the tools, so now you decide. Here are three situations. Think about what people need to do, then choose a format.")}
  ${tabs("scenario", T(["小組報告", "現場試算", "會後繳交"], ["Team", "Live data", "Handout"]), challenge)}
  <p>${scenarios[challenge]}</p>${choices(
    ["PowerPoint", "HTML", "HTML ＋ PDF"],
@@ -5189,13 +5217,14 @@
               html = `<section class="hero purpose"><div>${key(T("AI 實作　／　從需求開始", "BUILDING WITH AI"))}
  <h2>${T("我不會寫程式，<br><mark>也做得到嗎？</mark>", "Can I do this<br><mark>without coding?</mark>")}</h2>
  ${tabs("approach", T(["自己寫", "請 AI 協助"], ["Write it yourself", "Work with AI"]), desk)}
- <p>${desk ? T("說明想讓按鈕做什麼，請 AI 產生網頁檔。自己打開測試，告訴它哪裡還要改。", "Describe what the button should do. Ask AI for the file. Open it, test it and explain what needs fixing.") : T("自己安排網頁結構、調整外觀，再寫下按鈕的動作。這些指示合起來，就是程式碼。", "Build the page structure, style it and specify the button’s action. Those written instructions are the code.")}</p>
+ <p>${desk ? T("你也可以把想要的畫面和按鈕說清楚，請 AI 先寫出網頁檔。打開來試試，哪裡不對，就告訴它要改什麼。你不用會寫程式，但要說得出需求，也要檢查結果。", "You can also describe the page and the button, and ask AI to write the file. Open it, try it and say what needs fixing. You don’t have to code, but you do have to explain what you need and check the result.") : T("想用 HTML，又沒學過程式，會擔心很正常。自己從頭寫，要安排網頁的結構、調整外觀，還要寫下按鈕的動作。這些指示合起來，就是程式碼。", "It’s normal to worry if you want HTML but have never coded. Doing it all yourself means building the page structure, styling it and defining what the button does. Those instructions together are the code.")}</p>
  </div><figure>${art(desk ? "bot" : "laptop")}${doodle}${hand(T("你負責決定和檢查。", "You decide and verify."))}</figure></section>`;
               break;
 
             case 20:
               html = `<section class="meeting supplies"><figure>${art("tools")}${hand(T("課堂有離線範例。", "An offline example is included."))}</figure>
  <div>${key(T("AI 實作　／　課前準備", "WHAT YOU NEED"))}<h2>${T("先確認手邊的<br><mark>三樣工具。</mark>", "Check these <mark>three tools.</mark>")}</h2>
+ ${passage("接下來要自己動手做了。先花一點時間，確認手邊有這三樣東西。沒有 AI 帳號也沒關係，可以用課內的範例跟著做。", "It’s your turn to build something. First, check that you have these three things. No AI account? You can follow along with the built-in example.")}
  ${T(
    ["電腦，找得到「下載」資料夾。", "瀏覽器，能打開 .html 網頁檔。", "常用的 AI 工具，或課內範例。"],
    ["A computer and the Downloads folder.", "A browser to open an .html file.", "An AI tool or the built-in example."],
@@ -5211,17 +5240,18 @@
             case 21: {
               const explain = T(
                 [
-                  "HTML 決定內容。這裡有一個問題和一個按鈕。",
-                  "CSS 決定外觀。現在加上底色、字體和間距。",
-                  "JavaScript 控制動作。按下「揭曉」試試看。",
+                  "HTML 決定內容。問題和按鈕都有了，但按鈕還不能用。",
+                  "CSS 決定外觀。按鈕變好看了，但還是不能用。",
+                  "JavaScript 控制動作。現在按下「揭曉」，答案就會出現。",
                 ],
                 [
-                  "HTML adds the question and the button.",
-                  "CSS adds colors, type and spacing.",
-                  "JavaScript makes it respond. Press Reveal.",
+                  "HTML sets the content. The button doesn’t work yet.",
+                  "CSS sets the look. The button still doesn’t work.",
+                  "JavaScript handles the action. Now press Reveal.",
                 ],
               );
               html = `<section class="layers"><div>${key(T("第一關　／　網頁的三層", "CHECK 1　 /　 THREE LAYERS"))}<h2>${T("讓一個按鈕<br><mark>真的動起來。</mark>", "Make a button<br><mark>do something.</mark>")}</h2>
+ ${passage("請 AI 幫忙之前，先認識網頁的三層，這樣你才知道要請它改哪裡。從左到右切換，看看按鈕到哪一步才會動。", "Meet the three layers of a web page first, so you know what to ask AI to change. When does the button start working?")}
  ${tabs("layer", ["HTML", "＋ CSS", "＋ JavaScript"], layer)}
  <p>${explain[layer]}</p>
  <div class="window">${browserBar("follow-up.html")}<div class="layerExample ${layer ? "styled" : ""}"><b>${T("誰是追蹤率的分母？", "Who is in the denominator?")}</b>${button("reveal", revealed ? T("收起", "Hide") : T("揭曉", "Reveal"), layer ? "primary" : "", layer < 2 ? "disabled" : "")}<span>${revealed ? T("全部 100 位參與者", "All 100 participants") : ""}</span></div></div></div>
@@ -5242,7 +5272,9 @@
                   "想做出剛才那張圖，<br><mark>你會怎麼請 AI 幫忙？</mark>",
                   "Want a chart like that?<br><mark>What would you ask AI?</mark>",
                 ) +
-                '</h2><div class="paper"><h3>' +
+                "</h2>" +
+                passage(expanded ? "把聽眾、頁數、數字，還有不能推測的事都交代清楚，AI 就有依據可以照著做，你檢查的時候也知道要核對什麼。" : "認識三層以後，就可以開口請 AI 幫忙了。很多人一開始會這樣說，AI 也會做給你，只是它不知道你要說給誰聽、手上有哪些數字，只好自己猜。", expanded ? "Spell out the audience, slides, data and what not to assume. AI has a basis to work from, and you know what to check." : "You know the three layers, so you can ask AI for help. Many people start like this. AI will make something, but it has to guess your audience and your numbers.") +
+                '<div class="paper"><h3>' +
                 T(expanded ? "把需求說清楚" : "先試著說一句", expanded ? "A specific request" : "A first attempt") +
                 "</h3><p>" +
                 (expanded
@@ -5260,7 +5292,7 @@
 
             case 23:
               html = `<section class="draft"><div>${key(T("AI 實作　／　第一份草稿", "YOUR FIRST DRAFT"))}<h2>${T("先做出<mark>四頁草稿。</mark>", "Try <mark>four slides.</mark>")}</h2>
- <p>${T("用剛才的需求請 AI 產生單一 HTML 檔，或直接改這份課內範例。", "Ask AI for one HTML file using the previous request, or edit the built-in example.")}</p>
+ <p>${T("把剛才那段需求貼給你的 AI，請它做成一個 HTML 檔。手邊沒有 AI，就用這份課內範例，換上你想的標題，再按「試播」。第一版不用完美，先讓它能打開。", "Paste that request into your AI tool and ask for one HTML file. No AI? Use this built-in example, add your own title and press play. A first version only needs to open.")}</p>
  ${inputBox("first", T("替這份虛構研究換個標題", "Retitle this fictional study"), draft.first, dims.example[0], 76, 2)}
  ${cta(button("firstPlay", icon("play") + T("試播", "Preview")), button("firstSave", "first.html ↓", "outline"))}
  ${doneBox(2)}</div>
