@@ -35,7 +35,7 @@ Obsidian 線上課以 90 分鐘為主，`/workshop/obsidian/#short-agenda` 保�
 
 ### 語言與紀錄
 
-- 頁首或投影工具列可切換 English／中文。共用頁面也可加 `?lang=en` 或 `?lang=zh`。原本有獨立英文檔的課程仍使用下表的網址。研究簡報課的講者提示可隨語言切換，其餘教師講稿與講者備註保留原文，操作截圖、文獻引用和學員的輸入也保留原樣。
+- 頁首或投影工具列可切換 English／中文。共用頁面也可加 `?lang=en` 或 `?lang=zh`。原本有獨立英文檔的課程仍使用下表的網址。dot 課堂版有中英文講稿，研究簡報課的講者提示可隨語言切換。其他課程的講者備註、操作截圖、文獻引用和學員的輸入保留原樣。
 - 個人進度儲存在這台裝置的瀏覽器，沒有登入、雲端同步或全班即時進度。清除網站資料、換網域或換裝置都可能看不到原紀錄。使用共用電腦時請先下載個人作品，離開前分別處理背包和原課堂的資料。
 - 研究簡報課用 `tcu.learning.v2.html` 記錄地圖與書籤，`tcu.research.v1` 儲存五頁作業。離線作業使用 `tcu.research.offline.v1`，另存檔案或更換瀏覽器前請備份。原四頁作品夾維持 `bob-slide-lesson-v3`。
 - 其他課程的地圖以 `tcu.learning.v1.<course>` 保存準備清單、手動任務、書籤與小專案。背包的清除操作只處理該課新紀錄。自動任務會讀取原課堂的練習狀態，研究助理課的課堂版和自學版都算。原課堂的清除與 JSON 備份功能仍可使用，JSON 不含地圖頁另寫的小專案。
@@ -59,15 +59,48 @@ Obsidian 線上課以 90 分鐘為主，`/workshop/obsidian/#short-agenda` 保�
 | **AI 時代的研究簡報表達力** | `/class/slides.html`，英文 `/class/slides-en.html` | `public/class/slides.html`、`slides-en.html` |
 | 原四頁作品夾與延伸教材 | `/class/slide-studio.html`，英文 `/class/slide-studio-en.html` | `public/class/slide-studio*.html` |
 | HTML 簡報課的附頁：立體教室、四種語言 | `/class/seats-3d.html`、`/class/four-languages.html` | `public/class/` 同名檔案 |
-| **從零打造自己的研究機器人** | `/class/dot-lab.html?class=1`，英文 `/class/dot-lab-en.html?class=1` | `public/class/dot-lab.html`、`dot-lab-en.html` |
+| **用 dot 打造你的研究 AI Agent** | `/class/dot-lab.html?class=1`，英文 `/class/dot-lab-en.html?class=1` | `public/class/dot-lab.html`、`dot-lab-en.html` |
+| dot 逐頁講稿 | [中文](public/class/dot-script.pdf) · [English](public/class/dot-script-en.pdf) | `public/class/pixel/lesson.js` 產生 PDF 和 Markdown |
 | 研究機器人的附頁：三層地圖 | `/class/research-map.html` | `public/class/research-map.html` |
 | 研究機器人講義 | `/class/dot-handout.html`，英文 `/class/dot-handout-en.html` | `public/class/dot-handout*.html`、`dot-handout.css` |
 | 三堂課海報 | `/class/index.html` | `public/class/index.html` |
 
 - Obsidian 投影的 PDF 和 PPTX 在 `public/files/obsidian-course/`，教師交流的 PDF 和示範包在 `public/nursing-lab/tcu/`，其他投影 PDF 在 `public/files/course-decks/`。
-- `public/class/` 是和個人網站相同的成品：一個 HTML 檔就是一整堂課，樣式和程式都寫在裡面，有些檔案快 1 MB。大部分課程的中英文版各自維護。研究簡報課的兩種語言均在 `slides.html`，英文入口由 `scripts/sync-slides.mjs` 於建置前同步產生。
+- `public/class/` 使用個人網站的課程路徑，大部分課程的中英文版各自維護，改一邊記得改另一邊。dot 的像素課堂版另讀取同目錄下的 `pixel/`，離線檔會把資源全部內嵌。研究簡報課的兩種語言均在 `slides.html`，英文入口由 `scripts/sync-slides.mjs` 於建置前同步產生。
 - 海報上的 QR code 和連結都指向個人網站。
 - 課後參考的 17 堂簡報沒有放進來，頁面上的連結連到[原本的網站](https://bobyu89.github.io/obsidian-research-notes/)。
+
+## dot 像素研究室
+
+[下載雙語離線簡報與練習檔](public/files/course-decks/dot-student-kit.zip) · [中文講稿](public/class/dot-script.pdf) · [English script](public/class/dot-script-en.pdf) · [中文講義](public/class/dot-handout.pdf) · [English worksheet](public/class/dot-handout-en.pdf)
+
+解壓縮後，以瀏覽器開啟 `zh-Hant/START.html` 或 `en/START.html`。兩個單檔都能切換語言。講者按 S 開啟講稿和 60 分鐘計時器，按 M 選關、F 切換全螢幕。請只分享投影分頁。切換語言會重新載入，建議開始計時前先選語言。無法使用彈出視窗時，從「工具」讀本頁講稿或下載全份。
+
+| 時間 | 頁碼 | 實作 |
+| --- | --- | --- |
+| 00–05 | 01–03 | 從問題到任務，辨認搜尋逾時 |
+| 05–15 | 04–07 | 比較四款助理，切換評測，測試三篇筆記 |
+| 15–25 | 08–12 | 開啟 dot、檢查記憶與權限、設定評讀 Skill |
+| 25–35 | 13–15 | 晨報、模擬信箱、研討會差旅計算 |
+| 35–55 | 16–24 | 設定研究者檔案，從選題、匯入、研究設計到論文查核和週報 |
+| 55–60 | 25–28 | 資料界線與失敗紀錄，驗收五項成果，下載個人化指令 |
+
+六種裝備顯示章節，實作紀錄仍由課堂五項檢查及原本的學習背包管理。沿用 `bob-forest-dot-class1` 的格式。90 頁自學版路徑維持不變，原課堂可在課堂網址加上 `&classic=1` 查看。轉換版本時以頁碼保留筆記，兩堂課同頁碼的主題可能不同。
+
+產品、方案與 PersonalAgentEval 取自[2026 年 12 月 11 日課程存檔](public/files/obsidian-course/ai-agents/index.html)。授課前請複核官網及帳號用量。公開搜尋會開啟外部服務，其他課堂操作使用本機示範，不會連接信箱、寄信、付款或建立排程。請勿輸入個資或機密。
+
+課程內容與講稿共用 `public/class/pixel/lesson.js`，`prompts.js` 提供可帶走的工作指令。更新兩個版本後依序執行下面的指令。PPTX 每頁是一張靜態投影片，講稿在備忘稿，課堂互動請使用 HTML。
+
+```bash
+npm run build
+npm run export:decks -- handout
+npm run export:decks -- robot
+npm run build
+npm run check:dot
+npm run package:dot
+```
+
+最後一行會在 `dist/downloads/dot-workshop-60.zip` 產生完整教師包。解壓縮後開啟 `index.html` 即可切換兩種語言、預覽六個等級並開啟講稿、投影片和講義。
 
 ## 在自己電腦打開
 

@@ -120,7 +120,7 @@
     studio: [[6,"file"],[11,"layers"],[22,"gallery"],[25,"story"],[29,"review"]],
     talk: [[4,"paper"],[6,"sync"],[8,"retrieve"],[12,"verify"],[14,"retrieve"],[17,"plugin"]],
     tools: [[1,"paper"]],
-    robot: [[4,"scope"],[6,"attach"],[12,"scope"],[15,"search"],[16,"paper"],[18,"sync"],[20,"attach"],[23,"verify"],[26,"report"],[28,"attach"]],
+    robot: [[6,"scope"],[7,"attach"],[16,"scope"],[17,"search"],[18,"attach"],[23,"verify"],[26,"report"],[28,"attach"]],
     independent: [[6,"scope"],[8,"privacy"],[23,"scope"],[26,"privacy"],[29,"scope"],[39,"search"],[47,"verify"],[50,"matrix"],[51,"paper"],[52,"sync"],[54,"attach"],[70,"report"],[82,"handover"],[84,"verify"],[90,"handover"]],
     handout: [[1,"attach"]],
     online: [[15,"vault"],[24,"markdown"],[33,"manager"],[35,"sync"],[36,"key"],[38,"vault"]],

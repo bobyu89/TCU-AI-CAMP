@@ -22,7 +22,9 @@ const sourceFile = (path,owner) => {
 };
 
 function inlineCSS(file) {
-  return read(file).replace(/,url\([^)]+\.woff\)format\("woff"\)/g,"")
+  const license = file.endsWith("/pixel/style.css")
+    ? ["fusion", "start"].map(font => "/*\n" + read(sourceFile("LICENSE-"+font+".txt", file)) + "\n*/\n").join("") : "";
+  return license + read(file).replace(/,url\([^)]+\.woff\)format\("woff"\)/g,"")
     .replace(/url\(["']?([^)"']+\.(?:woff2?|png|webp|jpg|svg))["']?\)/g,(_,url) => "url("+data(sourceFile(url,file))+")");
 }
 const native = key => ["slides","studio","robot","independent"].includes(key);

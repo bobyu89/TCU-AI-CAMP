@@ -163,8 +163,14 @@ body.night{--page:#231d46;--pine:#382e65;--ink:#fffdf8;--line:#65589c;--tea:#d5c
 <div class="tools"><span id="level"></span><button data-do="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 5 6-3 8 3 6-3v17l-6 3-8-3-6 3zM8 2v17m8-14v17"/></svg>Map</button><button data-do="note">Notes</button><button class="bag" data-do="bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v4H9zM9 5H5v16h14V5h-4M8.5 14l2.5 2.5 4.5-5"/></svg>Results</button></div></header>
 <main id="view"></main><footer><button id="prev" data-do="prev" class="outline">← Back</button><div class="progress"></div><span id="counter" aria-live="polite"></span><button id="next" class="strong" data-do="next">Next →</button></footer></div>
 <dialog id="modal" aria-labelledby="dlgTitle"><div class="bar"><h2 id="dlgTitle"></h2><button class="outline" data-do="close">Close ×</button></div><div id="body"></div></dialog><div id="notice" role="status"></div><input id="file" type="file" accept=".json" style="display:none">
+<script src="pixel/lesson.js"></script>
+<script src="pixel/prompts.js"></script>
+<script src="pixel/robot.js"></script>
+<script src="pixel/speaker.js"></script>
+<script src="pixel/views.js"></script>
+<script src="pixel/studio.js"></script>
 <script>
-// 網址加 ?class=1 是 28 頁、100 分鐘的課堂版；其他情況（含森林裡的 iframe）是 90 頁自學版。兩版進度分開存。
+// ?class=1 opens the bilingual pixel workshop. The previous lesson remains available with &classic=1.
 const CLASS=/[?&]class\b/.test(location.search)
 let chapters=['Forest cabin','Research desk','Treehouse library','Underground lab','Canopy base']
 let subs=['State the question clearly','Set rules for the assistant','Find and read papers','Make a weekly paper report','Prepare meetings and handoff']
@@ -688,6 +694,7 @@ function listMissing(){
  return missing.length?'<div class="mt small">Stations left to practice: '+missing.length+'</div><div class="row">'+missing.map(i=>jump(i,chapters[page(i).c-1])).join('')+'</div>':'<div class="ok"><b>Five stations complete · Research partner</b>'+esc(values().name)+' has all five pieces of equipment. You can now take the handbook back to your own lab.</div>'
 }
 function render(focus=false){
+ if(pixel)return pixel.render(focus)
  const i=d.at,p=pages[i],k=p.kind,lead=!i||k==='scene',v=values(),view=$('#view')
  setLevel()
  const tag=CLASS?(!i?'Class version / Two parts, 100 minutes':chapters[p.c-1]+' / About '+p.min+' min'):!i?'CHATGPT DOT / Research practice':p.lab?'Practice / '+chapters[p.c-1]:k==='scene'?'CHAPTER '+num(p.c)+' / '+chapters[p.c-1]:chapters[p.c-1]+' / '+(p.info?.gate?'Level task':k==='quiz'?'Think about it':k==='end'?'Course wrap-up':'Lesson '+num(p.u)+'')
@@ -729,9 +736,11 @@ function render(focus=false){
 function go(n){if(!pages[n])return;if(dialog.open)dialog.close();d.at=n;save();render(true)}
 function show(t,html){$('#dlgTitle').textContent=t;$('#body').innerHTML=html;if(!dialog.open)dialog.showModal();dialog.scrollTop=0}
 function map(){
+ if(pixel)return pixel.map()
  show('Course map','<div class="row">'+jump(0,'Cover')+jump(legacyAt[68],'References')+jump(legacyAt[69],'Results')+langBtn('outline')+'</div><div class="quickMap">'+(CLASS?[['five','See results in five minutes'],['hand','Give notes to the assistant'],['askNotes','Answer only from notes'],['spot','Check three sentences'],['final','Check the assistant']]:[['trace','Give a task and give feedback'],['builder','Build a search query'],['evidence','Evidence cards and comparison'],['compare','Compare this week\'s papers'],['minutes','Meetings and handoff'],['final','Check my work']]).map(([k,t])=>hop(k,t+' ↗')).join('')+'</div><small class="mt">'+(CLASS?'Follow the instructor in class. You can go through it again at home.':'Go to any page you like. Answer the last question at each station correctly to add one item to your class results.')+'</small>'+chapters.map((ch,j)=>'<details '+(page(d.at).c===j+1?'open':'')+'><summary>'+num(j+1)+' '+ch+(subs[j]?'・'+subs[j]:'')+' '+(d.earned.includes(gates[j])?'✓':'')+'</summary>'+pages.map((p,i)=>p.c===j+1?'<button aria-current="'+(i===d.at)+'" data-go="'+i+'">'+num(i+1)+' '+esc(p.title)+(p.info?.gate?' ◆':'')+(d.notes[i]?.trim()?' ✎':'')+'</button>':'').join('')+'</details>').join(''))
 }
 function bag(){
+ if(pixel)return pixel.bag()
  if(CLASS)return classBag()
  const lvl=d.earned.length
  show('Class results','<div class="flex">'+art([1,2,3,4,4,5][lvl],'portrait')+'<div style="overflow-wrap:anywhere"><b>'+esc(values().name)+' · '+gains[lvl]+'</b><small>Passed '+lvl+' / 5 stations · '+Object.values(d.notes).filter(x=>x.trim()).length+' notes</small></div></div><div class="stamp">'+awards.map((a,j)=>jump(gates[j],a,'')).map((x,j)=>'<button data-go="'+gates[j]+'" class="'+(d.earned.includes(gates[j])?'won':'')+'">'+art(j+1)+'<span>'+awards[j]+'</span>'+(d.earned.includes(gates[j])?'✓':'To do')+'</button>').join('')+'</div><div class="split"><b>Hands-on work: '+assessed().filter(x=>x[2]).length+' / 5</b>'+hop('final','Check results')+'</div>'+auditList()+'<h3>Research handbook and prompts</h3><small>Includes what you have filled in, the prompt cards, the fact-check table and your notes. Empty fields use the example values.</small><div class="row mt">'+btn('md','Download handbook .md','strong')+btn('backup','Back up .json')+btn('restore','Import a backup')+'</div><small class="mt">'+(cache?'Your progress is saved only in this browser. ':'This browser cannot save your progress automatically. ')+'Download a backup before you change devices. Do not enter confidential information, patient data or content you have no permission to use.</small><details><summary>See prompt cards</summary>'+cards.map((a,j)=>jump(cardPage(j),a[0],'')).join('')+'</details><details><summary>My class notes</summary>'+pages.map((p,i)=>d.notes[i]?.trim()?jump(i,num(i+1)+' '+p.title,'')+'<small style="overflow-wrap:anywhere">'+esc(d.notes[i])+'</small>':'').join('')+'<small>To add a note, press "Notes" at the top of any page.</small></details>'+siteBag()+wipeRow())
@@ -741,6 +750,7 @@ function download(name,text,type='text/markdown'){
  a.href=URL.createObjectURL(new Blob([text],{type:type+';charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 function manual(){
+ if(pixel)return pixel.manual()
  const v=values()
  if(CLASS)return classManual()
  return ['# '+v.name+'\'s research handbook','The Research Lab in the Forest · '+new Date().toLocaleDateString('en-GB')+' · Passed '+d.earned.length+'/5 stations','Course draft. Check any example values you have not changed. No outside work was run and no schedule was created.',
@@ -795,7 +805,7 @@ document.addEventListener('click',e=>{
  else if(a.do)actions[a.do]()
 })
 document.addEventListener('keydown',e=>{
- if(dialog.open||e.target.matches('textarea,input,select')||e.ctrlKey||e.metaKey||e.altKey)return
+ if((pixel&&document.querySelector('dialog[open]'))||dialog.open||e.target.matches('textarea,input,select')||e.ctrlKey||e.metaKey||e.altKey)return
  // PageDown、PageUp 是多數簡報筆送出的按鍵
  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(d.at+1)}
  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(d.at-1)}
@@ -1041,17 +1051,20 @@ function promptPreview(){
  show('Check before you give it to dot','<small>Made on this device. It contains only your meeting items and current evidence cards. Delete information you do not need and any examples you have not rewritten. Paste it only after you confirm that you have the right to share it.</small><textarea id="prepTask" aria-label="Draft meeting prompt" rows="11">'+esc(txt)+'</textarea>'+line(deskBtn('copyTask','Copy draft','strong'),deskBtn('saveTask','Download .md'),deskBtn('tab:3','Back to meeting sheet'))+'<small id="taskState" role="status">Your edits are kept only in this window. Download them before you close it.</small>')
 }
 
-window.TcuClass={classroom:CLASS,get page(){return d.at+1},get title(){return pages[d.at].title},go:n=>go(n-1),switchLanguage:switchLang};
+const pixel=CLASS && !new URLSearchParams(location.search).has('classic') && window.createDotStudio?.()
+window.TcuClass={pixel,classroom:CLASS,get page(){return d.at+1},get title(){return pages[d.at].title},go:n=>go(n-1),switchLanguage:switchLang};
 const lessonURL=new URL(location.href),lessonPage=Number(lessonURL.searchParams.get('page'));
 if(Number.isInteger(lessonPage)&&pages[lessonPage-1]){
  d.at=lessonPage-1;lessonURL.searchParams.delete('page');
  try{history.replaceState(null,'',lessonURL)}catch{}
  save()
 }
-mountDesk();mountView();render(true);if(host)save();if(!cache)toast('Autosave is not working. Download a backup from Results.')
+if(!pixel){mountDesk();mountView()}
+render(true);if(host)save();if(!cache)toast('Autosave is not working. Download a backup from Results.')
 
 </script>
 <link rel="stylesheet" href="../learn/learning.css">
+<link rel="stylesheet" href="pixel/style.css">
 <script src="../learn/catalog.js"></script>
 <script src="../learn/core.js" data-tcu="dot"></script>
 <script src="../learn/english.js"></script>
