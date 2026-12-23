@@ -66,6 +66,10 @@ async function practice(page,root) {
   assert.equal((await stats("html")).n,0);
   await click("[data-pick='1']");
   assert.equal((await stats("html")).n,1);
+  await page.locator("#tcu-note").waitFor();
+  assert.match(await page.locator("#tcu-note").innerText(),/任務 . 完成/);
+  assert.equal(new URL(await page.locator("#tcu-note a").evaluate(a=>a.href)).origin,new URL(root).origin);
+  await click("#tcu-note button[aria-label]");
   await open(22);
   await click("[data-pick='2']");
   await open(23);
@@ -165,12 +169,26 @@ async function practice(page,root) {
     assert.ok(reused.includes(key === "assistant" ? sample : key === "literature" ? "yoga" : "Title"));
     for (const field of await page.locator("[data-answer]").all()) await field.fill(sample + " <example>");
     await switchLanguage(page);
+    const reviews = await page.locator("[data-review]").all();
+    assert.equal(reviews.length,key === "obsidian" ? 0 : 3);
+    for (const box of reviews) {
+      assert.ok(await page.locator("[data-finish]").isDisabled(),key + " finish waits for every check");
+      await box.check();
+    }
     await click("[data-finish]");
     for (const box of await page.locator("[data-checkoff]").all()) await box.check();
     assert.ok((await stats(key)).earned,key);
     await project(page,key,sample);
     await page.reload();
     assert.ok((await stats(key)).earned,key);
+    // Editing a finished project asks for another look, but never takes the badge away.
+    await page.locator("[data-answer]").first().fill(sample + " <example> 2");
+    let now = await stats(key);
+    assert.deepEqual([now.completed,now.earned],[false,true],key + " keeps its badge");
+    assert.match(await page.locator("[data-award]").first().innerText(),/badge stays/);
+    await click("[data-finish]");
+    now = await stats(key);
+    assert.deepEqual([now.completed,now.earned],[true,true],key);
   }
   await go("backpack/");
   assert.equal(await page.locator(".earned").count(),4);
@@ -184,6 +202,139 @@ async function practice(page,root) {
   console.log("✓ All four badges, local project previews, HTML, PDF, reload and scoped reset");
 }
 
+// Each check uses its own learner, so saved work from the others cannot hide a problem.
+async function learner(browser,root,options,run) {
+  const context = await browser.newContext({viewport:{width:390,height:844},reducedMotion:"reduce",...options});
+  const page = await context.newPage();
+  page.setDefaultTimeout(7000);
+  const issues = [];
+  page.on("pageerror",e=>issues.push(e.message));
+  await page.route("https://**",route=>route.abort());
+  await run(page,path => page.goto(root + path,{waitUntil:"load"}));
+  assert.deepEqual(issues,[]);
+  await context.close();
+}
+
+async function together(jobs,limit = 4) {
+  const queue = jobs.slice();
+  await Promise.all(Array.from({length:limit},async () => { while (queue.length) await queue.shift()(); }));
+}
+
+async function continuity(browser,root) {
+  const jobs = [];
+  const visit = (options,run) => jobs.push(() => learner(browser,root,options,run));
+  // Opening a cover must offer the bookmark, not replace it.
+  for (const viewport of [{width:390,height:844},{width:1366,height:768}]) {
+    for (const [path,at,unit,course] of [
+      ["nursing-lab/tcu/slides/","#9","talk","literature"],
+      ["class/dot-lab.html?class=1","&page=9","robot","assistant"],
+      ["class/dot-lab-en.html","?page=42","independent","assistant"],
+      ["class/slides.html","?page=9","slides","html"],
+    ]) visit({viewport},async (page,go) => {
+      const n = Number(at.match(/\d+/)[0]);
+      const saved = () => page.evaluate(k => TCU.resume(k),course);
+      await go(path + at);
+      await page.waitForFunction(n => TCU.page === n,n);
+      assert.equal((await saved()).page,n);
+      await page.goto("about:blank");
+      await go(path);
+      assert.deepEqual([(await saved()).unit,(await saved()).page],[unit,n],path + " keeps the bookmark");
+      if (unit === "talk") {
+        await page.locator("#tcu-note button").first().click();
+        await page.waitForFunction(n => window.TCU?.page === n,n);
+      }
+    });
+  }
+
+  // The 90-page version saves under other names. Its evidence counts, and links stay in it.
+  visit({},async (page,go) => {
+    await go("class/dot-lab.html?page=53");
+    await page.locator("[data-lab=lens]").fill("我的解讀");
+    await page.evaluate(() => TcuClass.go(88));
+    for (const i of [0,1,2,3]) await page.locator('[data-tick="agent'+i+'"]').first().click();
+    assert.equal((await page.evaluate(() => TCU.stats("assistant"))).n,5);
+    await go("courses/assistant/");
+    assert.ok(await page.locator("[data-self-note]").isVisible());
+    for (const link of await page.locator("[data-mission] [data-open]").all())
+      assert.match(await link.getAttribute("href"),/dot-lab\.html\?page=/);
+  });
+
+  // The same paragraph stays in view when the language changes.
+  visit({},async (page,go) => {
+    await go("courses/literature/?lang=zh");
+    const top = () => page.evaluate(() => Math.round(document.querySelectorAll("[data-mission]")[3].getBoundingClientRect().top));
+    await page.evaluate(() => {
+      document.documentElement.style.scrollBehavior = "auto";
+      const row = document.querySelectorAll("[data-mission]")[3];
+      scrollBy(0,row.getBoundingClientRect().top - 150);
+    });
+    const before = await top();
+    await page.evaluate(() => TCU.changeLanguage());
+    await page.waitForFunction(() => window.TCU?.lang === "en" && document.readyState === "complete");
+    await page.waitForTimeout(200);
+    assert.ok(Math.abs(await top() - before) < 160,"scroll after translation: " + before + " → " + await top());
+  });
+
+  // English readers never see the Chinese source text first, even on a slow connection.
+  visit({},async (page,go) => {
+    for (const path of ["","courses/html/","nursing-lab/tcu/","nursing-lab/tcu/slides/"]) {
+      let release;
+      const held = new Promise(ok => { release = ok; });
+      await page.route("**/learn/translate.js",async route => { await held; await route.continue(); });
+      const loading = go(path + "?lang=en");
+      loading.catch(() => {});  // The awaited copy below reports it.
+      await page.waitForSelector("main",{state:"attached"});
+      assert.equal(await page.locator("main").first().isVisible(),false,path + " waits for English");
+      release();
+      await loading;
+      assert.ok(await page.locator("main").first().isVisible(),path);
+      await page.unroute("**/learn/translate.js");
+    }
+  });
+
+  // Downloads arrive with a readable name, and show their size first.
+  visit({},async (page,go) => {
+    for (const [lang,name] of [["zh",/研究機器人.* - .+\.html$/],["en",/^Build your own.* - .+\.html$/]]) {
+      await go("courses/assistant/?lang=" + lang);
+      const link = page.locator("[data-deck=robot]");
+      await link.locator("small").waitFor();
+      assert.match(await link.innerText(),/\d\.\d MB/);
+      const [file] = await Promise.all([page.waitForEvent("download"),link.click()]);
+      const expected = await link.getAttribute("download");
+      assert.match(expected,name);
+      // Chromium drops Chinese file names when a test machine has no UTF-8 locale.
+      assert.ok([expected,"download"].includes(file.suggestedFilename()));
+    }
+  });
+
+  // On a phone the lesson tools fit in one row, are easy to press, and hide nothing for good.
+  for (const width of [360,390]) for (const path of ["class/slides","class/dot-lab"]) for (const lang of ["","-en"])
+    visit({viewport:{width,height:844}},async (page,go) => {
+      const name = path + lang + " at " + width;
+      await go(path + lang + ".html?page=5");
+      const small = await page.evaluate(() => {
+        const bar = document.querySelector(TCU.unit === "slides" ? "#school .mast" : "#shell header");
+        const boxes = [...bar.querySelectorAll("button,a")].filter(e => e.checkVisibility()).map(e => e.getBoundingClientRect());
+        const tops = boxes.map(b => b.top + b.height / 2);
+        return {rows:Math.max(...tops) - Math.min(...tops),right:Math.max(...boxes.map(b=>b.right)),
+          low:[...document.querySelectorAll("#tcu-tools > *,.tcu-more > button")].filter(e=>e.checkVisibility() && e.matches("a,button")).filter(e=>e.getBoundingClientRect().height < 44).length};
+      });
+      assert.ok(small.rows < 20,name + " one row");
+      assert.ok(small.right <= width,name + " fits");
+      assert.equal(small.low,0,name + " touch size");
+      const more = page.locator(".tcu-more > button");
+      await more.click();
+      assert.equal(await more.getAttribute("aria-expanded"),"true");
+      assert.match(await page.locator(".tcu-more-panel a").getAttribute("href"),/courses\/.+#map/);
+      await page.keyboard.press("Escape");
+      assert.equal(await more.getAttribute("aria-expanded"),"false");
+      await more.click();
+      await page.locator(".tcu-more-panel [data-tcu-downloads]").click();
+      assert.ok(await page.locator(".tcu-modal a[download]").count() >= 2,name);
+    });
+  await together(jobs);
+  console.log("✓ Bookmarks, self-study credit, reading position, no language flash, file names, phone toolbar");
+}
 
 async function storageTest(browser,root) {
   const page = await browser.newPage({reducedMotion:"reduce"});
@@ -212,9 +363,10 @@ async function storageTest(browser,root) {
 }
 
 async function offlineTest(browser) {
+  const jobs = [];
   for (const [key,u] of Object.entries(units)) {
     if (!u.pages) continue;
-    for (const lang of locales) {
+    for (const lang of locales) jobs.push(async () => {
       const name = key + (lang==="en" ? "-en" : "") + ".html";
       const page = await browser.newPage({offline:true,reducedMotion:"reduce"});
       page.setDefaultTimeout(7000);
@@ -259,8 +411,9 @@ async function offlineTest(browser) {
       assert.equal(broken,0,name);
       assert.deepEqual(issues,[],name);
       await page.close();
-    }
+    });
   }
+  await together(jobs);
   console.log("✓ All 14 standalone files work without network access, including language and help");
 }
 
@@ -271,12 +424,15 @@ withSite(async (browser,root) => {
   page.on("pageerror",e=>issues.push(e.message));
   page.on("response",r=>{if (r.status()>=400) issues.push(r.status()+" "+r.url());});
   await page.route("https://**",route=>route.abort());
-  if (!process.argv.includes("--offline")) {
+  const online = async () => {
     await allFiles(page,root);
     await practice(page,root);
     assert.deepEqual(issues,[]);
+  };
+  const extra = async () => {
     await storageTest(browser,root);
-  }
+    await continuity(browser,root);
+  };
+  await Promise.all([offlineTest(browser), ...(process.argv.includes("--offline") ? [] : [online(),extra()])]);
   await page.close();
-  await offlineTest(browser);
 }).catch(error => { console.error(error); process.exitCode=1; });

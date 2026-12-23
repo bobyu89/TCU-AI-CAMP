@@ -1,6 +1,6 @@
 // Build only from pristine Astro output. Never capture a running learner session.
 import { parse, serialize } from "parse5";
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from "node:fs";
 import { resolve, dirname, extname, relative } from "node:path";
 import { units } from "./catalog.cjs";
 
@@ -119,3 +119,17 @@ for (const [key,item] of Object.entries(units)) {
   }
   console.log("Offline HTML · "+key+" · zh + en");
 }
+
+// Shown beside each download, so learners on mobile data can decide first.
+const sizes = {};
+for (const [key,item] of Object.entries(units)) {
+  const files = {
+    deck: item.pages && (suffix => "downloads/"+key+suffix+".html"),
+    pdf: item.pdf && (suffix => item.pdf+suffix+".pdf"),
+    ppt: item.ppt && (suffix => item.ppt.replace(".pptx",suffix+".pptx")),
+  };
+  for (const [format,path] of Object.entries(files)) {
+    if (path) sizes[format+":"+key] = ["","-en"].map(suffix => statSync(resolve(dist,path(suffix))).size);
+  }
+}
+writeFileSync(resolve(dist,"learn/sizes.json"),JSON.stringify(sizes));
