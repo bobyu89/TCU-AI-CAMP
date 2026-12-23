@@ -53,7 +53,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
   const ctx = await browser.newContext({ ...devices["iPhone 13"] });
   const problems = [];
 

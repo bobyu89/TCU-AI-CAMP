@@ -18,6 +18,12 @@ const PptxGenJS = require("pptxgenjs");
 const PORT = 4399;
 const DECKS = [
   {
+    url: "/nursing-lab/tcu/slides/",
+    out: "public/nursing-lab/tcu/TCU-Tools",
+    title: "一篇文章，三個工具",
+    tcu: true,
+  },
+  {
     url: "/workshop/obsidian/online/slides/",
     out: "public/files/obsidian-course/online-slides",
     title: "Obsidian 研究筆記課　線上課",
@@ -37,7 +43,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   // Astro 7 的 preview 會自己轉到背景執行，所以結束時要用 `astro preview stop` 關掉
   const preview = spawn("npx", ["astro", "preview", "--port", String(PORT)], { stdio: "ignore", shell: true });
   try {
-    const browser = await chromium.launch();
+    const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
     let up = false;
     for (let t = 0; t < 120 && !up; t++) {
       try {
@@ -53,23 +59,31 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, reducedMotion: "reduce" });
       await page.goto(`http://localhost:${PORT}${deck.url}`, { waitUntil: "networkidle" });
       await page.evaluate(() => document.fonts.ready);
-      const n = await page.$$eval(".slide", (s) => s.length);
+      const n = await page.$$eval(deck.tcu ? "article" : ".slide", (s) => s.length);
 
       const shots = [];
       const pptx = new PptxGenJS();
       pptx.layout = "LAYOUT_WIDE";
       pptx.title = deck.title;
       for (let i = 0; i < n; i++) {
-        await page.evaluate((k) => {
+        if (deck.tcu) {
+          await page.evaluate((k) => {
+            document.body.classList.add("exporting", "still");
+            window.go(k);
+          }, i);
+        } else await page.evaluate((k) => {
           location.hash = `#${k + 1}`;
           document.querySelectorAll(".slide").forEach((s, j) => s.classList.toggle("on", j === k));
           document.querySelector(".hud").style.display = "none";
           window.dispatchEvent(new HashChangeEvent("hashchange"));
         }, i);
-        await wait(300);
+        if (!deck.tcu) await wait(300);
         const png = await page.screenshot({ type: "jpeg", quality: 88 });
         shots.push(png.toString("base64"));
-        const notes = await page.$eval(".slide.on", (s) => s.innerText.replace(/\n{3,}/g, "\n\n").trim());
+        const notes = deck.tcu ? await page.evaluate(k => [
+          data.notes[k],
+          ...Array.from(document.querySelectorAll("article.active footer a"), a => a.textContent + " " + a.href),
+        ].join("\n"), i) : await page.$eval(".slide.on", (s) => s.innerText.replace(/\n{3,}/g, "\n\n").trim());
         const slide = pptx.addSlide();
         slide.addImage({ data: "image/jpeg;base64," + png.toString("base64"), x: 0, y: 0, w: 13.333, h: 7.5 });
         slide.addNotes(notes);

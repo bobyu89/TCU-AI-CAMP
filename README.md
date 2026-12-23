@@ -16,7 +16,7 @@ Bob 在慈濟大學的教材，從 [個人網站](https://bobyu89.github.io/pers
 | 實體工作坊講稿 | `/workshop/obsidian/workshop/script/` | `src/data/obsidian-course/workshop-script.md` |
 | 課後進階 | `/workshop/obsidian/next/` | `src/data/obsidian-course/next.ts` |
 | 個人 AI 助理星系圖 | `/files/obsidian-course/ai-agents/` | `public/files/obsidian-course/ai-agents/index.html` |
-| **12/25 教師交流**：一篇文獻，三個工具 | `/nursing-lab/tcu/` | `public/nursing-lab/tcu/` |
+| **12/25 教師交流**：一篇文章，三個工具 | `/nursing-lab/tcu/` | `public/nursing-lab/tcu/` |
 | **從零開始做 HTML 簡報** | `/class/slides.html`，英文 `/class/slides-en.html` | `public/class/slides.html`、`slides-en.html` |
 | HTML 簡報課的附頁：立體教室、四種語言 | `/class/seats-3d.html`、`/class/four-languages.html` | `public/class/` 同名檔案 |
 | **從零打造自己的研究機器人** | `/class/dot-lab.html?class=1`，英文 `/class/dot-lab-en.html?class=1` | `public/class/dot-lab.html`、`dot-lab-en.html` |
