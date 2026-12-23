@@ -201,9 +201,19 @@ async function main() {
       }
     }
     const files=await page.locator("a[download]").evaluateAll(links=>links.map(a=>a.getAttribute("href")));
-    assert.equal(new Set(files).size,11);
+    const editions=["","-en"].flatMap(suffix=>[
+      "./slides/"+(suffix?"en":"index")+".html",
+      ...["pptx","pdf"].map(ext=>"./TCU-Tools"+suffix+"."+ext),
+      ...["docx","pdf","md"].map(ext=>"./TCU-Script"+suffix+"."+ext)
+    ]);
+    assert.deepEqual(files.sort(),editions.concat("./TCU-demo.zip").sort());
     for (const file of files) assert.ok(read(file).length>1500,file);
     const demo=await JSZip.loadAsync(read("TCU-demo.zip"),{checkCRC32:true});
+    const english=await JSZip.loadAsync(read("TCU-demo-en.zip"),{checkCRC32:true});
+    for(const file of ["00-Start-here.txt","01-AI-EN.txt","Hsu-2024.ris","TCU-Demo-EN/Hsu 2024.md","TCU-Demo-EN/Teaching.md"]) {
+      assert.ok(english.file(file),file);
+      assert.equal(await english.file(file).async("string"),await demo.file(file).async("string"),file);
+    }
     for(const file of ["00-開始使用.txt","00-Start-here.txt","Hsu-2024.ris","TCU-Demo/Hsu 2024.md","TCU-Demo-EN/Hsu 2024.md"]) assert.ok(demo.file(file),file);
     for(const en of [0,1]) {
       const edition=en?"en":"zh";

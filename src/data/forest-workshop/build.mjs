@@ -96,14 +96,21 @@ const asset=(file)=>{
 }
 // Set fixed dates so unchanged teaching materials produce identical downloads.
 const zip = new JSZip()
+const englishZip = new JSZip()
 const kitDir = path.join(here, 'practice')
 for (const file of fs.readdirSync(kitDir, {recursive:true}).sort()) {
  const diskPath = path.join(kitDir, file)
- if (fs.statSync(diskPath).isFile()) zip.file(file.replaceAll(path.sep,'/'),fs.readFileSync(diskPath),{
-   createFolders:false,date:new Date('2026-12-23T00:00:00Z')
- })
+ if (!fs.statSync(diskPath).isFile()) continue
+ const name=file.replaceAll(path.sep,'/')
+ const bytes=fs.readFileSync(diskPath)
+ const options={createFolders:false,date:new Date('2026-12-23T00:00:00Z')}
+ zip.file(name,bytes,options)
+ if (name.startsWith('TCU-Demo-EN/') || ['00-Start-here.txt','01-AI-EN.txt','Hsu-2024.ris'].includes(name)) {
+  englishZip.file(name,bytes,options)
+ }
 }
 write('TCU-demo.zip',await zip.generateAsync({type:'nodebuffer',compression:'DEFLATE'}))
+write('TCU-demo-en.zip',await englishZip.generateAsync({type:'nodebuffer',compression:'DEFLATE'}))
 const assets={qr:asset(path.join(out,'qr.svg')),pack:asset(path.join(out,'TCU-demo.zip'))}
 for(const name of new Set([...art,...Object.values(shots).flat()])){
  const file=name==='yoga'?'yoga.jpg':name==='note'?'note.png':name+'.webp'

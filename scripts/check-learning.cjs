@@ -225,6 +225,31 @@ async function together(jobs,limit = 4) {
 async function continuity(browser,root) {
   const jobs = [];
   const visit = (options,run) => jobs.push(() => learner(browser,root,options,run));
+  // The old note exercise was page 6 of 17. Carry it forward by subject,
+  // preserve completed work and never save text typed in the new simulator.
+  visit({},async (page,go) => {
+    await go("courses/literature/?lang=zh");
+    await page.evaluate(() => localStorage.setItem("tcu.learning.v1.literature",JSON.stringify({
+      last:{unit:"talk",page:6,time:1},positions:{talk:6},checks:{1:true},fields:{0:"My own source"}
+    })));
+    await go("nursing-lab/tcu/slides/?lang=zh");
+    await page.locator("#tcu-note button").first().click();
+    assert.equal(await page.evaluate(()=>TCU.page),44);
+    await page.locator("#question").fill("My temporary question");
+    await switchLanguage(page);
+    await page.locator("[data-tcu-help]").click();
+    assert.match(await page.locator(".tcu-context").innerText(),/44 \/ 48.*sync/i);
+    await page.locator(".tcu-row button").first().click();
+    assert.equal(await page.evaluate(()=>TCU.page),43);
+    await page.reload();
+    const saved = await page.evaluate(()=>TCU.state("literature"));
+    assert.equal(saved.positions.talk,43);
+    assert.equal(saved.positions.talkPages,48);
+    assert.equal(saved.fields[0],"My own source");
+    assert.equal(saved.checks[1],true);
+    assert.equal(await page.evaluate(()=>TCU.lang),"en");
+    assert.ok(!await page.evaluate(()=>JSON.stringify(localStorage).includes("My temporary question")));
+  });
   // Opening a cover must offer the bookmark, not replace it.
   for (const viewport of [{width:390,height:844},{width:1366,height:768}]) {
     for (const [path,at,unit,course] of [
