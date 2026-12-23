@@ -2,7 +2,7 @@
 import { defineConfig } from "astro/config";
 import { createReadStream, existsSync } from "node:fs";
 
-// GitHub Pages 部署時由 workflow 帶入 SITE_URL 與 BASE_PATH；本機開發用預設值。
+// Cloudflare Pages 建置時由專案的環境變數帶入 SITE_URL 與 BASE_PATH；本機開發用預設值。
 export default defineConfig({
   site: process.env.SITE_URL || "https://bobyu89.github.io",
   base: process.env.BASE_PATH || "/",

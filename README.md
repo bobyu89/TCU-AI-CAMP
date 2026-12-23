@@ -85,6 +85,14 @@ npm run check:learning
 - 學習流程檢查涵蓋答錯重試、語言切換與閱讀位置、課堂紀錄、續課、自學版進度、勾選、專案、徽章、下載檔名、手機工具列、匯出和離線檔。離線測試只讓瀏覽器載入指定的 HTML 檔並封鎖其他請求。
 - `dist/downloads/` 有 7 套、共 14 份 HTML。建置時會把每份教材的檔案大小寫進 `dist/learn/sizes.json`，下載連結旁的大小從這裡來。簡報的樣式、翻頁、操作圖和內嵌練習跟著存進檔案。外部網站、第三方服務與進階連線示範仍需網路。個人學習地圖和背包請從網站開啟，下載的檔案不會和網站同步進度。
 
-## 還沒設定的
+## 公開網站
 
-這個 repo 沒有自動發佈網站。目前給學員的網址和 QR code 仍然是個人網站上的那一份，在這裡改，學員看到的不會變。
+網址是 `https://tcu-ai-camp.pages.dev/`，由 Cloudflare Pages 讀取這個 repo 的 `main` 建置，不使用 GitHub Actions。每次合併到 `main`，網站會自動更新，大約幾分鐘後看得到。其他分支不會公開。
+
+- 專案在 Cloudflare 的 Workers & Pages，名稱是 `tcu-ai-camp`。建置指令 `npm run build`，輸出資料夾 `dist`，環境變數有 `NODE_VERSION`、`SITE_URL`、`BASE_PATH`、`PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD`。
+- Cloudflare 會把網址結尾的 `.html` 拿掉，例如 `/class/slides.html` 會轉到 `/class/slides`。原本的網址照樣打得開，後面的參數也會保留。
+- 打錯網址時會看到首頁，不會出現找不到頁面的訊息。
+- 海報、講義和教師交流頁的 QR code 連到個人網站上的那一份，不會連到這裡。在這裡改，掃 QR code 的人看到的不會變。
+- 兩份 Obsidian 講稿頁沒有放在選單上，但知道網址的人打得開。
+- 單一檔案不能超過 25 MB。
+- 要停止自動更新，到專案的 Settings → Build → Branch control，關掉 Enable automatic production branch deployments。要讓網站下線，刪除這個 Pages 專案。
