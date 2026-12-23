@@ -1,0 +1,29 @@
+慈濟大學｜教師交流　2026.12.25　游明勳 Bob
+
+想先看結果
+在 Obsidian 選「開啟資料夾作為儲存庫」，選取解壓縮後的 TCU-Demo。
+打開「備課」，點 Hsu 2024，再看畫線。這是手工示例，可用全文網址查證。
+未綁定你的 Zotero，沒有本機頁碼連結。
+
+想自己跑一遍
+1. 在 Zotero 用「檔案 → 匯入」選 Hsu-2024.ris，或在文章頁用 Connector。擇一即可。
+2. 自行從 https://pmc.ncbi.nlm.nih.gov/articles/PMC11918503/ 取得公開 PDF，確認掛在同一筆書目下。
+3. 在 Zotero 內建閱讀器搜尋 yoga，畫線，註解寫「瑜伽」。
+4. 建立另一個空白 Obsidian 筆記庫，將 ZotMax 設定的目標指向同一資料夾。
+5. 回 Zotero 選書目，在 ZotMax 選「同步但不呼叫 AI」，回 Obsidian 找畫線及頁碼。
+6. 想試單句 AI，開 01-AI.txt。要存回 ZotMax，使用外掛內建完整提示詞。
+
+安裝與操作
+https://github.com/bobyu89/ZotMax/blob/main/docs/guide/setup.md
+https://github.com/bobyu89/ZotMax/blob/main/docs/guide/5-read.md
+https://www.zotero.org/support/pdf_reader
+https://help.obsidian.md/links
+
+
+上課前請準備電腦，確認 Zotero 10 與 Obsidian 可以安裝。從 ZotMax 的 Releases 下載 .xpi，在 Zotero 裡安裝。
+https://www.zotero.org/download/
+https://obsidian.md/download
+https://github.com/bobyu89/ZotMax/releases/latest
+
+同步成功以後，請在「我的筆記」加入一個問題、#瑜伽 和下一步。再同步一次，檢查問題還在不在。從簡報下載的 .md 是獨立練習檔，不會自動連到本機的 Zotero。
+請勿外傳個資、私人註解、未公開稿件或不允許分享的全文。英文操作說明在 00-Start-here.txt。

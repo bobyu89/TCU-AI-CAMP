@@ -8,7 +8,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "export:decks": "node scripts/export-deck.cjs",
-    "check:mobile": "node scripts/check-mobile.cjs"
+    "check:mobile": "node scripts/check-mobile.cjs",
+    "build:forest": "node src/data/forest-workshop/build.mjs",
+    "check:forest": "node scripts/check-forest.cjs"
   },
   "dependencies": {
     "@fontsource/iansui": "^5.3.1",
@@ -16,6 +18,7 @@
     "astro": "^7.4.0"
   },
   "devDependencies": {
+    "jszip": "^3.10.2",
     "pptxgenjs": "^4.0.1"
   }
 }

@@ -1,0 +1,18 @@
+單句閱讀示範｜每次選一組貼入允許使用的網頁 AI。下方不含外掛要求的 JSON。要存回 ZotMax，請從「AI 筆記（複製貼上，免 API key）」重新開始，先確認哪些全文、註記與筆記可外送。
+
+列出介入名稱
+只根據這段畫線，依原文順序列出三種介入。每項保留英文名稱，附上繁體中文翻譯。不要推論效果或排名。
+
+The interventions most identified were mindfulness-based stress reduction for mental health, yoga for physical activities, and professional competence education.
+
+找回英文關鍵字
+只根據這段畫線，找出「正念減壓」和「瑜伽」的英文原詞。請逐字列出，讓我能用 PDF 搜尋，不要改成縮寫。
+
+The interventions most identified were mindfulness-based stress reduction for mental health, yoga for physical activities, and professional competence education.
+
+檢查缺少的資訊
+只看這段畫線。它有寫出瑜伽課每週上幾次、每次幾分鐘嗎？逐項列出。沒有就寫「此處未提供」，不要用常識補充。
+
+The interventions most identified were mindfulness-based stress reduction for mental health, yoga for physical activities, and professional competence education.
+
+Hsu et al. (2024) 摘要 Results　https://pubmed.ncbi.nlm.nih.gov/40224800/

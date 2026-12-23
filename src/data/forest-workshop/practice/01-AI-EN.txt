@@ -1,0 +1,15 @@
+One sentence, three reading exercises
+
+Use the public sentence below with one question at a time. Start with your own answer. Compare any AI output against the exact words in the paper. Check sharing permissions before using an approved external tool. Keep private comments and unpublished material out.
+
+1. List the interventions in order, using the authors’ exact English terms. Do not rank their effectiveness.
+2. Which original phrases refer to mindfulness-based stress reduction and yoga? Copy them exactly so I can search the PDF.
+3. How often did the yoga sessions take place, and how long did each one last? Use only this sentence. If a detail is absent, write “not reported here.”
+
+The interventions most identified were mindfulness-based stress reduction for mental health, yoga for physical activities, and professional competence education.
+
+Hsu et al. (2024), abstract, Results, p. 1
+https://doi.org/10.1155/2024/8544725
+
+For question 3, this sentence reports neither duration nor frequency. Read the full text before making a claim about either.
+These short exercises will not generate ZotMax’s required JSON. To save a structured AI note, start inside ZotMax, check every part of the proposed input and follow its full copy-and-paste workflow.

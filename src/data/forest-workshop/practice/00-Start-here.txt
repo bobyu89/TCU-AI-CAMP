@@ -1,0 +1,22 @@
+One Paper, Three Tools  ·  Tzu Chi University  ·  Bob Yu
+60-minute workshop, 25 December 2026
+
+Explore a finished example
+Extract this ZIP on your computer. In Obsidian choose “Open folder as vault” and select TCU-Demo-EN. Open Teaching, then follow [[Hsu 2024]]. You can also read the .md files with a text editor. These hand-written examples point to the public paper. Links back to a local Zotero PDF only appear after you sync your own record.
+
+Build your own note
+1. Install the Zotero 10 desktop app and Obsidian. Install ZotMax from its .xpi file in Zotero. Only use a release you trust.
+2. Import Hsu-2024.ris via File → Import in Zotero OR enter 10.1155/2024/8544725 using the identifier wand. Check for Hsu and 2024. Import once.
+3. Open https://pmc.ncbi.nlm.nih.gov/articles/PMC11918503/ and download the permitted PDF. Drag it onto the Hsu record if it is missing. The PDF is not included in this kit.
+4. Open the PDF inside Zotero. Find yoga on page 1 in the Results section of the abstract. Highlight the sentence and add a comment in your own words.
+5. In Obsidian create a separate empty vault called Research Notes. Select that same folder in the ZotMax setup wizard. Leave AI off for the first sync.
+6. Select the Hsu record in Zotero. Run the ZotMax command to sync without calling AI. Open the new note in Obsidian. Check its comment and click the page link.
+7. In My notes, add a question, #yoga and one thing to check next time. Sync once more. Your own words should still be there. A practice note downloaded from the HTML file is separate from the plugin's synced file.
+8. Optional activity with the public excerpt only. See 01-AI-EN.txt. Never send private notes, identifiable data, restricted papers or credentials to an external service.
+
+Official resources
+https://www.zotero.org/download/
+https://obsidian.md/download
+https://github.com/bobyu89/ZotMax/releases/latest
+https://github.com/bobyu89/ZotMax/blob/main/docs/guide/setup.md
+https://github.com/bobyu89/ZotMax/blob/main/docs/guide/5-read.md
