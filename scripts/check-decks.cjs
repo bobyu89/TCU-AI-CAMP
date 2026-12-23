@@ -29,7 +29,7 @@ async function inspect({key,width}) {
     } else if (native) TcuClass.go(n);
     else if (n>1 && !(stars && mobile)) document.querySelector("[data-next]").click();
     await Promise.resolve();
-    const page = talk ? document.querySelector("article.active") : native ? document.querySelector(key==="slides" ? "#book" : "#view") : slides[n-1];
+    const page = talk ? document.querySelector("article.active") : native ? document.querySelector(["slides","studio"].includes(key) ? "#book" : "#view") : slides[n-1];
     if (!page || !shown(page)) { problems.push(n+" missing"); continue; }
     await document.fonts.ready;
     const hits = [];

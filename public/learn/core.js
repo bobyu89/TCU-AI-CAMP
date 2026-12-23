@@ -30,7 +30,7 @@
   }
 
   const requested = params.get("lang");
-  let lang = (native ? (document.documentElement.lang.startsWith("en") ? "en" : "zh")
+  let lang = unit === "slides" && ["zh","en"].includes(requested) ? requested : (native ? (document.documentElement.lang.startsWith("en") ? "en" : "zh")
     : (["zh","en"].includes(requested) ? requested : offline || source.dataset.language || (raw("bob-forest-lang") === "en" ? "en" : "zh")));
   let en = lang === "en";
   if (!offline && (native || requested)) put("bob-forest-lang", lang);
@@ -72,10 +72,35 @@
   }
 
   // Progress and project fields belong only to this browser, never to a URL or server.
+  // The old four-page studio and the research talk have different page and task numbers.
+  // Their drafts and checkboxes must never overwrite each other.
   const prefix = "tcu.learning.v1.";
+  const mapKey = key => key === "html" ? "tcu.learning.v2.html" : prefix + key;
+  const draftKey = offline ? "tcu.research.offline.v1" : "tcu.research.v1";
+  function research() {
+    const data = read(draftKey) || {};
+    const text = x => typeof x === "string" ? x : "";
+    return {
+      pages: Array.from({length:5},(_,i) => text(data.pages?.[i])),
+      mode: [1,2].includes(data.mode) ? data.mode : 0,
+      note: text(data.note), annotation: text(data.annotation),
+      checks: Array.from({length:5},(_,i) => data.checks?.[i] === true),
+      passed: [0,1].map(i => data.passed?.[i] === true),
+      finished: data.finished === true,
+      sentence: text(data.sentence), first: text(data.first),
+    };
+  }
+  function editResearch(change) {
+    const data = research();
+    change(data);
+    put(draftKey, JSON.stringify(data));
+  }
+  function clearResearch() {
+    put(draftKey, "{}");
+  }
   const empty = () => ({ checks: {}, prep: {}, fields: {}, review: {}, completed: false, badge: false, positions: {}, last: null });
   function state(key) {
-    const saved = read(prefix + key);
+    const saved = read(mapKey(key));
     const s = empty();
     if (saved && typeof saved === "object") {
       for (const name of ["checks", "prep", "fields", "review", "positions"]) {
@@ -93,20 +118,36 @@
       if (s.positions.talk) s.positions.talk = destination[s.positions.talk] || s.positions.talk;
       s.positions.talkPages = 48;
     }
+    if (key === "html" && !saved && !offline) {
+      const old = read(prefix + key);
+      if (old?.badge) s.badge = true;
+      if (old?.last?.unit === "slides" && Number.isInteger(old.last.page)) {
+        s.last = {...old.last,unit:"studio"};
+        s.positions.studio = s.last.page;
+      }
+    }
     return s;
   }
   function save(key, apply) {
     const s = state(key);
     apply(s);
-    put(prefix + key, JSON.stringify(s));
+    put(mapKey(key), JSON.stringify(s));
   }
   function forget(key) {
     if (!Object.hasOwn(catalog,key)) return;
+    if (key === "html") return put(mapKey(key), "{}");
     memory.delete(prefix + key);
     try {
       localStorage.removeItem(prefix + key);
       if (key === "literature") sessionStorage.removeItem("tcu.sim.v1");
     } catch { available = false; }
+  }
+  function forgetStudio() {
+    put(prefix + "html","{}");
+    save("html",s => {
+      delete s.positions.studio;
+      if (s.last?.unit === "studio") s.last = null;
+    });
   }
   const newest = () => Object.keys(catalog).map(key => ({ key, last: resume(key) }))
     .filter(row => row.last).sort((a,b) => b.last.time - a.last.time)[0];
@@ -116,7 +157,7 @@
     if (s.last) return s.last;
     // Returning students may have a bookmark from before the learning map existed.
     const n = key === "html" && read("bob-slide-lesson-v3")?.ix;
-    if (n > 0 && n <= 28) return {unit:"slides", page: n + 1, time: 0};
+    if (n > 0 && n <= 28) return {unit:"studio", page: n + 1, time: 0};
     if (key === "assistant") {
       for (const [name, slot] of [["robot","class1"],["independent","d2"]]) {
         const at = read("bob-forest-dot-" + slot)?.at;
@@ -136,7 +177,7 @@
   }
   function locationText(key, number) {
     const u = units[key];
-    if (key === "slides") return number === 1 ? t("封面","Cover") : t("第 " + (number-1) + " / 28 頁", "Page " + (number-1) + " / 28");
+    if (key === "studio") return number === 1 ? t("封面","Cover") : t("第 " + (number-1) + " / 28 頁", "Page " + (number-1) + " / 28");
     if (u.pages) return number + " / " + u.pages;
     if (u.kind === "steps") return t("步驟 ", "Step ") + number;
     return "";
@@ -186,12 +227,13 @@
     };
     let project, filled;
     if (key === "html") {
-      const draft = read("bob-slide-lesson-v3");
-      for (const [n,label] of [[10,"layout"], [21,"interaction"]]) auto[label] = Array.isArray(draft?.passed) && draft.passed.includes(n);
-      measure("ready", [0,1,2,3,4].filter(i => draft?.marking?.[i] === true).length, 5);
-      auto.graduate = !!draft?.finished && auto.ready && auto.layout && auto.interaction;
-      project = draft?.work;
-      filled = project && typeof project.title === "string" && (draft.visited?.some?.(n => n >= 22) || draft.finished) ? 1 : 0;
+      const draft = research();
+      [auto.layout,auto.interaction] = draft.passed;
+      measure("ready",draft.checks.filter(Boolean).length,5);
+      project = {...draft,title:draft.pages[0]};
+      filled = draft.pages.filter(s => s.trim()).length;
+      auto.ready = filled === 5 && auto.ready;
+      auto.graduate = draft.finished && auto.ready && auto.layout && auto.interaction;
     } else {
       project = item.project.fields.map((_,i) => typeof s.fields[i] === "string" ? s.fields[i] : "");
       filled = project.filter(value => value.trim()).length;
@@ -225,6 +267,7 @@
   }
   // A badge stays once it is earned, even if the learner edits the project afterwards.
   function keepBadge(key) {
+    if (offline) return;
     const now = stats(key);
     if (now.live && !now.s.badge) save(key, s => { s.badge = true; });
   }
@@ -284,7 +327,7 @@
   window.TCU = {
     setLessonLanguage,
     catalog, units, id, unit, course, material, offline, native, lang, en, t, word, read,
-    site, openUnit, files, fileName, fileSize, missionAt, restorePlace, state, save, forget, suggestions, stats, keepBadge, resume, newest, bookmark, locationText, track, changeLanguage,
+    site, openUnit, files, fileName, fileSize, missionAt, restorePlace, state, save, forget, forgetStudio, research, editResearch, clearResearch, suggestions, stats, keepBadge, resume, newest, bookmark, locationText, track, changeLanguage,
     get page(){ return page; }, get available(){ return available; }
   };
 })();

@@ -28,6 +28,7 @@
       node.hidden = !last;
       node.textContent = last ? t("上次讀到　","Last read · ") + app.bookmark(last) : "";
     });
+    each(root, "[data-new-talk]", link => link.hidden = last?.unit !== "studio");
     each(root, "[data-resume]", link => {
       link.href = last ? openUnit(last.unit, last.page) : openUnit(first, 1);
       link.textContent = last ? t("繼續上課 →","Resume →") : t("開始上課 →","Start lesson →");
@@ -69,10 +70,7 @@
     if (key === "html") {
       if (filled) {
         const title = project.title || t("尚未命名","Untitled");
-        // The original editor stores its two built-in examples in Chinese in both languages.
-        const examples = new Map([["讀懂一場工作坊的到場率","How to read a workshop attendance rate"],
-          ["新進護理師的壓力，什麼時候最高？","When is stress highest for new nurses?"]]);
-        put(root, "[data-work-title]", en && examples.has(title) ? examples.get(title) : title);
+        put(root, "[data-work-title]", title);
       }
       put(root, "[data-work-summary]", t("上台前檢查　","Preflight checks · ") + counters.ready);
     }
@@ -89,7 +87,7 @@
     });
     each(root, "[data-work]", button => button.disabled = !filled);
     const status = key === "html" ? (completed ? t("已完成作品驗收","Your slides have passed the final review") :
-      t("請在簡報課的作品夾編輯，完成兩關測驗和五項檢查，再在最後一頁驗收。","Edit in the slide workshop, pass both quizzes and all five checks, then complete the review on the last page.")) :
+      t("在第 34 頁編輯研究簡報，通過兩關測驗及五項檢查後，到第 38 頁驗收。","Edit on slide 34. Pass both quizzes, complete all five checks and finish on slide 38.")) :
       [draft, filled + " / " + project.length + t(" 欄"," fields"), app.available ? t("自動儲存","Autosaved here") : t("只在本頁暫存，請立即下載","Temporary only. Download now")].join(" · ");
     put(root, "[data-work-status]", status);
     put(root, "[data-award]", earned ? t("★ 徽章已解鎖　","★ Badge earned · ") + word(item.badge) +
@@ -174,7 +172,8 @@
   // On a phone the busiest toolbars keep one row. The rest moves into a small menu that
   // presses the original buttons, so the lesson's own controls keep working as before.
   const hidden = {
-    slides:[["#draftBtn"],["#font",t("放大文字 A＋","Larger text A+")]],
+    slides:[["#notes"],["#font",t("放大文字 A＋","Larger text A+")],["#presenter"],["#full",t("全螢幕","Full screen")]],
+    studio:[["#draftBtn"],["#font",t("放大文字 A＋","Larger text A+")]],
     robot:[["#shell header [data-do=note]"]],
     independent:[["#shell header [data-do=note]"],["#shell header .openDesk"]],
   }[unit];
@@ -192,9 +191,14 @@
       dl.dataset.tcuDownloads = "";
       panel.append(dl);
     }
+    if (unit === "slides" && !offline) {
+      const missions = make("button",t("查看六項任務","View six tasks"),{type:"button"});
+      missions.addEventListener("click",() => el(document,"#missions").click());
+      panel.append(missions);
+    }
     for (const [selector,label] of hidden) {
       const original = el(document,selector);
-      if (!original) continue;
+      if (!original || original.hidden) continue;
       original.classList.add("tcu-tucked");
       const copy = make("button",label || original.textContent.trim(),{type:"button"});
       copy.addEventListener("click",() => original.click());
@@ -239,7 +243,7 @@
   function offerResume() {
     const at = state(id).positions[unit];
     // The slide workshop already has its own "continue" button on the cover.
-    if (offline || unit === "slides" || app.page !== 1 || !["","#1"].includes(location.hash) || !(at > 1 && at <= (material.pages || at))) return;
+    if (offline || unit === "studio" || app.page !== 1 || !["","#1"].includes(location.hash) || !(at > 1 && at <= (material.pages || at))) return;
     const go = make("button",t("繼續 →","Continue →"),{type:"button"});
     const note = paperNote(t("上次讀到　","Last read · ") + app.locationText(unit,at),go);
     go.onclick = () => {
@@ -252,7 +256,7 @@
   }
   // Say so when classwork completes a mission. Storage events never fire in the same tab.
   function watchMissions() {
-    if (offline || !material) return;
+    if (offline || !material || unit === "studio") return;
     let known = stats(id).checks, timer;
     const look = () => {
       const {checks, live, completed} = stats(id);
@@ -324,7 +328,7 @@
       bar.append(p);
     }
     const place = {
-      slides:"#school .mast .right", robot:"#shell header .tools", independent:"#shell header .tools",
+      slides:"#school .mast .right", studio:"#school .mast .right", robot:"#shell header .tools", independent:"#shell header .tools",
       talk:"main nav", tools:"header.top", handout:".bar", overview:".top ul", practice:".top ul", workshop:".top ul", next:".top ul"
     }[unit];
     const destination = place && el(document,place);
@@ -390,7 +394,7 @@
         if (start > 1) list[start-1]?.scrollIntoView({behavior:"instant"});
       }
     }
-    const count = el(document, window.TcuClass ? unit === "slides" ? "#trail" : "#counter" : unit === "talk" ? "#num" : "[data-count]");
+    const count = el(document, window.TcuClass ? ["slides","studio"].includes(unit) ? "#trail" : "#counter" : unit === "talk" ? "#num" : "[data-count]");
     const update = () => remember(window.TcuClass?.page || parseInt(count.textContent) || 1);
     if (count) new MutationObserver(update).observe(count,{childList:true,subtree:true});
     update();
