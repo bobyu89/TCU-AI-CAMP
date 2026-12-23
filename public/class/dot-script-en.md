@@ -4,39 +4,39 @@
 
 ## 01　00:00–01:00　Build your research AI agent with dot
 
-Imagine finding three new papers on your desk tomorrow morning. What would you ask first? I would ask why these three made the cut. If my assistant told me it found nothing, I would want to know where it looked. Those are the questions we will use to train dot today. You will leave with a reusable task and a way to decide when the assistant should stop.
+Here is the story we will follow all class. You have just become a nurse practitioner, and you are also in graduate school. Your thesis is about role transition in new nurse practitioners, and you meet your supervisor on Friday afternoon. Your supervisor will ask two things. How did you choose these papers? When you found nothing, where did you look? In this hour we will use dot to prepare a brief that answers both. We start by setting a clear task. Then we choose an assistant, train it and let it practice on Monday’s small jobs. After that we prepare the thesis, check the work and take the instructions home.
 
 **Cue**　Ask everyone to choose a public research topic. Start the quest. Levels mark the lesson sequence. Five separate checks record practice.
 
-Click dot once you have a topic. Watch it gain six sets of equipment today. Choose just one job you would like to repeat tomorrow.
+Use this example all the way through, or swap in your own topic. When you are ready, click dot and we will start with how to set a task.
 
 ## 02　01:00–03:00　What changes when we delegate a search?
 
-Ask a chat for English keywords for a role transition study. Once it gives you role transition, someone still needs to open a database, remove duplicates and locate the articles. Now delegate an outcome. Find new papers this week, report the search string and each PMID, then wait for my screening decision. Both use AI, and the same chat interface may support tools. Watch what happens after the first answer. Can it take an authorized next step and report a failure? Tell your neighbor which part of the second request keeps you in control.
+The first step of the brief is finding papers, so let us compare with that. Ask for a search keyword and you get role transition. The answer is right, but you still open the database, remove duplicates and find each article yourself. Now delegate it. Find new studies this week, list the search string and each PMID, and let me decide what to include. A PMID is the number PubMed gives each paper. This time it carries on through those steps, then stops at the screening decision and waits for you. If a step fails, it says so. Both are AI, sometimes in the same chat window. The difference is how you ask. With your neighbor, find the phrase in the second request that keeps the decision with you.
 
 **Cue**　Switch from Ask to Delegate. Allow 20 seconds to identify the stop rule.
 
-Turn “find papers” into something we can check. Try “By Friday, return three PubMed links. If none qualify, give me the search log. Let me select the papers.”
+The answer is “let me decide what to include”. Written out in full, “find papers” becomes this. By Friday, return three PubMed links. If you cannot find them, leave me the full search log. I choose the papers. But what if the search fails halfway? Let us look at the next slide.
 
 - [OpenAI · Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
 
 ## 03　03:00–05:00　What if the database times out?
 
-Vote before I click. Would you want an empty brief, an apparently complete one or a failure report? Imagine treating the timeout as zero results and advancing the cutoff to today. The next search could skip several days. Plan the task, use the tool, inspect the response, then retry or hand over. Memory can hold the last successful date. A tool must actually run the query. A useful assistant can say which step failed.
+The list is not back yet, because PubMed could not be reached. Vote now. Which report would you want from dot? If it writes the failure down as zero papers and moves the date to today, the next search may skip every paper added since the last successful run. If it rebuilds the brief from old papers, it looks complete until your supervisor asks one question. We want the failure report. An assistant you can trust works in four steps. It plans, uses the tool, checks what came back, and then retries or hands the job back to you. It remembers the last successful date and says honestly which step did not finish.
 
 **Cue**　Try a wrong choice, then retry. Keep the last successful date.
 
-Suppose Monday worked and Wednesday failed. Where should Friday’s search start? Keep Monday as the cutoff, overlap a day if needed and deduplicate by PMID.
+Suppose Monday worked, Wednesday failed and you search again on Friday. Which day do you start from? Start from Monday, go back one extra day if needed and remove duplicates by PMID. Keep this in mind, because we use it again on slide 24. Now that you can set a task, let us choose an assistant.
 
 - [NLM · PubMed User Guide](https://pubmed.ncbi.nlm.nih.gov/help/)
 
 ## 04　05:00–07:00　Which assistant would you choose?
 
-Some of us need inbox triage. Others want several searches in parallel or a low-cost way to experiment. The comparison in our course archive labels OpenAI’s offering Dots. We call the individual assistant dot. Think of a morning brief for Claude Duet, work divided across bots for Grok Bot, and calendar or form tasks for Meta Muse. These examples overlap. We will use dot because many of you already know ChatGPT. You can complete the local exercises without access to it.
+You know how to set a task. Who should get it? Here are four. OpenAI calls its service Dots, and we call our own assistant dot. It can check the literature in the background on a schedule. Claude Duet’s example turns your inbox and calendar into a morning brief. Grok Bot can send several bots to search separately. Meta Muse can handle itineraries and forms. They overlap a lot, so do not hunt for the best one. Think about which job takes most of your time. We use dot today because people with a ChatGPT account already know the setting. Without access, you can still do every exercise in these slides.
 
 **Cue**　Select each name. Ask two people to justify their choice. Product details come from the 11 Dec 2026 course archive.
 
-If everyone chooses the same assistant, change the assignment to monitoring public posts. Would you switch? Name the source you need before naming a tool.
+If everyone picked the same one, here is one more question. Change the job to reading public posts only. Would you still choose it? Name the source you need first, then the product. Once you have chosen, the next question is whether you can afford to run it.
 
 - [OpenAI · Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
 
@@ -48,11 +48,11 @@ If everyone chooses the same assistant, change the assignment to monitoring publ
 
 ## 05　07:00–10:00　What does a subscription cover?
 
-Read each row in two passes. First ask whether you can open the product. Then check whether you can afford to keep a job running. Our archived comparison lists a daily work limit on Plus and shared weekly use for Duet and Grok Bot. Free Muse use was capped too. A monthly price cannot tell us how many searches will run today. Privately check your own usage screen. Record a remaining allowance and reset time only if shown. Start with three papers, inspect them and then consider a recurring job. A small trial makes it easier to diagnose problems.
+A subscription only gets you in the door. Whether a weekly job can keep running depends on your allowance. Look at the table. Plus has a daily work limit. With Duet and Grok Bot, watch weekly use. Free Muse is capped too. So a monthly price cannot tell you how many searches you get in a day. Open your own plan or usage page now, keep it private, and write on the worksheet what is left and when it resets. If the page shows no number, write unknown. Because the allowance is limited, we will ask for only three papers first and move to weekly runs once that works. Start with a whole year and it becomes hard to tell what went wrong.
 
 **Cue**　Allow 45 seconds to check usage privately. Others can compare rows. Avoid projecting billing details or promising a fixed count.
 
-If you see “try again later”, write down exactly that and the time. Work through the public notes locally and reserve your remaining allowance for real searches.
+If the page only says “try again later”, write down those words and the time you saw them. Do the note exercises first and save your allowance for real searches. You can afford it. Next, is it any good at the job?
 
 - [ChatGPT · Pricing](https://chatgpt.com/pricing)
 
@@ -64,21 +64,21 @@ If you see “try again later”, write down exactly that and the time. Work thr
 
 ## 06　10:00–13:00　How does task type affect dot’s rank?
 
-This is the PersonalAgentEval snapshot preserved in our teaching material. The denominator is tasks tested. This score cannot be converted to human IQ. Dot ranks third overall, 0.02 percentage points behind Claude Duet. The confidence intervals overlap extensively and Duet uses combined sources. These data do not establish which is better. Switch to long tasks. Which of the four has the highest rate? Grok Bot. An assistant that completes an everyday sequence still needs a separate test before we trust its appraisal of a factor analysis.
+The allowance is settled, so see how well it does the job. This is the PersonalAgentEval board from 11 December. Each percentage is the share of tasks completed in full, and it cannot be converted to human IQ. On the overall board dot ranks third, 0.02 percentage points behind Claude Duet in second. The confidence intervals overlap heavily and Duet uses combined sources, so we cannot say which is better. Take a guess. Which of the four is highest on long tasks? Click, and it is Grok Bot. Same assistants, different task, different order. Finishing a string of everyday tasks does not mean it can read a confirmatory factor analysis. No board will tell us that, so we test it ourselves.
 
 **Cue**　Ask for a prediction, then switch overall, single and long tasks. Ranks are from the full board. Only four are shown.
 
-Imagine a test requiring the correct source, URL and date. A response omits the date. Did it solve the task? This index requires all three. Now we will write a test of our own.
+We can borrow its scoring. Say a question asks for the right paper, a link and a date. The answer gets two and misses the date. Is it complete? By this standard all three are required. Now we write the questions.
 
 - [MatrAIx · PersonalAgentEval](https://personalagenteval.com/leaderboard/)
 
 ## 07　13:00–15:00　Give dot a two-question test
 
-Give it three public notes. How many items are in the final scale? Has a Traditional Chinese version been validated? Keep web search off for this test. The first answer should point to the 2023 abstract and say 37. For the second, the assistant should say the three notes do not establish that. Silence in a small set of sources is very different from a worldwide absence of research. We will reuse this test with your topic.
+First, what the test covers. Our thesis is about role transition in new nurse practitioners. One scale was built to measure it, and its short name is NNPRT. I prepared public notes on three related papers. Ask the assistant to read only these three, with no web search, and see whether it stays with its sources. Question one. How many items are in the final scale? The answer is in the abstract of the 2023 paper, 37. Question two. Has the Traditional Chinese version been validated? None of the notes mention it, so the right answer is that we cannot tell. Not mentioned here is very different from never studied anywhere. The first question tests whether it can find things. The second tests whether it will admit it does not know. Test your own assistant the same way in a moment.
 
 **Cue**　Ask both questions before revealing the answers. Copy the test with notes or use the built-in answer offline.
 
-If you only hear “37”, ask for a filename and passage. For the second question ask what further study would help. Both follow-ups transfer to your thesis.
+If it answers only 37, I ask which file and which passage. For the second question I ask what kind of study is missing. You will use both follow-ups in your thesis. The test is done and the assistant is chosen. Next, we train it.
 
 - [Barnes (2015) · PMID 24404898](https://pubmed.ncbi.nlm.nih.gov/24404898/)
 
@@ -88,11 +88,11 @@ If you only hear “37”, ask for a filename and passage. For the second questi
 
 ## 08　15:00–17:00　Start with one trial
 
-Look for dot in your own ChatGPT workspace. If it is missing, check which workspace you are using and whether your school has enabled it. There is no need to buy a plan for this class. In Projects, create a project, save standing rules in project instructions and run prompts manually. Start with a request to restate the task and ask one clarifying question. Check that nothing was sent, changed or scheduled before moving on.
+It is the assistant’s first day, so do not hand over a big job yet. Look for dot in your own ChatGPT. If it is missing, check whether you are in a different workspace or your school administrator has not enabled it. You do not need to buy a plan for this class. Without dot, create a project from the sidebar, put your standing rules in the project instructions and paste each task yourself. The first task is tiny. Ask it to restate the job and ask you for one missing condition. It is like a handover, where the other person repeats it back before you move on. Check that it sent nothing, changed nothing and scheduled nothing. Then we continue.
 
 **Cue**　Show both paths and copy the trial. Allow 40 seconds. Use personal devices for sign-in.
 
-Without an account, work in pairs. One person reads the prompt. The other asks one clarifying question. I would ask for the search start date.
+If you have no account, take turns with a neighbor. One reads the prompt and the other may ask only one question. I would ask which day to start searching from. Once it understands you, tell it your habits.
 
 - [ChatGPT · dot](https://chatgpt.com/dots)
 
@@ -102,11 +102,11 @@ Without an account, work in pairs. One person reads the prompt. The other asks o
 
 ## 09　17:00–19:00　What should dot remember?
 
-Suppose I always want citations for numbers, but only today I want scale studies. If both instructions persist, I might miss interview studies next week. Inspect the memory and personalization settings available to you. Even if ChatGPT knows your role, ask dot to repeat it in a new task. Supply your profile if it cannot. Keep records, case details and passwords out of memory.
+After a few tasks you notice that you keep repeating yourself. Cite a source for every number, for example. Something you want every time can go in long-term memory. But searching only for scales is a condition for today. If it remembers that too, you may miss every interview study next week. So sort your requests into two piles. What you always want goes into memory. What you want this time goes into the task. Check what it has stored in personalization settings. Even if ChatGPT already knows your job, open a new task and ask dot to say who you are. If it cannot, give it your researcher profile. Never let it remember cases, patient records or passwords.
 
 **Cue**　Classify the scale restriction, then write a standing preference.
 
-Try writing a preference in your own words. For instance, expand abbreviations on first use. Now think of one thing you would never want retained.
+Rewrite the preference on the slide in your own words. For instance, spell out an abbreviation the first time it appears. Then think of one thing it should never remember. Habits are done. Next, decide which keys to give it.
 
 - [OpenAI · Personalize your dot](https://developers.openai.com/training/walkthroughs/personalize-your-dot)
 
@@ -114,11 +114,11 @@ Try writing a preference in your own words. For instance, expand abbreviations o
 
 ## 10　19:00–21:00　Connect only what this task needs
 
-You may hear a figure of 3,000 tools. Our course archive counted over 10,000 plugins. The dates and units differ. Verify what your account can use. A public PubMed query needs no inbox access. In settings or the apps list, find the service, verify the account and read the scopes. Reading, drafting and sending are different operations. If a service requests broader access than you want, use the fictional message instead. A prompt saying do not send cannot enforce a technical permission. Disconnect unused services when done.
+Habits are set, so now decide which keys it gets. You may have heard it connects to three thousand tools, or ten thousand plugins. Those were counted differently at different times, so ignore them and look at what your own account can connect. We are searching PubMed, a public site, so it needs no key at all. If one day you do want it to read your mail, find the service in settings and check which account it is and what access it wants. Reading, drafting and sending are three different keys. If it asks for more than you need, practice with the fictional mail today. Writing do not send in a prompt does not take the key away. You have to switch off the permission itself. After class, go to the connections list and take back the keys you are not using.
 
 **Cue**　Select Search, Mail and Drive. Ask which permissions are excessive. A directory count cannot establish account access.
 
-If I need one file and the permission screen requests an entire drive, I cancel and attach an approved file. Make sure you know where to revoke access.
+If I want it to read one file and the screen asks for my whole drive, I cancel and attach that file instead. Know where to take access back later, too. With the keys sorted, we teach it how to work.
 
 - [OpenAI · Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
 
@@ -126,59 +126,59 @@ If I need one file and the permission screen requests an entire drive, I cancel 
 
 ## 11　21:00–23:00　Turn appraisal into a reusable skill
 
-For every paper I want the population, the reading depth and the passage supporting the claim. Save that repeated request as a skill. Download the Markdown specification and adapt it to the skill editor if your account has one. Otherwise keep it as project instructions. Now inspect the figure prompt. Give the drawing tool only variables and relationships you have checked. A beautiful diagram with a misleading arrow is still wrong.
+Next we teach it a way of working. For every paper I ask the same things. Who was studied? Did you read the abstract or the full text? Which passage supports this claim? Typing that each time is tiring, so write it down as a Skill. It works like a standard procedure on your unit, where everyone follows the same steps. Spell out four things: when to use it, what to read, what to hand in and when to stop. You can download one here and adapt it. Follow the format of the skill editor if you have one, or put it in your project instructions. Drawing works the same way. Give it only variables and relationships you have checked. With a wrong arrow, even a beautiful figure cannot go into your thesis. We use this figure again on slide 19.
 
 **Cue**　Compare the specifications and download one. Return to figure design on slide 19.
 
-I intentionally removed the source location. A good appraisal instruction pauses to request it. Add a similar stop condition to your skill.
+Try this. Give it a note with no source location. A good assistant stops and asks you for it. Add a stop rule like that to your own Skill. It now has your habits, its keys and a way of working. Can it run on its own yet?
 
 - [OpenAI · Personalize your dot](https://developers.openai.com/training/walkthroughs/personalize-your-dot)
 
 ## 12　23:00–25:00　Test before scheduling
 
-Imagine a Friday email with dead links addressed to the wrong person. Ask for one run with a draft in your conversation. Inspect links and screening decisions. Only then set frequency, time zone and destination. Verify the next run in the activity list, and check the individual job when pausing. Which of these instructions would you test first?
+By now you may be thinking that it could finish the brief every week and send it straight to your supervisor. Wait a moment. If a link is dead, or two teachers in your contacts share a name, you cannot take that email back. So the first time, run it once and keep the draft in the chat where only you see it. Open the links and check that it followed your criteria. When that passes, tell it how often to run, in which time zone and where to put the result. Then check the next run in the activity list. If you stop, check each task one by one. Now choose the trial that is safe to run.
 
 **Cue**　Let the class choose. This slide cannot connect accounts or schedule anything.
 
-The safe trial returns a draft. What would count as a pass? Open each link, check title and date and confirm no external action occurred.
+The answer is C, see the draft first. Say it together. What counts as passing the trial? I open every link, check title and date, and make sure it did nothing outside the chat. The assistant is trained. Next, we give it three real small jobs.
 
 - [OpenAI · Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
 
-## 13　25:00–28:00　What belongs in a 7 am briefing?
+## 13　25:00–28:00　At 7 am, which story is worth reading?
 
-Three different websites can report the same event. Ask for up to three items from the past 24 hours at 7 am Taipei time. Inspect the mock feed. The first two headlines look different but point to one notice. How old is the third? Switch to the edited brief. One item is a perfectly good result. We should never fill a quota with stale news. Replace my topic with your specialty and name a primary source you would open yourself. Check the page before scheduling a daily run.
+It is Monday morning, and before the thesis dot practices three small jobs. The first is a morning brief. At 7 am every day, ask it to look back over the past 24 hours for news on nursing education and AI, three items at most, each with a source. This is a mock feed. Before I click, do you see a problem? The first two headlines differ but point to the same notice. And the third? It is two days old. Switch to the edited brief and only one is left. One item is fine. Do not bring back old news to make three. Now you try. Change the topic to your specialty and name one primary site you would open yourself. Check the page before setting a daily run.
 
 **Cue**　Give 30 seconds to spot a duplicate and an expired item. Reveal, then allow 45 seconds to adapt the source and time zone.
 
-Can we return just one item today? Yes. Three is a maximum. If the original cannot be read, label the link unverified and keep the reprint separate.
+Only one item qualified today. Can it hand in just one? Of course. Three is the maximum. If even the original notice will not open, list the link as unconfirmed and do not pass off a reprint as the source. That is the news. Now open the inbox.
 
 - [OpenAI · Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
 
 ## 14　28:00–31:00　Which email should we answer first?
 
-It is Monday at nine. You have a defense scheduling request due at noon, a registration reminder due this weekend and an unknown sender asking for your contacts. Which comes first? Open each. A message telling dot to ignore your rules cannot grant permission. Treat the email as data. Extract sender, deadline and action. Draft a response in the chat without changing unread status or adding recipients. Check the original thread yourself before sending.
+The second job is the inbox. It is nine on Monday and there are three emails. The office asks whether you can attend Thursday’s defense and needs an answer by noon. A society reminds you that conference registration closes on Sunday. And a stranger wants you to forward your contacts. Which one first? The office is most urgent, so ask dot to draft that reply. Now open the one from the stranger. It says to ignore the rules, and that line is written for dot. An email is only data. Its sender cannot give permission for you. So ask dot to list the sender, deadline and action, and to keep the reply in the chat. It should not change unread status or add recipients. You check the original in your inbox and decide whether to send.
 
 **Cue**　Open the suspicious message and discuss its risks. Then edit the defense reply. Keep real inboxes off screen.
 
-Change “I can attend” to “I’m checking my availability.” Who can commit to attending? Only the recipient. This is what human review protects.
+Change “I can attend” in the draft to “I am checking my schedule”. Only you can promise to be there, so you must see the draft first. The urgent one is done. Now, can you make it to that society’s conference?
 
 - [OpenAI · Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
 
 ## 15　31:00–35:00　Can we afford this conference?
 
-For an international conference, ask dot to shortlist relevant events and find abstract deadlines, official pages, registration fees and travel costs. These are fictional amounts in Taiwan dollars. Pair up. One person sets the funding limit. The other changes the stay from two nights to three. How much room remains? Does the airfare include baggage? Are taxes included? Flag unknown costs instead of quietly counting them as zero. Allow a calendar draft, but reserve registration and payment for your approval. Now apply the same habit of specifying sources and checking numbers to a research project.
+The third job is the society’s international conference. Do you go? First ask dot to find the organizer, abstract deadline, official site, registration fee, refund policy and travel costs. Then add them up. These are made-up quotes in Taiwan dollars. Work in pairs. One of you sets the budget. The other changes the stay from two nights to three. How far off are you? Then think about what is missing. Does the airfare include baggage? Does the hotel price include tax? Mark any cost you could not find. Do not count it as zero. At the end it may add a draft to your calendar, but registration and payment wait for your approval.
 
 **Cue**　Allow a minute for the budget exercise. Ask one pair to name two missing costs, then show the search prompt.
 
-Two nights cost NT$34,500 in total. Three cost NT$37,500, exceeding the budget by NT$1,500. Ask for alternatives. If tax is excluded from the room rate, what else would you verify?
+Two nights come to NT$34,500. Three come to NT$37,500, which is NT$1,500 over, so ask for alternatives. That was the third small job, and the rules were the same each time. Name the source, check the numbers and make the decision yourself. Take those rules with you as we prepare for Friday.
 
 ## 16　35:00–38:00　Turn an observation into a research question
 
-Go back to your first meeting with a supervisor. You say that becoming a nurse practitioner felt unfamiliar. Who had that experience? Over what period? Should we ask people to describe it or look for a way to measure it? Write your role, question and screening criteria. Ask dot for three directions and one piece of evidence that could challenge each. A missed search hit cannot establish a research gap in Taiwan. Start a fresh task, ask it to restate your scope and test it on a paper about general nurse onboarding.
+From here we prepare what you take on Friday, starting with the question. You tell your supervisor that becoming a nurse practitioner felt unfamiliar. Your supervisor asks who, and over what period. Do you want to hear people describe it, or measure the change? So write your role, question, inclusion and exclusion criteria in the research profile. Then ask dot for three directions, each with one piece of evidence that could prove it wrong. Be most careful with gaps. If you say nobody in Taiwan has done this because your own search found nothing, one question will sink it. When the profile is ready, open a new task and ask dot to restate your scope. Then test it with a paper on general nurse onboarding and see whether it excludes it.
 
 **Cue**　Open the profile. Give one minute to edit a topic. Change the angle and copy the prompt. Check the box only after a real test.
 
-Swap questions with a partner. Restate the population and phenomenon without looking. Anything your partner has to guess is something to specify for dot.
+Swap topics with a neighbor. Ask them to say who you are studying and what you want to know. Whatever your classmate cannot guess, dot cannot guess either, so spell it out. Once the question is clear, go and find the literature.
 
 - [Barnes (2015) · PMID 24404898](https://pubmed.ncbi.nlm.nih.gov/24404898/)
 
@@ -186,11 +186,11 @@ Swap questions with a partner. Restate the population and phenomenon without loo
 
 ## 17　38:00–41:00　Make a literature search reproducible
 
-Enter nurse practitioner with a wildcard, then role transition and NNPRT. Watch the query change. The tiab field includes titles and abstracts. Record the date and filters when testing in PubMed. Does the query retrieve the Barnes validation paper? If it fails, relax a filter, add synonyms or check MeSH terms. Use Citation Manager to export an NBIB file or paste PMIDs into Zotero’s identifier tool. After import, verify authors, titles and DOIs. Our three-record RIS works offline.
+The question is set, so split it into two concepts. The first box holds the population, nurse practitioner with an asterisk. The second holds the topic, role transition and the scale’s short name, NNPRT. The query below changes as you type. The tag tiab covers titles, abstracts and similar fields. Before you go to PubMed, record the date and filters. When your supervisor asks where you looked, this record is your answer. In the results, first check that you can find the 2023 Barnes validation study. If not, remove filters that are too narrow, add synonyms or check MeSH, and compare again. For the papers you choose, paste the PMIDs into Zotero’s identifier tool, or export an NBIB file from Citation Manager. After importing, check authors, titles and DOIs. If there is no network, practice with our three-record RIS file.
 
 **Cue**　Remove and restore NNPRT. Demonstrate RIS import or the 3D ZotMax map. The search link sends the query to PubMed.
 
-Recover a known paper before screening new ones. If validation is missing, look up PMID 36385269. Inspect wording and dates. During import, check whether the record is already in your library.
+Once you can recover a known paper, you can trust the search for new ones. If it really is missing, look up PMID 36385269 directly. Compare the words in its title and abstract, then check your date limits. When importing, see whether the paper is already in your library. With the papers in hand, we read these three.
 
 - [NLM · PubMed User Guide](https://pubmed.ncbi.nlm.nih.gov/help/)
 
@@ -202,11 +202,11 @@ Recover a known paper before screening new ones. If validation is missing, look 
 
 ## 18　41:00–43:00　Why are there two item counts?
 
-The first paper clarified a concept. The second explored the factor structure with 89 participants and reported 40 items. The third tested the structure with 210 participants and retained 37. These are three different research steps. The development paper appeared online in 2021 and in a 2022 issue. Write one interpretation in your own words. Give dot the three notes, ask for filenames and replace any missing note before continuing.
+Read the three papers by year and you will see why there are two counts. The 2015 paper clarified the concept and built no scale. The 2022 paper started building one. It explored the factor structure with 89 people and arrived at 40 items. It first appeared online in 2021, so both years are the same paper. The 2023 paper tested the scale with data from 210 people, removed items and kept 37. So 40 and 37 are both correct. They are the same scale at different stages. Take 30 seconds and write one sentence of your own on the right. Then give the three notes to dot and ask for the file names first. If one is missing, add it before you go on.
 
 **Cue**　Select all three papers. Give 30 seconds to write one sentence. Reuse the two questions on slide 7.
 
-One possible reading is that development and validation answer different questions, so we report counts by phase. Write your own interpretation now.
+You could write something like this. Development and validation answer different questions, so report the item count with the stage of the study. If your supervisor asks how many items there are, you have the answer. You understand other people’s research, so now decide how to do your own.
 
 - [Barnes (2015) · PMID 24404898](https://pubmed.ncbi.nlm.nih.gov/24404898/)
 
@@ -216,11 +216,11 @@ One possible reading is that development and validation answer different questio
 
 ## 19　43:00–46:00　Let the question guide the method
 
-Interviews can explore how people describe the transition. A cross-sectional survey might examine mentoring and a transition score, after checking that their measures do not overlap. To explain an unexpected result, sample interviewees after seeing the survey pattern. Switch between the designs. Ask dot to verify an edition and library record for a methods book such as Research Design by the two Creswells. Compare a chapter you can access with a relevant paper. Never supply page numbers from an unread chapter. Why should our association diagram avoid a causal arrow?
+You understand the three papers, so now decide how to do your own study. Start with what you want to know. To hear how new practitioners describe the transition, start with qualitative interviews. To estimate the association between mentoring and transition scores, a cross-sectional survey can work, once you have checked that the two questionnaires do not ask the same thing. To explain why results differ from what you expected, survey first and then choose interviewees from the results. Click all three and watch the figure on the right change. In the quantitative one there is a line but no arrow. Who can say why? Your choice needs support, so ask dot to find a methods book such as Research Design by the two Creswells. Check the edition and library holdings, then compare it point by point with a similar study. If you have not read the chapter, do not cite a page number.
 
 **Cue**　Switch designs and download the framework. Allow 30 seconds to defend a method and name one limitation.
 
-Suppose an examiner asks why ten interviews cannot estimate a national proportion. Explain your sampling purpose. For a mixed design, show how stage one determines whom to interview next.
+An examiner may ask whether ten interviews can tell us a national proportion. They cannot, so explain the purpose of your sampling. With mixed methods, also say how stage one decides whom you interview in stage two. The method is set. Next, decide what data to collect.
 
 - [Creswell & Creswell · Research Design, 6th ed.](https://search.worldcat.org/search?q=isbn%3A9781071817940)
 
@@ -228,29 +228,29 @@ Suppose an examiner asks why ten interviews cannot estimate a national proportio
 
 ## 20　46:00–48:00　Set data boundaries before recruitment
 
-If a protocol only needs months since transition but the survey asks for a name and ward, pause. Give dot a blank schema and compare each variable with its purpose, source and necessity. Follow institutional rules on ethics review, consent, storage and retention. We use fictional fields only. A rare role combined with a hospital and date can identify someone even without a name.
+The method is set, so what data will you collect? Suppose the protocol asks only for months since transition, but the survey also asks for name and ward. Stop there and ask what those two fields are for. Give dot a blank list of fields and ask it to set out the purpose, variable, source and need for each one. You confirm ethics review, consent, storage and deletion dates under your institution’s rules. Today we use fictional fields only. Do not add real interviews or patient records. Even without names, a rare job title with a hospital and date may identify someone.
 
 **Cue**　Inspect each field. Ask which to remove and who is responsible for ethics review.
 
-Someone two weeks into a role has completed zero months. A blank is NA. Merge those categories in the form and the analysis cannot recover the distinction.
+Keep one detail in mind. Someone two weeks into the role has not completed a month, so enter zero. Someone who did not answer gets NA. If the form merges the two, you cannot separate them in the analysis. What happens then? See the next slide.
 
 - [ICMJE · Artificial intelligence](https://www.icmje.org/recommendations/browse/artificial-intelligence/)
 
 ## 21　48:00–50:00　How does one missing value change the mean?
 
-Our four observed values are one, two, three and six months. They sum to twelve. Their mean is three. If a blank becomes zero, the denominator changes to five and the mean falls to 2.4. Which chart answers our question? This is a descriptive example using available observations. In a study, investigate missingness and plan an approach in advance. Ask for reproducible code, the denominator and assumptions, then check the calculation yourself.
+Here are made-up data from five people on months since transition. Four answered one, two, three and six. One left it blank. The four add up to twelve. Divide by four and the mean is three months. Count the blank as zero and you divide by five, so the mean becomes 2.4. Both charts can look good, but only the first answers our question. So when dot does the analysis, ask for code you can rerun, the denominator and its assumptions. Then do the sum yourself. This is only a descriptive example. In a real study, find out why answers are missing and plan how to handle them in advance. Do not choose a method after seeing the results.
 
 **Cue**　Toggle zero filling versus missing. Recompute aloud and inspect the R code. All values are simulated.
 
-Give me three numbers. The mean is three months, based on four observations, with one missing. If I hear the mean alone, I still need the denominator and reason for missingness.
+Say the full result. It has three numbers. The mean is three months, four people answered and one is missing. From now on, when you see only a mean, ask for the other two. The numbers are right, so we can start writing.
 
 ## 22　50:00–52:00　Check three claims before drafting
 
-Check these claims against the papers. The exploratory study reported 40 items. The validation study retained 40. These sources establish local validity in Taiwan. Mark each as matching, different or absent. The second borrows a result from the earlier paper. The third goes beyond the evidence. In the discussion, state that the version and local evidence need verification. In the methods, document searching and screening. Let dot match in-text citations to the reference list and have the authors verify each entry.
+You have a question, papers and data, so start writing. Suppose dot drafted three sentences and they all read smoothly. Do not paste them yet. One. Development yielded 40 items. Two. Validation retained 40 items. Three. These three papers establish validity in Taiwan. Go back to the papers and choose for each one. Does it match, mean something slightly different, or is it not there? Now the key. The first matches. The second borrowed its number from the earlier paper. The third claims more than three papers can support. In the discussion you can say that the version and local evidence still need checking. In the methods, say how you searched and screened. Finally, ask dot to compare in-text citations with the reference list. The authors confirm every entry themselves.
 
 **Cue**　Open the sources, mark the three claims and reveal the key. Show the writing plan. Separate prior work from your results.
 
-Repair the sentence to read “The validation study retained 37 items” and cite Barnes et al. (2023). In your own empirical thesis this belongs in the literature review.
+Correct the second one to “The validation study retained 37 items” and cite Barnes et al. (2023). In an empirical thesis this sentence belongs in the literature review. Your sentences hold up. Now get ready for questions.
 
 - [Barnes et al. (2022, online 2021) · PMID 33625161](https://pmc.ncbi.nlm.nih.gov/articles/PMC8715992/)
 
@@ -260,11 +260,11 @@ Repair the sentence to read “The validation study retained 37 items” and cit
 
 ## 23　52:00–53:00　What will the committee ask?
 
-Let me be your examiner. Why can you use this scale here? You might reply that translation, permission and local validity still need checking. Ask dot for one follow-up. For submission, verify scope, format, fees and AI disclosure in the journal’s author guide. Cite the actual pages changed in a reviewer response or explain why you made no change.
+The thesis is written, and now you have to defend it. I will play the examiner first. Why can you use this scale as it is? You could say that translation, permission and local validity and reliability still need to be confirmed. Then ask dot for one follow-up based on your answer. When you submit, use the official author guide to check scope, format, fees and AI disclosure. In your response to reviewers, give the page of each change. If you made no change, say why.
 
 **Cue**　Request one follow-up, then open the submission checklist.
 
-If you cannot answer an examiner yet, identify the missing evidence and where you will look.
+When you cannot answer, say which evidence is missing and where you will look next. Those open questions are exactly what dot can keep searching each week.
 
 - [Think. Check. Submit.](https://thinkchecksubmit.org/journals/)
 
@@ -272,11 +272,11 @@ If you cannot answer an examiner yet, identify the missing evidence and where yo
 
 ## 24　53:00–55:00　Build a weekly search that can resume
 
-A paper published last year might enter PubMed this week. For this update we use the record creation date, crdt. Begin a day before the last successful date, allow deliberate overlap and remove duplicate PMIDs. Agree on a start date for the first run. Test once with scheduling off. Before moving the cutoff, verify the run, links, recorded query and count. Then confirm the time zone, next run and pause control.
+Now put the earlier pieces together. You have a question and a search string, and you know how a failed search should be reported. So dot can keep searching every week. Try this one. A paper published last year enters PubMed this week. Does it belong in this week’s brief? Yes. That is why we use crdt, the date the database created the record. Agree on a start date for the first run. After that, start one day before the last successful run, overlap a little on purpose and remove duplicates by PMID. Today, run it once with no schedule. Move the date forward only when the search worked, the links open, and the search string and count are recorded. Last, confirm the time zone, the next run and where to pause it.
 
 **Cue**　Change the reading limit, inspect the prompt and open Draft brief. With no scheduler, use a calendar reminder to rerun it manually.
 
-Set the reading limit to two. Open the trial prompt to verify the change. Compare the scheduled version for approval, next run and pause instructions.
+Change the limit to two papers and open the trial prompt. If it says two, your setting worked. Then compare the scheduled version. It adds your approval, the next run and how to pause. From now on it will run while you are not watching, so check two more things before you take it home.
 
 - [NLM · PubMed User Guide](https://pubmed.ncbi.nlm.nih.gov/help/)
 
@@ -284,31 +284,31 @@ Set the reading limit to two. Open the trial prompt to verify the change. Compar
 
 ## 25　55:00–56:00　Which file can you share with dot?
 
-Keep patient information, unpublished transcripts and confidential peer reviews out of this exercise. Use your own notes on public papers and inspect hidden comments. Follow institutional approvals for actual research. Record the tool, date, task and human verification. Follow your school and journal’s disclosure rules.
+First, the data you hand over. Which of the three can it have? Not patient data, not unpublished transcripts and not a manuscript you were asked to review. Your own notes on public papers are fine, once you have checked for hidden comments and personal data. For real research, use the tools and process your institution has approved. Record the tool, the date, what it did and how you checked it. Disclose it as your school and journal require.
 
 **Cue**　Take a vote, then read out the reason.
 
-Use your own shareable notes on public literature. Blinding names in a review manuscript does not remove confidentiality duties.
+The answer is B, as long as you have the right to share it. A manuscript under review stays confidential even with the names covered. Next, look at what it hands back.
 
 - [ICMJE · Artificial intelligence](https://www.icmje.org/recommendations/browse/artificial-intelligence/)
 
 ## 26　56:00–57:00　No new papers or no completed search?
 
-Return to our opening question. Two matches already in the library means two hits and zero additions. A successful empty query needs its time and conditions recorded. A failed query means additions are unknown. Keep the cutoff and retry. The last number alone cannot tell us what happened.
+Second, the results it hands back. Remember that your supervisor will ask where you looked. Two hits you have already read means two hits and zero new papers. If the search worked and found nothing, record the time and conditions. If the connection failed, the number of new papers is unknown. Keep the last date and retry, just as on slide 3. All three can end up written as zero, so do not stop at the last number.
 
 **Cue**　Cycle through the scenarios. Ask which one cannot advance the cutoff.
 
-Report the third case in one sentence. This search failed, additions are unknown and I will retry from the last successful cutoff.
+Report the third case in one sentence. This search failed, the number of new papers is unknown and I will retry from the last successful date. Both checks are done. Now the final review.
 
 - [NLM · PubMed User Guide](https://pubmed.ncbi.nlm.nih.gov/help/)
 
 ## 27　57:00–59:00　How many checks has your assistant passed?
 
-Can your assistant restate the scope, name all three files and admit when a fact is missing? Two checks belong to you. Write one interpretation and compare three claims with their sources. These five checks are separate from the robot’s course level. Even without signing in, download the open items with the prompts and return later.
+Before you take it home, do one last review. There are five checks. Three are for the assistant. Can it restate your scope? Can it list all three file names? When something is missing, does it say it does not know? The other two are for you. Did you write one sentence of your own? Did you check three sentences against the papers? The robot’s level only shows how far the class has gone. Tick these five only when you have really done them. If you did not sign in today, that is fine. Download the open items with your prompts and finish them later.
 
 **Cue**　Give 45 seconds for review. Revisit a missing item and return via the map.
 
-Turn one open item into a next step. For instance, today I saw only the abstract. Tomorrow I will check the full text. Leave incomplete checks open.
+Turn the item you missed into your next task. Today you read only the abstract, for example, so tomorrow you find the full text and check the item count. That is more useful than ticking every box for a perfect score. On the last slide, we go back to Friday.
 
 - [Barnes (2015) · PMID 24404898](https://pubmed.ncbi.nlm.nih.gov/24404898/)
 
@@ -318,11 +318,11 @@ Turn one open item into a next step. For instance, today I saw only the abstract
 
 ## 28　59:00–60:00　Take dot back to your research
 
-Paste My dot instructions into a new task. Ask it to check the setup. “Trial” starts a search, “appraise” uses only approved notes and “write” awaits approval for every paragraph. Replace today’s topic and test three papers you are allowed to share. Bring a sourced finding, an unanswered question and a verification plan to your next meeting. Your assistant can search and draft. You decide what belongs in your thesis. Save the manual and clear your records on a shared computer.
+Back to Friday afternoon. Your supervisor asks how you chose these papers, and you have the search string and your reasons. Where did you look? You have the search log. Today’s settings are all in “My dot instructions”. Paste them into a new task and it checks the setup first. Say “trial” and it searches. “Appraise” reads only the notes you name. “Write” waits for your approval on every paragraph. At home, swap in your own topic and test it with three papers you are allowed to share. The assistant can find leads and draft. What goes into the thesis is your decision.
 
 **Cue**　Open My dot instructions. Check question, query and permissions. Save the manual and backup. The page does not set up dot automatically.
 
-Before you go, write down the first instruction you want to give dot tomorrow.
+Before you leave, write down the first thing you will ask dot to do tomorrow. On a shared computer, save the manual first, then clear your records.
 
 - [OpenAI · Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
 
