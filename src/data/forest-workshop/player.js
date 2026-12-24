@@ -21,7 +21,7 @@ function story(){
 }
 function photoPanel(p){
  const [file,caption,alt]=lesson.shots[p.shot][lang]
- if(!file)return `<figure><div class="screenshot drawn">${sketch(p.shot)}</div><figcaption>${T('示意圖。實際畫面以你的電腦為準。','A drawing. Your own screen may look different.')}</figcaption></figure>`
+ if(!file)return `<figure><div class="screenshot drawn">${sketch(p.shot,p.id)}</div><figcaption>${T('示意圖。實際畫面以你的電腦為準。','A drawing. Your own screen may look different.')}</figcaption></figure>`
  return `<figure>${btn('photo',`<img data-img="${file}" alt="${escapeHTML(alt)}">`,'screenshot',file)}<figcaption>${caption} ${paper?'':T('點圖放大 ↗','Zoom ↗')}</figcaption></figure>`
 }
 const steps=body=>`<ol class="steps">${body.split('|').map((s,i)=>`<li><i>${i+1}</i><span>${s}</span></li>`).join('')}</ol>`
@@ -34,7 +34,7 @@ function renderPage(n){
  // Keep a quoted menu name or a clause together when a title wraps on a phone.
  const flat=view==='wide'||view==='sheet'
  const heading=title.replace('~',flat?T('',' '):'<br>')
- const sub=kicker(n)+`<h2>${flat&&!lang?heading.replace(/「[^」]*」?/g,q=>`<span class="keep">${q}</span>`).replace(/，/g,'，<wbr>'):heading}</h2>`
+ const sub=kicker(n)+`<h2>${flat&&!lang?heading.replace(/「[^」]*」?[，。、？]?/g,q=>`<span class="keep">${q}</span>`).replace(/，/g,'，<wbr>'):heading}</h2>`
  const intro=`<p class="explain">${body}</p>`
  const inside=p.id==='desk'?story():interactive(p.id)
  const interaction=inside?`${view==='wide'?badge(p):''}<div class="activity">${p.kind==='play'&&view!=='wide'?badge(p):''}${inside}</div>`:''

@@ -42,7 +42,7 @@ All the PDFs are here, but the file names only give an author and a year. I reme
 
 ## 04　One paper today, and no AI key　03:00 – 04:00
 
-These are our six steps, in this order. We use one paper all the way through, and the first sync does not use AI, so nobody needs a key. When a slide says Practice, nothing happens on your computer. When it says Do it for real, switch to your own computer. The label also tells you which program to look at. If you fall behind, press the question mark at the top right. It tells you what to check on that slide.
+These are our six steps, in this order. We use one paper all the way through, and the first sync does not use AI. An AI key is a kind of password that lets a program use AI for you. You apply for it and pay for what you use. Nobody needs one today. When a slide says Practice, nothing happens on your computer. When it says Do it for real, switch to your own computer. The label also tells you which program to look at. If you fall behind, press the question mark at the top right. It tells you what to check on that slide.
 
 **Show the class**　Point to the question mark. Show the Practice and Do it for real labels.
 
@@ -275,9 +275,9 @@ Everything is installed, so let’s bring in today’s paper. Choose My Library 
 2. Go back to Zotero and paste it in the box.
 3. Press Enter.
 
-A DOI is like an ID number for a paper. Copy it from the slide, paste it into the box in Zotero and press Enter. Zotero fetches the title, the authors and the year. Paste it once. Twice gives you two records.
+A DOI is like an ID number for a paper. Copy it from the slide, paste it into the box in Zotero and press Enter. Zotero fetches the title, the authors and the year. The title is long, so from now on I just call it Hsu, after the first author. Paste it once. Twice gives you two records.
 
-**Expect to see**　After a few seconds, Hsu appears in the list.
+**Expect to see**　After a few seconds, a paper by Hsu appears. Its title starts with Effectiveness.
 
 **Show the class**　Copy, paste and press Enter. Wait until everyone sees Hsu.
 
@@ -292,13 +292,13 @@ A DOI is like an ID number for a paper. Copy it from the slide, paste it into th
 1. Select Hsu in the middle list.
 2. Look at the details on the right.
 
-Select Hsu, and the right side shows its details. Check three things. The author is Hsu, the year is 2024 and the title says Nurse Burnout. This is a review that brings together other reviews.
+Select Hsu, and the right side shows its details. Check three things. The author is Hsu, the year is 2024 and the title says Nurse Burnout. This is a review that brings together other reviews. You may see a yellow bar about backing up with Zotero syncing. That is Zotero’s own online backup, not the sync we do later, so close it for today.
 
 **Expect to see**　The first author is Hsu, the date is 2024 and the title includes Nurse Burnout.
 
 **Show the class**　Read the three items aloud while everyone checks their own screen.
 
-**If someone gets stuck**　If it is another paper, delete it and paste the DOI again on slide 20.
+**If someone gets stuck**　If it is another paper, delete it and paste the DOI again on slide 20. If a yellow bar asks you to set up Zotero syncing, close it with the × on the right.
 
 [Full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC11918503/)
 
@@ -306,13 +306,13 @@ Select Hsu, and the right side shows its details. Check three things. The author
 
 **Look at**　Zotero
 
-1. Open the small arrow beside Hsu and look for a PDF.
-2. If there is none, right-click Hsu and choose Find Full Text.
-3. Still none? Choose “Get the PDF” below, download it and drop the file on Hsu.
+1. Open the small arrow beside Hsu. Is there a PDF?
+2. If not, right-click Hsu and choose Find Full Text.
+3. Still none? Choose “Get the PDF,” download it from that page and drop it on Hsu.
 
 On some computers the PDF arrives with the DOI. On others you only get the reference. Open the arrow and look. If it’s missing, ask Zotero to find it. If that fails, the paper is open access, so download it from the web page and drop the file on Hsu. We highlight in this PDF, so we wait for everyone here.
 
-**Expect to see**　One more line under Hsu, with a small PDF icon.
+**Expect to see**　A PDF icon on the line under Hsu.
 
 **Show the class**　Show all three ways. Move on when most people can see the PDF.
 
@@ -474,10 +474,10 @@ We closed this window earlier. Now we open it. Above the list of papers is a row
 
 **Look at**　ZotMax Setup, step 1
 
-1. Choose Thesis (graduate student).
-2. Choose the longer button, “Apply, then connect a note app and AI.”
+1. Check that Thesis (graduate student) is chosen. It already is by default.
+2. Choose the longest button, “Apply, then connect a note app and AI (about 3 minutes).”
 
-There are two buttons, and this is where most people press the wrong one. “Start using ZotMax” skips the rest and your notes have nowhere to go. Take the longer one. Teachers can choose Thesis too. It only decides which features come first in the menu.
+There are two buttons, and it’s easy to press the wrong one. “Start using ZotMax” skips the rest and your notes have nowhere to go. Take the longest one. It mentions AI, but we skip that part when we get there. Teachers can choose Thesis too. It only decides which features come first in the menu.
 
 **Expect to see**　Step 2, asking where your notes should go.
 
@@ -546,7 +546,7 @@ Setup checks your choice. If it says this is an Obsidian vault, you’re right. 
 1. Leave everything empty.
 2. Choose “No AI for now.”
 
-This step asks for an AI key, and we skip it. Moving highlights and page numbers doesn’t need AI. A key is like a password. Don’t show it on the projector or to anyone else.
+This step asks for an AI key, and we skip it. Moving highlights and page numbers doesn’t need AI. A key is that password I mentioned, and it spends your money. Don’t show it on the projector or to anyone else.
 
 **Expect to see**　Step 4, “Sync one paper.”
 
@@ -556,14 +556,14 @@ This step asks for an AI key, and we skip it. Moving highlights and page numbers
 
 [Setup guide](https://github.com/bobyu89/ZotMax/blob/main/docs/guide/setup.md)　[Troubleshooting](https://github.com/bobyu89/ZotMax/blob/main/docs/guide/faq.md)
 
-## 37　Step 4: check it says Hsu, then sync　35:35 – 37:20
+## 37　Step 4: check the title, then sync　35:35 – 37:20
 
 **Look at**　ZotMax Setup, step 4
 
-1. Check that “Selected” is followed by Hsu.
+1. Check that the title after “Selected” starts with Effectiveness.
 2. Choose “Sync This Paper.”
 
-Stop and read which paper it is. If it says Hsu, choose Sync This Paper. If not, select Hsu in the list behind this window, come back and choose Use the Item Selected Now. ZotMax then writes the reference, your highlighted sentence and your comment into one note. No AI is called.
+Stop and read which paper it is. You only see the title here, not the name Hsu. If it starts with Effectiveness of Individual-Based, choose Sync This Paper. If not, select Hsu in the list behind this window, come back and choose Use the Item Selected Now. ZotMax then writes the reference, your highlighted sentence and your comment into one note. No AI is called.
 
 **Expect to see**　After a moment, “Written to Obsidian” appears below.
 
@@ -580,7 +580,7 @@ Stop and read which paper it is. If it says Hsu, choose Sync This Paper. If not,
 1. Find the line “Written to Obsidian.”
 2. Choose Next.
 
-If you see Written to Obsidian, it worked. The rest of the line is the location. ZotMax makes a folder called Zotero inside your vault and keeps its notes there, apart from the ones you write yourself.
+If you see Written to Obsidian, it worked. The rest of the line is the location. ZotMax makes a folder called Zotero inside your vault and keeps its notes there, apart from the ones you write yourself. There is also an Open in Obsidian button. Leave it for now. We open the note together in the next part.
 
 **Expect to see**　The line also shows where the file went, inside a folder called Zotero.
 
@@ -639,11 +639,11 @@ Now let’s look at the result. A folder called Zotero has appeared on the left.
 
 **Look at**　Obsidian
 
-1. Find 我的劃線 (my highlights) and open it.
+1. There are two boxes called 我的劃線 (my highlights). Scroll down and click the lower one to open it.
 2. Find the yellow sentence and your comment.
 3. Choose p. 1 beside it.
 
-Check three things. Did the sentence arrive? Did your comment arrive? Does p. 1 take you back to that line? If all three work, you’ve done it. Other people’s notes may include a summary written by AI. Yours doesn’t, because we didn’t use AI today.
+Notice that two boxes have the same name. The upper one is a summary and cuts long sentences short. The lower one is folded. Open it to see the whole sentence and your comment. A card between them, 下一步 (next step), suggests making an AI note. Ignore it today. Now check three things. Did the sentence arrive? Did your comment arrive? Does p. 1 take you back to that line? If all three work, you’ve done it. Other people’s notes may include a summary written by AI. Yours doesn’t, because we didn’t use AI today.
 
 **Expect to see**　Zotero comes forward and stops at the sentence you highlighted.
 
@@ -703,7 +703,7 @@ Nobody reads a paper only once. Highlight one more sentence. Any sentence will d
 
 **Look at**　The list in Zotero
 
-1. Go back to the list and select Hsu.
+1. Choose the My Library tab on the far left to get back to the list, then select Hsu.
 2. Choose the ZotMax button. Under “5 Reading and appraisal,” find “AI notes.”
 3. Choose “Sync Without AI.”
 
@@ -721,7 +721,7 @@ From now on, sync this way. You don’t need the setup window. The menu is calle
 
 **Look at**　The Hsu note in Obsidian
 
-1. Switch to Obsidian and look at 我的劃線 (my highlights).
+1. Switch to Obsidian and look at the number after 我的劃線 (my highlights).
 2. Then scroll to 我的筆記 (my notes).
 
 At the top, the number has gone from one to two. At the bottom, your question is still there. So you can highlight as you read and sync as often as you like. Just keep your own words under 我的筆記, my notes.

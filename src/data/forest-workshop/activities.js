@@ -147,37 +147,39 @@ function interactive(id){
 }
 // Drawn stand-ins for screens we have no matching screenshot of. They use the
 // programs' real labels and disappear once shots/<id>.webp exists.
-function sketch(id){
- const hit=(n,t)=>`<b class="hit"><i>${n}</i>${t}</b>`
+// A red number always means the step with the same number beside it.
+function sketch(id,at){
+ const hit=(n,t)=>n?`<b class="hit"><i>${n}</i>${t}</b>`:`<b class="hit bare">${t}</b>`
  const grey=(...w)=>w.map(x=>`<s style="width:${x}%"></s>`).join('')
  const win=(title,body,note='')=>`<div class="mock" role="img" aria-label="${escapeHTML(lesson.shots[id][lang][2])}"><div class="mockbar"><span>${title}</span><small>${note}</small></div>${body}</div>`
- const shortTitle='Hsu 2024 - Effectiveness of…'
- const list=body=>win('Zotero',`<div class="cols three"><div>${T('我的文獻庫','My Library')}</div><div>${body}</div><div class="side">${id==='b3'?hit(2,`${T('標題','Title')}　…Nurse Burnout…<br>${T('作者','Author')}　Hsu, …<br>${T('日期','Date')}　2024`):grey(80,60,70)}</div></div>`)
+ const shortTitle='Effectiveness of Individual-Based…', by=T('Hsu 等','Hsu et al.')
+ const list=body=>win('Zotero',`<div class="cols three"><div>${T('我的文獻庫','My Library')}</div><div>${body}</div><div class="side">${id==='b3'&&at!=='pick'?hit(2,`${T('標題','Title')}　…Nurse Burnout…<br>${T('作者','Author')}　Hsu<br>${T('日期','Date')}　2024`):grey(80,60,70)}</div></div>`)
  const wizard=(step,body,buttons)=>win(T('ZotMax 設定精靈','ZotMax Setup'),`<div class="mockin">${body}</div><div class="mockfoot">${buttons}</div>`,T(`第 ${step} 步，共 5 步`,`Step ${step} of 5`))
  const plain=t=>`<span class="key">${t}</span>`
  const bar=button=>`<div class="mocktools"><s></s><s></s><s></s><span>${T('新增筆記','New Note')}</span>${button}</div>`
- const note=body=>win('Obsidian',`<div class="cols two"><div class="treeList">Zotero<br>　10 文獻<br>　　未分類<br>　　　${id==='e2'?hit(1,'Hsu 2024 -…'):'Hsu 2024 -…'}<br>　　　<em>Hsu …· 全文</em></div><div>${body}</div></div>`,vaultName())
+ const note=body=>win('Obsidian',`<div class="cols two"><div class="treeList">Zotero<br>　10 文獻<br>　　未分類<br>　　　${id==='e2'?hit(3,'Hsu 2024 -…'):'Hsu 2024 -…'}<br>　　　<em>Hsu …· 全文</em></div><div>${body}</div></div>`,vaultName())
  const marks=n=>`我的劃線（${n}）`, own='✍️ 我的筆記'
- const line=`<p><mark>The interventions most identified were … yoga …</mark> ${id==='e3'?hit(2,'p. 1'):'p. 1'}<br>${T('瑜伽','yoga')}</p>`
+ const line=`<p><mark>The interventions most identified were … yoga …</mark> ${id==='e3'?hit(3,'p. 1'):'p. 1'}<br>💬 ${T('瑜伽','yoga')}</p>`
+ const upper=n=>`<p class="faint">${marks(n)}　The interventions most identified were…</p>`
  const q=escapeHTML(sample())
  switch(id){
  case 'a5':return win('Zotero',`<div class="cols three tall"><div>${hit(1,T('我的文獻庫','My Library'))}</div><div>${hit(2,T('文章清單','List of papers'))}<p class="faint">${T('剛裝好是空的','Empty at first')}</p></div><div class="side">${hit(3,T('這一篇的資料','Details'))}</div></div>`)
- case 'b2':return win('Zotero',`<div class="mockin">${T('輸入 ISBN、DOI、PMID……來加入到您的文獻庫：','Enter ISBNs, DOIs, PMIDs… to add to your library:')}<div class="slot">${hit(1,doi)}</div>${hit(2,T('按 Enter','Press Enter'))}</div>`)
- case 'b3':return list(`${hit(1,'Hsu　2024')}<p class="faint">Effectiveness of Individual-Based Strategies to Reduce Nurse Burnout…</p>`)
- case 'b4':return list(`<b>▾ Hsu　2024</b><p>　${hit(1,'PDF')}</p><p class="faint">${T('沒有的話，把下載的 PDF 拖到 Hsu 這一筆上','If it is missing, drop the downloaded PDF on Hsu')}</p>`)
+ case 'b2':return win('Zotero',`<div class="mockin">${T('輸入 ISBN、DOI、PMID……來加入到您的文獻庫：','Enter ISBNs, DOIs, PMIDs… to add to your library:')}<div class="slot">${hit(2,doi)}</div>${hit(3,T('按 Enter','Press Enter'))}</div>`)
+ case 'b3':return list(`${hit(at==='pick'?3:1,shortTitle+'　'+by)}`)
+ case 'b4':return list(`<b>▾ ${shortTitle}　${by}</b><p>　${hit(1,'PDF')}</p><p class="faint">${T('沒有的話，把下載的 PDF 拖到 Hsu 這一筆上','If it is missing, drop the downloaded PDF on Hsu')}</p>`)
  case 'c3':return win('Obsidian',`<div class="cols two tall"><div class="treeList"><p class="faint">${T('檔案清單，幾乎是空的','File list, almost empty')}</p></div><div>${grey(45,80,65)}</div></div><div class="mockfoot left">${hit(1,vaultName())}<span class="faint">${T('左下角','Lower left')}</span></div>`)
  case 'd2':return win('Zotero',`${bar(hit(1,'ZotMax ▾'))}<div class="menu">${grey(70,55,80,60)}${hit(2,T('設定精靈…','Setup Wizard…'))}${grey(35)}</div>`)
  case 'd4':return win(T('選擇資料夾','Choose a folder'),`<div class="cols two"><div>${T('桌面','Desktop')}<br>${hit(1,T('文件','Documents'))}<br>${T('下載','Downloads')}</div><div>${hit(2,vaultName())}<p class="faint">${T('點一下就好，不要點進去','Click once. Don’t go inside.')}</p></div></div><div class="mockfoot">${hit(3,T('選擇資料夾','Select Folder'))}</div>`)
- case 'd6':return wizard(3,`<h4>${T('AI（選填）','AI (optional)')}</h4>API key<div class="slot"></div><p class="faint">${T('整頁都不用填','Leave this empty')}</p>`,hit(1,T('先不用 AI','No AI for now'))+plain(T('儲存並繼續','Save and Continue')))
+ case 'd6':return wizard(3,`<h4>${T('AI（選填）','AI (optional)')}</h4>API key<div class="slot"></div><p class="faint">${T('整頁都不用填','Leave this empty')}</p>`,hit(2,T('先不用 AI','No AI for now'))+plain(T('儲存並繼續','Save and Continue')))
  case 'd7':return wizard(4,`<h4>${T('同步一篇看看','Sync one paper')}</h4><p>${hit(1,T('你選取的：','Selected: ')+shortTitle)}</p><p>${hit(2,T('同步這一篇','Sync This Paper'))} ${plain(T('改用目前選取的文獻','Use the Item Selected Now'))}</p>`,plain(T('下一步','Next')))
- case 'd8':return wizard(4,`<h4>${T('同步一篇看看','Sync one paper')}</h4><p>${plain(T('同步這一篇','Sync This Paper'))}</p><p>${hit(1,T('已寫入 Obsidian：','Written to Obsidian: ')+'Zotero/10 文獻/未分類/Hsu 2024 - …')}</p>`,hit(2,T('下一步','Next')))
+ case 'd8':return wizard(4,`<h4>${T('同步一篇看看','Sync one paper')}</h4><p>${plain(T('同步這一篇','Sync This Paper'))}</p><p>${hit(1,T('已寫入 Obsidian：','Written to Obsidian: ')+'Zotero/10 文獻/未分類/Hsu 2024 - …')}</p><p>${plain(T('在 Obsidian 開啟','Open in Obsidian'))}</p>`,hit(2,T('下一步','Next')))
  case 'd9':return wizard(5,`<h4>${T('設定好了','All set')}</h4><p>${T('筆記：Obsidian','Notes: Obsidian')}</p><p>${hit(1,T('AI：不使用（不花錢）','AI: not used (costs nothing)'))}</p>`,hit(2,T('完成','Finish')))
- case 'e1':return win('Zotero',`${bar(hit(1,'ZotMax ▾'))}<div class="menuPair"><div class="menu">${grey(60,75)}<small>${T('5 閱讀與評讀','5 Reading and appraisal')}</small>${hit(2,T('AI 筆記 ▸','AI notes ▸'))}${grey(70,50)}</div><div class="menu">${grey(85,70)}${hit(3,T('同步但不呼叫 AI<br>（沿用既有 AI 筆記）','Sync Without AI<br>(reuse existing AI note)'))}</div></div>`)
- case 'e2':return note(`<h4>Effectiveness of Individual-Based Strategies to Reduce Nurse Burnout…</h4><p>${hit(2,marks(1))}</p>${grey(80,60)}<p class="faint">${own}</p>`)
- case 'e3':return note(`<p>${hit(1,'▾ '+marks(1))}</p>${line}`)
- case 'e4':return note(`<p class="faint">▸ ${marks(1)}</p>${grey(80)}<p>${hit(1,own)}</p><p>${hit(2,q)}</p><p>${localTag()}</p>`)
- case 'e5':return note(`<p>${hit(1,'▾ '+marks(2))}</p><p><mark>The interventions most identified…</mark> p. 1</p><p><mark>${T('剛才多畫的那一句','The sentence you just added')}</mark> p. 1</p><p class="faint">${own}</p><p>${hit(2,q)}</p>`)
- case 'e6':return win('Obsidian',`<div class="cols two wideLeft"><div>${hit(1,T('放大鏡','Search'))}<div class="slot">${T('瑜伽','yoga')}</div>${hit(2,'Hsu 2024 - …')}<p class="faint">… <mark>${T('瑜伽','yoga')}</mark> …</p></div><div><p class="faint">${own}</p><p>${q}</p><p>${localTag()}</p></div></div>`,vaultName())
+ case 'e1':return win('Zotero',`${bar(hit(2,'ZotMax ▾'))}<div class="menuPair"><div class="menu">${grey(60,75)}<small>${T('5 閱讀與評讀','5 Reading and appraisal')}</small>${hit(2,T('AI 筆記 ▸','AI notes ▸'))}${grey(70,50)}</div><div class="menu">${grey(85,70)}${hit(3,T('同步但不呼叫 AI<br>（沿用既有 AI 筆記）','Sync Without AI<br>(reuse existing AI note)'))}</div></div>`)
+ case 'e2':return note(`<h4>Effectiveness of Individual-Based Strategies to Reduce Nurse Burnout…</h4><p>${hit(0,marks(1))}</p>${grey(80)}<p class="faint">▸ ${marks(1)}</p><p class="faint">${own}</p>`)
+ case 'e3':return note(`${upper(1)}<p>${hit(1,'▾ '+marks(1))}</p>${line}`)
+ case 'e4':return note(`<p class="faint">▸ ${marks(1)}</p>${grey(80)}<p>${hit(1,own)}</p><p>${hit(2,q)}</p><p>${hit(3,localTag())}</p>`)
+ case 'e5':return note(`<p>${hit(1,marks(2))}</p><p><mark>The interventions most identified…</mark> p. 1</p><p><mark>${T('剛才多畫的那一句','The sentence you just added')}</mark> p. 1</p><p class="faint">${own}</p><p>${hit(2,q)}</p>`)
+ case 'e6':return win('Obsidian',`<div class="cols two wideLeft"><div>${hit(1,T('放大鏡','Search'))}<div class="slot">${hit(2,T('瑜伽','yoga'))}</div>${hit(3,'Hsu 2024 - …')}<p class="faint">… <mark>${T('瑜伽','yoga')}</mark> …</p></div><div><p class="faint">${own}</p><p>${q}</p><p>${localTag()}</p></div></div>`,vaultName())
  }
  return ''
 }

@@ -60,9 +60,9 @@ Obsidian 線上課以 90 分鐘為主，`/workshop/obsidian/#short-agenda` 保�
 
 在 GitHub 檔案頁選 **Download raw file**。把 HTML 存到電腦後用瀏覽器開啟，按 **P** 另開講者視窗，按 **M** 選頁，按 **G** 看森林地圖，按 **F** 全螢幕。PowerPoint 的備忘稿也有每頁的時間、講稿、示範和備案。PDF 和 PowerPoint 會顯示練習解答，帶互動時請先開 HTML。
 
-課前先看[講師準備與時間表](public/nursing-lab/tcu/00-Start-here.txt)，下載[雙語練習包](public/nursing-lab/tcu/TCU-demo.zip)及 [Hsu 等人（2024）的公開文章](https://pmc.ncbi.nlm.nih.gov/articles/PMC11918503/)。練習包內含 RIS 書目和示例筆記。簡報裡的同步和搜尋是課堂模擬，不會讀寫本機文獻庫。第 49 頁可以下載自己寫的筆記，請在重新整理或關閉前儲存。
+課前先看[講師準備與時間表](public/nursing-lab/tcu/00-Start-here.txt)，下載[雙語練習包](public/nursing-lab/tcu/TCU-demo.zip)及 [Hsu 等人（2024）的公開文章](https://pmc.ncbi.nlm.nih.gov/articles/PMC11918503/)。練習包內含 RIS 書目和示例筆記。簡報裡標「練習」的頁面不會讀寫本機文獻庫。標「真的操作」的頁面，請換到自己的 Zotero 和 Obsidian 做。第 49 頁可以下載自己寫的筆記，請在重新整理或關閉前儲存。
 
-**English** · See the [facilitator checklist and running order](public/nursing-lab/tcu/00-Start-here.txt). Download the raw HTML and open it in a browser. Press **P** for the timed script, **M** for contents, **G** for the chapter map, or **F** for full screen. The [practice kit](public/nursing-lab/tcu/TCU-demo.zip) includes a reference and sample notes. The simulations work offline. Save your own note on slide 49 before closing the file.
+**English** · See the [facilitator checklist and running order](public/nursing-lab/tcu/00-Start-here.txt). Download the raw HTML and open it in a browser. Press **P** for the timed script, **M** for contents, **G** for the chapter map, or **F** for full screen. The [practice kit](public/nursing-lab/tcu/TCU-demo.zip) includes a reference and sample notes. Slides marked Practice work offline and never touch your library. Slides marked Do it for real are done in your own Zotero and Obsidian. Save your own note on slide 49 before closing the file.
 
 ## 有哪些內容
 

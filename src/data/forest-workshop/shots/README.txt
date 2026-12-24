@@ -12,3 +12,7 @@ course.txt 裡的 shot= 決定哪一頁用哪張圖。
 manifest.json 可以用兩種寫法：
 {"a1":{"alt":["中文","English"],"marks":[["1 說明"],["1 what it shows"]]}}
 [{"id":"a1","altZh":"中文","altEn":"English","marks":[{"zh":"1 說明","en":"1 what it shows"}]}]
+
+圖上如果標編號，請用那一頁步驟的編號（1 就是第 1 步）。示意圖也是這樣標。
+e3 要拍下面那個展開的「我的劃線」，才看得到整句和註解「瑜伽」。
+d7 的「你選取的」後面只有篇名，沒有作者。

@@ -34,6 +34,7 @@ header{top:2.1cqw}footer{bottom:1.65cqw}
 .kicker:before{content:"";display:block;width:2.5cqw;height:2px;background:currentColor}
 .splash .kicker{color:var(--gold)}
 h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance}
+:lang(zh) .chapterhead h2{word-break:keep-all;overflow-wrap:anywhere}
 h1{font-size:7.38cqw;letter-spacing:.018em;line-height:1.21;color:#fffbea;text-shadow:0 2px 20px #001a12}
 h1 span{color:#ffda82}
 .sub{margin:1.55cqw 0 2.2cqw;font:2.02cqw/1.5 var(--hand);color:#fffbeb}
@@ -445,6 +446,7 @@ dialog.magnify{width:min(95vw,1650px)}
 .menu small{display:block;color:#6a6a5c}
 .menuPair{display:grid;grid-template-columns:1fr 1.12fr;gap:.6cqw;padding:.9cqw}.menuPair .menu{width:auto;margin:0;align-self:start}.menuPair .menu+.menu{margin-top:3.4cqw}
 .hit{position:relative;display:inline-block;border:.22cqw solid #d93636;border-radius:.4cqw;padding:.1cqw .7cqw .1cqw 2.15cqw;font-weight:700;background:#fff;overflow-wrap:anywhere}
+.hit.bare{padding-left:.7cqw}
 .hit i{position:absolute;left:.3cqw;top:.28cqw;width:1.55cqw;height:1.55cqw;border-radius:50%;background:#d93636;color:#fff;font:700 1.08cqw/1.55cqw var(--sans);text-align:center}
 @media screen and (max-aspect-ratio:11/9){
  .where{font-size:15px;margin-bottom:14px;border-radius:5px}.where b{padding:5px 10px}.where span{padding:5px 10px}
@@ -469,7 +471,7 @@ dialog.magnify{width:min(95vw,1650px)}
  .cols{min-height:150px}.cols.tall{min-height:170px}.cols>div{padding:11px}
  .treeList{font-size:12.5px}.slot{padding:6px 9px;min-height:32px;margin:7px 0}.key{padding:3px 9px}
  .menu{padding:9px 11px;margin:9px 12px 12px auto;width:75%}.menuPair{padding:9px;gap:7px}.menuPair .menu{padding:8px}.menuPair .menu+.menu{margin-top:34px}
- .hit{border-width:2px;padding:1px 8px 1px 25px}.hit i{left:3px;top:3px;width:18px;height:18px;font-size:12px;line-height:18px}
+ .hit{border-width:2px;padding:1px 8px 1px 25px}.hit.bare{padding-left:8px}.hit i{left:3px;top:3px;width:18px;height:18px;font-size:12px;line-height:18px}
 }
 @media screen and (max-width:480px){
  .cols.three{grid-template-columns:1fr}.cols.three>div{border-left:0;border-top:1px solid #dedacb}.cols.three>div:first-child{border-top:0}
