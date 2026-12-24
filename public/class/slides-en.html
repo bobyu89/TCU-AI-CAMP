@@ -2872,6 +2872,7 @@
       .broken button { flex-shrink: 0; }
       .broken .tick { margin: 0; flex-shrink: 0; }
       #book .canWrite { font-size: 1.42em; min-height: 0; margin-top: 1.1em; text-wrap: wrap; }
+      .canWrite b { color: var(--blue); }
       .must { font-style: normal; font-size: 0.82em; font-weight: 800; margin-left: 0.7em; padding: 0.1em 0.6em; border-radius: 1em; background: #ffdf62; color: #4a2f00; white-space: nowrap; }
       @media (max-aspect-ratio: 6/5) {
         .openRow { flex-direction: column; }
@@ -3304,7 +3305,7 @@
  <path d="M546 126h26m-10-10 10 10-10 10" stroke="#e9802d" stroke-width="5"/>
  <path d="M612 52h44l22 22v66h-66z" fill="#fff"/><path d="M656 52v22h22" fill="#ffdf62"/><path d="m627 108-9 9 9 9m35-18 9 9-9 9m-13-22-10 26" stroke="#4631bd"/>
  <text x="645" y="166" text-anchor="middle" font-size="18" font-weight="800" fill="#2b2156" stroke="none">first.html</text>
- <path d="m664 122 5 34 8-10 12-1z" fill="#ffdf62"/><path d="m692 108 9-9m-3 20 12-2" stroke="#e9802d" stroke-width="4"/>
+ <path d="m666 100 5 34 8-10 12-1z" fill="#ffdf62"/><path d="m692 88 9-9m-3 20 12-2" stroke="#e9802d" stroke-width="4"/>
  <text x="645" y="196" text-anchor="middle" font-size="18" font-weight="700" fill="#b3540c" stroke="none">${T("點兩下打開", "Double-click")}</text></svg>`;
         }
         const brokenLine = () =>
@@ -3400,8 +3401,8 @@
         }
         const task = () =>
           T(
-            "我是護理研究生，要向指導教授報告追蹤進度。請把下列虛構資料做成一份可離線開啟的四頁 HTML 簡報。依序呈現研究問題、追蹤人數、資料限制、下一步討論。用 100 個小人表示結果，附上可切換的表格。100 人參加衛教研究，三個月後 75 人完成追蹤。請勿推測未完成的原因或衛教成效。",
-            "I am a nursing graduate student reporting to my advisor. Create four offline HTML slides from this fictional study. Cover the question, follow-up counts, limitations and next steps. Let me switch between 100 icons and a table. Of 100 participants in a patient education study, 75 completed three-month follow-up. Do not infer reasons for missing data or effects of education.",
+            "我是護理研究生，要向指導教授報告追蹤進度。請把下列虛構資料做成一份可離線開啟的四頁 HTML 簡報。依序呈現研究問題、追蹤人數、資料限制、下一步討論。用 100 個小人表示結果，附上可切換的表格。每頁要有上一頁、下一頁按鈕。100 人參加衛教研究，三個月後 75 人完成追蹤。請勿推測未完成的原因或衛教成效。",
+            "I am a nursing graduate student reporting to my advisor. Create four offline HTML slides from this fictional study. Cover the question, follow-up counts, limitations and next steps. Let me switch between 100 icons and a table. Put Back and Next buttons on every slide. Of 100 participants in a patient education study, 75 completed three-month follow-up. Do not infer reasons for missing data or effects of education.",
           );
 
         function avatar(i) {
@@ -3707,7 +3708,7 @@
             "這組資料只記錄誰有追蹤資料，沒有前後的健康結果。",
           ],
           [
-            "這一段共 25 分鐘。這頁留 8 分鐘。先說剛才的四頁放一邊，這五格才是今天要上台的。自己寫第 1 格題目和第 4 格結果，再按「用範例補空白」。沒有資料就寫預期，沒有題目就用課堂案例。病人姓名、病歷號、真的收案資料都不能寫。",
+            "這一段共 25 分鐘。這頁留 8 分鐘。先說剛才的四頁放一邊，這五格才是今天要上台的。自己寫第 1 格題目和第 4 格結果，再按「用範例補空白」。補上的是衛教案例，和自己的題目不一樣沒關係，試講時說一聲就好，回家再換掉。沒有資料就寫預期，沒有題目就用課堂案例。病人姓名、病歷號、真的收案資料都不能寫。",
             "哪一個互動最能幫聽眾看懂這五頁？",
             "寫到一半怎麼帶回家繼續？",
             "按「下載備份檔」，回家在這一頁按「打開備份檔」。備份檔和可以播放的 HTML 是不同的檔案。",
@@ -3938,7 +3939,7 @@
             "You have participation counts, without measures of change.",
           ],
           [
-            "This part takes 25 minutes, with 8 on this slide. Put the four practice slides aside. These five boxes become today’s talk. Write box 1, the question, and box 4, the findings, then press Fill the rest. No data yet? Write what you expect. No topic? Use the class case. No patient names, chart numbers or real study data.",
+            "This part takes 25 minutes, with 8 on this slide. Put the four practice slides aside. These five boxes become today’s talk. Write box 1, the question, and box 4, the findings, then press Fill the rest. The sample text is about the class case, so it may not match your topic. Say so in the rehearsal and replace it at home. No data yet? Write what you expect. No topic? Use the class case. No patient names, chart numbers or real study data.",
             "Which interaction will make this easier to understand?",
             "How do I continue at home?",
             "Press Download backup. At home, press Open backup on this slide. The playable HTML is a separate file.",
@@ -3973,14 +3974,14 @@
         const checks = () =>
           T(
             [
-              "五頁都回答了研究題目",
+              "五頁都回答了研究題目。用範例補的那幾格，記得回家再改",
               "資料與引用回到原文核對過。今天用虛構資料的人，確認五頁的數字前後一致就能勾",
               "有分清楚觀察結果、預期和限制",
               "按鈕、翻頁和離線檔都試過",
               "不含個資或可辨識的病人資料",
             ],
             [
-              "All five slides address my question",
+              "All five slides address my question (fix sample text at home)",
               "I checked data and citations against the source. With fictional data, check that the numbers match across all five slides",
               "Results, expectations and limits are distinct",
               "I tested buttons, navigation and the offline file",
@@ -4095,7 +4096,7 @@
               const nextButton = button("nextField", field === writeOrder.at(-1) ? T("選互動", "Interaction") : T("寫下一格", "Next box"), wroteBoth ? "outline" : "primary");
               const fillButton = button("fill", T("用範例補空白", "Fill the rest"), wroteBoth ? "primary" : "outline");
               return `<section class="workshop editor"><div>${key(T("研究小專案　／　作品夾", "YOUR PROJECT　 /　 WORKSPACE"))}<h2>${T("五頁，說清楚<br><mark>你的研究。</mark>", "Your study<br><mark>in five slides.</mark>")}</h2>
- ${passage("剛才的四頁先放一邊。把字填進這五格，網頁會自動排成五頁簡報，這份才是今天要上台的。今天自己寫第 1 格和第 4 格就好，其他按「用範例補空白」。", "Put the practice slides aside. Fill in these five boxes and the page turns them into the five slides you’ll present today. Write 1 and 4 yourself, then press Fill the rest.")}
+ ${passage("剛才的四頁先放一邊。把字填進這五格，網頁會自動排成五頁簡報，這份才是今天要上台的。今天自己寫第 1 格和第 4 格就好，其他按「用範例補空白」，回家再換成自己的。", "Put the practice slides aside. Fill in these five boxes and the page turns them into the five slides you’ll present today. Write 1 and 4 yourself, press Fill the rest, and replace the sample text at home.")}
  <div class="skillsList">${dims.names.map((s, i) => button("field" + i, numberLabel(i, "<span>" + s + (i === 0 || i === 3 ? '<em class="must">' + T("今天寫", "Write today") + "</em>" : "") + "</span>") + '<i id="tick' + i + '">' + (draft.pages[i].trim() ? "✓" : "") + "</i>", "", sel(field === i))).join("")}</div></div>
  <div><div class="row between">${key(T("已填寫", "Written"))}<strong id="filled">${filled} / 5</strong></div>
  ${inputBox("workText", hints[field], draft.pages[field], dims.example[field], field === 0 ? 90 : 220, 4)}
@@ -4487,7 +4488,7 @@
               [
                 "Compare groups",
                 "Which group did better?",
-                "Here come nine ways to show your work. Just look today. Note the page numbers you like, and at home paste that prompt into AI to make a separate slide. We start with comparing groups. Suppose participants were in two groups. In A, 40 of 60 completed follow-up. In B, 35 of 40 did. Look at counts, then rates. Does your answer change?",
+                "Here come nine ways to show your work. Just look today. Note the page numbers you like, and at home paste the AI prompt below into your AI tool. It makes a separate slide. We start with comparing groups. Suppose participants were in two groups. In A, 40 of 60 completed follow-up. In B, 35 of 40 did. Look at counts, then rates. Does your answer change?",
                 "Build a horizontal bar chart for 40/60 in A and 35/40 in B. Toggle counts and rates. Show denominators and a 0–100% rate scale. Avoid causal claims.",
               ],
               [
@@ -5404,10 +5405,10 @@
                 "<h2>" +
                 T(
                   "想做出第 11 頁的百人圖，<br><mark>你會怎麼請 AI 幫忙？</mark>",
-                  "Want the 100-person chart on slide 11?<br><mark>What would you ask AI?</mark>",
+                  "Want the chart on slide 11?<br><mark>What would you ask AI?</mark>",
                 ) +
                 "</h2>" +
-                passage(expanded ? "把聽眾、頁數、數字，還有不能推測的事都交代清楚，AI 就有依據可以照著做，你檢查的時候也知道要核對什麼。" : "打給 AI 的那段話，就叫指令。很多人一開始會這樣說，AI 也會做給你，只是它不知道你要說給誰聽、手上有哪些數字，只好自己猜。", expanded ? "Spell out the audience, slides, data and what not to assume. AI has a basis to work from, and you know what to check." : "The message you type to AI is called a prompt. Many people start like this. AI will make something, but it has to guess your audience and your numbers.") +
+                passage(expanded ? "交代清楚，AI 才有依據，你也知道要核對什麼。" : "打給 AI 的那段話，就叫指令。很多人一開始會這樣說，AI 也會做給你，只是它不知道你要說給誰聽、手上有哪些數字，只好自己猜。", expanded ? "With clear details, AI guesses less and you know what to check." : "The message you type to AI is called a prompt. Many people start like this. AI will make something, but it has to guess your audience and your numbers.") +
                 '<div class="paper"><h3>' +
                 T(expanded ? "把指令說清楚" : "先試著說一句", expanded ? "A specific prompt" : "A first attempt") +
                 "</h3><p>" +
@@ -5435,7 +5436,7 @@
                     T("按下載，再到「下載」資料夾點兩下打開。", "Download it, then double-click the file."),
                   ]) + cta(button("firstPlay", icon("play") + T("試播", "Preview")), button("firstSave", "practice-4pages.html ↓", "outline"))
                 : steps([
-                    T("回第 23 頁，按「查看並複製」，再按「複製文字」。", "On slide 23, press View and copy."),
+                    T("回第 23 頁，按「查看並複製」，再按「複製文字」。", "On slide 23: View and copy → Copy text."),
                     T("貼進你的 AI，送出。", "Paste it into your AI tool and send."),
                     T("AI 給你檔案，就下載，點兩下打開。", "Got a file? Download and open it."),
                     T("AI 給你一長串文字，就照「怎麼存？」做。", "Got a block of text? Save it as shown."),
@@ -5665,13 +5666,13 @@
             `<ol>
  ${T(
    [
-     "多半是檔名變成 first.html.txt 了。回記事本重存一次，存檔類型要選「所有檔案」。",
+     "多半是檔名變成 first.html.txt 了。回記事本重存一次，存檔類型要選「所有檔案」。Mac 要先按「製作純文字格式」再貼上。",
      "看不到檔名後面的 .txt？Windows 11 打開檔案總管，按「檢視」→「顯示」→「檔案副檔名」。Windows 10 按「檢視」，勾選「副檔名」。",
      "檔案的開頭要是 &lt;!DOCTYPE html&gt;，結尾要是 &lt;/html&gt;。前後如果有說明文字，或三個反引號 ```，把它們刪掉。",
      "只打開自己做的檔案，或你信任的人給的檔案。",
    ],
    [
-     "The file is probably named first.html.txt. Go back to Notepad and save it again with the type set to All files.",
+     "The file is probably named first.html.txt. Go back to Notepad and save it again with the type set to All files. On a Mac, choose Make Plain Text before you paste.",
      "Can’t see .txt at the end of the name? In Windows 11, open File Explorer and choose View → Show → File name extensions. In Windows 10, choose View and tick File name extensions.",
      "The file must start with &lt;!DOCTYPE html&gt; and end with &lt;/html&gt;. Delete any explanation or triple backticks ``` before or after.",
      "Only open files you made yourself or got from someone you trust.",
