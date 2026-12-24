@@ -197,6 +197,13 @@ function switchLanguage(en,toggled=false){
 }
 switchLanguage(root.lang==='en')
 document.getElementById('language').onclick=()=>switchLanguage(root.lang!=='en',true)
+if(hosted)for(const name of ['catalog','dock']){
+ const script=document.createElement('script')
+ script.src='../../learn/'+name+'.js'
+ script.async=false
+ script.dataset.here='literature'
+ document.body.append(script)
+}
 </script>
 </body>
 </html>

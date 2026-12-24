@@ -6,6 +6,7 @@
 
 - 課程目錄最上面是開場，用兔子對小鳥說話的插圖。標題、說明和連結在 `src/data/campus.ts` 的 `opening`。
 - 首頁版面在 `src/pages/index.astro` 和 `src/styles/campus.css`。新增課程時，在 `src/components/CoursePoster.astro` 的 `covers` 指定插圖，並在 `links` 指定教材入口。首頁標誌和山海主圖放在 `public/img/campus/`。
+- 子頁面下方的懸浮欄在 `public/learn/dock.js` 和 `dock.css`，只在電腦寬度（1088px 以上）出現。課名取自 `src/data/campus.ts`，小插圖是 `public/img/campus/dock-*.webp`，換課程封面時一起換。首頁、投影和講義不放。
 - 中文標題使用 Noto Serif CJK TC Bold 的字型子集，授權見 `src/assets/OFL.txt`。替換標題時可同步更新 `src/assets/campus.woff`。
 - `src/styles/campus-base.css` 管理網站共用色與字型。課程介紹和學習背包使用 `src/styles/course.css`。投影與講義維持原版。
 - 課程介紹從開場插畫、準備清單、學習地圖到專案與下載區都延續各課主題。研究簡報用手繪講者和暖色點陣紙，文獻課用森林研究室，dot 用深色像素實驗室，Obsidian 用紫色立體筆記本。

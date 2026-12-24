@@ -68,7 +68,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <Footer studio={studio} />
-    <Learning unit={unit} />
+    <Learning unit={unit} dock={path.startsWith("workshop/obsidian") ? "obsidian" : path && unit} />
     <script>
       import "../scripts/campus-motion";
 

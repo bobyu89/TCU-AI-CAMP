@@ -145,7 +145,7 @@ npm run build
 npm run export:decks
 npm run build
 npm run check:mobile
-npm run check:campus  # 從首頁走到課程、教材和背包，確認進度保留
+npm run check:campus  # 從首頁走到課程、教材和背包，確認進度保留；檢查每個子頁面的懸浮欄
 npm run check:decks
 npm run check:learning
 ```

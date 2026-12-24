@@ -34,8 +34,51 @@ async function checkMotion(browser, root) {
   console.log("Task feedback · touch · saved progress · keyboard · reduced motion");
 }
 
+// Every subpage carries the dock on a computer, with the right lesson marked and working links.
+async function checkDock(browser, root) {
+  const lesson = id => Object.values(courses[id].units)[0].path;
+  const { overview, practice, workshop, next, lab } = courses.obsidian.units;
+  const pages = [
+    ["opening/", "opening"], ["backpack/", "backpack"],
+    ...Object.keys(courses).map(id => ["courses/" + id + "/", id, lesson(id)]),
+    [courses.literature.units.tools.path, "literature", lesson("literature")],
+    ...[overview, practice, next].map(unit => [unit.path, "obsidian", lesson("obsidian")]),
+    ["workshop/obsidian/online/script/", "obsidian", lesson("obsidian")],
+    ...[workshop.path, "workshop/obsidian/workshop/script/"].map(path => [path, "obsidian", lab.path]),
+  ];
+  const page = await browser.newPage({ viewport: { width: 1366, height: 768 }, reducedMotion: "reduce" });
+  const links = new Set();
+  for (const [path, key, deck] of pages) {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto(root + path);
+    const dock = page.locator(".dock");
+    await dock.waitFor();
+    assert.deepEqual(await dock.locator("[aria-current]").evaluateAll(all => all.map(a => a.dataset.key)), [key], path);
+    const open = await dock.locator(".dock-go:visible").evaluateAll(all => all.map(a => a.pathname));
+    assert.deepEqual(open, deck ? [new URL(deck, root).pathname] : [], path);
+    for (const href of await dock.locator("a").evaluateAll(all => all.map(a => a.href))) links.add(href);
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    const covered = await page.evaluate(() => {
+      const top = document.querySelector(".dock").getBoundingClientRect().top;
+      return [...document.querySelectorAll("footer a")].some(a => a.getBoundingClientRect().bottom > top);
+    });
+    assert.ok(!covered, path + " footer hidden by the dock");
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert.ok(!await dock.isVisible(), path + " dock shown on a phone");
+  }
+  // The home page has its own table of contents, and slides must stay clear.
+  for (const path of ["", ...Object.keys(courses).map(lesson), lab.path]) {
+    await page.goto(root + path);
+    assert.equal(await page.locator('script[src$="learn/dock.js"]').count(), 0, path);
+  }
+  for (const href of links) assert.ok((await page.request.get(href)).ok(), href);
+  await page.close();
+  console.log("Dock ·", pages.length, "subpages ·", links.size, "links · hidden on phones");
+}
+
 withSite(async (browser, root) => {
   await checkMotion(browser, root);
+  await checkDock(browser, root);
   for (const width of [390, 1366]) {
     const page = await browser.newPage({
       viewport: { width, height: 844 }, hasTouch: width < 500, reducedMotion: "reduce"
