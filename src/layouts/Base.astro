@@ -2,6 +2,7 @@
 import "@fontsource/iansui/400.css";
 import "@fontsource/young-serif/400.css";
 import "../styles/global.css";
+import "../styles/campus-base.css";
 import Learning from "../components/Learning.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -37,8 +38,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href={base + (current === "catalog" ? "img/campus/book.svg" : studio ? "img/studio/book.svg" : "favicon.svg")} />
-    <meta name="theme-color" content={current === "catalog" ? "#fffaf0" : studio ? "#ded6fa" : "#f1e2bf"} />
+    <link rel="icon" type="image/svg+xml" href={base + (studio ? "img/campus/book.svg" : "favicon.svg")} />
+    <meta name="theme-color" content={studio ? "#fffaf0" : "#f1e2bf"} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -58,7 +59,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </script>
     <style is:inline>.tcu-wait body > * { visibility: hidden; }</style>
   </head>
-  <body class:list={{ studio, campus: current === "catalog" }}>
+  <body class:list={{ studio, campus: studio, "notes-site": current === "research" }}>
     <a class="skip-link" href="#main">跳到主要內容</a>
     {!studio && <><PaintDefs /><Falling /></>}
     <Header current={current} studio={studio} />

@@ -1,0 +1,87 @@
+// Follow the visible course links, including the return path through the backpack.
+const assert = require("node:assert/strict");
+const { withSite } = require("./browser.cjs");
+const { courses } = require("./catalog.cjs");
+
+withSite(async (browser, root) => {
+  for (const width of [390, 1366]) {
+    const page = await browser.newPage({
+      viewport: { width, height: 844 }, hasTouch: width < 500, reducedMotion: "reduce"
+    });
+    const errors = [];
+    page.on("pageerror", e => errors.push(e.message));
+    page.on("response", res => {
+      if (res.url().startsWith(root) && res.status() >= 400) errors.push(res.url());
+    });
+    const fits = async () => {
+      const size = await page.evaluate(async () => {
+        await document.fonts.ready;
+        return document.documentElement.scrollWidth;
+      });
+      assert.ok(size <= width, page.url() + " overflows at " + width);
+    };
+    const follow = async (selector, unit) => {
+      await page.locator(selector).click();
+      await page.waitForFunction(expected => window.TCU?.unit === expected, unit);
+    };
+    await page.goto(root);
+    await follow("a.explore", "opening");
+    assert.equal(await page.locator("main ol a").count(), Object.keys(courses).length);
+    await fits();
+    await follow("a.begin", "guide");
+    for (const [id, item] of Object.entries(courses)) {
+      const row = '[data-course="' + id + '"]';
+      await follow("header.top .brand", "home");
+      if (width === 390) await page.locator('[data-view="list"]').click();
+      const first = Object.keys(item.units)[0];
+      const direct = page.locator(row + ' .links [data-open="' + first + '"]');
+      const destination = await direct.evaluate(link => link.pathname);
+      assert.equal(destination, new URL(item.units[first].path, root).pathname);
+      await follow(row + ' .links a[href$="/courses/' + id + '/"]', "guide");
+      assert.equal(await page.locator("#course-title").textContent(), item.title[0]);
+      await page.locator(".guide" + row + " .scene img").evaluate(img => img.decode());
+      if (id === "assistant") await page.locator("#guide-dot svg").waitFor();
+      await fits();
+      for (const section of ["prep", "map", "project", "resources"]) {
+        await page.locator('.guide-index a[href="#' + section + '"]').click();
+        await page.waitForURL("**/#" + section);
+        const visible = await page.locator("#" + section).evaluate(el => {
+          const rect = el.getBoundingClientRect();
+          return rect.top < innerHeight && rect.bottom > document.querySelector("header.top").offsetHeight;
+        });
+        assert.ok(visible, id + " " + section);
+        if (section === "prep") await page.locator("[data-prep]").first().check();
+        if (section === "map" && await page.locator("[data-checkoff]").count()) {
+          await page.locator("[data-checkoff]").first().check();
+          assert.ok(await page.locator(".is-met").count());
+        }
+      }
+      await page.reload();
+      assert.ok(await page.locator("[data-prep]").first().isChecked());
+      await follow("[data-resume]", first);
+      await page.goBack();
+      await follow('header.top a[href$="/backpack/"]', "backpack");
+      await fits();
+      await follow(row + ' a[href$="#map"]', "guide");
+      assert.equal(await page.locator(".guide").getAttribute("data-course"), id);
+      assert.ok(await page.locator("[data-prep]").first().isChecked());
+      console.log(width, id, "guide · tasks · lesson · backpack · map");
+    }
+    await follow('#resources [data-open="overview"]', "overview");
+    for (const unit of ["practice", "workshop", "next"]) {
+      const path = courses.obsidian.units[unit].path;
+      await follow('.notes-nav a[href$="/' + path + '"]', unit);
+      await fits();
+      assert.ok((await page.locator(".notes-nav [aria-current]").getAttribute("href")).endsWith(path));
+    }
+    await follow(".notes-nav a:first-child", "guide");
+    await follow("header.top .brand", "home");
+    await page.locator("[data-tcu-lang]").first().click();
+    await page.waitForFunction(() => document.documentElement.lang === "en");
+    await follow("a.explore", "opening");
+    await fits();
+    assert.match(await page.locator("main h1").innerText(), /Welcome/);
+    assert.deepEqual(errors, []);
+    await page.close();
+  }
+}).catch(error => { console.error(error); process.exitCode = 1; });

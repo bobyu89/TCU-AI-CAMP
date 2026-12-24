@@ -1,0 +1,20 @@
+/* Shared only by the course website, never the standalone slides. */
+@font-face {
+  font-family: Campus;
+  src: url("../assets/campus.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+
+body.campus {
+  --paper: #fffaf0;
+  --ink: #15354d;
+  --moss: #176151;
+  --gold: #af7c38;
+  --line: #daceb4;
+  --rust: #a23b22;
+  --rust-deep: #15354d;
+  --title: Georgia, Campus, "Songti TC", serif;
+  background: var(--paper);
+}
+.campus .wrap { width: min(89%, 80rem); }

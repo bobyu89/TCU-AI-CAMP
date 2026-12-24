@@ -75,7 +75,9 @@ li a,.reference a{font-weight:bold}
 footer{padding:20px 0 38px;display:flex;align-items:center;flex-wrap:wrap;gap:18px;justify-content:space-between;font-size:16px}
 footer a{padding:10px 0}
 html[lang^=zh] .en,html[lang=en] .zh{display:none!important}
-html:not(.hosted) .campus{display:none}
+html:not(.hosted) .campus,html:not(.hosted) .course-return{display:none}
+.course-return{margin-left:auto;margin-right:1.5em;font-weight:bold;text-underline-offset:.28em;padding:12px 0}
+@media(max-width:620px){.hosted .top{flex-wrap:wrap}.course-return{order:3;width:100%;margin:0;font-size:15px}}
 .campus{display:flex;gap:12px 26px;flex-wrap:wrap;margin:24px 0 0}
 .campus a{color:#185c45;font-weight:bold}
 @media(max-width:850px){
@@ -108,6 +110,7 @@ h1:lang(en){font-size:clamp(48px,12.8vw,72px);margin:14px 0}
  <div class="wrap">
   <nav class="top">
    <a class="brand" href="https://bobyu89.github.io/personal-website/nursing-lab/"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 16Q15 2 30 4Q29 13 18 13Q17 6 6 6Q6 14 18 14"/><rect x="3" y="15" width="30" height="17" rx="8"/><path stroke-width="4" d="M13 23v2m10-2v2"/></svg><span class="zh">Bob 的護理研究室</span><span class="en" lang="en">Bob’s Nursing Lab</span></a>
+   <a class="course-return" href="../../courses/literature/">← <span class="zh">課程介紹</span><span class="en">Course guide</span></a>
    <button id="language" data-tcu-lang><span class="zh" lang="en">English</span><span class="en" lang="zh-Hant">繁體中文</span></button>
   </nav>
   <div class="hero">

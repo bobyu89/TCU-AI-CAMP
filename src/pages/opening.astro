@@ -1,0 +1,65 @@
+---
+import Base from "../layouts/Base.astro";
+import CoursePoster from "../components/CoursePoster.astro";
+import Words from "../components/Words.astro";
+import { opening, courses } from "../data/campus";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<Base title="開場｜慈濟大學課程" description={opening.summary[0]} unit="opening">
+  <header class="welcome">
+    <div class="wrap">
+      <div>
+        <p class="kicker">TCU AI CAMP　 /　 <Words text={opening.title}/></p>
+        <h1><Words text={["歡迎，","Welcome."]}/><br/><Words text={["我們從這裡開始","We start here."]}/></h1>
+        <p><Words text={opening.summary}/></p>
+        <a class="begin" href={base+"courses/html/"}><Words text={["前往第一堂課 →","Go to lesson one →"]}/></a>
+      </div>
+      <img src={base+"img/forest/course-03.webp"} width="760" height="760" alt="" />
+    </div>
+  </header>
+  <nav class="wrap" aria-labelledby="route">
+    <h2 id="route"><Words text={["四堂課","Four lessons"]}/></h2>
+    <ol>
+      {Object.entries(courses).map(([id,course],index) => (
+        <li>
+          <a href={base+"courses/"+id+"/"}>
+            <div class="thumbnail"><CoursePoster id={id}/></div>
+            <div>
+              <small>0{index+1}　／　<Words text={course.time}/></small>
+              <h3><Words text={course.title}/> ↗</h3>
+              <p><Words text={course.result}/></p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+</Base>
+
+<style>
+  .welcome { background: linear-gradient(110deg,#fae8c4,#fff3de 52%,#deede6); }
+  .welcome .wrap { display: grid; grid-template-columns: 56% 44%; align-items: center; padding: 1.5rem 3%; }
+  .welcome img { width: min(100%,26rem); height: auto; mix-blend-mode: multiply; justify-self: center; }
+  .kicker, small { font-weight: 650; color: var(--rust); letter-spacing: .07em; }
+  h1 { font: 700 clamp(2.25rem,4.7vw,4.4rem)/1.25 var(--title); margin: .3em 0; }
+  .begin { display: inline-block; padding: .75rem 1.4rem; background: var(--ink); color: white; text-decoration: none; border-radius: .3rem; }
+  .begin:hover { background: var(--rust); }
+  h2 { margin-block: 2.2rem 1.2rem; font: 700 2rem var(--title); }
+  ol { display: grid; grid-template-columns: repeat(2,1fr); gap: 0 4%; padding: 0; list-style: none; }
+  li { border-top: 1px solid var(--line); }
+  li a { display: grid; grid-template-columns: 30% 1fr; align-items: center; gap: 5%; text-decoration: none; padding-block: 1.35rem; }
+  .thumbnail { position: relative; aspect-ratio: 1.5; overflow: hidden; background: #faebd4; }
+  h3 { margin: .22em 0; font: 700 1.35rem/1.5 var(--title); }
+  li p { font-size: 1rem; color: #415263; margin: 0; }
+  @media(max-width: 62rem) { ol { grid-template-columns: 1fr; } }
+  @media(max-width: 44rem) {
+    .welcome .wrap { grid-template-columns: 1fr; padding: 1.8rem 0 1rem; }
+    .welcome img { width: min(72%,15rem); margin-top: .9rem; }
+    h1 { font-size: 10vw; }
+    li a { grid-template-columns: 24% 1fr; align-items: start; gap: .95rem; }
+    .thumbnail { margin-top: .5rem; }
+    h3 { font-size: 1.14rem; }
+    small { font-size: .79rem; letter-spacing: normal; }
+  }
+</style>

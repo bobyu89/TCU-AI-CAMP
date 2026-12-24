@@ -1,0 +1,36 @@
+---
+import Words from "./Words.astro";
+import { courses } from "../data/campus";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const notes = courses.obsidian;
+const sections = ["overview", "practice", "workshop", "next"];
+const current = Astro.url.pathname.replace(/\/$/, "");
+---
+<nav class="notes-nav" aria-label="Obsidian">
+  <a href={base+"courses/obsidian/"}>← <Words text={notes.title}/></a>
+  {sections.map(key => {
+    const unit = notes.units[key];
+    const href = base + unit.path;
+    return <a href={href} aria-current={current===href.replace(/\/$/,"") ? "page" : undefined}><Words text={unit.label}/></a>
+  })}
+</nav>
+
+<style>
+  .notes-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .1rem 1.3rem;
+    margin-top: .85rem;
+    padding-block: .25rem;
+    align-items: center;
+    line-height: 1.45;
+    font-size: .95rem;
+  }
+  .notes-nav a { display: flex; align-items: center; gap: .3em; min-height: 44px; color: var(--ink-soft); text-decoration: none; }
+  .notes-nav a:first-child { font-weight: 650; margin-right: auto; color: var(--moss); }
+  .notes-nav a[aria-current], .notes-nav a:hover { color: var(--moss); box-shadow: inset 0 -2px currentColor; }
+  @media(max-width: 52rem) {
+    .notes-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .65rem; margin-top: .25rem; font-size: .9rem; }
+    .notes-nav a:first-child { grid-column: 1/-1; }
+  }
+</style>

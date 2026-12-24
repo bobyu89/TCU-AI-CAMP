@@ -1,4 +1,5 @@
 ---
+import CoursePoster from "../components/CoursePoster.astro";
 import Base from "../layouts/Base.astro";
 import Words from "../components/Words.astro";
 import Progress from "../components/Progress.astro";
@@ -8,17 +9,17 @@ import "../styles/course.css";
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 <Base title="學習背包｜慈濟大學課程" description="回到你的學習進度，查看已完成的任務、徽章和作品。" current="backpack" unit="backpack">
-  <div class="guide">
+  <div class="guide library">
     <header class="opening">
       <div class="wrap spread pack">
         <div class="message">
-          <p class="eyebrow">TZU CHI UNIVERSITY</p>
+          <p class="eyebrow">TCU AI CAMP</p>
           <h1><Words text={["學習背包","My backpack"]}/></h1>
           <p class="lead" data-total aria-live="polite"></p>
           <a class="btn btn-primary" data-tcu-continue href={base+"#courses"}><Words text={["挑選一堂課 →","Choose a course →"]}/></a>
         </div>
-        <div class="cover-desk">
-          <img src={base+"img/studio/desk.webp"} alt="" width="900" height="600" />
+        <div class="scene">
+          <img src={base+"img/forest/course-04.webp"} alt="" width="900" height="675" />
         </div>
       </div>
     </header>
@@ -26,7 +27,9 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
       <h2><Words text={["我的課程和作品","My courses and projects"]}/></h2>
       <p class="guide-note"><Words text={["進度和草稿保存在這台裝置的瀏覽器，不會上傳或跨裝置同步。每完成一堂課的任務與專案，就能解鎖一枚徽章。","This browser keeps your progress and drafts on this device. Nothing is uploaded or synced. Finish each course’s missions and project to earn its badge."]}/></p>
       {Object.entries(courses).map(([id,item],i) => <article data-course={id} class="pack-row">
-        <img src={base+"img/studio/"+item.art+".webp"} alt="" width="460" height="460"/>
+        <a class="pack-cover" href={base+"courses/"+id+"/"} aria-hidden="true" tabindex="-1">
+          <CoursePoster id={id} />
+        </a>
         <div>
           <h3><a href={base+"courses/"+id+"/"}>0{i+1}　<Words text={item.title}/></a></h3>
           <Progress item={item}/>

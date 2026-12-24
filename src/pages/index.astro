@@ -2,16 +2,10 @@
 import Base from "../layouts/Base.astro";
 import Progress from "../components/Progress.astro";
 import { courses, opening } from "../data/campus";
-import forest from "../data/forest-workshop/art/lab0.webp";
+import CoursePoster from "../components/CoursePoster.astro";
 import "../styles/campus.css";
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-const covers: Record<string, string> = {
-  html: base + "img/studio/nursing-3.webp",
-  literature: forest.src,
-  assistant: base + "class/pixel/stages.webp",
-  obsidian: base + "img/studio/notes-3d.webp",
-};
 const links: Record<string, [string, string][]> = {
   html: [["打開課堂簡報", "slides"]],
   literature: [["打開課堂簡報", "talk"], ["資料頁", "tools"]],
@@ -82,7 +76,7 @@ const links: Record<string, [string, string][]> = {
       {Object.entries(courses).map(([id, item], index) => (
         <article data-course={id}>
           <a href={base+"courses/"+id+"/"} tabindex="-1" aria-hidden="true" class="poster">
-            <img src={covers[id]} alt="" />
+            <CoursePoster id={id} />
             <span class="number">0{index + 1}</span>
           </a>
           <div class="info">
