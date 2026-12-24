@@ -287,13 +287,13 @@ async function continuity(browser,root) {
     await page.evaluate(()=>go(46));
     await switchLanguage(page);
     await page.locator("[data-tcu-help]").click();
-    assert.match(await page.locator(".tcu-context").innerText(),/46 \/ 53.*sync/i);
+    assert.match(await page.locator(".tcu-context").innerText(),/46 \/ 55.*sync/i);
     await page.locator(".tcu-row button").first().click();
     assert.equal(await page.evaluate(()=>TCU.page),45);
     await page.reload();
     const saved = await page.evaluate(()=>TCU.state("literature"));
     assert.equal(saved.positions.talk,45);
-    assert.equal(saved.positions.talkPages,53);
+    assert.equal(saved.positions.talkPages,55);
     assert.equal(saved.fields[0],"My own source");
     assert.equal(saved.checks[1],true);
     assert.equal(await page.evaluate(()=>TCU.lang),"en");
@@ -309,8 +309,19 @@ async function continuity(browser,root) {
     await page.locator("#tcu-note button").first().click();
     assert.equal(await page.evaluate(()=>TCU.page),46);
     const saved = await page.evaluate(()=>TCU.state("literature"));
-    assert.equal(saved.positions.talkPages,53);
+    assert.equal(saved.positions.talkPages,55);
     assert.equal(saved.checks[0],true);
+  });
+  // The 53-slide edition ended with four extras. The last one is now slide 55.
+  visit({},async (page,go) => {
+    await go("courses/literature/?lang=zh");
+    for (const [old,now] of [[50,50],[51,53],[53,55],[22,22]]) {
+      await page.evaluate(n => localStorage.setItem("tcu.learning.v1.literature",JSON.stringify({
+        last:{unit:"talk",page:n,time:1},positions:{talk:n,talkPages:53},checks:{2:true}
+      })),old);
+      const saved = await page.evaluate(()=>TCU.state("literature"));
+      assert.deepEqual([saved.last.page,saved.positions.talk,saved.positions.talkPages,saved.checks[2]],[now,now,55,true]);
+    }
   });
   // Opening a cover must offer the bookmark, not replace it.
   for (const viewport of [{width:390,height:844},{width:1366,height:768}]) {

@@ -1,7 +1,34 @@
 // Follow the visible course links, including the return path through the backpack.
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const JSZip = require("jszip");
 const { withSite } = require("./browser.cjs");
 const { courses } = require("./catalog.cjs");
+
+// Speaker scripts are Bob's own. Nothing in the published folder may offer one.
+async function checkScripts() {
+  const files = fs.readdirSync("dist", { recursive: true }).map(file => file.replaceAll(path.sep, "/"));
+  const read = file => fs.readFileSync(path.join("dist", file));
+  const copies = names => names.filter(name => /(^|\/)script(\/|$)|script[^/]*\.(md|pdf|docx|txt)$|講稿/i.test(name));
+  assert.deepEqual(copies(files), []);
+  for (const file of files.filter(name => name.endsWith(".zip"))) {
+    assert.deepEqual(copies(Object.keys((await JSZip.loadAsync(read(file))).files)), [], file);
+  }
+  const decks = files.filter(name => /(course-decks|nursing-lab\/tcu)\/[^/]+\.pptx$/.test(name));
+  assert.equal(decks.length, 6);
+  for (const file of decks) {
+    const deck = await JSZip.loadAsync(read(file));
+    for (const part of Object.keys(deck.files).filter(name => /notesSlides\/notesSlide\d+\.xml$/.test(name))) {
+      const text = [...(await deck.file(part).async("string")).matchAll(/<a:t>([^<]*)/g)].map(m => m[1]).join("");
+      assert.match(text, /^\d*$/, file + " " + part);
+    }
+  }
+  for (const file of files.filter(name => name.endsWith(".html"))) {
+    assert.doesNotMatch(read(file).toString(), /下載(完整|逐頁)講稿|講稿與來源|本頁講稿|(Save|Download) script\b|(TCU|dot)-Script/i, file);
+  }
+  console.log("No speaker scripts published · " + files.length + " files · " + decks.length + " decks with blank notes");
+}
 
 async function checkMotion(browser, root) {
   const page = await browser.newPage({
@@ -43,8 +70,7 @@ async function checkDock(browser, root) {
     ...Object.keys(courses).map(id => ["courses/" + id + "/", id, lesson(id)]),
     [courses.literature.units.tools.path, "literature", lesson("literature")],
     ...[overview, practice, next].map(unit => [unit.path, "obsidian", lesson("obsidian")]),
-    ["workshop/obsidian/online/script/", "obsidian", lesson("obsidian")],
-    ...[workshop.path, "workshop/obsidian/workshop/script/"].map(path => [path, "obsidian", lab.path]),
+    [workshop.path, "obsidian", lab.path],
   ];
   const page = await browser.newPage({ viewport: { width: 1366, height: 768 }, reducedMotion: "reduce" });
   const links = new Set();
@@ -77,6 +103,7 @@ async function checkDock(browser, root) {
 }
 
 withSite(async (browser, root) => {
+  await checkScripts();
   await checkMotion(browser, root);
   await checkDock(browser, root);
   for (const width of [390, 1366]) {

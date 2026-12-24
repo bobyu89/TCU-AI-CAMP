@@ -21,7 +21,10 @@ from docx.oxml.ns import qn
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.shared import Mm, Pt, RGBColor
 
-COURSE = Path(__file__).resolve().parents[1] / 'public/nursing-lab/tcu'
+ROOT = Path(__file__).resolve().parents[1]
+COURSE = ROOT / 'public/nursing-lab/tcu'
+# Bob's own copies. The folder is in .gitignore and is never published.
+SCRIPTS = ROOT / 'speaker-scripts'
 FOREST = '124637'
 INK = '183B31'
 RUST = '994222'
@@ -102,7 +105,7 @@ def preview_image(path, pdf, number):
 def build_script(material, lang, shots):
     code = 'en' if lang else 'zh'
     suffix = '-en' if lang else ''
-    name = COURSE / ('TCU-Script' + suffix + '.docx')
+    name = SCRIPTS / ('TCU-Script' + suffix + '.docx')
     title = 'One Paper, Three Tools' if lang else '一篇文章，三個工具'
     doc = Document()
     doc.core_properties.author = '游明勳 Bob Yu'
@@ -248,11 +251,12 @@ def main():
         data.append(json.loads(source.split('const lesson=', 1)[1].split('\nconst images=', 1)[0]))
     if data[0] != data[1]:
         raise ValueError('Build both HTML editions before generating the scripts.')
+    SCRIPTS.mkdir(exist_ok=True)
     count = len(data[0]['pages'])
     docx = [build_script(data[0], i, options.shots) for i in (0,1)]
     with tempfile.TemporaryDirectory() as profile:
         subprocess.run(['soffice', '-env:UserInstallation='+Path(profile).as_uri(),
-                        '--headless', '--convert-to', 'pdf', '--outdir', str(COURSE), *docx], check=True)
+                        '--headless', '--convert-to', 'pdf', '--outdir', str(SCRIPTS), *docx], check=True)
     for lang, source in enumerate(docx):
         with fitz.open(source.with_suffix('.pdf')) as pdf:
             assert len(pdf) == count, (source, 'pages', len(pdf))

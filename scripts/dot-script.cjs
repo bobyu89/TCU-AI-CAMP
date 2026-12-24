@@ -99,7 +99,8 @@ module.exports = async function script(browser, projector, en) {
   if(fit.length)throw Error("Script overflows on "+fit);
   const bytes=await pdf.pdf({preferCSSPageSize:true,printBackground:true,tagged:true});
   if((await PDFDocument.load(bytes)).getPageCount()!==pages.length)throw Error("Unexpected instructor PDF page count");
-  const path="public/class/dot-script"+(en?"-en":"");
+  fs.mkdirSync("speaker-scripts",{recursive:true}); // In .gitignore. Never published.
+  const path="speaker-scripts/dot-script"+(en?"-en":"");
   fs.writeFileSync(path+".pdf",bytes);
   fs.writeFileSync(path+".md",await projector.evaluate(()=>TcuClass.pixel.transcript())+"\n");
   await pdf.close();

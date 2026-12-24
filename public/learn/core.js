@@ -108,17 +108,19 @@
       s.badge = saved.badge === true;
       if (Object.hasOwn(catalog[key].units, saved.last?.unit) && Number.isInteger(saved.last.page)) s.last = saved.last;
     }
-    // The lesson has been 17 and 48 slides long. Move an old bookmark to the same
+    // The lesson has been 17, 48 and 53 slides long. Move an old bookmark to the same
     // topic without losing checks, badge, review fields or the project.
     // Reading the old state is non-mutating.
-    if (key === "literature" && units.talk?.pages === 53 && s.positions.talkPages !== 53) {
-      const destination = s.positions.talkPages === 48 ?
+    if (key === "literature" && units.talk?.pages === 55 && s.positions.talkPages !== 55) {
+      // Two extras were added after slide 50 of the 53-slide edition.
+      const later = n => n > 50 ? n + 2 : n;
+      const destination = s.positions.talkPages === 53 ? Array.from({length:54},(_,n)=>n) : s.positions.talkPages === 48 ?
         [0,1,2,3,5,5,9,51,51,50,51,8,11,22,6,43,9,9,26,27,52,52,52,43,43,7,7,7,43,9,53,7,47,8,29,14,16,32,34,29,36,30,37,42,46,53,48,49,49] :
         [0,1,2,22,6,37,46,48,43,36,53,53,53,48,49,11,34,42];
       s.positions = {...s.positions};
-      if (s.last?.unit === "talk") s.last = {...s.last,page:destination[s.last.page] || 1};
-      if (s.positions.talk) s.positions.talk = destination[s.positions.talk] || 1;
-      s.positions.talkPages = 53;
+      if (s.last?.unit === "talk") s.last = {...s.last,page:later(destination[s.last.page] || 1)};
+      if (s.positions.talk) s.positions.talk = later(destination[s.positions.talk] || 1);
+      s.positions.talkPages = 55;
     }
     if (key === "html" && !saved && !offline) {
       const old = read(prefix + key);

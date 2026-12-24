@@ -481,3 +481,21 @@ dialog.magnify{width:min(95vw,1650px)}
 .mockfoot.left{justify-content:flex-start}
 .wide .where{margin-bottom:0}
 .keep{display:inline-block}
+.versus{width:100%;border-collapse:collapse;font-size:1.6cqw;line-height:1.45;text-align:left}
+.versus th,.versus td{padding:.95cqw 1.2cqw;border-top:1px solid #afbaa9;vertical-align:top;font-weight:400}
+.versus thead th{border-top:none;font:700 1.95cqw/1.3 var(--serif);color:var(--green)}
+.versus thead td{border-top:none}
+.versus tbody th{width:17%;padding-left:.2cqw;color:var(--green);font-weight:700}
+.versus td:nth-child(2),.versus thead th:nth-child(2){background:#ffe29c4d;width:42%}
+.is-new11 code{font:600 1.45cqw/1.4 ui-monospace,Consolas,"Noto Sans Mono",monospace;color:var(--rust);overflow-wrap:anywhere}
+.is-new11 .tiny{border-top:1px solid #afbaa9;padding-top:1cqw}
+@media screen and (max-aspect-ratio:11/9){
+ .versus,.versus tbody,.versus tr,.versus th,.versus td{display:block;width:auto!important}
+ .versus{font-size:clamp(17px,2.8vw,21px)}
+ .versus thead{display:none}
+ .versus tbody th{padding:14px 2px 6px}
+ .versus tbody td{border:none;padding:8px 12px 12px}
+ .versus tbody td:before{content:attr(data-name);display:block;font-size:15px;color:var(--rust)}
+ .is-new11 code{font-size:16px}
+ .is-new11 .tiny{padding-top:12px}
+}

@@ -2509,7 +2509,6 @@
         #school .brand small,
         #presenter,
         #full,
-        #notes,
         #font {
           display: none;
         }
@@ -2898,7 +2897,7 @@
             <img src="../img/studio/book.svg" alt="" /><span id="brand"></span><small id="course"></small>
           </div>
           <div class="tools right">
-            <button type="button" id="notes"></button><button type="button" id="presenter"></button>
+            <button type="button" id="presenter"></button>
             <button type="button" id="font"></button><button type="button" id="lang"></button
             ><button type="button" id="full"></button>
           </div>
@@ -4636,7 +4635,6 @@
           $("brand").textContent = T("慈濟大學課程", "Tzu Chi University");
           $("course").textContent = pad(ch + 1) + "　" + chapters[ch][2];
           $("lang").textContent = T("English", "中文");
-          $("notes").innerHTML = icon("notes") + T("講者提示", "Notes");
           $("presenter").textContent = T("講者視窗", "Presenter");
           $("font").textContent = document.body.classList.contains("large") ? "A−" : "A＋";
           $("font").title = T("切換放大閱讀", "Toggle large print");
@@ -5758,8 +5756,6 @@
               return indexDialog();
             case "missions":
               return missionDialog();
-            case "notes":
-              return displayNotes();
             case "presenter":
             case "openNotes":
               return openPresenter();

@@ -116,6 +116,16 @@ function aiPractice(){
  const a=promptSets(), index=paper?2:state.prompt
  return `<div class="excerpt">${noteLead()}<blockquote lang="en">${quote.replace('yoga','<mark>yoga</mark>')}</blockquote>${shotButton('yoga',T('看原文截圖','View the excerpt'))}</div><div class="aiPanel">${tabs(a.map(x=>x[0]),'prompt',index)}<p>${a[index][1]}</p><div class="response">${bold(T('回答的範例','Example reply'))}${a[index][2]}</div>${inline(btn('copy',T('複製指令和原句','Copy prompt'),'under','prompt'),btn('manual',T('免金鑰流程','Without a key'),'under'))}</div>`
 }
+// Prices and features were read on the two official sites on 24 December 2026.
+function comparison(){
+ const head=['','Zotero 11','EndNote 2025']
+ const rows=[choose(['價錢','Price'],['軟體免費。雲端送 300 MB，2 GB 一年 20 美元','Free, with 300 MB online. 2 GB is US$20 a year'],['原價 275 美元，學生 150 美元，買一次就好','US$275, or US$150 for students, paid once']),
+  choose(['AI','AI'],['靠外掛，要自己裝、自己選','Through plugins you install and choose'],['內建，能摘要、問 PDF、翻譯','Built in. Summarize, ask and translate']),
+  choose(['最近的新東西','What’s new'],['搜尋、多視窗、引用帶頁碼','Search, windows and page numbers in citations'],['另外推出雲端版 EndNote Fusion','A separate cloud version, EndNote Fusion']),
+  choose(['接 Obsidian','Obsidian'],['可以，今天用的是 ZotMax','Yes, with ZotMax as we did today'],['官網沒有提到','Not mentioned on its website'])]
+ return `<table class="versus"><thead><tr>${head.map(h=>h?`<th scope="col">${h}</th>`:'<td></td>').join('')}</tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${r[0]}</th><td data-name="${head[1]}">${r[1]}</td><td data-name="${head[2]}">${r[2]}</td></tr>`).join('')}</tbody></table>`+
+  helper(T('2026 年 12 月 24 日查的官網。價錢會變，學校有沒有授權請問圖書館。','From both websites on 24 December 2026. Prices change. Ask your library about a campus licence.'))
+}
 const chapterStart=lesson.chapters.map((_,c)=>pages.find(p=>p.chapter===c).n)
 function interactive(id){
  const jump=(to,text)=>btn('go',text+icon('forward'),'jumpTo',pageOf(to))
@@ -141,6 +151,12 @@ function interactive(id){
  case 'question':return writeQuestion()
  case 'mine':return inline(btn('copy',T('再複製一次問題','Copy my question again'),'btn','short'),btn('download',T('下載練習筆記','Download practice note'),'under'))
  case 'ai':return aiPractice()
+ case 'new11':return row(T('插入引用','Citing'),T('邊看 PDF 邊引用，它會建議你正在看的那一頁','With a PDF open, it suggests the page you’re reading'))+
+  row(T('搜尋列','Search bar'),T('一次打好幾個條件，例如','Type several conditions, such as')+' <code>burnout by:hsu after:2020</code>')+
+  row(T('視窗和分頁','Windows and tabs'),T('可以開好幾個視窗，把文獻庫和文章分開看','Open several windows to keep the library and a paper apart'))+
+  row(T('文獻很多時','Large libraries'),T('官方說，2 萬筆的文獻庫打開快了約 30%','Zotero says a 20,000-item library appears about 30% sooner'))+
+  helper(T('官方的更新說明沒有提到 AI。想用 AI，還是靠 ZotMax 這類外掛。','The release notes don’t mention AI. That still comes from plugins such as ZotMax.'))
+ case 'compare':return comparison()
  case 'end':return hand(personal())+inline(btn('download',icon('save')+T('下載練習筆記','Download practice note')),btn('copy',T('複製筆記','Copy note'),'under','full'))+helper(T('下載的是練習用的。已經同步的人，以 Obsidian 裡 Hsu 那則為準。','The download is for practice. If you synced, use the Hsu note in Obsidian.'))+(paper?source('paper'):btn('kit',T('下載簡報與示範包','Slides and practice files'),'under'))
  default:return ''
  }

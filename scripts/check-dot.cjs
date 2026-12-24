@@ -257,10 +257,7 @@ async function layout(browser,root,en){
     assert.equal(await page.locator(".sheet").count(),4);
   }
   await page.close();
-  const script=fs.readFileSync("dist/class/dot-script"+suffix+".md","utf8");
-  assert.equal(script.match(/^## /gm).length,28);
-  assert.equal((await PDFDocument.load(fs.readFileSync("dist/class/dot-script"+suffix+".pdf"))).getPageCount(),16);
-  console.log("✓",en?"en":"zh","·",count,"alternate slide states, responsive worksheet and 16 script pages");
+  console.log("✓",en?"en":"zh","·",count,"alternate slide states and responsive worksheet");
 }
 withSite(async (browser,root)=>{
   for(const en of [false,true])await layout(browser,root,en);
