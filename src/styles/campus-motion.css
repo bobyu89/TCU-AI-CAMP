@@ -1,0 +1,119 @@
+/* Only interaction feedback on the course website. The lesson players are independent. */
+@media (prefers-reduced-motion: no-preference) {
+  .campus :is(.explore, .begin, .btn, .formats a, .views button, .guide-actions a, .guide-actions button, .tools button) {
+    transition: scale .16s ease, transform .2s ease, background-color .18s;
+  }
+  .campus :is(.explore, .begin, .btn, .formats a, .views button, .guide-actions a, .guide-actions button, .tools button):active:not(:disabled) {
+    scale: .965;
+    transition-duration: .07s;
+  }
+
+  /* Keep the view switch in place while the course rows settle. */
+  #course-list[data-view] article { animation: catalog-in .26s ease-out backwards; }
+  #course-list[data-view=list] article { animation-name: row-in; }
+  #course-list article:nth-child(2) { animation-delay: 35ms; }
+  #course-list article:nth-child(3) { animation-delay: 70ms; }
+  #course-list article:nth-child(4) { animation-delay: 105ms; }
+  @keyframes row-in { from { opacity: .55; translate: -8px 0; } }
+  @keyframes catalog-in { from { opacity: .55; translate: 0 8px; } }
+
+  .guide-index nav [aria-current] svg { animation: mark-section .3s ease-out; }
+  @keyframes mark-section { 45% { translate: 0 -3px; rotate: -7deg; } }
+  .campus dialog.tcu-modal[open] { animation: catalog-in .19s ease-out; }
+  .campus dialog.tcu-modal[open]::backdrop { animation: dim-in .17s ease-out; }
+  @keyframes dim-in { from { opacity: 0; } }
+
+  .guide .next-mission {
+    display: flex;
+    overflow: hidden;
+    visibility: hidden;
+    max-height: 0;
+    opacity: 0;
+    margin-bottom: 0;
+    font-size: .91rem;
+    transition: max-height .26s ease, margin-bottom .26s ease, opacity .2s ease, visibility .26s;
+  }
+  .guide .is-next .next-mission {
+    visibility: visible;
+    max-height: 1.8em;
+    opacity: 1;
+    margin-bottom: .38rem;
+  }
+  .guide .itinerary li:not(:last-child)::before {
+    border: 0;
+    width: 2px;
+    background: linear-gradient(var(--pen), var(--pen)) top / 100% 0 no-repeat,
+      repeating-linear-gradient(var(--rule) 0 5px, transparent 5px 9px);
+    transition: background-size .42s ease;
+  }
+  .guide .itinerary li.is-met:not(:last-child)::before { background-size: 100% 100%, auto; }
+  .guide .step-no[data-pulse] { animation: stamp .44s ease-out; }
+  @keyframes stamp {
+    0% { scale: .78; }
+    35% { scale: 1.12; }
+    65% { scale: .97; }
+  }
+  /* Keep the burst clear of the adjacent title, including on narrow phones. */
+  .step-no[data-pulse]::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    width: .23rem;
+    height: .58rem;
+    border-radius: 40%;
+    color: var(--pen);
+    --radius: clamp(1.6rem, 4vw, 1.95rem);
+    --inset: calc(var(--radius) * .70);
+    box-shadow:
+      0 calc(-1 * var(--radius)) var(--golden),
+      var(--inset) calc(-1 * var(--inset)) currentColor,
+      var(--radius) 0 var(--golden),
+      var(--inset) var(--inset) currentColor,
+      0 var(--radius) var(--golden),
+      calc(-1 * var(--inset)) var(--inset) currentColor,
+      calc(-1 * var(--radius)) 0 var(--golden),
+      calc(-1 * var(--inset)) calc(-1 * var(--inset)) currentColor;
+    animation: scatter .42s ease-out both;
+  }
+  [data-course=literature] .step-no[data-pulse]::after {
+    width: .38rem; border-radius: 100% 0; rotate: 30deg;
+  }
+  [data-course=assistant] .step-no[data-pulse]::after {
+    width: .35rem; height: .35rem; border-radius: 0; animation-timing-function: steps(6);
+  }
+  [data-course=obsidian] .step-no[data-pulse]::after {
+    width: .36rem; height: .36rem; border-radius: 1px; rotate: 45deg;
+  }
+  @keyframes scatter {
+    0% { transform: scale(.55); opacity: 0; }
+    32% { opacity: 1; }
+    100% { transform: scale(1.24); opacity: 0; }
+  }
+  .campus input[data-pulse] { animation: stamp .36s ease-out; }
+  .guide .mission-tools label, .guide .memo label, .notes-site .tasks li { transition: color .22s, background-color .22s; }
+  .guide .tcu-label [data-pulse] { animation: count-up .32s ease-out; }
+  @keyframes count-up { from { opacity: .55; translate: 0 4px; } }
+
+  .worksheet label:has(textarea) strong { position: relative; display: inline-block; }
+  .worksheet label:has(textarea) strong::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -2px;
+    height: 2px;
+    background: var(--pen);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .26s ease;
+  }
+  .worksheet label:focus-within strong::after { transform: scaleX(1); }
+  .worksheet textarea { transition: border-color .2s, background-color .2s; }
+  .worksheet textarea:focus { background-color: color-mix(in srgb, var(--wash) 45%, var(--sheet)); }
+  .guide [data-finish][data-pulse] { animation: stamp .36s ease-out; }
+  .guide .formats a { position: relative; }
+  .guide .formats a[data-pulse] { animation: download-tap .48s ease-out; }
+  @keyframes download-tap {
+    0% { scale: .96; }
+    24% { box-shadow: inset 0 0 0 2px var(--pen); }
+    100% { scale: 1; }
+  }
+}

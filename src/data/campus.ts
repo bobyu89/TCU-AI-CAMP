@@ -31,7 +31,7 @@ export type Course = {
   // review：按「完成專案」之前，學員自己確認的事。
   project: { title: Text; brief: Text; fields: { label: Text; hint: Text }[]; review?: Text[] };
 };
-// 開場簡報。現在是佔位頁 public/opening/index.html，正式版做好後換掉那個檔，或改這裡的 path。
+// 開場導覽和首頁共用四堂課的順序與連結。
 // 開場沒有任務和徽章，所以不放進 courses。
 export const opening = {
   path: "opening/",

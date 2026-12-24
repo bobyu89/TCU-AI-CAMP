@@ -1,5 +1,6 @@
 // English equivalents of the original lesson and interface text, including copyable prompts.
 window.TcuEnglish = {
+  "開場｜慈濟大學課程": "Opening | Tzu Chi University courses",
   "慈濟大學課程｜Bob 的學習森林": "Tzu Chi University courses | Bob’s Learning Forest",
   "跳到主要內容": "Skip to main content",
   "Bob 的學習森林，回首頁": "Bob’s Learning Forest, home",

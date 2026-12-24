@@ -1,4 +1,6 @@
 ---
+import NotesNav from "../../../../components/NotesNav.astro";
+import "../../../../styles/notes-site.css";
 import Base from "../../../../layouts/Base.astro";
 import { course } from "../../../../data/obsidian-course";
 import { wsParts, wsSteps, wsRules, demoDois, dailyFlow, wsCheck, openrouterIntro } from "../../../../data/obsidian-course/workshop";
@@ -20,7 +22,7 @@ const steps = wsSteps.map((s, i) => {
 
 <Base title={`實體工作坊｜${course.title}`} current="research" description="Obsidian 研究筆記課實體工作坊：從下載到 AI 寫好第一份讀書筆記，每一步都有截圖。">
   <div class="wrap">
-    <p class="crumb"><a href={root}>← 回 {course.title}</a></p>
+    <NotesNav />
     <header class="head course-intro">
       <div>
         <p class="eyebrow">實體工作坊　網頁版步驟</p>
@@ -155,9 +157,6 @@ const steps = wsSteps.map((s, i) => {
 </script>
 
 <style>
-  .crumb {
-    margin: 1.4rem 0 0.6rem;
-  }
   .head h1 {
     font-size: clamp(1.9rem, 5vw, 3rem);
     margin: 0.3rem 0;

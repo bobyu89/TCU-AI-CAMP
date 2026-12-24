@@ -1,7 +1,12 @@
 ---
+import field from "../../data/forest-workshop/art/field3.webp";
+import writing from "../../data/forest-workshop/art/writing1.webp";
 import Base from "../../layouts/Base.astro";
 import Words from "../../components/Words.astro";
-import Progress from "../../components/Progress.astro";
+import GuideIndex from "../../components/GuideIndex.astro";
+import GuideIcon from "../../components/GuideIcon.astro";
+import CoursePoster from "../../components/CoursePoster.astro";
+import SceneDetails from "../../components/SceneDetails.astro";
 import Badge from "../../components/Badge.astro";
 import { courses } from "../../data/campus";
 import "../../styles/course.css";
@@ -12,8 +17,15 @@ export function getStaticPaths() {
 const id = Astro.params.course!;
 const course = courses[id];
 const n = Object.keys(courses).indexOf(id) + 1;
+const nextId = Object.keys(courses)[n];
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const first = Object.values(course.units)[0];
+const scenes: Record<string, string> = {
+  html: "img/studio/nursing-3.webp",
+  literature: "nursing-lab/tcu/forest.webp",
+  assistant: "class/pixel/lab.webp",
+  obsidian: "img/studio/notes-3d.webp",
+};
 const focus: Record<string, [string, string]> = {
   html: ["研究簡報表達力", "with AI"],
   literature: ["三個工具", "three tools"],
@@ -25,41 +37,45 @@ const opening: [string,string] = [course.title[0].slice(0,-accent[0].length), co
 const local = (url: string) => url.startsWith("https:") ? url : base + url;
 ---
 <Base title={course.title[0] + "｜慈濟大學課程"} description={course.result[0]} unit="guide">
+  {id==="assistant" && <style is:inline set:html={`@font-face{font-family:Dot;src:url("${base}class/pixel/fusion.woff2");font-display:swap}`} />}
   <div class="guide" data-course={id}>
     <header class="opening">
       <div class="wrap spread">
         <div class="message">
-          <div class="guide-meta"><span><a href={base+"#courses"}>← <Words text={["課程目錄","Courses"]} /></a>　/　0{n}</span><span class="duration"><Words text={course.time} /></span></div>
-          <h1><Words text={opening}/><em><Words text={accent}/></em></h1>
+          <div class="guide-meta">
+            <a class="chapter" href={base+"#courses"}><b>0{n}</b><Words text={["課程目錄","Courses"]} /></a>
+            <span class="duration"><GuideIcon name="time"/><Words text={course.time} /></span>
+          </div>
+          <h1 id="course-title"><Words text={opening}/><em><Words text={accent}/></em></h1>
           <p class="lead"><Words text={course.summary}/></p>
-          <dl>
-            <dt><a href="#map"><Words text={["課綱","Outline"]}/></a></dt><dd><Words text={course.outline}/></dd>
-            <dt><a href="#prep"><Words text={["準備","Bring"]}/></a></dt><dd><Words text={course.kit}/></dd>
-            <dt><a href="#project"><Words text={["作品","Project"]}/></a></dt><dd><Words text={course.result}/></dd>
-          </dl>
           <div class="guide-actions">
             <a class="btn btn-primary" href={base+first.path} data-resume><Words text={["開始上課 →","Start lesson →"]}/></a>
             {id==="html" && <a hidden data-new-talk data-open="slides" href={base+first.path}><Words text={["開啟 38 頁新課","Open the new 38-slide lesson"]}/></a>}
-            <a href="#resources"><Words text={["教材下載","Downloads"]}/></a>
-            <a href="#project"><Words text={["我的專案","My project"]}/></a>
+            <a href="#map" class="map-link"><Words text={["學習地圖","Learning map"]}/> ↓</a>
           </div>
+          <div class="tcu-bookmark" data-tcu-bookmark hidden></div>
         </div>
-        <div class="cover-desk">
-          {id==="assistant" ? <div class="lab-art" aria-hidden="true" style={{backgroundImage:"url("+base+"class/pixel/stages.webp)"}} /> : <img src={base+"img/studio/"+course.art+"-3d.webp"} alt="" width="768" height="512" fetchpriority="high" />}
-          <svg viewBox="0 0 600 400" aria-hidden="true" fill="none" stroke="#493ac5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M79 114q-23-22-49-20m65-8L74 58m43 16-2-23M484 306q-12 21 11 24c25 3 18-28 4-16q-16 18 34 42"/>
-            <path d="m511 56 7 23 22 5-23 5-6 22-6-23-22-5 22-5Z" fill="#ffdf62"/>
-            <path d="m95 295 6 16 15 5-15 3-4 19-5-18-15-3 15-6Z" />
-          </svg>
-          <div class="bookmark"><Progress item={course}/></div>
+        <div class="scene" aria-hidden="true">
+          <img src={base+scenes[id]} alt="" fetchpriority="high" />
+          <SceneDetails id={id}/>
+          {id==="assistant" && <>
+            <div id="guide-dot"></div>
+            <script is:inline src={base+"class/pixel/robot.js"}></script>
+            <script is:inline>
+              if (window.dotSprite) document.getElementById("guide-dot").innerHTML = window.dotSprite(0);
+            </script>
+          </>}
         </div>
       </div>
     </header>
 
+    <GuideIndex item={course}/>
+
     <div class="wrap desk">
       <aside class="supplies" id="prep">
         <section class="memo">
-          <h2><Words text={["上課前準備","Before class"]}/></h2>
+          <h2><GuideIcon name="prep"/><Words text={["上課前準備","Before class"]}/></h2>
+          <p class="kit"><Words text={course.kit}/></p>
           <ul>
             {course.prep.map((p,k) => <li>
               <label><input type="checkbox" data-prep={k} /><Words text={p.title}/></label>
@@ -67,13 +83,18 @@ const local = (url: string) => url.startsWith("https:") ? url : base + url;
             </li>)}
           </ul>
         </section>
+        <div class="field-art" aria-hidden="true">
+          {id==="assistant" ? <div class="lab-art" style={{backgroundImage:"url("+base+"class/pixel/stages.webp)"}} /> :
+            <img src={id==="literature" ? field.src : base+"img/studio/"+(id==="html" ? "nursing-2" : "laptop")+".webp"} alt="" loading="lazy" />}
+        </div>
         <Badge item={course} />
       </aside>
       <section class="itinerary" id="map">
         <div class="guide-heading">
-          <h2><Words text={["學習地圖","Learning map"]}/></h2>
+          <h2><GuideIcon name="map"/><Words text={["學習地圖","Learning map"]}/></h2>
           <button type="button" class="tcu-help-link" data-tcu-help><Words text={["我跟不上","I need help"]}/></button>
         </div>
+        <p class="outline"><Words text={course.outline}/></p>
         <p class="guide-note"><Words text={["點任務名稱回到教材。手動打勾的項目請親自試做，其他項目會跟著課堂紀錄更新。","Select a title to open the lesson. Tick tasks you have tried. Activities with a live count update from your classwork."]}/></p>
         {id==="obsidian" && <p class="guide-note"><a href={base+"workshop/obsidian/#short-agenda"}><Words text={["線上課 90 分鐘，另有 80 分鐘參考大綱","90-minute online class and optional 80-minute outline"]}/></a></p>}
         <ol>
@@ -97,10 +118,11 @@ const local = (url: string) => url.startsWith("https:") ? url : base + url;
     <section class="workbench" id="project">
       <div class="wrap project-layout">
         <div class="project-intro">
-          <span class="eyebrow"><Words text={["課堂小專案","CLASS PROJECT"]}/></span>
+          <span class="eyebrow"><GuideIcon name="project"/><Words text={["課堂小專案","CLASS PROJECT"]}/></span>
           <h2><Words text={course.project.title}/></h2>
+          <p class="result"><Words text={course.result}/></p>
           <p><Words text={course.project.brief}/></p>
-          {id==="assistant" ? <div class="lab-art" aria-hidden="true" style={{backgroundImage:"url("+base+"class/pixel/stages.webp)"}} /> : <img src={base+"img/studio/"+course.art+".webp"} loading="lazy" alt="" width="460" height="460" />}
+          {id==="assistant" ? <div class="lab-art" aria-hidden="true" style={{backgroundImage:"url("+base+"class/pixel/stages.webp)"}} /> : <img src={id==="literature" ? writing.src : base+"img/studio/"+(id==="html" ? "desk" : "notes-3d")+".webp"} loading="lazy" alt="" />}
           <p class="guide-note"><Words text={["只存在這個瀏覽器，清除網站資料後會消失。請下載留存，勿填入病人資料、個資或金鑰。","Saved in this browser only. Download a copy before clearing site data. Keep patient data, personal details and keys out of your work."]}/></p>
         </div>
         <div class="worksheet">
@@ -114,7 +136,7 @@ const local = (url: string) => url.startsWith("https:") ? url : base + url;
             <p data-work-summary></p>
             <a class="btn btn-quiet" href={base+first.path+"?page=34"} data-open="slides" data-page="34"><Words text={["編輯五頁研究簡報 →","Edit five slides →"]}/></a>
           </> : course.project.fields.map((f,k) =>
-            <label><strong>0{k+1}　<Words text={f.label}/></strong><textarea data-answer={k} rows="3" maxlength="1400" placeholder={f.hint[0]} data-placeholder={f.hint[1]} autocomplete="off"></textarea></label>
+            <label><strong><span class="field-num">0{k+1}</span><Words text={f.label}/></strong><textarea data-answer={k} rows="3" maxlength="1400" placeholder={f.hint[0]} data-placeholder={f.hint[1]} autocomplete="off"></textarea></label>
           )}
           {course.project.review && <fieldset class="review">
             <legend><Words text={["交出去之前，自己先查一次","Check it yourself before you finish"]}/></legend>
@@ -133,7 +155,7 @@ const local = (url: string) => url.startsWith("https:") ? url : base + url;
     </section>
 
     <section class="wrap materials" id="resources">
-      <h2><Words text={["教材與下載","Materials and downloads"]}/></h2>
+      <h2><GuideIcon name="resources"/><Words text={["教材與下載","Materials and downloads"]}/></h2>
       <p class="guide-note"><Words text={["HTML 保留互動，可離線開啟。PDF 適合列印，線上工具和延伸連結仍需網路。","HTML keeps the interactive slides available offline. PDF is for print. Web tools and external links still require internet access."]}/></p>
       {Object.entries(course.units).map(([key,u]) =>
         <div class="material">
@@ -158,7 +180,19 @@ const local = (url: string) => url.startsWith("https:") ? url : base + url;
           <a href={base+"class/dot-script-en.md"} download>English MD ↓</a>
         </div>
       </div>}
-      <a href={base+"backpack/"} class="btn btn-quiet"><Words text={["打開學習背包 →","Open my backpack →"]}/></a>
+      <div class="onward">
+        <a href={base+"backpack/"} class="btn btn-quiet"><Words text={["打開學習背包 →","Open my backpack →"]}/></a>
+        <a class="next-course" href={nextId ? base+"courses/"+nextId+"/" : base+"#courses"}>
+          {nextId && <span class="miniature"><CoursePoster id={nextId}/></span>}
+          <span>
+            {nextId ? <>
+              <small><Words text={["下一堂課","Next lesson"]}/>　/　0{n+1}</small>
+              <strong><Words text={courses[nextId].title}/></strong>
+            </> : <strong><Words text={["回到課程目錄","Back to courses"]}/></strong>}
+          </span>
+          <GuideIcon name="next"/>
+        </a>
+      </div>
     </section>
   </div>
 </Base>

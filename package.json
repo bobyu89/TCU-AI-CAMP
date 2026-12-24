@@ -9,6 +9,7 @@
     "build": "npm run build:forest && astro build && node scripts/offline.mjs",
     "preview": "astro preview",
     "export:decks": "node scripts/export-deck.cjs",
+    "check:campus": "node scripts/check-campus.cjs",
     "check:mobile": "node scripts/check-mobile.cjs",
     "package:dot": "node scripts/package-dot.cjs",
     "check:dot": "node scripts/check-dot.cjs",

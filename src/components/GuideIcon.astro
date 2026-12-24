@@ -1,0 +1,17 @@
+---
+const strokes = {
+  slides: "M2 4h20M4 4v12h16V4M12 16v5m-4 0 4-3 4 3 M8 12l3-3 2 2 3-3",
+  prep: "M8 5H5v16h14V5h-3 M9 3h6v4H9z M8 13l3 3 5-6",
+  map: "M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3z M9 3v15m6-12v15",
+  project: "M2 19V5h7l2 3h10v3 M2 19h17l3-8H6z",
+  resources: "M12 3v12m-5-5 5 5 5-5 M4 15v5h16v-5",
+  time: "M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0 M12 7v5l3 2",
+  up: "M5 11l7-7 7 7m-7-7v16",
+  next: "M13 5l7 7-7 7m7-7H4",
+  reset: "M3 4v6h6 M3.6 10A8.5 8.5 0 1 1 5 17",
+};
+interface Props { name: keyof typeof strokes }
+---
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d={strokes[Astro.props.name]} />
+</svg>

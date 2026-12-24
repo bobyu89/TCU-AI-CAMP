@@ -1,0 +1,85 @@
+/* The desktop dock on course pages. Phones keep the navigation at the top. */
+.dock { display: none; }
+html[lang^=zh] .dock-en, html[lang=en] .dock-zh { display: none !important; }
+
+@media screen and (min-width: 68rem) and (min-height: 34rem) {
+  html.has-dock { scroll-padding-bottom: 7rem; }
+  /* Let the last line of the page scroll clear of the dock. */
+  .has-dock .foot, .has-dock body:not(:has(.foot)) { padding-bottom: 6.8rem; }
+  .has-dock #tcu-note { bottom: 7.2rem; }
+  .has-dock .toc { max-height: calc(100vh - 15rem); }
+
+  .dock {
+    position: fixed;
+    z-index: 25;
+    bottom: 1rem;
+    left: 50%;
+    translate: -50%;
+    display: flex;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    box-sizing: border-box;
+    height: 4.1rem;
+    padding: 0 .55rem;
+    color: #15354d;
+    background: #fffaf0;
+    border: 1px solid #daceb4;
+    border-radius: .4rem;
+    box-shadow: 0 .6rem 1.9rem #15223a3d, 0 1px 3px #15223a26;
+    font: 600 .875rem/1.4 "Inter", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif;
+    white-space: pre;
+  }
+  .dock a {
+    --accent: #15354d;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: .42rem;
+    padding: 0 .6rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  .dock [data-key=html] { --accent: #a14122; }
+  .dock [data-key=literature] { --accent: #20604d; }
+  .dock [data-key=assistant] { --accent: #34438e; }
+  .dock [data-key=obsidian] { --accent: #63459c; }
+  .dock img { width: 3.3rem; height: 2.2rem; flex: none; object-fit: cover; border-radius: .15rem; }
+  .dock b { color: var(--accent); font: italic 700 1.05rem Georgia, serif; }
+  .dock [data-key=backpack] { border-left: 1px solid #daceb4; margin-left: .3rem; padding-left: .9rem; }
+
+  .dock a:hover { color: var(--accent); }
+  .dock a:not(.dock-go)::after {
+    content: "";
+    position: absolute;
+    inset: auto .6rem 0;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .dock a:is(:hover, [aria-current])::after { transform: none; }
+  .dock [aria-current] { color: var(--accent); font-weight: 750; }
+  /* The current lesson's cover stands above the strip, like a tab in a notebook. */
+  .dock [aria-current] img { width: 4.8rem; height: 3.2rem; margin-top: -1.5rem; box-shadow: 0 0 0 3px #fffaf0, 0 3px 10px #15223a4d; }
+
+  .dock .dock-go {
+    align-self: center;
+    min-height: 2.75rem;
+    margin-left: .3rem;
+    padding: 0 1rem;
+    color: #fff;
+    background: #15354d;
+    border-radius: .3rem;
+  }
+  .dock .dock-go:hover { color: #fff; background: #a23b22; }
+  .dock a:focus-visible { outline: 3px solid #e78437; outline-offset: -3px; }
+  .dock .dock-go:focus-visible { outline-offset: 3px; }
+}
+/* Narrow laptops: names fit once only the current lesson keeps its cover. */
+@media screen and (min-width: 68rem) and (max-width: 82.99rem) {
+  .dock a:not([aria-current]) img { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dock a::after { transition: transform .2s; }
+  .dock .dock-go { transition: background-color .18s; }
+}

@@ -1,0 +1,53 @@
+---
+import GuideIcon from "./GuideIcon.astro";
+import Progress from "./Progress.astro";
+import Words from "./Words.astro";
+import type { Course } from "../data/campus";
+interface Props { item: Course }
+const { item } = Astro.props;
+---
+<div class="guide-index">
+  <div class="wrap">
+    <nav aria-labelledby="course-title">
+      <a href="#prep"><GuideIcon name="prep"/><Words text={["準備","Bring"]}/></a>
+      <a href="#map"><GuideIcon name="map"/><Words text={["課綱","Outline"]}/></a>
+      <a href="#project"><GuideIcon name="project"/><Words text={["我的專案","My project"]}/></a>
+      <a href="#resources"><GuideIcon name="resources"/><Words text={["教材下載","Downloads"]}/></a>
+    </nav>
+    <Progress item={item} showBookmark={false}/>
+    <a class="top-jump" href="#campus-start"><GuideIcon name="up"/><span class="sr-only"><Words text={["回到課程開頭","Back to course start"]}/></span></a>
+  </div>
+</div>
+<script>
+  const bar = document.querySelector<HTMLElement>(".guide-index")!;
+  const hero = document.querySelector<HTMLElement>(".guide .opening")!;
+  const links = Array.from(bar.querySelectorAll<HTMLAnchorElement>("nav a"));
+  const sections = links.map(link => document.querySelector<HTMLElement>(link.hash)!);
+  let active = "";
+  function updateLocation() {
+    const pinned = hero.getBoundingClientRect().bottom <= 1;
+    bar.classList.toggle("pinned", pinned);
+    const threshold = bar.offsetHeight + Math.min(140, window.innerHeight * .25);
+    const tops = sections.map(el => el.getBoundingClientRect().top);
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    // Prep and outline occupy the same row on a wide screen.
+    let index = atEnd ? sections.length - 1 : tops.findLastIndex(top => top <= threshold);
+    if (index === 1 && tops[0] === tops[1] && location.hash === "#prep") index = 0;
+    const hash = pinned ? links[index]?.hash || "" : "";
+    if (active === hash) return;
+    active = hash;
+    links.forEach(link => {
+      if (link.hash === hash) link.setAttribute("aria-current","location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  const observer = new ResizeObserver(() => {
+    bar.parentElement!.style.setProperty("--index-height", bar.offsetHeight + "px");
+    updateLocation();
+  });
+  observer.observe(bar);
+  observer.observe(hero);
+  window.addEventListener("scroll", updateLocation, {passive:true});
+  window.addEventListener("hashchange", updateLocation);
+  updateLocation();
+</script>

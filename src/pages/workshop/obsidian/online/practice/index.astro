@@ -1,10 +1,11 @@
 ---
+import NotesNav from "../../../../../components/NotesNav.astro";
+import "../../../../../styles/notes-site.css";
 import Base from "../../../../../layouts/Base.astro";
 import { course, mdSyntax } from "../../../../../data/obsidian-course";
 
 // 線上課的 Markdown 練習頁：左邊打符號，右邊即時顯示結果；寫完複製貼到 Obsidian 的「我的第一則筆記」。
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-const root = `${base}workshop/${course.slug}/`;
 const starter = `在這裡開始寫。不知道符號怎麼打，按上面的按鈕插入，再改成你的內容。
 `;
 const tasks = [
@@ -32,7 +33,7 @@ const inserts = [
 
 <Base title={`Markdown 練習｜${course.title}`} current="research" description="Markdown 練習頁：左邊打符號、右邊即時看結果，寫完複製貼到 Obsidian。">
   <div class="wrap">
-    <p class="crumb"><a href={root}>← 回 {course.title}</a></p>
+    <NotesNav />
     <header class="head course-intro">
       <div>
         <p class="eyebrow">線上課　換你做</p>
@@ -246,9 +247,6 @@ const inserts = [
 </script>
 
 <style>
-  .crumb {
-    margin: 1.4rem 0 0.6rem;
-  }
   .head h1 {
     font-size: clamp(2rem, 5vw, 3rem);
     margin: 0.3rem 0;

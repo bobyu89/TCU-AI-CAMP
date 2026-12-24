@@ -61,7 +61,7 @@ Obsidian 線上課以 90 分鐘為主，`/workshop/obsidian/#short-agenda` 保�
 | 內容 | 頁面路徑 | 要改哪裡 |
 | --- | --- | --- |
 | 入口 | `/` | `src/pages/index.astro` |
-| 開場（目前是佔位頁） | `/opening/` | `public/opening/index.html` |
+| 開場與選課導覽 | `/opening/` | `src/pages/opening.astro` |
 | **Obsidian 研究筆記課** 首頁 | `/workshop/obsidian/` | `src/pages/workshop/obsidian/index.astro` |
 | 線上課投影 | `/workshop/obsidian/online/slides/` | `src/pages/workshop/obsidian/online/slides/index.astro` |
 | Markdown 練習頁 | `/workshop/obsidian/online/practice/` | 同上資料夾的 `practice/` |
@@ -145,6 +145,7 @@ npm run build
 npm run export:decks
 npm run build
 npm run check:mobile
+npm run check:campus  # 從首頁走到課程、教材和背包，確認進度保留；檢查每個子頁面的懸浮欄
 npm run check:decks
 npm run check:learning
 ```

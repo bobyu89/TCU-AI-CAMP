@@ -1,4 +1,6 @@
 ---
+import NotesNav from "../../../../components/NotesNav.astro";
+import "../../../../styles/notes-site.css";
 import Base from "../../../../layouts/Base.astro";
 import { course } from "../../../../data/obsidian-course";
 import { nextParts, nextSteps, nextLessons, askPrompts, nextCheck } from "../../../../data/obsidian-course/next";
@@ -14,7 +16,7 @@ const steps = nextSteps.map((s, i) => ({ ...s, i }));
 
 <Base title={`回家後的進階｜${course.title}`} current="research" description="Obsidian 研究筆記課的課後進階：找得回來、ZotMax 已經排好的文獻矩陣、讓 Claude Code 讀你的筆記庫。用工作坊做好的筆記庫接著練。">
   <div class="wrap">
-    <p class="crumb"><a href={root}>← 回 {course.title}</a></p>
+    <NotesNav />
     <header class="head course-intro">
       <div>
         <p class="eyebrow">課後自學　網頁版步驟</p>
@@ -131,9 +133,6 @@ const steps = nextSteps.map((s, i) => ({ ...s, i }));
 </script>
 
 <style>
-  .crumb {
-    margin: 1.4rem 0 0.6rem;
-  }
   .head h1 {
     font-size: clamp(1.9rem, 5vw, 3rem);
     margin: 0.3rem 0;

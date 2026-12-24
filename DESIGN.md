@@ -1,17 +1,23 @@
 # 慈濟大學課程視覺規範
 
-## 課程網站首頁
+## 課程網站
 
-首頁用花蓮山海和學習森林的三個角色串起四堂課。米白紙底、深藍標題和金色細線只套用在首頁。各課入口直接使用課堂的手繪講者、森林研究室、dot 像素場景和立體筆記本。圖文和清單共用同一份內容、連結與進度。
+首頁用花蓮山海和學習森林的三個角色串起四堂課。首頁、開場、課程介紹與學習背包共用米白色導覽列和書本標誌。各課入口直接使用課堂的手繪講者、森林研究室、dot 像素場景和立體筆記本。圖文和清單共用同一份內容、連結與進度。
 
 - 課程目錄最上面是開場，用兔子對小鳥說話的插圖。標題、說明和連結在 `src/data/campus.ts` 的 `opening`。
-- 首頁版面在 `src/pages/index.astro` 和 `src/styles/campus.css`。新增課程時，在 `covers` 指定插圖，並在 `links` 指定教材入口。首頁標誌和山海主圖放在 `public/img/campus/`。
+- 首頁版面在 `src/pages/index.astro` 和 `src/styles/campus.css`。新增課程時，在 `src/components/CoursePoster.astro` 的 `covers` 指定插圖，並在 `links` 指定教材入口。首頁標誌和山海主圖放在 `public/img/campus/`。
+- 子頁面下方的懸浮欄在 `public/learn/dock.js` 和 `dock.css`，只在電腦寬度（1088px 以上）出現。課名取自 `src/data/campus.ts`，小插圖是 `public/img/campus/dock-*.webp`，換課程封面時一起換。首頁、投影和講義不放。
 - 中文標題使用 Noto Serif CJK TC Bold 的字型子集，授權見 `src/assets/OFL.txt`。替換標題時可同步更新 `src/assets/campus.woff`。
-- 課程頁、投影與講義各自保留原來的主題。首頁圖像與樣式不會套用到教材。
+- `src/styles/campus-base.css` 管理網站共用色與字型。課程介紹和學習背包使用 `src/styles/course.css`。投影與講義維持原版。
+- 課程介紹從開場插畫、準備清單、學習地圖到專案與下載區都延續各課主題。研究簡報用手繪講者和暖色點陣紙，文獻課用森林研究室，dot 用深色像素實驗室，Obsidian 用紫色立體筆記本。
+- `GuideIndex.astro` 顯示準備、課綱、專案、下載及分段進度。導覽捲到頂端後固定，依實際高度預留跳轉空間。桌面並列準備與課綱時，依點選的章節標示位置。續課頁碼放在開場按鈕下，不影響導覽高度。
+- `SceneDetails.astro` 負責插畫上的紙飛機、螢火蟲、像素星光與軌跡。動態只在使用者允許時播放。共用圖示放在 `GuideIcon.astro`。課程順序、下一堂連結和進度段數從 `src/data/campus.ts` 取得。
+- 網站微動畫集中在 `src/styles/campus-motion.css`。切換目錄、標示章節、勾選任務和操作下載按鈕時提供短暫回饋。`src/scripts/campus-motion.ts` 只監聽操作，不寫入學習紀錄。還原紀錄時不重播勾選動畫，系統開啟「減少動態效果」時保留靜態操作狀態。
+- Obsidian 的完整課綱、Markdown 練習、實體工作坊與課後進階共用 `NotesNav.astro` 和 `src/styles/notes-site.css`。
 
-## 課程內頁的立體文具與手繪筆記
+## 教材的立體文具與手繪筆記
 
-每堂課都有一件對應的學習工具，進到課堂以後，換成手繪版的同一件工具。以色鉛筆、便條紙、紙膠帶和黃色螢光筆呈現學習的痕跡。課程介面不使用動物角色。
+每堂課都有一件對應的學習工具，進到課堂以後，換成手繪版的同一件工具。以色鉛筆、便條紙、紙膠帶和黃色螢光筆呈現學習的痕跡。
 
 ## 圖片
 

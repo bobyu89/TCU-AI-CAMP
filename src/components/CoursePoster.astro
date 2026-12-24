@@ -1,0 +1,26 @@
+---
+import forest from "../data/forest-workshop/art/lab0.webp";
+interface Props { id: string }
+const { id } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const covers: Record<string, string> = {
+  html: base + "img/studio/nursing-3.webp",
+  literature: forest.src,
+  assistant: base + "class/pixel/stages.webp",
+  obsidian: base + "img/studio/notes-3d.webp",
+};
+---
+<img class:list={["course-image", id]} src={covers[id]} alt="" />
+<style>
+  .course-image { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .html { mix-blend-mode: multiply; }
+  .literature { object-position: 50% 38%; }
+  .assistant {
+    position: absolute;
+    width: 200%;
+    height: auto;
+    top: -24%;
+    image-rendering: pixelated;
+    transform-origin: 25% 17%;
+  }
+</style>
