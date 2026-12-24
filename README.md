@@ -2,6 +2,14 @@
 
 Bob 在慈濟大學的教材，從 [個人網站](https://bobyu89.github.io/personal-website/) 抽出來，可以單獨打開和修改。
 
+## 開場簡報｜用 AI 做研究，從哪裡開始？
+
+[31 頁互動簡報](opening/Opening.html) · [逐頁文案與講稿](opening/copy.json) · [編輯指引](opening/CLAUDE.md)
+
+在 GitHub 檔案頁選 **Download raw file**，用瀏覽器開啟下載的 HTML。按 M 開目錄、N 看講稿、P 開講者視窗。簡報可離線播放，外部教材連結需網路。這份開場簡報獨立存放，不會隨網站建置發佈。
+
+更新文案時，修改 `opening/copy.json`，在根目錄執行 `node opening/build.cjs` 產生單檔，再執行 `node opening/check.cjs` 檢查投影、手機尺寸和互動。請將文案與重新產生的 HTML 一起提交。
+
 ## 從這裡上課
 
 從首頁選一堂課，先看課綱、準備工具與這堂課會完成的作品。進度條記錄已完成的任務，書籤另外記錄讀到哪一頁，重開封面時會問要不要接著讀。在課堂裡完成任務會跳出提示，告訴你下一步。遇到困難可以按「我跟不上」，先試著排錯，再複製問題問老師或自己選擇的 AI 工具。按複製只會把文字放到剪貼簿。
