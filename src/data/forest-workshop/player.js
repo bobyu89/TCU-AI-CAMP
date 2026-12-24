@@ -263,7 +263,7 @@ function scriptText(){return speakerScript(lesson,lang)}
 function downloads(){
  const local=TCU.offline&&!/\/slides\/(?:index|en)\.html$/i.test(location.pathname)
  const names=lang?['TCU-Tools-en','TCU-Script-en']:['TCU-Tools','TCU-Script']
- const lessonPath='https://github.com/bobyu89/TCU-AI-CAMP/blob/slides/research-notes-60/public/nursing-lab/tcu/'
+ const lessonPath='https://github.com/bobyu89/TCU-AI-CAMP/blob/main/public/nursing-lab/tcu/'
  const file=(f,t)=>`<a class="under" ${local?'target="_blank" rel="noopener"':'download'} href="${local?lessonPath:'../'}${f}">${t} ↗</a>`
  const title=T('下載簡報與教材','Download materials')
  show(title,bold(T('手邊就能帶走','Save from this file'))+
