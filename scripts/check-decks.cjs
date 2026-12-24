@@ -9,6 +9,11 @@ async function inspect({key,width}) {
   const talk = key === "talk";
   const stars = key === "stars";
   const problems = [];
+  if (native) {
+    // The catalog must not list fewer pages than the deck, or the last ones go unchecked.
+    TcuClass.go(TCU.material.pages + 1);
+    if (TcuClass.page > TCU.material.pages) problems.push("more pages than the catalog lists");
+  }
   const slides = document.querySelectorAll(talk ? "article" : ".slide");
   const count = TCU.material.pages;
   const available = talk ? pages.length : slides.length;
@@ -63,9 +68,12 @@ async function inspect({key,width}) {
 
 withSite(async (browser,root) => {
   const work = [];
+  const wanted = process.argv[2]?.split(",") || [];
+  const unknown = wanted.filter(key => !units[key]?.pages);
+  if (unknown.length) throw new Error("No such deck: " + unknown.join(", "));
   let errors = 0, total = 0;
   for (const [key,unit] of Object.entries(units)) {
-    if (!unit.pages || (process.argv[2] && !process.argv[2].split(",").includes(key))) continue;
+    if (!unit.pages || (wanted.length && !wanted.includes(key))) continue;
     for (const en of [false,true]) for (const [width,height] of sizes) {
       const url = new URL(en && unit.en || unit.path,root);
       if (!unit.en) url.searchParams.set("lang",en ? "en" : "zh");

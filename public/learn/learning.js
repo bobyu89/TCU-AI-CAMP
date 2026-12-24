@@ -30,8 +30,19 @@
     });
     each(root, "[data-new-talk]", link => link.hidden = last?.unit !== "studio");
     each(root, "[data-resume]", link => {
-      link.href = last ? openUnit(last.unit, last.page) : openUnit(first, 1);
-      link.textContent = last ? t("繼續上課 →","Resume →") : t("開始上課 →","Start lesson →");
+      // 已經讀到最後一頁的人，帶去下一個沒完成的任務。拿到徽章之後，從頭複習。
+      const done = last && last.page >= app.units[last.unit].pages;
+      const next = done && item.missions[checks.indexOf(false)];
+      if (done && earned) {
+        link.href = openUnit(first,1);
+        link.textContent = t("從頭複習 →","Review from the start →");
+      } else if (next) {
+        link.href = openUnit(next.unit,next.page);
+        link.textContent = t("下一個任務 →","Next mission →");
+      } else {
+        link.href = last ? openUnit(last.unit, last.page) : openUnit(first, 1);
+        link.textContent = last ? t("繼續上課 →","Resume →") : t("開始上課 →","Start lesson →");
+      }
     });
     each(root, "[data-badge]", node => {
       node.classList.toggle("earned",earned);
@@ -242,6 +253,8 @@
     go.onclick = () => {
       note.remove();
       if (window.TcuClass) return window.TcuClass.go(at);
+      // On a phone the star map is one long page, and a reload would land back at the top.
+      if (unit === "stars" && innerWidth <= 820) return document.querySelectorAll(".slide")[at - 1].scrollIntoView();
       location.hash = (material.kind === "steps" ? "s" : "") + at;
       if (unit === "talk" || unit === "stars") location.reload();
     };
@@ -340,6 +353,8 @@
 
   function observeLesson() {
     if (!material?.pages && !material?.kind) return;
+    // A deck opened in a background tab starts counting once someone looks at it.
+    if (document.hidden) return document.addEventListener("visibilitychange",observeLesson,{once:true});
     const meter = el(document,"#tcu-position");
     const max = material.pages || (unit === "practice" ? 6 : el(document, "[data-step]") ? document.querySelectorAll("[data-step]").length : 1);
     meter.max = max;
@@ -393,11 +408,37 @@
     update();
   }
 
+  // The last slide says where to go next. Decks redraw their own pages, so put it back when needed.
+  function ending() {
+    const host = {
+      slides:"#book .closing > div", robot:"#view :has(> .muted)", online:".slide.closing", lab:".slide.closing", stars:".slide:last-of-type"
+    }[unit];
+    if (offline || !host) return;
+    const keys = Object.keys(catalog), next = keys[keys.indexOf(id)+1];
+    const inside = {online:"workshop", lab:"next", stars:"online"}[unit];
+    const box = make("p","",{className:"tcu-end"});
+    box.dataset.tcuUi = "";
+    box.append(make("a",t("回學習地圖 →","Back to my map →"),{href:guideURL(id,"#map")}));
+    if (inside) box.append(make("a",word(app.units[inside].label) + " →",{href:openUnit(inside,1)}));
+    else if (next) box.append(make("a",t("下一堂　","Next lesson · ") + word(catalog[next].title) + " →",{href:guideURL(next)}));
+    box.addEventListener("click",event => event.stopPropagation());
+    const place = () => {
+      if (app.page !== material.pages && unit !== "stars") return box.remove();
+      const target = el(document,host);
+      if (target && box.parentNode !== target) target.append(box);
+    };
+    document.addEventListener("tcu:page",place);
+    const deck = el(document,unit === "robot" ? "#view" : "#book");
+    if (deck) new MutationObserver(place).observe(deck,{childList:true,subtree:true});
+    place();
+  }
+
   function start() {
     bindGuide();
     lessonTools();
     fitDeck();
     observeLesson();
+    ending();
     watchMissions();
     each(document, "[data-tcu-lang]", button => {
       button.lang = en ? "zh-Hant" : "en";

@@ -88,7 +88,7 @@ async function practice(page,root) {
   assert.ok(await page.locator("[data-new-talk]").isVisible());
   assert.match(await page.locator("[data-new-talk]").getAttribute("href"),/class\/slides\.html$/);
   await click("[data-new-talk]");
-  await page.waitForURL(url => url.pathname.endsWith("/class/slides.html"),{waitUntil:"load"});
+  await page.waitForURL(url => /\/class\/slides(\.html)?$/.test(url.pathname),{waitUntil:"load"});
   assert.equal(await page.evaluate(()=>TcuClass.page),1);
   await click("#pick2");
   await open(22);
@@ -153,7 +153,7 @@ async function practice(page,root) {
   assert.equal((await stats("assistant")).n,5);
   await go("backpack/");
   await click("[data-course=assistant] [data-resume]");
-  await page.waitForURL(url => url.pathname.endsWith("/class/dot-lab-en.html"),{waitUntil:"load"});
+  await page.waitForURL(url => /\/class\/dot-lab-en(\.html)?$/.test(url.pathname),{waitUntil:"load"});
   await page.waitForSelector("#tcu-position");
   assert.equal(await page.evaluate(()=>TCU.page),18);
   assert.equal(await page.evaluate(()=>TCU.unit),"robot");

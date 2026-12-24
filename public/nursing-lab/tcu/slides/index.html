@@ -454,6 +454,7 @@ dialog.magnify{width:min(95vw,1650px)}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="forward" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
 <symbol id="backward" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M4 4v6h6M4.8 15.5A8 8 0 1 0 5 7.8L4 10"/></symbol>
 <symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
 <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
 <symbol id="talk" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="1"/><path d="m7 21 5-4 5 4M7 8h10m-10 4h6"/></symbol>
@@ -575,6 +576,7 @@ if(location.protocol==='file:'||!location.pathname.includes('/nursing-lab/tcu/sl
       }
       s.completed = saved.completed === true;
       s.badge = saved.badge === true;
+      if (saved.cleared === true) s.cleared = true;
       if (Object.hasOwn(catalog[key].units, saved.last?.unit) && Number.isInteger(saved.last.page)) s.last = saved.last;
     }
     // Translate the old 17-slide bookmark by topic, without losing checks,
@@ -602,10 +604,9 @@ if(location.protocol==='file:'||!location.pathname.includes('/nursing-lab/tcu/sl
   }
   function forget(key) {
     if (!Object.hasOwn(catalog,key)) return;
-    if (key === "html") return put(mapKey(key), "{}");
-    memory.delete(prefix + key);
+    // Remember the clearing itself, or resume() would rebuild a bookmark from the class draft.
+    put(mapKey(key), JSON.stringify({cleared:true}));
     try {
-      localStorage.removeItem(prefix + key);
       if (key === "literature") sessionStorage.removeItem("tcu.sim.v1");
     } catch { available = false; }
   }
@@ -622,6 +623,7 @@ if(location.protocol==='file:'||!location.pathname.includes('/nursing-lab/tcu/sl
   function resume(key) {
     const s = state(key);
     if (s.last) return s.last;
+    if (s.cleared) return null;
     // Returning students may have a bookmark from before the learning map existed.
     const n = key === "html" && read("bob-slide-lesson-v3")?.ix;
     if (n > 0 && n <= 28) return {unit:"studio", page: n + 1, time: 0};
@@ -913,7 +915,7 @@ if(location.protocol==='file:'||!location.pathname.includes('/nursing-lab/tcu/sl
     studio: [[6,"file"],[11,"layers"],[22,"gallery"],[25,"story"],[29,"review"]],
     talk: [[5,"retrieve"],[12,"manager"],[14,"paper"],[19,"vault"],[24,"markdown"],[29,"retrieve"],[30,"verify"],[31,"plugin"],[34,"sync"],[37,"plugin"],[39,"vault"],[40,"key"],[41,"paper"],[44,"sync"],[45,"verify"],[48,"retrieve"]],
     tools: [[1,"paper"]],
-    robot: [[6,"scope"],[7,"attach"],[16,"scope"],[17,"search"],[18,"attach"],[23,"verify"],[26,"report"],[28,"attach"]],
+    robot: [[2,"agents"],[3,"report"],[6,"agents"],[8,"attach"],[9,"scope"],[10,"privacy"],[11,"scope"],[12,"report"],[13,"verify"],[14,"privacy"],[15,"verify"],[16,"scope"],[17,"search"],[18,"verify"],[19,"scope"],[20,"privacy"],[23,"verify"],[24,"report"],[25,"privacy"],[26,"report"],[28,"attach"]],
     handout: [[1,"attach"]],
     online: [[15,"vault"],[24,"markdown"],[33,"manager"],[35,"sync"],[36,"key"],[38,"vault"]],
     workshop: [[4,"vault"],[6,"paper"],[11,"plugin"],[18,"key"],[20,"sync"],[21,"key"],[24,"sync"],[27,"key"],[29,"sync"],[31,"verify"],[47,"backup"],[48,"key"]],
@@ -1416,11 +1418,11 @@ function interactive(n){
  case 39:return helper(T('目前開啟的筆記庫','Current vault'))+bold(pathOptions()[1])+quiz(n)
  case 41:return choose(['第一作者 Hsu，年份 2024','First author Hsu, published in 2024'],['篇名含有 Nurse Burnout','Title includes Nurse Burnout'],['PDF 有畫線和我的註解','My highlight and comment appear']).map((t,i)=>`<label class="check"><input type="checkbox" data-check="check${i}" ${paper||state.checks['check'+i]?'checked':''}>${t}</label>`).join('')
  case 42:return (paper?helper(T('看見寫入位置後，到筆記庫搜尋 Hsu。','When the destination appears, search your vault for Hsu.')):inline(btn('sync',T('模擬同步','Simulate sync')),state.synced?btn('go',T('看筆記','See note'),'under',43):''))+(!paper&&state.synced?`<p class="tiny new">${T('模擬寫入','Simulated file')}　${pathOptions()[1]} / Hsu 2024.md</p>`:'')
- case 43:return inline(shotButton('yoga',T('對照這次的原文','Compare the source')),btn('help',T('少了畫線？','Missing highlight?'),'under'))
+ case 43:return inline(shotButton('yoga',T('對照這次的原文','Compare the source')),btn('missing',T('少了畫線？','Missing highlight?'),'under'))
  case 45:return aiPractice()
  case 46:return recall()
  case 47:return paperContent(bold(heading())+hand(personal())+bold(T('下一次，我要查……','Next, I’ll check…'))+(paper?`<p>☐ ${taskDefault()}</p>`:field('todo',state.todo,taskDefault(),70)+inline(btn('useTask',T('用範例','Use example'),'under'),btn('addTask',T('加入待辦','Add task')))))
- case 48:return hand(personal())+helper('☐ '+escapeHTML(nextTask()))+inline(btn('download',icon('save')+T('下載我的筆記','Download note')),btn('copy',T('複製筆記','Copy note'),'under','full'),shotButton('yoga',T('回到原文','Check source')))+(paper?source('paper'):btn('kit',T('下載簡報與示範包','Slides and practice files'),'under'))
+ case 48:return hand(personal())+helper('☐ '+escapeHTML(nextTask()))+inline(btn('download',icon('save')+T('下載我的筆記','Download note')),btn('copy',T('複製筆記','Copy note'),'under','full'),shotButton('yoga',T('回到原文','Check source')))+(paper?source('paper'):inline(btn('kit',T('下載簡報與示範包','Slides and practice files'),'under'),afterClass()))
  default:return ''
  }
 }
@@ -1534,7 +1536,7 @@ function renderPage(n){
  let footer=paper?`<div class="sources">${onCover?author:smallLinks||chapterTitle(p.chapter)}</div><span class="folio">${folio}</span>`:
  (onCover?author:btn('toc',icon('menu')+`<span>${T('目錄','Contents')}</span>`,'indexbtn'))+
  `<div class="dots">${dots}</div>`+
- (onCover?'':`<div class="arrows"><span class="folio" aria-live="polite">${folio}</span>${tool('prev',T('上一頁','Previous'),'backward')}${tool('next',n===48?T('回封面','Cover'):T('下一頁','Next'),'forward')}</div>`)
+ (onCover?'':`<div class="arrows"><span class="folio" aria-live="polite">${folio}</span>${tool('prev',T('上一頁','Previous'),'backward')}${tool('next',n===48?T('回封面','Cover'):T('下一頁','Next'),n===48?'again':'forward')}</div>`)
  return `<article class="page pos${n} ${view} ${paper?'static':'active'}" data-title="${escapeHTML(headline(n))}" data-page="${n}" data-chapter="${p.chapter}">${bar}<div class="spread">${content}</div>${!paper&&smallLinks?`<div class="sources">${smallLinks}</div>`:''}<footer>${footer}</footer></article>`
 }
 function loadImages(root){
@@ -1556,7 +1558,8 @@ function syncPresenter(){
  d.getElementById('notes').innerHTML=noteHTML(current)
  d.getElementById('previous').textContent='← '+T('上一頁','Back')
  d.getElementById('advance').textContent=T('下一頁','Next')+' →'
- d.getElementById('coming').textContent=T('下一頁　','Next　')+headline(current%48+1)
+ d.getElementById('coming').textContent=current===48?T('最後一頁','Last slide'):T('下一頁　','Next　')+headline(current+1)
+ d.getElementById('advance').disabled=current===48
  d.getElementById("previous").disabled=current===1
  updateTimer()
  d.defaultView.scrollTo(0,0)
@@ -1641,7 +1644,14 @@ function go(n){
  try{history.replaceState(null,'','#'+current)}catch{}
  window.scrollTo(0,0)
 }
-function next(){go(current%48+1)}
+// 最後一頁的下一步。下載回家的單一檔案沒有整個網站，就不放這兩個連結。
+function afterClass(){
+ if(TCU.offline)return ''
+ const link=(path,title)=>`<a class="under" href="${TCU.site(path)}">${title} →</a>`
+ return link('courses/literature/#project',T('填我的文獻卡','My source card'))+link('courses/assistant/',T('下一堂：研究 AI Agent','Next lesson'))
+}
+// 遙控器、空白鍵和滑動停在最後一頁。只有畫面上寫著「回封面」的按鈕會回到第 1 頁。
+function next(){go(Math.min(48,current+1))}
 let msgTimer
 function notifyUser(s){
  $('message').textContent=s
@@ -1691,12 +1701,12 @@ function downloads(){
  const local=TCU.offline&&!/\/slides\/(?:index|en)\.html$/i.test(location.pathname)
  const names=lang?['TCU-Tools-en','TCU-Script-en']:['TCU-Tools','TCU-Script']
  const lessonPath='https://github.com/bobyu89/TCU-AI-CAMP/blob/main/public/nursing-lab/tcu/'
- const file=(f,t)=>`<a class="under" ${local?'target="_blank" rel="noopener"':'download'} href="${local?lessonPath:'../'}${f}">${t} ↗</a>`
+ const file=(f,t,name='')=>`<a class="under" ${local?'target="_blank" rel="noopener"':'download="'+name+'"'} href="${local?lessonPath:'../'}${f}">${t} ↗</a>`
  const title=T('下載簡報與教材','Download materials')
  show(title,bold(T('手邊就能帶走','Save from this file'))+
  inline(btn('pack',T('示範包 ZIP','Practice ZIP')),btn('script',T('講稿 Markdown','Speaker script (MD)'),'outline'),btn('download',T('我的筆記','My note'),'outline'))+
  helper(T('題目與筆記都只暫存在記憶體，關閉或重新整理前請先下載。','Practice entries stay in this session. Save before closing or refreshing.'))+
- bold(T('簡報','Presentation'))+inline(file('slides/'+(lang?'en':'index')+'.html','HTML'),file(names[0]+'.pptx','PowerPoint'),file(names[0]+'.pdf','PDF'))+
+ bold(T('簡報','Presentation'))+inline(file('slides/'+(lang?'en':'index')+'.html','HTML',names[0]+'.html'),file(names[0]+'.pptx','PowerPoint'),file(names[0]+'.pdf','PDF'))+
  bold(T('逐頁講稿','Speaker script'))+inline(file(names[1]+'.docx','Word'),file(names[1]+'.pdf','PDF'))+
  helper(local?T('其他格式會開啟 GitHub 檔案頁，需要連線與存取權限。','Other formats open on GitHub and need an internet connection and access.'):T('想下載另一個語言版本，請先用右上角的語言按鈕切換。','Use the language switch in the header for the other edition.'))+
  bold(T('安裝與閱讀','Software and reading'))+inline(source('zot'),source('obs'),source('max'),source('paper'))+campusLinks())
@@ -1724,7 +1734,7 @@ function showRecord(){
 function apply(name,v,target){
  const n=current,a=+v
  switch(name){
- case 'next':next();return
+ case 'next':current===48?go(1):next();return
  case 'prev':go(current-1);return
  case 'go':go(a);return
  case 'turn':if(state.flips[2])go(3);else{state.flips[2]=true;display()}return
@@ -1774,7 +1784,7 @@ function apply(name,v,target){
  case 'prompt':state.prompt=a;break
  case 'tag':state.search=state.search===v?'':v;break
  case 'result':if(a===1)showRecord();else $('found').textContent=T('這是課堂範例。再找找有作者和年份的那篇。','That’s a practice entry. Try one with an author and year.');return
- case 'help':show(T('我的畫線呢？','Where is my highlight?'),`<p>${words(43).help}</p>`+inline(btn('go',T('核對位置','Check path'),'btn',39),source('faq')));return
+ case 'missing':show(T('我的畫線呢？','Where is my highlight?'),`<p>${words(43).help}</p>`+inline(btn('go',T('核對位置','Check path'),'btn',39),source('faq')));return
  case 'filetest':show(T('哪個檔案要裝進 Zotero？','Which file goes into Zotero?'),['Source code.zip','zotero-bridge-x.y.z.xpi','Source code.tar.gz'].map((x,k)=>btn('filepick',x,'jump',k)).join('')+'<p id="fileReply" role="status"></p>');return
  case 'filepick':$('fileReply').textContent=a===1?T('答對了。x.y.z 代表版本號，用 Zotero 開啟 .xpi。','Correct. x.y.z stands for the version. Install the .xpi inside Zotero.'):T('這是原始碼。請找 .xpi 結尾的檔案。','This is source code. Look for the .xpi extension.');return
  default:return
@@ -1812,6 +1822,8 @@ function keyboard(e){
 $('close').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal)modal.close()}
 window.addEventListener('keydown',keyboard)
+// 重新整理或離開簡報時，把講者視窗一起關掉，免得留下按了沒反應的舊視窗。
+addEventListener('pagehide',()=>{if(presenting&&!presenting.closed)presenting.close()})
 let touch
 addEventListener('touchstart',e=>touch=modal.open||e.target.closest('a,button,input,textarea,table')||e.touches.length!==1?null:e.touches[0],{passive:true})
 addEventListener('touchend',e=>{if(!touch)return;const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;touch=null;if(Math.abs(dx)>65&&Math.abs(dx)>2*Math.abs(dy))dx<0?next():go(current-1)},{passive:true})

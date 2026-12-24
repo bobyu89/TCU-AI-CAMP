@@ -514,7 +514,8 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
         <p class="note">裝不起來沒關係，實體課一開始我們一起處理。</p>
       </section>
 
-      <section class="slide" aria-label="最後一個問題" data-part="5">
+      <section class="slide closing" aria-label="最後一個問題" data-part="5">
+        <img class="chapter-art" src={`${base}img/studio/notes.webp`} alt="" />
         <p class="eyebrow">最後一個問題</p>
         <h2>你的第二大腦裡，<br />第一個想放進去的是什麼？</h2>
         <p class="lead">寫在剛剛那則「我的第一則筆記」裡，實體課見。</p>
@@ -542,6 +543,8 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
         i = Math.max(0, Math.min(slides.length - 1, n));
         slides.forEach((s, k) => s.classList.toggle("on", k === i));
         count.textContent = `${i + 1} / ${slides.length}`;
+        document.querySelector<HTMLButtonElement>("[data-prev]")!.disabled = i === 0;
+        document.querySelector<HTMLButtonElement>("[data-next]")!.disabled = i === slides.length - 1;
         history.replaceState(null, "", `#${i + 1}`);
         const cur = Number(slides[i].dataset.part || 0);
         document.querySelectorAll<HTMLElement>("[data-p]").forEach((el) => {
@@ -556,6 +559,8 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
         else document.documentElement.requestFullscreen?.();
       };
       document.addEventListener("keydown", (e) => {
+        // 瀏覽器自己的快捷鍵，和停在按鈕上的空白鍵，都不要拿來翻頁。
+        if (e.ctrlKey || e.metaKey || e.altKey || (e.key === " " && (e.target as Element).closest?.("a, button"))) return;
         if (["ArrowRight", "PageDown", " "].includes(e.key)) (e.preventDefault(), go(i + 1));
         if (["ArrowLeft", "PageUp"].includes(e.key)) (e.preventDefault(), go(i - 1));
         if (e.key === "Home") go(0);
@@ -565,11 +570,19 @@ const practiceUrl = new URL(`${root}online/practice/`, Astro.site).href.replace(
       document.querySelector("[data-prev]")!.addEventListener("click", () => go(i - 1));
       document.querySelector("[data-next]")!.addEventListener("click", () => go(i + 1));
       document.querySelector("[data-full]")!.addEventListener("click", toggleFull);
-      let x0 = 0;
-      addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+      // 用滑鼠按過工具列後，空白鍵還是翻頁，不會再按一次同一顆按鈕。
+      document.querySelectorAll<HTMLElement>("[data-prev], [data-next], [data-full]").forEach((b) =>
+        b.addEventListener("click", (e) => e.detail && b.blur()),
+      );
+      // 只有一根手指、明顯橫著滑才翻頁。斜著捲動和兩指放大都不算。
+      let touch: Touch | null = null;
+      addEventListener("touchstart", (e) => (touch = e.touches.length === 1 ? e.touches[0] : null), { passive: true });
       addEventListener("touchend", (e) => {
-        const dx = e.changedTouches[0].clientX - x0;
-        if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1));
+        if (!touch) return;
+        const dx = e.changedTouches[0].clientX - touch.clientX;
+        const dy = e.changedTouches[0].clientY - touch.clientY;
+        touch = null;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) go(i + (dx < 0 ? 1 : -1));
       });
       go((parseInt(location.hash.slice(1)) || 1) - 1);
       addEventListener("hashchange", () => go((parseInt(location.hash.slice(1)) || 1) - 1));

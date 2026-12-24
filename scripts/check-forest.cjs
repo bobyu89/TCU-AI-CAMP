@@ -147,7 +147,7 @@ async function exercises(page,en) {
   assert.match(await page.locator(".activity .em").innerText(),/Desktop|桌面/);
   await to(41); for(const input of await page.locator("input").all()) await input.check();
   await to(42); await click("sync"); await one(".activity "+val("go",43)); await check(43);
-  await click("help"); await page.keyboard.press("Escape");
+  await click("missing"); assert.match(await page.locator("#dialogTitle").innerText(),/畫線|highlight/); await page.keyboard.press("Escape");
   await to(44); assert.equal(await page.inputValue("#question"),q);
   await click("second"); assert.equal(await page.inputValue("#question"),q);
   await to(45); await one(val("prompt",2));
@@ -172,7 +172,8 @@ async function exercises(page,en) {
   await page.keyboard.press("Escape");
   await page.keyboard.press("Home"); await check(1);
   await page.keyboard.press("End"); await check(48);
-  await page.keyboard.press("ArrowRight"); await check(1);
+  await page.keyboard.press("ArrowRight"); await check(48);
+  await click("next"); await check(1); await to(48);
   await page.evaluate(()=>{staticPages(true)});
   assert.equal(await page.locator("article").count(),48);
   await page.evaluate(()=>{window.dispatchEvent(new Event("afterprint"))});

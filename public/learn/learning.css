@@ -72,6 +72,15 @@ html[data-lesson] [data-tcu-ui] :focus-visible { outline: 3px solid #ee8b00; out
 }
 #tcu-tools .tcu-more-panel > * + * { border-top: 1px dashed #cec7e1; }
 
+/* 最後一頁的下一步 */
+.tcu-end { display: flex; flex-wrap: wrap; gap: .3em 1.5em; margin: 1em 0 0; font: 700 18px/1.5 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif; }
+.tcu-end a { display: inline-flex; align-items: center; min-height: 44px; color: #4330b4; text-underline-offset: .3em; }
+html[data-lesson=stars] .tcu-end a { color: #ffd66b; }
+html[data-lesson=robot] .tcu-end a { color: #6df0cc; }
+html[data-lesson=slides] .tcu-end { font-size: 16px; margin-top: .4em; }
+/* The PDF and PowerPoint copies of the dot deck leave these links out. */
+html.exporting .tcu-end { display: none; }
+
 /* 續課提醒、任務完成 */
 #tcu-note {
   position: fixed; z-index: 40; left: 50%; bottom: clamp(76px, 10.5vh, 112px); translate: -50%;

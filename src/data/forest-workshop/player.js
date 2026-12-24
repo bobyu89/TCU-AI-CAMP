@@ -107,7 +107,7 @@ function renderPage(n){
  let footer=paper?`<div class="sources">${onCover?author:smallLinks||chapterTitle(p.chapter)}</div><span class="folio">${folio}</span>`:
  (onCover?author:btn('toc',icon('menu')+`<span>${T('目錄','Contents')}</span>`,'indexbtn'))+
  `<div class="dots">${dots}</div>`+
- (onCover?'':`<div class="arrows"><span class="folio" aria-live="polite">${folio}</span>${tool('prev',T('上一頁','Previous'),'backward')}${tool('next',n===48?T('回封面','Cover'):T('下一頁','Next'),'forward')}</div>`)
+ (onCover?'':`<div class="arrows"><span class="folio" aria-live="polite">${folio}</span>${tool('prev',T('上一頁','Previous'),'backward')}${tool('next',n===48?T('回封面','Cover'):T('下一頁','Next'),n===48?'again':'forward')}</div>`)
  return `<article class="page pos${n} ${view} ${paper?'static':'active'}" data-title="${escapeHTML(headline(n))}" data-page="${n}" data-chapter="${p.chapter}">${bar}<div class="spread">${content}</div>${!paper&&smallLinks?`<div class="sources">${smallLinks}</div>`:''}<footer>${footer}</footer></article>`
 }
 function loadImages(root){
@@ -129,7 +129,8 @@ function syncPresenter(){
  d.getElementById('notes').innerHTML=noteHTML(current)
  d.getElementById('previous').textContent='← '+T('上一頁','Back')
  d.getElementById('advance').textContent=T('下一頁','Next')+' →'
- d.getElementById('coming').textContent=T('下一頁　','Next　')+headline(current%48+1)
+ d.getElementById('coming').textContent=current===48?T('最後一頁','Last slide'):T('下一頁　','Next　')+headline(current+1)
+ d.getElementById('advance').disabled=current===48
  d.getElementById("previous").disabled=current===1
  updateTimer()
  d.defaultView.scrollTo(0,0)
@@ -214,7 +215,14 @@ function go(n){
  try{history.replaceState(null,'','#'+current)}catch{}
  window.scrollTo(0,0)
 }
-function next(){go(current%48+1)}
+// 最後一頁的下一步。下載回家的單一檔案沒有整個網站，就不放這兩個連結。
+function afterClass(){
+ if(TCU.offline)return ''
+ const link=(path,title)=>`<a class="under" href="${TCU.site(path)}">${title} →</a>`
+ return link('courses/literature/#project',T('填我的文獻卡','My source card'))+link('courses/assistant/',T('下一堂：研究 AI Agent','Next lesson'))
+}
+// 遙控器、空白鍵和滑動停在最後一頁。只有畫面上寫著「回封面」的按鈕會回到第 1 頁。
+function next(){go(Math.min(48,current+1))}
 let msgTimer
 function notifyUser(s){
  $('message').textContent=s
@@ -264,12 +272,12 @@ function downloads(){
  const local=TCU.offline&&!/\/slides\/(?:index|en)\.html$/i.test(location.pathname)
  const names=lang?['TCU-Tools-en','TCU-Script-en']:['TCU-Tools','TCU-Script']
  const lessonPath='https://github.com/bobyu89/TCU-AI-CAMP/blob/main/public/nursing-lab/tcu/'
- const file=(f,t)=>`<a class="under" ${local?'target="_blank" rel="noopener"':'download'} href="${local?lessonPath:'../'}${f}">${t} ↗</a>`
+ const file=(f,t,name='')=>`<a class="under" ${local?'target="_blank" rel="noopener"':'download="'+name+'"'} href="${local?lessonPath:'../'}${f}">${t} ↗</a>`
  const title=T('下載簡報與教材','Download materials')
  show(title,bold(T('手邊就能帶走','Save from this file'))+
  inline(btn('pack',T('示範包 ZIP','Practice ZIP')),btn('script',T('講稿 Markdown','Speaker script (MD)'),'outline'),btn('download',T('我的筆記','My note'),'outline'))+
  helper(T('題目與筆記都只暫存在記憶體，關閉或重新整理前請先下載。','Practice entries stay in this session. Save before closing or refreshing.'))+
- bold(T('簡報','Presentation'))+inline(file('slides/'+(lang?'en':'index')+'.html','HTML'),file(names[0]+'.pptx','PowerPoint'),file(names[0]+'.pdf','PDF'))+
+ bold(T('簡報','Presentation'))+inline(file('slides/'+(lang?'en':'index')+'.html','HTML',names[0]+'.html'),file(names[0]+'.pptx','PowerPoint'),file(names[0]+'.pdf','PDF'))+
  bold(T('逐頁講稿','Speaker script'))+inline(file(names[1]+'.docx','Word'),file(names[1]+'.pdf','PDF'))+
  helper(local?T('其他格式會開啟 GitHub 檔案頁，需要連線與存取權限。','Other formats open on GitHub and need an internet connection and access.'):T('想下載另一個語言版本，請先用右上角的語言按鈕切換。','Use the language switch in the header for the other edition.'))+
  bold(T('安裝與閱讀','Software and reading'))+inline(source('zot'),source('obs'),source('max'),source('paper'))+campusLinks())
@@ -297,7 +305,7 @@ function showRecord(){
 function apply(name,v,target){
  const n=current,a=+v
  switch(name){
- case 'next':next();return
+ case 'next':current===48?go(1):next();return
  case 'prev':go(current-1);return
  case 'go':go(a);return
  case 'turn':if(state.flips[2])go(3);else{state.flips[2]=true;display()}return
@@ -347,7 +355,7 @@ function apply(name,v,target){
  case 'prompt':state.prompt=a;break
  case 'tag':state.search=state.search===v?'':v;break
  case 'result':if(a===1)showRecord();else $('found').textContent=T('這是課堂範例。再找找有作者和年份的那篇。','That’s a practice entry. Try one with an author and year.');return
- case 'help':show(T('我的畫線呢？','Where is my highlight?'),`<p>${words(43).help}</p>`+inline(btn('go',T('核對位置','Check path'),'btn',39),source('faq')));return
+ case 'missing':show(T('我的畫線呢？','Where is my highlight?'),`<p>${words(43).help}</p>`+inline(btn('go',T('核對位置','Check path'),'btn',39),source('faq')));return
  case 'filetest':show(T('哪個檔案要裝進 Zotero？','Which file goes into Zotero?'),['Source code.zip','zotero-bridge-x.y.z.xpi','Source code.tar.gz'].map((x,k)=>btn('filepick',x,'jump',k)).join('')+'<p id="fileReply" role="status"></p>');return
  case 'filepick':$('fileReply').textContent=a===1?T('答對了。x.y.z 代表版本號，用 Zotero 開啟 .xpi。','Correct. x.y.z stands for the version. Install the .xpi inside Zotero.'):T('這是原始碼。請找 .xpi 結尾的檔案。','This is source code. Look for the .xpi extension.');return
  default:return
@@ -385,6 +393,8 @@ function keyboard(e){
 $('close').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal)modal.close()}
 window.addEventListener('keydown',keyboard)
+// 重新整理或離開簡報時，把講者視窗一起關掉，免得留下按了沒反應的舊視窗。
+addEventListener('pagehide',()=>{if(presenting&&!presenting.closed)presenting.close()})
 let touch
 addEventListener('touchstart',e=>touch=modal.open||e.target.closest('a,button,input,textarea,table')||e.touches.length!==1?null:e.touches[0],{passive:true})
 addEventListener('touchend',e=>{if(!touch)return;const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;touch=null;if(Math.abs(dx)>65&&Math.abs(dx)>2*Math.abs(dy))dx<0?next():go(current-1)},{passive:true})

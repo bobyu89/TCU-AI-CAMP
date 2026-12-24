@@ -87,6 +87,7 @@ const steps = nextSteps.map((s, i) => ({ ...s, i }));
       <h2>做完了嗎？</h2>
       <ul class="check card">{nextCheck.map((t) => <li>{t}</li>)}</ul>
       <p class="note">打勾只存在這台電腦的瀏覽器。</p>
+      <p class="after"><a href={base + "courses/obsidian/#project"}>寫我的筆記庫導覽 →</a><a href={base + "backpack/"}>學習背包</a></p>
     </section>
   </div>
 </Base>
@@ -115,6 +116,16 @@ const steps = nextSteps.map((s, i) => ({ ...s, i }));
     });
   });
   paint();
+  // 同一份清單開在兩個分頁時，讓兩邊的打勾一致。
+  addEventListener("storage", (e) => {
+    if (e.key !== KEY) return;
+    let now: unknown = [];
+    try {
+      now = JSON.parse(e.newValue || "[]");
+    } catch {}
+    boxes.forEach((b) => (b.checked = Array.isArray(now) && now.includes(b.dataset.step!)));
+    paint();
+  });
   document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) =>
     b.addEventListener("click", async () => {
       try {
@@ -131,6 +142,8 @@ const steps = nextSteps.map((s, i) => ({ ...s, i }));
 </script>
 
 <style>
+  .after { display: flex; flex-wrap: wrap; gap: .6em 1.8em; margin-top: 1.6em; font-weight: 700; }
+  .after a { padding: .5em 0; color: #4431bc; text-underline-offset: .3em; }
   .crumb {
     margin: 1.4rem 0 0.6rem;
   }

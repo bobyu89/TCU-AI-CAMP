@@ -3087,6 +3087,7 @@
           url.searchParams.set("page", String(n + 1));
           location.assign(url);
         }
+        document.title = T("AI 時代的研究簡報表達力 · 慈濟大學課程", "Presenting your research with AI · Tzu Chi University");
         try {
           const saved = JSON.parse(sessionStorage.getItem(switchKey));
           sessionStorage.removeItem(switchKey);
@@ -5326,6 +5327,16 @@
           }
           refreshPresenter();
         }
+        // 重新整理或按瀏覽器的上一頁，要回到現在這一頁，不是連結帶進來的那一頁。
+        function keepURL() {
+          if (app.offline) return;
+          try {
+            const url = new URL(location.href);
+            if (n) url.searchParams.set("page", n + 1);
+            else url.searchParams.delete("page");
+            history.replaceState(null, "", url);
+          } catch {}
+        }
         function go(index) {
           if (!Number.isInteger(index) || index < 0 || index >= pages) return;
           if ($("modal").open) $("modal").close();
@@ -5336,6 +5347,7 @@
             seconds = index === 36 ? 180 : 30;
           }
           n = index;
+          keepURL();
           render(true);
           window.scrollTo(0, 0);
           if (!document.hidden) app.track(n + 1);
@@ -5465,8 +5477,10 @@
           d.getElementById("back").onclick = () => go(n - 1);
           d.getElementById("forth").onclick = () => go(n + 1);
           d.addEventListener("keydown", (e) => {
-            if (e.key === "ArrowRight") go(n + 1);
-            if (e.key === "ArrowLeft") go(n - 1);
+            const step = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key];
+            if (!step) return;
+            e.preventDefault();
+            go(n + step);
           });
           refreshPresenter();
         }

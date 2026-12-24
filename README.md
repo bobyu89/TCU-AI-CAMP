@@ -4,7 +4,7 @@ Bob 在慈濟大學的教材，從 [個人網站](https://bobyu89.github.io/pers
 
 ## 從這裡上課
 
-從首頁選一堂課，先看課綱、準備工具與這堂課會完成的作品。進度條記錄已完成的任務，書籤另外記錄讀到哪一頁，重開封面時會問要不要接著讀。在課堂裡完成任務會跳出提示，告訴你下一步。遇到困難可以按「我跟不上」，先試著排錯，再複製問題問老師或自己選擇的 AI 工具。按複製只會把文字放到剪貼簿。
+從首頁的「開場」開始，或直接選一堂課。先看課綱、準備工具與這堂課會完成的作品。進度條記錄已完成的任務，書籤另外記錄讀到哪一頁，重開封面時會問要不要接著讀。在課堂裡完成任務會跳出提示，告訴你下一步。遇到困難可以按「我跟不上」，先試著排錯，再複製問題問老師或自己選擇的 AI 工具。按複製只會把文字放到剪貼簿。
 
 | 課程介紹與地圖 | 小專案 |
 | --- | --- |
@@ -14,6 +14,17 @@ Bob 在慈濟大學的教材，從 [個人網站](https://bobyu89.github.io/pers
 | `/courses/obsidian/` | 筆記庫導覽，可從 Markdown 練習帶入標題與概念連結 |
 
 Obsidian 線上課以 90 分鐘為主，`/workshop/obsidian/#short-agenda` 保留 80 分鐘參考大綱。完整四堂課共 22 個任務。完成一堂課的所有任務和專案後，會在 `/backpack/` 看到該課的徽章、續課入口和作品下載。文獻課和研究助理課交專案前，要先勾完三項自我查核。徽章拿到後會保留，之後改專案內容只會請你再確認一次。
+
+### 換上正式的開場簡報
+
+`/opening/` 現在是佔位頁，放歡迎詞和四堂課的順序。正式開場做好後，有兩種換法：
+
+1. 新簡報是一個 HTML 檔：直接取代 `public/opening/index.html`，圖片放同一個資料夾。
+2. 新簡報在別的路徑：改 `src/data/campus.ts` 的 `opening.path`。首頁按鈕和目錄的標題、說明也在同一段。
+
+開場沒有任務和徽章，不會影響學習地圖的進度。新檔要保留一個回首頁或進第一堂課的連結。
+
+每份線上簡報的最後一頁都有下一步的連結，課程頁最下面會接到下一堂課。離線檔、PDF 和 PPTX 不放這些連結。延伸教材裡的四頁作品夾沿用工具列的「學習地圖」。
 
 ### AI 時代的研究簡報表達力
 
@@ -61,6 +72,7 @@ Obsidian 線上課以 90 分鐘為主，`/workshop/obsidian/#short-agenda` 保�
 | 內容 | 頁面路徑 | 要改哪裡 |
 | --- | --- | --- |
 | 入口 | `/` | `src/pages/index.astro` |
+| 開場（目前是佔位頁） | `/opening/` | `public/opening/index.html` |
 | **Obsidian 研究筆記課** 首頁 | `/workshop/obsidian/` | `src/pages/workshop/obsidian/index.astro` |
 | 線上課投影 | `/workshop/obsidian/online/slides/` | `src/pages/workshop/obsidian/online/slides/index.astro` |
 | Markdown 練習頁 | `/workshop/obsidian/online/practice/` | 同上資料夾的 `practice/` |
