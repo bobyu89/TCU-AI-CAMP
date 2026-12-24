@@ -103,6 +103,10 @@ withSite(async (browser, root) => {
     await follow("a.explore", "opening");
     assert.equal(await page.locator("main ol a").count(), Object.keys(courses).length);
     await fits();
+    await page.locator("a.talk").click();
+    await page.locator("section.cover.on").waitFor();
+    assert.equal(await page.locator("body > main > section").count(), 31);
+    await page.goBack();
     await follow("a.begin", "guide");
     for (const [id, item] of Object.entries(courses)) {
       const row = '[data-course="' + id + '"]';

@@ -1,0 +1,479 @@
+{
+  "refs": [
+    "https://github.com/lechmazur/nyt-connections/blob/b42f72d2d6985d5244cac232d82a3fa151800efe/README.md",
+    "https://github.com/lechmazur/writing/blob/294b980d70e8fff82aa15e9b48e32d0e93b1e854/README.md",
+    "https://github.com/lechmazur/confabulations/blob/734d5fab13a1f41fa68291afb41a3f9fe81f0b35/README.md",
+    "https://github.com/BerriAI/litellm/blob/5804292f88bb005d7abc4b83bb31a7ae1518862f/model_prices_and_context_window.json",
+    "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/_data/polyglot_leaderboard.yml",
+    "https://pubmed.ncbi.nlm.nih.gov/40414799/",
+    "https://pubmed.ncbi.nlm.nih.gov/42661199/",
+    "https://github.com/Future-House/paper-qa",
+    "https://github.com/anthropics/claude-code",
+    "https://github.com/google-gemini/cookbook",
+    "https://github.com/xai-org/xai-cookbook",
+    "https://github.com/meta-llama/llama-cookbook",
+    "https://github.com/deepseek-ai/DeepSeek-V3",
+    "https://github.com/QwenLM/Qwen-Agent",
+    "https://github.com/mistralai/cookbook",
+    "https://tcu-ai-camp.pages.dev/class/slides/",
+    "https://tcu-ai-camp.pages.dev/nursing-lab/tcu/",
+    "https://tcu-ai-camp.pages.dev/class/agent/",
+    "https://aistudio.google.com/docs/pricing",
+    "https://api-docs.deepseek.com/quick_start/pricing"
+  ],
+  "rn": [
+    "Extended Connections ・ 940 題語詞推理",
+    "Creative Story-Writing ・ 75 款模型",
+    "Confabulations ・ 文件問答",
+    "LiteLLM ・ API 計價表",
+    "Aider Polyglot ・ 程式修正",
+    "AI 倫理意識量表原版 ・ PMID 40414799",
+    "AI 倫理意識量表中文版 ・ PMID 42661199",
+    "PaperQA2",
+    "Claude Code",
+    "Gemini Cookbook",
+    "Grok Cookbook",
+    "Llama Cookbook",
+    "DeepSeek V3",
+    "Qwen-Agent",
+    "Mistral Cookbook",
+    "第一堂 ・ AI 時代的研究簡報表達力",
+    "第二堂 ・ 一篇文章，三個工具",
+    "第三堂 ・ 用 dot 打造你的研究 AI Agent",
+    "Google ・ Gemini API 官方價格",
+    "DeepSeek ・ 官方價格"
+  ],
+  "slides": [
+    {
+      "id": "01",
+      "cls": "cover",
+      "html": "",
+      "ids": []
+    },
+    {
+      "id": "02",
+      "cls": "scene",
+      "html": "<div aria-hidden=\"true\" class=\"art a1 \"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span><em data-text=\"標題英文\"></em></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"rows\"><div><b><span data-text=\"項目1\"></span></b><span><span data-text=\"說明1\"></span></span></div><div><b><span data-text=\"項目2\"></span></b><span><span data-text=\"說明2\"></span></span></div><div><b><span data-text=\"項目3\"></span></b><span><span data-text=\"說明3\"></span></span></div></div></article>",
+      "ids": []
+    },
+    {
+      "id": "03",
+      "cls": "scene credentials",
+      "ids": [],
+      "html": "<div aria-hidden=\"true\" class=\"art a2\"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><table aria-label=\"證照、訓練與進修\"><thead><tr><th scope=\"col\">領域</th><th scope=\"col\">證照、訓練與進修</th></tr></thead><tbody></tbody></table></article><button class=\"details\" data-cmd=\"credentials\">查看 22 項完整名稱　↗</button>"
+    },
+    {
+      "id": "04",
+      "cls": "scene flip",
+      "html": "<div aria-hidden=\"true\" class=\"art a4 \"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"rows\"><div><b><span data-text=\"項目1\"></span></b><span><span data-text=\"說明1\"></span></span></div><div><b><span data-text=\"項目2\"></span></b><span><span data-text=\"說明2\"></span></span></div><div><b><span data-text=\"項目3\"></span></b><span><span data-text=\"說明3\"></span></span></div></div></article>",
+      "ids": []
+    },
+    {
+      "id": "05",
+      "cls": "ethics",
+      "html": "<header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><div class=\"columns\"><div><em>01</em><h2><span data-text=\"小標1\"></span></h2><p><span data-text=\"內文1\"></span></p></div><div><em>02</em><h2><span data-text=\"小標2\"></span></h2><p><span data-text=\"內文2\"></span></p></div><div><em>03</em><h2><span data-text=\"小標3\"></span></h2><p><span data-text=\"內文3\"></span></p></div></div><div class=\"bottomline\"><span data-text=\"結語\"></span></div>",
+      "ids": []
+    },
+    {
+      "id": "06",
+      "cls": "night gate",
+      "html": "<div class=\"hero\"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p></article>",
+      "ids": []
+    },
+    {
+      "id": "07",
+      "cls": "night scene",
+      "html": "<div aria-hidden=\"true\" class=\"art a5 \"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"rows\"><div><b><span data-text=\"項目1\"></span></b><span><span data-text=\"說明1\"></span></span></div><div><b><span data-text=\"項目2\"></span></b><span><span data-text=\"說明2\"></span></span></div><div><b><span data-text=\"項目3\"></span></b><span><span data-text=\"說明3\"></span></span></div></div></article>",
+      "ids": []
+    },
+    {
+      "id": "08",
+      "cls": "night scene flip",
+      "html": "<div aria-hidden=\"true\" class=\"art a6 \"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"rows\"><div><b><span data-text=\"項目1\"></span></b><span><span data-text=\"說明1\"></span></span></div><div><b><span data-text=\"項目2\"></span></b><span><span data-text=\"說明2\"></span></span></div></div><p class=\"micro\"><span data-text=\"補充\"></span></p></article>",
+      "ids": [
+        0
+      ]
+    },
+    {
+      "id": "09",
+      "cls": "night model",
+      "html": "<header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><div class=\"price\"><span>固定用量估算　USD</span><b>$0.002 – $0.16</b></div><div class=\"linechart\"><p>語詞推理分數　／　滿分 100</p><svg viewBox=\"0 0 880 467\" role=\"img\" aria-label=\"6 Luna 68.7，6.1 Terra 86.8，6.2 Sol 94.1，6.2 Astra 98.2，6.3 Astra 98.6\"><path d=\"M60 348 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"356\" fill=\"#a9bfdc\" font-size=\"21\">0</text><path d=\"M60 275 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"283\" fill=\"#a9bfdc\" font-size=\"21\">25</text><path d=\"M60 202 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"210\" fill=\"#a9bfdc\" font-size=\"21\">50</text><path d=\"M60 129 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"137\" fill=\"#a9bfdc\" font-size=\"21\">75</text><path d=\"M60 56 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"64\" fill=\"#a9bfdc\" font-size=\"21\">100</text><polyline points=\"85,147.396 262.5,94.54400000000001 440,73.22800000000001 617.5,61.25599999999997 795,60.08800000000002\" fill=\"none\" stroke=\"#ffbd62\" stroke-width=\"5\" stroke-linejoin=\"round\"></polyline><circle cx=\"85\" cy=\"147.396\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"85\" y=\"126.39599999999999\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">68.7</text><text x=\"85\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">6 Luna</text><circle cx=\"262.5\" cy=\"94.54400000000001\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"262.5\" y=\"73.54400000000001\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">86.8</text><text x=\"262.5\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">6.1 Terra</text><circle cx=\"440\" cy=\"73.22800000000001\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"440\" y=\"52.22800000000001\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">94.1</text><text x=\"440\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">6.2 Sol</text><circle cx=\"617.5\" cy=\"61.25599999999997\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"617.5\" y=\"40.25599999999997\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">98.2</text><text x=\"617.5\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">6.2 Astra</text><circle cx=\"795\" cy=\"60.08800000000002\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"795\" y=\"39.08800000000002\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">98.6</text><text x=\"795\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">6.3 Astra</text></svg></div><aside><h2><span data-text=\"重點\"></span></h2><p><span data-text=\"觀察\"></span></p><div class=\"project\"><a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/Future-House/paper-qa\">公開專案 ↗</a><p><span data-text=\"專案應用\"></span></p></div></aside><div class=\"source\">Extended Connections　940 題　 ·　 LiteLLM　輸入 1 萬、輸出 2 千 tokens　 ·　 2026.12.24</div>",
+      "ids": [
+        0,
+        3,
+        7,
+        1
+      ],
+      "points": [
+        {
+          "name": "6 Luna",
+          "score": "68.7",
+          "price": "0.002"
+        },
+        {
+          "name": "6.1 Terra",
+          "score": "86.8",
+          "price": "0.02"
+        },
+        {
+          "name": "6.2 Sol",
+          "score": "94.1",
+          "price": "0.04"
+        },
+        {
+          "name": "6.2 Astra",
+          "score": "98.2",
+          "price": "0.16"
+        },
+        {
+          "name": "6.3 Astra",
+          "score": "98.6",
+          "price": "0.16"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "cls": "night model",
+      "html": "<header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><div class=\"price\"><span>固定用量估算　USD</span><b>$0.002 – $0.16</b></div><div class=\"linechart\"><p>語詞推理分數　／　滿分 100</p><svg viewBox=\"0 0 880 467\" role=\"img\" aria-label=\"Haiku 5.5 65.7，Sonnet 5.6 94，Opus 5.6 98.2，Fable 5.2 97.3\"><path d=\"M60 348 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"356\" fill=\"#a9bfdc\" font-size=\"21\">0</text><path d=\"M60 275 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"283\" fill=\"#a9bfdc\" font-size=\"21\">25</text><path d=\"M60 202 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"210\" fill=\"#a9bfdc\" font-size=\"21\">50</text><path d=\"M60 129 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"137\" fill=\"#a9bfdc\" font-size=\"21\">75</text><path d=\"M60 56 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"64\" fill=\"#a9bfdc\" font-size=\"21\">100</text><polyline points=\"85,156.156 321.66666666666663,73.51999999999998 558.3333333333333,61.25599999999997 795,63.884000000000015\" fill=\"none\" stroke=\"#ffbd62\" stroke-width=\"5\" stroke-linejoin=\"round\"></polyline><circle cx=\"85\" cy=\"156.156\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"85\" y=\"135.156\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">65.7</text><text x=\"85\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">Haiku 5.5</text><circle cx=\"321.66666666666663\" cy=\"73.51999999999998\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"321.66666666666663\" y=\"52.51999999999998\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">94.0</text><text x=\"321.66666666666663\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">Sonnet 5.6</text><circle cx=\"558.3333333333333\" cy=\"61.25599999999997\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"558.3333333333333\" y=\"40.25599999999997\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">98.2</text><text x=\"558.3333333333333\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">Opus 5.6</text><circle cx=\"795\" cy=\"63.884000000000015\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"795\" y=\"42.884000000000015\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">97.3</text><text x=\"795\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">Fable 5.2</text></svg></div><aside><h2><span data-text=\"重點\"></span></h2><p><span data-text=\"觀察\"></span></p><div class=\"project\"><a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/anthropics/claude-code\">公開專案 ↗</a><p><span data-text=\"專案應用\"></span></p></div></aside><div class=\"source\">Extended Connections　940 題　 ·　 LiteLLM　輸入 1 萬、輸出 2 千 tokens　 ·　 2026.12.24</div>",
+      "ids": [
+        0,
+        3,
+        8,
+        1
+      ],
+      "points": [
+        {
+          "name": "Haiku 5.5",
+          "score": "65.7",
+          "price": "0.002"
+        },
+        {
+          "name": "Sonnet 5.6",
+          "score": "94.0",
+          "price": "0.04"
+        },
+        {
+          "name": "Opus 5.6",
+          "score": "98.2",
+          "price": "0.08"
+        },
+        {
+          "name": "Fable 5.2",
+          "score": "97.3",
+          "price": "0.16"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "cls": "night model",
+      "html": "<header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><div class=\"price\"><span>固定用量估算　USD</span><b>$0.008 – $0.08</b></div><div class=\"linechart\"><p>語詞推理分數　／　滿分 100</p><svg viewBox=\"0 0 880 467\" role=\"img\" aria-label=\"3.5 Flash-Lite 60.4，3.8 Flash 97.4，4 Neon 99.1，4 Carbon 99.3，Helium 還沒有分數\"><path d=\"M60 348 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"356\" fill=\"#a9bfdc\" font-size=\"21\">0</text><path d=\"M60 275 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"283\" fill=\"#a9bfdc\" font-size=\"21\">25</text><path d=\"M60 202 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"210\" fill=\"#a9bfdc\" font-size=\"21\">50</text><path d=\"M60 129 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"137\" fill=\"#a9bfdc\" font-size=\"21\">75</text><path d=\"M60 56 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"64\" fill=\"#a9bfdc\" font-size=\"21\">100</text><polyline points=\"85,171.632 262.5,63.592 440,58.628 617.5,58.044\" fill=\"none\" stroke=\"#ffbd62\" stroke-width=\"5\" stroke-linejoin=\"round\"></polyline><circle cx=\"85\" cy=\"171.632\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"85\" y=\"150.632\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">60.4</text><text x=\"85\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">3.5 Flash-Lite</text><circle cx=\"262.5\" cy=\"63.592\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"262.5\" y=\"42.592\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">97.4</text><text x=\"262.5\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">3.8 Flash</text><circle cx=\"440\" cy=\"58.628\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"440\" y=\"37.628\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">99.1</text><text x=\"440\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">4 Neon</text><circle cx=\"617.5\" cy=\"58.044\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"617.5\" y=\"37.044\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">99.3</text><text x=\"617.5\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">4 Carbon</text><path d=\"M795 56 V348\" stroke=\"#8aa9da\" stroke-opacity=\".6\" stroke-width=\"2\" stroke-dasharray=\"6 8\"></path><text x=\"795\" y=\"42\" font-size=\"23\" fill=\"#fff3d9\">還沒有分數</text><text x=\"795\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">Helium</text><text x=\"795\" y=\"430\" font-size=\"21\" fill=\"#a9bfdc\">US$0.03</text></svg></div><aside><h2><span data-text=\"重點\"></span></h2><p><span data-text=\"觀察\"></span></p><div class=\"project\"><a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/google-gemini/cookbook\">公開專案 ↗</a><p><span data-text=\"專案應用\"></span></p></div></aside><div class=\"source\">Extended Connections　940 題　 ·　 LiteLLM　輸入 1 萬、輸出 2 千 tokens　 ·　 2026.12.24</div>",
+      "ids": [
+        0,
+        3,
+        9,
+        1,
+        18
+      ],
+      "points": [
+        {
+          "name": "3.5 Flash-Lite",
+          "score": "60.4",
+          "price": "0.008"
+        },
+        {
+          "name": "3.8 Flash",
+          "score": "97.4",
+          "price": "0.015"
+        },
+        {
+          "name": "4 Neon",
+          "score": "99.1",
+          "price": "0.06"
+        },
+        {
+          "name": "4 Carbon",
+          "score": "99.3",
+          "price": "0.08"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "cls": "night model",
+      "html": "<header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><div class=\"price\"><span>固定用量估算　USD</span><b>$0.032</b></div><div class=\"linechart\"><p>語詞推理分數　／　滿分 100</p><svg viewBox=\"0 0 880 467\" role=\"img\" aria-label=\"Grok 4.5 79.9，Grok 4.6 79，Grok 4.7 76.8\"><path d=\"M60 348 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"356\" fill=\"#a9bfdc\" font-size=\"21\">0</text><path d=\"M60 275 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"283\" fill=\"#a9bfdc\" font-size=\"21\">25</text><path d=\"M60 202 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"210\" fill=\"#a9bfdc\" font-size=\"21\">50</text><path d=\"M60 129 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"137\" fill=\"#a9bfdc\" font-size=\"21\">75</text><path d=\"M60 56 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"64\" fill=\"#a9bfdc\" font-size=\"21\">100</text><polyline points=\"85,114.69199999999998 440,117.32 795,123.744\" fill=\"none\" stroke=\"#ffbd62\" stroke-width=\"5\" stroke-linejoin=\"round\"></polyline><circle cx=\"85\" cy=\"114.69199999999998\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"85\" y=\"93.69199999999998\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">79.9</text><text x=\"85\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">Grok 4.5</text><circle cx=\"440\" cy=\"117.32\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"440\" y=\"96.32\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">79.0</text><text x=\"440\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">Grok 4.6</text><circle cx=\"795\" cy=\"123.744\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"795\" y=\"102.744\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">76.8</text><text x=\"795\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">Grok 4.7</text></svg></div><aside><h2><span data-text=\"重點\"></span></h2><p><span data-text=\"觀察\"></span></p><div class=\"project\"><a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/xai-org/xai-cookbook\">公開專案 ↗</a><p><span data-text=\"專案應用\"></span></p></div></aside><div class=\"source\">Extended Connections　940 題　 ·　 LiteLLM　輸入 1 萬、輸出 2 千 tokens　 ·　 2026.12.24</div>",
+      "ids": [
+        0,
+        3,
+        10,
+        1
+      ],
+      "points": [
+        {
+          "name": "Grok 4.5",
+          "score": "79.9",
+          "price": "0.032"
+        },
+        {
+          "name": "Grok 4.6",
+          "score": "79.0",
+          "price": "0.032"
+        },
+        {
+          "name": "Grok 4.7",
+          "score": "76.8",
+          "price": "0.032"
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "cls": "night model",
+      "html": "<header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><div class=\"price\"><span>固定用量估算　USD</span><b>$0.021 – $0.08</b></div><div class=\"linechart\"><p>語詞推理分數　／　滿分 100</p><svg viewBox=\"0 0 880 467\" role=\"img\" aria-label=\"Spark 1.1 84.9，Spark 1.2 79.2，Spark 1.3 85.1，Wonder 1.0 93.4\"><path d=\"M60 348 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"356\" fill=\"#a9bfdc\" font-size=\"21\">0</text><path d=\"M60 275 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"283\" fill=\"#a9bfdc\" font-size=\"21\">25</text><path d=\"M60 202 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"210\" fill=\"#a9bfdc\" font-size=\"21\">50</text><path d=\"M60 129 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"137\" fill=\"#a9bfdc\" font-size=\"21\">75</text><path d=\"M60 56 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"64\" fill=\"#a9bfdc\" font-size=\"21\">100</text><polyline points=\"85,100.09199999999998 321.66666666666663,116.73599999999999 558.3333333333333,99.50800000000001 795,75.27199999999999\" fill=\"none\" stroke=\"#ffbd62\" stroke-width=\"5\" stroke-linejoin=\"round\"></polyline><circle cx=\"85\" cy=\"100.09199999999998\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"85\" y=\"79.09199999999998\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">84.9</text><text x=\"85\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">Spark 1.1</text><circle cx=\"321.66666666666663\" cy=\"116.73599999999999\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"321.66666666666663\" y=\"95.73599999999999\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">79.2</text><text x=\"321.66666666666663\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">Spark 1.2</text><circle cx=\"558.3333333333333\" cy=\"99.50800000000001\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"558.3333333333333\" y=\"78.50800000000001\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">85.1</text><text x=\"558.3333333333333\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">Spark 1.3</text><circle cx=\"795\" cy=\"75.27199999999999\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"795\" y=\"54.27199999999999\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">93.4</text><text x=\"795\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">Wonder 1.0</text></svg></div><aside><h2><span data-text=\"重點\"></span></h2><p><span data-text=\"觀察\"></span></p><div class=\"project\"><a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/meta-llama/llama-cookbook\">公開專案 ↗</a><p><span data-text=\"專案應用\"></span></p></div></aside><div class=\"source\">Extended Connections　940 題　 ·　 LiteLLM　輸入 1 萬、輸出 2 千 tokens　 ·　 2026.12.24</div>",
+      "ids": [
+        0,
+        3,
+        11,
+        1
+      ],
+      "points": [
+        {
+          "name": "Spark 1.1",
+          "score": "84.9",
+          "price": "0.021"
+        },
+        {
+          "name": "Spark 1.2",
+          "score": "79.2",
+          "price": "0.021"
+        },
+        {
+          "name": "Spark 1.3",
+          "score": "85.1",
+          "price": "0.021"
+        },
+        {
+          "name": "Wonder 1.0",
+          "score": "93.4",
+          "price": "0.08"
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "cls": "night model",
+      "html": "<header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><div class=\"price\"><span>固定用量估算　USD</span><b>$0.0054 – $0.02112</b></div><div class=\"linechart\"><p>語詞推理分數　／　滿分 100</p><svg viewBox=\"0 0 880 467\" role=\"img\" aria-label=\"V3.2 36.7，V4 Pro 91.3，V4.1 Flash 89.6，Flash 1214 92.3\"><path d=\"M60 348 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"356\" fill=\"#a9bfdc\" font-size=\"21\">0</text><path d=\"M60 275 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"283\" fill=\"#a9bfdc\" font-size=\"21\">25</text><path d=\"M60 202 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"210\" fill=\"#a9bfdc\" font-size=\"21\">50</text><path d=\"M60 129 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"137\" fill=\"#a9bfdc\" font-size=\"21\">75</text><path d=\"M60 56 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"64\" fill=\"#a9bfdc\" font-size=\"21\">100</text><polyline points=\"85,240.836 321.66666666666663,81.404 558.3333333333333,86.368 795,78.48400000000004\" fill=\"none\" stroke=\"#ffbd62\" stroke-width=\"5\" stroke-linejoin=\"round\"></polyline><circle cx=\"85\" cy=\"240.836\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"85\" y=\"219.836\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">36.7</text><text x=\"85\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">V3.2</text><circle cx=\"321.66666666666663\" cy=\"81.404\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"321.66666666666663\" y=\"60.403999999999996\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">91.3</text><text x=\"321.66666666666663\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">V4 Pro</text><circle cx=\"558.3333333333333\" cy=\"86.368\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"558.3333333333333\" y=\"65.368\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">89.6</text><text x=\"558.3333333333333\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">V4.1 Flash</text><circle cx=\"795\" cy=\"78.48400000000004\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"795\" y=\"57.48400000000004\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">92.3</text><text x=\"795\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">Flash 1214</text></svg></div><aside><h2><span data-text=\"重點\"></span></h2><p><span data-text=\"觀察\"></span></p><div class=\"project\"><a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/deepseek-ai/DeepSeek-V3\">公開專案 ↗</a><p><span data-text=\"專案應用\"></span></p></div></aside><div class=\"source\">Extended Connections　940 題　 ·　 LiteLLM　輸入 1 萬、輸出 2 千 tokens　 ·　 2026.12.24</div>",
+      "ids": [
+        0,
+        3,
+        12,
+        1,
+        19
+      ],
+      "points": [
+        {
+          "name": "V3.2",
+          "score": "36.7",
+          "price": ""
+        },
+        {
+          "name": "V4 Pro",
+          "score": "91.3",
+          "price": "0.02112"
+        },
+        {
+          "name": "V4.1 Flash",
+          "score": "89.6",
+          "price": ""
+        },
+        {
+          "name": "Flash 1214",
+          "score": "92.3",
+          "price": "0.0054"
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "cls": "night model",
+      "html": "<header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><div class=\"price\"><span>固定用量估算　USD</span><b>$0.024 – $0.04</b></div><div class=\"linechart\"><p>語詞推理分數　／　滿分 100</p><svg viewBox=\"0 0 880 467\" role=\"img\" aria-label=\"3.7 Max 85.1，3.8 Max 88.3，4 Max 90.8\"><path d=\"M60 348 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"356\" fill=\"#a9bfdc\" font-size=\"21\">0</text><path d=\"M60 275 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"283\" fill=\"#a9bfdc\" font-size=\"21\">25</text><path d=\"M60 202 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"210\" fill=\"#a9bfdc\" font-size=\"21\">50</text><path d=\"M60 129 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"137\" fill=\"#a9bfdc\" font-size=\"21\">75</text><path d=\"M60 56 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"64\" fill=\"#a9bfdc\" font-size=\"21\">100</text><polyline points=\"85,99.50800000000001 440,90.16399999999999 795,82.86400000000003\" fill=\"none\" stroke=\"#ffbd62\" stroke-width=\"5\" stroke-linejoin=\"round\"></polyline><circle cx=\"85\" cy=\"99.50800000000001\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"85\" y=\"78.50800000000001\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">85.1</text><text x=\"85\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">3.7 Max</text><circle cx=\"440\" cy=\"90.16399999999999\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"440\" y=\"69.16399999999999\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">88.3</text><text x=\"440\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">3.8 Max</text><circle cx=\"795\" cy=\"82.86400000000003\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"795\" y=\"61.86400000000003\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">90.8</text><text x=\"795\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">4 Max</text></svg></div><aside><h2><span data-text=\"重點\"></span></h2><p><span data-text=\"觀察\"></span></p><div class=\"project\"><a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/QwenLM/Qwen-Agent\">公開專案 ↗</a><p><span data-text=\"專案應用\"></span></p></div></aside><div class=\"source\">Extended Connections　940 題　 ·　 LiteLLM　輸入 1 萬、輸出 2 千 tokens　 ·　 2026.12.24</div>",
+      "ids": [
+        0,
+        3,
+        13,
+        1
+      ],
+      "points": [
+        {
+          "name": "3.7 Max",
+          "score": "85.1",
+          "price": "0.04"
+        },
+        {
+          "name": "3.8 Max",
+          "score": "88.3",
+          "price": "0.032"
+        },
+        {
+          "name": "4 Max",
+          "score": "90.8",
+          "price": "0.024"
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "cls": "night model",
+      "html": "<header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><div class=\"price\"><span>固定用量估算　USD</span><b>$0.0033 – $0.03</b></div><div class=\"linechart\"><p>語詞推理分數　／　滿分 100</p><svg viewBox=\"0 0 880 467\" role=\"img\" aria-label=\"Medium 3.5 12.9，Large 4 27.4，5 Flash 77.7\"><path d=\"M60 348 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"356\" fill=\"#a9bfdc\" font-size=\"21\">0</text><path d=\"M60 275 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"283\" fill=\"#a9bfdc\" font-size=\"21\">25</text><path d=\"M60 202 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"210\" fill=\"#a9bfdc\" font-size=\"21\">50</text><path d=\"M60 129 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"137\" fill=\"#a9bfdc\" font-size=\"21\">75</text><path d=\"M60 56 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"64\" fill=\"#a9bfdc\" font-size=\"21\">100</text><polyline points=\"85,310.332 440,267.992 795,121.11599999999999\" fill=\"none\" stroke=\"#ffbd62\" stroke-width=\"5\" stroke-linejoin=\"round\"></polyline><circle cx=\"85\" cy=\"310.332\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"85\" y=\"289.332\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">12.9</text><text x=\"85\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">Medium 3.5</text><circle cx=\"440\" cy=\"267.992\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"440\" y=\"246.99200000000002\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">27.4</text><text x=\"440\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">Large 4</text><circle cx=\"795\" cy=\"121.11599999999999\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"795\" y=\"100.11599999999999\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">77.7</text><text x=\"795\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">5 Flash</text></svg></div><aside><h2><span data-text=\"重點\"></span></h2><p><span data-text=\"觀察\"></span></p><div class=\"project\"><a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/mistralai/cookbook\">公開專案 ↗</a><p><span data-text=\"專案應用\"></span></p></div></aside><div class=\"source\">Extended Connections　940 題　 ·　 LiteLLM　輸入 1 萬、輸出 2 千 tokens　 ·　 2026.12.24</div>",
+      "ids": [
+        0,
+        3,
+        14,
+        1
+      ],
+      "points": [
+        {
+          "name": "Medium 3.5",
+          "score": "12.9",
+          "price": "0.03"
+        },
+        {
+          "name": "Large 4",
+          "score": "27.4",
+          "price": "0.0112"
+        },
+        {
+          "name": "5 Flash",
+          "score": "77.7",
+          "price": "0.0033"
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "cls": "night comparison",
+      "html": "<header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"sub\"><span data-text=\"副標\"></span></p><div class=\"bars\"><div><b>Claude Opus 5.6</b><div><i style=\"width:97%\"></i></div><em>97%</em></div><div><b>GPT-6.3 Astra</b><div><i style=\"width:95%\"></i></div><em>95%</em></div><div><b>Qwen 4 Max</b><div><i style=\"width:89%\"></i></div><em>89%</em></div><div><b>Gemini 4 Carbon</b><div><i style=\"width:69%\"></i></div><em>69%</em></div><div><b>Grok 4.7</b><div><i style=\"width:47%\"></i></div><em>47%</em></div></div><aside><h2><span data-text=\"重點\"></span></h2><p><span data-text=\"觀察1\"></span></p><p><span data-text=\"觀察2\"></span></p></aside><div class=\"source\">Lech Mazur　·　Creative Story-Writing　·　模型評審，high 設定節選</div>",
+      "ids": [
+        1
+      ]
+    },
+    {
+      "id": "18",
+      "cls": "night quad",
+      "html": "<header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><div class=\"switch\"><button data-page=\"18\" class=\"sel\">語詞推理</button><button data-page=\"19\" class=\"\">創意寫作</button></div><svg viewBox=\"0 0 865 540\" role=\"img\" aria-label=\"成本與分數四象限，詳見右表\"><rect x=\"70\" y=\"64\" width=\"451.61904347738164\" height=\"135.33333333333337\" fill=\"#5cd5bc\" opacity=\".11\"></rect><path d=\"M70 470H838\" stroke=\"#58698b\" stroke-dasharray=\"6 6\"></path><text x=\"34\" y=\"478\">70</text><path d=\"M70 334.6666666666667H838\" stroke=\"#58698b\" stroke-dasharray=\"6 6\"></path><text x=\"34\" y=\"342.6666666666667\">80</text><path d=\"M70 199.33333333333337H838\" stroke=\"#91dfce\" stroke-dasharray=\"6 6\"></path><text x=\"34\" y=\"207.33333333333337\">90</text><path d=\"M70 64H838\" stroke=\"#58698b\" stroke-dasharray=\"6 6\"></path><text x=\"34\" y=\"72\">100</text><path d=\"M70 64V470\" stroke=\"#43547b\" stroke-dasharray=\"6 6\"></path><text x=\"70\" y=\"510\">$0.002</text><path d=\"M338.40448166503126 64V470\" stroke=\"#43547b\" stroke-dasharray=\"6 6\"></path><text x=\"338.40448166503126\" y=\"510\">$0.01</text><path d=\"M521.6190434773816 64V470\" stroke=\"#91dfce\" stroke-dasharray=\"6 6\"></path><text x=\"521.6190434773816\" y=\"510\">$0.03</text><path d=\"M685.1910366699376 64V470\" stroke=\"#43547b\" stroke-dasharray=\"6 6\"></path><text x=\"685.1910366699376\" y=\"510\">$0.08</text><path d=\"M838 64V470\" stroke=\"#43547b\" stroke-dasharray=\"6 6\"></path><text x=\"838\" y=\"510\">$0.2</text><g><circle cx=\"153.51383457814\" cy=\"365.7933333333333\" r=\"19\" fill=\"#94d4ff\"></circle><text x=\"153.51383457814\" y=\"373.7933333333333\" style=\"fill:#0a1933;font-weight:bold\">1</text></g><g><circle cx=\"406.02352514241284\" cy=\"99.18666666666655\" r=\"19\" fill=\"#ffcb79\"></circle><text x=\"406.02352514241284\" y=\"107.18666666666655\" style=\"fill:#0a1933;font-weight:bold\">2</text></g><g><circle cx=\"462.1366908428562\" cy=\"265.64666666666676\" r=\"19\" fill=\"#94d4ff\"></circle><text x=\"462.1366908428562\" y=\"273.64666666666676\" style=\"fill:#0a1933;font-weight:bold\">3</text></g><g><circle cx=\"484.4055984822879\" cy=\"188.50666666666672\" r=\"19\" fill=\"#ffcb79\"></circle><text x=\"484.4055984822879\" y=\"196.50666666666672\" style=\"fill:#0a1933;font-weight:bold\">4</text></g><g><circle cx=\"532.3820733398751\" cy=\"377.97333333333336\" r=\"19\" fill=\"#94d4ff\"></circle><text x=\"532.3820733398751\" y=\"385.97333333333336\" style=\"fill:#0a1933;font-weight:bold\">5</text></g><g><circle cx=\"569.5955183349688\" cy=\"145.2\" r=\"19\" fill=\"#ffcb79\"></circle><text x=\"569.5955183349688\" y=\"153.2\" style=\"fill:#0a1933;font-weight:bold\">6</text></g><g><circle cx=\"685.1910366699376\" cy=\"73.47333333333336\" r=\"19\" fill=\"#ffcb79\"></circle><text x=\"685.1910366699376\" y=\"81.47333333333336\" style=\"fill:#0a1933;font-weight:bold\">7</text></g><g><circle cx=\"800.7865550049063\" cy=\"82.94666666666672\" r=\"19\" fill=\"#ffcb79\"></circle><text x=\"800.7865550049063\" y=\"90.94666666666672\" style=\"fill:#0a1933;font-weight:bold\">8</text></g></svg><div class=\"legend\"><div><span></span><b>模型</b><b>USD</b><b>分數</b></div><div><i style=\"color:#94d4ff\">1</i><span>Mistral 5 Flash</span><span>0.0033</span><b>77.7</b></div><div><i style=\"color:#ffcb79\">2</i><span>Gemini 3.8 Flash</span><span>0.015</span><b>97.4</b></div><div><i style=\"color:#94d4ff\">3</i><span>Muse Spark 1.3</span><span>0.021</span><b>85.1</b></div><div><i style=\"color:#ffcb79\">4</i><span>Qwen 4 Max</span><span>0.024</span><b>90.8</b></div><div><i style=\"color:#94d4ff\">5</i><span>Grok 4.7</span><span>0.032</span><b>76.8</b></div><div><i style=\"color:#ffcb79\">6</i><span>Sonnet 5.6</span><span>0.04</span><b>94</b></div><div><i style=\"color:#ffcb79\">7</i><span>Gemini 4 Carbon</span><span>0.08</span><b>99.3</b></div><div><i style=\"color:#ffcb79\">8</i><span>GPT-6.3 Astra</span><span>0.16</span><b>98.6</b></div></div><div class=\"source\">橫軸為美元，採對數刻度　·　教學分界 $0.03 與 90 分　·　固定輸入 10,000、輸出 2,000 tokens</div>",
+      "ids": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "19",
+      "cls": "night quad",
+      "html": "<header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><div class=\"switch\"><button data-page=\"18\" class=\"\">語詞推理</button><button data-page=\"19\" class=\"sel\">創意寫作</button></div><svg viewBox=\"0 0 865 540\" role=\"img\" aria-label=\"成本與分數四象限，詳見右表\"><rect x=\"70\" y=\"64\" width=\"451.61904347738164\" height=\"152.25\" fill=\"#5cd5bc\" opacity=\".11\"></rect><path d=\"M70 470H838\" stroke=\"#58698b\" stroke-dasharray=\"6 6\"></path><text x=\"34\" y=\"478\">20</text><path d=\"M70 343.125H838\" stroke=\"#58698b\" stroke-dasharray=\"6 6\"></path><text x=\"34\" y=\"351.125\">45</text><path d=\"M70 216.25H838\" stroke=\"#91dfce\" stroke-dasharray=\"6 6\"></path><text x=\"34\" y=\"224.25\">70</text><path d=\"M70 64H838\" stroke=\"#58698b\" stroke-dasharray=\"6 6\"></path><text x=\"34\" y=\"72\">100</text><path d=\"M70 64V470\" stroke=\"#43547b\" stroke-dasharray=\"6 6\"></path><text x=\"70\" y=\"510\">$0.002</text><path d=\"M338.40448166503126 64V470\" stroke=\"#43547b\" stroke-dasharray=\"6 6\"></path><text x=\"338.40448166503126\" y=\"510\">$0.01</text><path d=\"M521.6190434773816 64V470\" stroke=\"#91dfce\" stroke-dasharray=\"6 6\"></path><text x=\"521.6190434773816\" y=\"510\">$0.03</text><path d=\"M685.1910366699376 64V470\" stroke=\"#43547b\" stroke-dasharray=\"6 6\"></path><text x=\"685.1910366699376\" y=\"510\">$0.08</text><path d=\"M838 64V470\" stroke=\"#43547b\" stroke-dasharray=\"6 6\"></path><text x=\"838\" y=\"510\">$0.2</text><g><circle cx=\"153.51383457814\" cy=\"221.325\" r=\"19\" fill=\"#94d4ff\"></circle><text x=\"153.51383457814\" y=\"229.325\" style=\"fill:#0a1933;font-weight:bold\">1</text></g><g><circle cx=\"406.02352514241284\" cy=\"348.2\" r=\"19\" fill=\"#94d4ff\"></circle><text x=\"406.02352514241284\" y=\"356.2\" style=\"fill:#0a1933;font-weight:bold\">2</text></g><g><circle cx=\"462.1366908428562\" cy=\"317.75\" r=\"19\" fill=\"#94d4ff\"></circle><text x=\"462.1366908428562\" y=\"325.75\" style=\"fill:#0a1933;font-weight:bold\">3</text></g><g><circle cx=\"484.4055984822879\" cy=\"119.82499999999999\" r=\"19\" fill=\"#ffcb79\"></circle><text x=\"484.4055984822879\" y=\"127.82499999999999\" style=\"fill:#0a1933;font-weight:bold\">4</text></g><g><circle cx=\"532.3820733398751\" cy=\"332.975\" r=\"19\" fill=\"#94d4ff\"></circle><text x=\"532.3820733398751\" y=\"340.975\" style=\"fill:#0a1933;font-weight:bold\">5</text></g><g><circle cx=\"569.5955183349688\" cy=\"104.59999999999997\" r=\"19\" fill=\"#ffcb79\"></circle><text x=\"569.5955183349688\" y=\"112.59999999999997\" style=\"fill:#0a1933;font-weight:bold\">6</text></g><g><circle cx=\"685.1910366699376\" cy=\"221.325\" r=\"19\" fill=\"#94d4ff\"></circle><text x=\"685.1910366699376\" y=\"229.325\" style=\"fill:#0a1933;font-weight:bold\">7</text></g><g><circle cx=\"800.7865550049063\" cy=\"89.375\" r=\"19\" fill=\"#ffcb79\"></circle><text x=\"800.7865550049063\" y=\"97.375\" style=\"fill:#0a1933;font-weight:bold\">8</text></g></svg><div class=\"legend\"><div><span></span><b>模型</b><b>USD</b><b>勝率</b></div><div><i style=\"color:#94d4ff\">1</i><span>Mistral 5 Flash</span><span>0.0033</span><b>69%</b></div><div><i style=\"color:#94d4ff\">2</i><span>Gemini 3.8 Flash</span><span>0.015</span><b>44%</b></div><div><i style=\"color:#94d4ff\">3</i><span>Muse Spark 1.3</span><span>0.021</span><b>50%</b></div><div><i style=\"color:#ffcb79\">4</i><span>Qwen 4 Max</span><span>0.024</span><b>89%</b></div><div><i style=\"color:#94d4ff\">5</i><span>Grok 4.7</span><span>0.032</span><b>47%</b></div><div><i style=\"color:#ffcb79\">6</i><span>Sonnet 5.6</span><span>0.04</span><b>92%</b></div><div><i style=\"color:#94d4ff\">7</i><span>Gemini 4 Carbon</span><span>0.08</span><b>69%</b></div><div><i style=\"color:#ffcb79\">8</i><span>GPT-6.3 Astra</span><span>0.16</span><b>95%</b></div></div><div class=\"source\">橫軸為美元，採對數刻度　·　教學分界 $0.03 與 70%　·　固定輸入 10,000、輸出 2,000 tokens</div>",
+      "ids": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "20",
+      "cls": "night scene",
+      "html": "<div aria-hidden=\"true\" class=\"art a7 \"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"rows\"><div><b><span data-text=\"項目1\"></span></b><span><span data-text=\"說明1\"></span></span></div><div><b><span data-text=\"項目2\"></span></b><span><span data-text=\"說明2\"></span></span></div></div><p class=\"micro\"><span data-text=\"補充\"></span></p></article>",
+      "ids": [
+        3
+      ]
+    },
+    {
+      "id": "21",
+      "cls": "night scores",
+      "html": "<header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><table><thead><tr><th>模型與設定</th><th>首次通過</th><th>兩次內通過</th><th>通過率</th></tr></thead><tbody><tr><td>GPT-5　high</td><td>117</td><td>198</td><td>88.0%</td></tr><tr><td>Gemini 2.5 Pro　06-05 · 32k</td><td>104</td><td>187</td><td>83.1%</td></tr><tr><td>Grok 4　high</td><td>92</td><td>179</td><td>79.6%</td></tr><tr><td>DeepSeek V3.2 Exp　Reasoner</td><td>89</td><td>167</td><td>74.2%</td></tr><tr><td>Claude Opus 4　32k</td><td>84</td><td>162</td><td>72.0%</td></tr><tr><td>Llama 4 Maverick</td><td>10</td><td>35</td><td>15.6%</td></tr></tbody></table><div class=\"source\">Aider Polyglot　·　225 道程式題　·　2025 年紀錄　·　各列為當時的設定</div>",
+      "ids": [
+        4
+      ]
+    },
+    {
+      "id": "22",
+      "cls": "night scores",
+      "html": "<header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><table><thead><tr><th>模型與設定</th><th>無答案卻編造 ↓</th><th>有答案卻未答 ↓</th></tr></thead><tbody><tr><td>GPT-5　medium</td><td>10.9%</td><td>9.8%</td></tr><tr><td>Gemini 2.5 Pro</td><td>4.0%</td><td>20.8%</td></tr><tr><td>Grok 4</td><td>4.0%</td><td>20.9%</td></tr><tr><td>Claude Sonnet 4　16K</td><td>2.5%</td><td>23.9%</td></tr></tbody></table><div class=\"source\">Mazur　·　RAG Confabulations　·　無答案 201 題、有答案 2,612 題　·　兩欄越低越好</div>",
+      "ids": [
+        2
+      ]
+    },
+    {
+      "id": "23",
+      "cls": "scene",
+      "html": "<div aria-hidden=\"true\" class=\"art a4 \"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"quote\"><span data-text=\"追問\"></span><strong data-text=\"追問強調\"></strong></div><button id=\"copy\">複製題目與兩則筆記</button></article>",
+      "ids": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "24",
+      "cls": "scene flip",
+      "html": "<div aria-hidden=\"true\" class=\"art a3 \"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"rows\"><div><b><span data-text=\"項目1\"></span></b><span><span data-text=\"說明1\"></span><br><strong data-text=\"說明1強調\"></strong> <span data-text=\"說明1出處\"></span></span></div><div><b><span data-text=\"項目2\"></span></b><span><span data-text=\"說明2\"></span><br><strong data-text=\"說明2強調\"></strong> <span data-text=\"說明2出處\"></span></span></div></div><p class=\"micro\"><span data-text=\"補充\"></span></p></article>",
+      "ids": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "25",
+      "cls": "scene",
+      "html": "<div aria-hidden=\"true\" class=\"art a2 \"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"rows\"><div><b><span data-text=\"項目1\"></span></b><span><span data-text=\"說明1\"></span></span></div><div><b><span data-text=\"項目2\"></span></b><span><span data-text=\"說明2\"></span></span></div><div><b><span data-text=\"項目3\"></span></b><span><span data-text=\"說明3\"></span></span></div></div></article>",
+      "ids": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "26",
+      "cls": "sea gate",
+      "html": "<div class=\"hero\"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p></article>",
+      "ids": []
+    },
+    {
+      "id": "27",
+      "cls": "sea scene flip",
+      "html": "<div aria-hidden=\"true\" class=\"art a9 \"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"checks\"><label><input type=\"checkbox\"><span data-text=\"準備1\"></span></label><label><input type=\"checkbox\"><span data-text=\"準備2\"></span></label><label><input type=\"checkbox\"><span data-text=\"準備3\"></span></label><label><input type=\"checkbox\"><span data-text=\"準備4\"></span></label><label><input type=\"checkbox\"><span data-text=\"準備5\"></span></label></div></article>",
+      "ids": [
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "id": "28",
+      "cls": "sea scene",
+      "html": "<div aria-hidden=\"true\" class=\"art a10 \"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"rows\"><div><b><span data-text=\"項目1\"></span></b><span><span data-text=\"說明1\"></span></span></div><div><b><span data-text=\"項目2\"></span></b><span><span data-text=\"說明2\"></span></span></div></div><div class=\"entry\"><a target=\"_blank\" rel=\"noopener\" href=\"https://tcu-ai-camp.pages.dev/class/slides/\">第一堂 ・ AI 時代的研究簡報表達力 ↗</a></div></article>",
+      "ids": [
+        15
+      ]
+    },
+    {
+      "id": "29",
+      "cls": "sea scene flip compact",
+      "html": "<div aria-hidden=\"true\" class=\"art a11 \"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"rows\"><div><b><span data-text=\"項目1\"></span></b><span><span data-text=\"說明1\"></span></span></div><div><b><span data-text=\"項目2\"></span></b><span><span data-text=\"說明2\"></span></span></div><div><b><span data-text=\"項目3\"></span></b><span><span data-text=\"說明3\"></span></span></div></div><div class=\"entry\"><a target=\"_blank\" rel=\"noopener\" href=\"https://tcu-ai-camp.pages.dev/nursing-lab/tcu/\">第二堂 ・ 一篇文章，三個工具 ↗</a></div></article>",
+      "ids": [
+        16
+      ]
+    },
+    {
+      "id": "30",
+      "cls": "sea scene",
+      "html": "<div aria-hidden=\"true\" class=\"art a12 \"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"rows\"><div><b><span data-text=\"項目1\"></span></b><span><span data-text=\"說明1\"></span></span></div><div><b><span data-text=\"項目2\"></span></b><span><span data-text=\"說明2\"></span></span></div></div><div class=\"entry\"><a target=\"_blank\" rel=\"noopener\" href=\"https://tcu-ai-camp.pages.dev/class/agent/\">第三堂 ・ 用 dot 打造你的研究 AI Agent ↗</a></div></article>",
+      "ids": [
+        17
+      ]
+    },
+    {
+      "id": "31",
+      "cls": "sea gate final",
+      "html": "<div class=\"hero\"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"entry\"><a target=\"_blank\" rel=\"noopener\" href=\"https://tcu-ai-camp.pages.dev/class/slides/\">第一堂 ・ AI 時代的研究簡報表達力 ↗</a></div></article>",
+      "ids": [
+        15
+      ]
+    }
+  ]
+}

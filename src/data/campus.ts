@@ -35,8 +35,9 @@ export type Course = {
 // 開場沒有任務和徽章，所以不放進 courses。
 export const opening = {
   path: "opening/",
+  slides: "opening/slides.html", // prebuild 從 opening/Opening.html 複製過去
   title: ["開場", "Opening"] as Text,
-  summary: ["上課從這裡開始，先看看四堂課的順序。", "Start here and see how the four lessons fit together."] as Text,
+  summary: ["先聽開場〈用 AI 做研究，從哪裡開始？〉，再看四堂課的順序。", "Start with the opening talk, then see how the four lessons fit together."] as Text,
 };
 const zotero = { title: ["安裝 Zotero 並匯入一篇公開文獻", "Install Zotero and import a public paper"] as Text, url: "https://www.zotero.org/download/" };
 const zotmax = { title: ["下載 ZotMax 外掛（.xpi）", "Download the ZotMax extension (.xpi)"] as Text, url: "https://github.com/bobyu89/ZotMax/releases/latest" };
