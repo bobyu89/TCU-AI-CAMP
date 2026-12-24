@@ -36,6 +36,7 @@ export type Course = {
 export const opening = {
   path: "opening/",
   slides: "opening/slides.html", // prebuild 從 opening/Opening.html 複製過去
+  slidesEn: "opening/slides-en.html", // prebuild 從 opening/Opening-en.html 複製過去
   title: ["開場", "Opening"] as Text,
   summary: ["先聽開場〈用 AI 做研究，從哪裡開始？〉，再看四堂課的順序。", "Start with the opening talk, then see how the four lessons fit together."] as Text,
 };

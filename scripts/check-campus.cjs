@@ -103,9 +103,10 @@ withSite(async (browser, root) => {
     await follow("a.explore", "opening");
     assert.equal(await page.locator("main ol a").count(), Object.keys(courses).length);
     await fits();
-    await page.locator("a.talk").click();
+    await page.locator("a.talk:visible").click();
     await page.locator("section.cover.on").waitFor();
     assert.equal(await page.locator("body > main > section").count(), 31);
+    assert.equal(await page.evaluate(() => document.documentElement.lang), "zh-Hant-TW");
     await page.goBack();
     await follow("a.begin", "guide");
     for (const [id, item] of Object.entries(courses)) {
@@ -168,6 +169,10 @@ withSite(async (browser, root) => {
     await follow("a.explore", "opening");
     await fits();
     assert.match(await page.locator("main h1").innerText(), /Welcome/);
+    await page.locator("a.talk:visible").click();
+    await page.locator("section.cover.on").waitFor();
+    assert.equal(await page.locator("body > main > section").count(), 31);
+    assert.equal(await page.evaluate(() => document.documentElement.lang), "en");
     assert.deepEqual(errors, []);
     await page.close();
   }
