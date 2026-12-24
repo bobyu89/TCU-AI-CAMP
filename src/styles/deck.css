@@ -5,6 +5,8 @@
 .deck .slide.workshop-cover {
   background: var(--lilac);
 }
+/* 最後一頁和封面用同一個底色，讓人看得出這堂課走完了。 */
+.deck .slide.closing { background: var(--lilac); }
 .workshop-cover h1 span {
   background: var(--marker);
   color: var(--moss);
@@ -53,7 +55,8 @@ body .hud { opacity: .9; font-family: var(--sans); }
 }
 @media (min-width: 48.01rem) {
   .deck .divider:not(:has(.part-list)) .lead { max-width: 60%; }
-  .deck .divider:not(:has(.part-list)) .chapter-art {
+  .deck .closing :is(h2, .lead, .tcu-end) { max-width: 56%; }
+  .deck :is(.closing, .divider:not(:has(.part-list))) .chapter-art {
     width: 30vw;
     top: 50%;
     transform: translateY(-50%);

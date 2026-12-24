@@ -16,7 +16,7 @@ const only = process.argv[2];
 const printStyle = `
   @page { size:1440px 810px; margin:0 }
   *, *::before, *::after { transition:none!important; animation:none!important; print-color-adjust:exact }
-  #tcu-tools,#tcu-note,.hud,.nav,#school .mast,#shell header,#shell footer,#school #trail { display:none!important }
+  #tcu-tools,#tcu-note,.tcu-end,.hud,.nav,#school .mast,#shell header,#shell footer,#school #trail { display:none!important }
   #school,#shell { min-height:100vh; height:100vh }
   #school { display:flex; flex-direction:column }
   #school #book { flex:1 }
@@ -40,7 +40,7 @@ const printStyle = `
 // Static copies use an empty browser and deliberately chosen *fictional* examples.
 // Online reading, student projects and the downloadable interactive deck stay independent.
 const researchPrint = `
-  #tcu-note,#tcu-tools,#trail #next,#trail #prev,#trail #missions,#contents svg,.mast .right,
+  #tcu-note,.tcu-end,#tcu-tools,#trail #next,#trail #prev,#trail #missions,#contents svg,.mast .right,
   #book :is(#prompt,#importDraft,#exportDraft,#deleteDraft,#workHTML,#workPDF,#missions,[data-manual]),
   #book label:has([data-manual]) {display:none!important}
   #book .demo8 .clay{max-height:16em}

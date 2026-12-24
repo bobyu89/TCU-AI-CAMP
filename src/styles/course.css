@@ -158,7 +158,13 @@
 .material h3 { margin: 0; font-size: 1.17rem; }
 .formats { display: flex; flex-wrap: wrap; gap: .8rem 1.6rem; font-weight: 650; }
 .formats small { font-weight: 500; color: var(--ink-soft); }
-.materials .btn { margin-top: 2rem; }
+.onward { display: grid; grid-template-columns: min(30%, 15rem) 1fr; align-items: center; gap: 5%; margin-top: 1.6rem; padding-block: 1.4rem 2.6rem; border-top: 2px dashed var(--line); }
+.onward img { width: 100%; height: auto; mix-blend-mode: multiply; }
+.onward p { margin: 0 0 .2rem; font: 1.35rem "Iansui", serif; color: var(--ink-soft); }
+.guide .onward h2 { margin: 0 0 .5rem; font-size: clamp(1.4rem, 3vw, 2.2rem); background: none; }
+.onward h2 a { background: var(--marker); color: var(--ink); text-decoration: none; }
+.onward h2 a:hover { color: var(--moss); }
+.onward div > a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
 .pack .message { padding-left: 4%; }
 .pack .cover-desk { max-width: 26rem; transform: rotate(2deg); mix-blend-mode: multiply; }
 .pack .cover-desk img { mask: none; }

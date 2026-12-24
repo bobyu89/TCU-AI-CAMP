@@ -214,6 +214,12 @@ function go(n){
  try{history.replaceState(null,'','#'+current)}catch{}
  window.scrollTo(0,0)
 }
+// 最後一頁的下一步。下載回家的單一檔案沒有整個網站，就不放這兩個連結。
+function afterClass(){
+ if(TCU.offline)return ''
+ const link=(path,title)=>`<a class="under" href="${TCU.site(path)}">${title} →</a>`
+ return link('courses/literature/#map',T('回學習地圖','My map'))+link('courses/assistant/',T('下一堂：研究 AI Agent','Next lesson'))
+}
 function next(){go(current%48+1)}
 let msgTimer
 function notifyUser(s){

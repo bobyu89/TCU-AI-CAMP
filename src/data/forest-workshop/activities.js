@@ -330,7 +330,7 @@ function interactive(n){
  case 45:return aiPractice()
  case 46:return recall()
  case 47:return paperContent(bold(heading())+hand(personal())+bold(T('下一次，我要查……','Next, I’ll check…'))+(paper?`<p>☐ ${taskDefault()}</p>`:field('todo',state.todo,taskDefault(),70)+inline(btn('useTask',T('用範例','Use example'),'under'),btn('addTask',T('加入待辦','Add task')))))
- case 48:return hand(personal())+helper('☐ '+escapeHTML(nextTask()))+inline(btn('download',icon('save')+T('下載我的筆記','Download note')),btn('copy',T('複製筆記','Copy note'),'under','full'),shotButton('yoga',T('回到原文','Check source')))+(paper?source('paper'):btn('kit',T('下載簡報與示範包','Slides and practice files'),'under'))
+ case 48:return hand(personal())+helper('☐ '+escapeHTML(nextTask()))+inline(btn('download',icon('save')+T('下載我的筆記','Download note')),btn('copy',T('複製筆記','Copy note'),'under','full'),shotButton('yoga',T('回到原文','Check source')))+(paper?source('paper'):inline(btn('kit',T('下載簡報與示範包','Slides and practice files'),'under'),afterClass()))
  default:return ''
  }
 }

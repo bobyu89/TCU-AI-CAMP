@@ -14,6 +14,7 @@ const course = courses[id];
 const n = Object.keys(courses).indexOf(id) + 1;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const first = Object.values(course.units)[0];
+const after = Object.entries(courses)[n];
 const focus: Record<string, [string, string]> = {
   html: ["研究簡報表達力", "with AI"],
   literature: ["三個工具", "three tools"],
@@ -158,7 +159,17 @@ const local = (url: string) => url.startsWith("https:") ? url : base + url;
           <a href={base+"class/dot-script-en.md"} download>English MD ↓</a>
         </div>
       </div>}
-      <a href={base+"backpack/"} class="btn btn-quiet"><Words text={["打開學習背包 →","Open my backpack →"]}/></a>
     </section>
+
+    <nav class="wrap onward" aria-label="上完這堂課">
+      <img src={base+"img/studio/"+(after ? after[1].art : "desk")+".webp"} loading="lazy" alt="" width="460" height="460" />
+      <div>
+        <p><Words text={after ? ["上完這堂，接著是","Up next"] : ["四堂課都走到了","That was the last lesson"]}/></p>
+        {after ? <h2><a href={base+"courses/"+after[0]+"/"}><Words text={after[1].title}/> →</a></h2> :
+          <h2><a href={base+"backpack/"}><Words text={["到學習背包看作品和徽章","See your work and badges"]}/> →</a></h2>}
+        {after ? <a href={base+"backpack/"}><Words text={["打開學習背包","Open my backpack"]}/></a> :
+          <a href={base+"#courses"}><Words text={["回課程目錄","Back to all courses"]}/></a>}
+      </div>
+    </nav>
   </div>
 </Base>
