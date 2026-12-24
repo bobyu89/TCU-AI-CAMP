@@ -1,5 +1,6 @@
 // npm run package:dot. Combine the independently downloadable course files
-// and a local launcher. The large teacher archive belongs only in dist/.
+// and a local launcher. It contains the script, so it stays in speaker-scripts/,
+// which git ignores. Never write it to dist/ or public/.
 const JSZip = require("jszip");
 const path=require('node:path'),fs=require('node:fs');
 global.window=global;
@@ -63,14 +64,14 @@ async function pack(){
     const lesson=await kit.file(lang+"/START.html").async("nodebuffer");
     const built=fs.readFileSync("dist/downloads/robot"+suffix+".html");
     if(!lesson.equals(built))throw Error("Student archive is stale. Run npm run export:decks -- robot.");
-    for(const ext of ["pdf","md"])put(lang+"/script."+ext,fs.readFileSync("public/class/dot-script"+suffix+"."+ext));
+    for(const ext of ["pdf","md"])put(lang+"/script."+ext,fs.readFileSync("speaker-scripts/dot-script"+suffix+"."+ext));
     for(const ext of ["pdf","pptx"])put(lang+"/slides."+ext,fs.readFileSync(decks+"robot"+suffix+"."+ext));
     put(lang+"/worksheet.pdf",fs.readFileSync("public/class/dot-handout"+suffix+".pdf"));
   }
   for(const [,name] of content.matchAll(/href="([^"]+)"/g)){
     if(!kit.file(name))throw Error("Missing teacher file "+name);
   }
-  const dest="dist/downloads/dot-workshop-60.zip";
+  const dest="speaker-scripts/dot-workshop-60.zip";
   const bytes=await kit.generateAsync({type:"nodebuffer",compression:"DEFLATE",compressionOptions:{level:7}});
   fs.writeFileSync(dest,bytes);
   console.log("Bilingual teacher archive → "+dest);

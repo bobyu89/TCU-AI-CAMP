@@ -82,7 +82,7 @@ export const courses: Record<string, Course> = {
     title: ["一篇文章，三個工具", "One paper, three tools"],
     summary: ["2026 年 12 月 25 日教師交流。用 Zotero 畫線、ZotMax 同步，再從 Obsidian 找回原文。", "Faculty session · 25 December 2026. Highlight in Zotero, sync with ZotMax and return to the source from Obsidian."],
     result: ["做一張可以從自己的關鍵字找回原文頁碼的文獻卡。", "Turn a highlight into a source card you can find by keyword and trace to the original page."],
-    time: ["60 分鐘 · 53 頁，含延伸 4 頁", "60 minutes · 53 slides, 4 of them extras"],
+    time: ["60 分鐘 · 55 頁，含延伸 6 頁", "60 minutes · 55 slides, 6 of them extras"],
     kit: ["Zotero、ZotMax、Obsidian、公開 PDF", "Zotero, ZotMax, Obsidian and a public PDF"],
     outline: ["看做好的筆記 → 裝三個工具 → 畫一句 → 同步 → 寫下問題，再找回來", "See a finished note → Install three tools → Highlight one line → Sync → Write a question and find it again"],
     art: "search",
@@ -94,7 +94,7 @@ export const courses: Record<string, Course> = {
       { title: ["先看一眼今天要用的文章，不用讀完", "Take a quick look at the paper we’ll use. No need to finish it"], url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11918503/" },
     ],
     units: {
-      talk: { label: ["文獻筆記實作", "Research notes workshop"], path: "nursing-lab/tcu/slides/", pages: 53, pdf: "nursing-lab/tcu/TCU-Tools", ppt: "nursing-lab/tcu/TCU-Tools.pptx" },
+      talk: { label: ["文獻筆記實作", "Research notes workshop"], path: "nursing-lab/tcu/slides/", pages: 55, pdf: "nursing-lab/tcu/TCU-Tools", ppt: "nursing-lab/tcu/TCU-Tools.pptx" },
       tools: { label: ["工具、示範包與參考資料", "Tools, demo kit and references"], path: "nursing-lab/tcu/" },
     },
     missions: [

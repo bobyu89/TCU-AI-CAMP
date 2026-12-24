@@ -1,4 +1,4 @@
-// Also embedded verbatim in the standalone decks for the offline download.
+// Written to speaker-scripts/, which git ignores. Never copy the result into public/.
 export function speakerScript(lesson,lang) {
  const {pages,chapters,refs,classPages}=lesson, extra=pages.length-classPages
  const choose=(zh,en)=>lang?en:zh

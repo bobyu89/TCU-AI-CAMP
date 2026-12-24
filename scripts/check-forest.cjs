@@ -170,9 +170,8 @@ async function exercises(page,en) {
   for(const s of [q,en?"#yoga":"#瑜伽","10.1155/2024/8544725","PMC11918503","yoga for physical activities"])assert.ok(text.includes(s),s);
   await one("header "+act("kit"));
   const zip = await getFile(page,"#inside "+act("pack")); assert.ok(zip.equals(read("TCU-demo.zip")));
-  const md = (await getFile(page,"#inside "+act("script"))).toString();
-  assert.equal(md,read(en?"TCU-Script-en.md":"TCU-Script.md").toString());
-  assert.equal(md.match(/^## /gm).length,count); assert.ok(md.includes("60:00"));
+  assert.equal(await page.locator("#inside "+act("script")).count(),0);
+  assert.ok(!/講稿|script/i.test(await page.locator("#inside").innerText()));
   await page.keyboard.press("Escape");
   await page.keyboard.press("Home"); await check("cover");
   await page.keyboard.press("End"); await check("end");
@@ -214,8 +213,7 @@ async function main() {
     const files=await page.locator("a[download]").evaluateAll(links=>links.map(a=>a.getAttribute("href")));
     const editions=["","-en"].flatMap(suffix=>[
       "./slides/"+(suffix?"en":"index")+".html",
-      ...["pptx","pdf"].map(ext=>"./TCU-Tools"+suffix+"."+ext),
-      ...["docx","pdf","md"].map(ext=>"./TCU-Script"+suffix+"."+ext)
+      ...["pptx","pdf"].map(ext=>"./TCU-Tools"+suffix+"."+ext)
     ]);
     assert.deepEqual(files.sort(),editions.concat("./TCU-demo.zip").sort());
     for (const file of files) assert.ok(read(file).length>1500,file);
@@ -238,7 +236,7 @@ async function main() {
         const {checks,bad}=await page.evaluate(measure,[1280,1920,390,320].includes(width));
         if(shots&&[1280,390].includes(width)) {
           await page.reload();
-          for(const i of [1,4,5,11,20,22,29,31,37,40,43,46,49,53]){
+          for(const i of [1,4,5,11,20,22,29,31,37,40,43,46,49,51,52,55]){
             await page.evaluate(async i=>{go(i);await Promise.all(Array.from(document.images,t=>t.decode()));await document.fonts.ready},i);
             await page.screenshot({path:path.join(shots,"latest-"+edition+width+"-"+i+".jpg"),fullPage:true,quality:86});
           }

@@ -166,7 +166,7 @@
   // On a phone the busiest toolbars keep one row. The rest moves into a small menu that
   // presses the original buttons, so the lesson's own controls keep working as before.
   const hidden = {
-    slides:[["#notes"],["#font",t("放大文字 A＋","Larger text A+")],["#presenter"],["#full",t("全螢幕","Full screen")]],
+    slides:[["#font",t("放大文字 A＋","Larger text A+")],["#presenter"],["#full",t("全螢幕","Full screen")]],
     studio:[["#draftBtn"],["#font",t("放大文字 A＋","Larger text A+")]],
     robot:[["#shell header [data-do=note]"]],
   }[unit];

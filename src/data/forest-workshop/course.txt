@@ -809,7 +809,7 @@ K We did one paper today, but the next one works the same way. Save it, highligh
 A Leave time for questions. Remind people that every step has a picture to follow after class.
 H If downloads are blocked, choose “Copy note” and paste it anywhere.
 
-[connector] 7 0 sheet do art=shelves1 shot=a2 links=zot,start
+[connector] 7 0 sheet do art=shelves3 shot=a2 links=zot,start
 T 以後看到文章，按一下就收進來
 W 瀏覽器
 B 回 Zotero 下載頁，按右邊的 Install Connector。|讓 Zotero 開著。|在文章網頁按瀏覽器上的 Zotero 圖示。
@@ -825,6 +825,32 @@ S A new record appears in Zotero.
 N If the PDF is missing, add it as on slide {pdf}.
 K We used a DOI today. When you’re browsing, this small add-on saves a paper to Zotero with one click. Sites differ in what they allow, so sometimes you only get the reference.
 A Try it after class in the browser you use for research.
+
+[new11] 7 0 lab story art=memory2 links=new,log
+T Zotero 11 新在哪裡
+B 2026 年 12 月 21 日才出的版本。今天教的步驟都一樣，已經裝 10 的人不急著換。
+K 這頁給想知道 11 差在哪的人。12 月 21 日才出，很新。寫報告最有感的是插入引用，你在 Zotero 裡開著 PDF 讀到第幾頁，插引用的時候它會建議那個頁碼，不用自己回去翻。搜尋列也變聰明了，可以一次打好幾個條件。其他是多開視窗、文獻多的時候開得比較快。官方這次的說明沒有提到 AI，所以想用 AI，還是要靠外掛。
+A 課後看。有人問「11 有什麼不一樣」，就翻到這一頁。
+H 已經裝 10 的人可以先不動。想升級，在 Zotero 的「說明」選單檢查更新，升級前先確認自己的外掛支援 11。
+--
+T What’s new in Zotero 11
+B It came out on 21 December 2026. Today’s steps are the same, and there’s no rush to leave version 10.
+K This one is for anyone wondering what changed in version 11. It’s very new, released on 21 December. If you write papers, you’ll notice the citations first. When a PDF is open in Zotero, the citation box suggests the page you’re reading, so you don’t have to look it up. The search bar now takes several conditions at once. You can also open more than one window, and large libraries load faster. The release notes don’t mention AI, so that still comes from plugins.
+A For after class. Come here if someone asks what is different in 11.
+H If you have version 10, you can stay on it for now. To upgrade, check for updates in Zotero’s Help menu. Make sure your plugins support 11 first.
+
+[compare] 7 0 wide story art=shelves1 links=buy,store,fusion
+T 跟 EndNote 的差別，~有變大嗎？
+B 日常功能沒有拉開多少。收文章、讀 PDF、在 Word 插入引用，兩邊都做得到。差在價錢和 AI。
+K 有人會問，Zotero 出到 11，是不是比 EndNote 強很多了？我會說，平常會用到的功能差不多。真正不一樣的是方向。EndNote 把 AI 做在裡面，打開就能摘要、問 PDF、翻譯，要付費，也不是自己挑 AI。Zotero 軟體免費，AI 靠外掛，要自己裝、自己選，好處是接得到 Obsidian。所以要看你在意什麼，不用因為出了 11 就急著換。
+A 課後看。先問大家現在用哪一套，再看表格裡自己在意的那一列。
+H 價錢會變，買之前看一次官網。學校有沒有 EndNote 授權，請問圖書館。
+--
+T Has the gap with EndNote grown?
+B Not much. Both collect papers, open PDFs and cite in Word. Price and AI are where they differ.
+K People may ask whether version 11 puts Zotero far ahead of EndNote. For everyday work, I’d say they’re close. The direction is what differs. EndNote builds AI in, so you can summarize, question and translate a PDF right away. You pay for it, and you don’t pick the AI. Zotero is free and leaves AI to plugins. You install and choose them yourself, and it connects to Obsidian. Decide by what matters to you. Version 11 alone is no reason to rush.
+A For after class. Ask which one people use now, then look at the row they care about.
+H Prices change, so check the website before buying. Ask the library whether your campus provides EndNote.
 
 [endnote] 7 0 hero story art=shelves2 links=word,end,migrate
 T 已經在用 EndNote，~不用整個搬過來

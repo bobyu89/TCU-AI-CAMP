@@ -2,7 +2,7 @@
  "title": "Where do you start with AI in research? | TCU AI CAMP",
  "page": {
   "目錄": "Contents",
-  "講稿與來源": "Notes and sources",
+  "來源": "Sources",
   "全螢幕": "Full screen",
   "關閉": "Close"
  },
@@ -126,6 +126,10 @@
    "Further reading and sources"
   ],
   [
+   "這一頁沒有外部來源。",
+   "No external sources on this slide."
+  ],
+  [
    "<hr>下一頁　",
    "<hr>Next: "
   ],
@@ -158,8 +162,8 @@
    "Artwork strength　[ lighter　] darker　"
   ],
   [
-   "← → 翻頁　F 全螢幕　N 講稿　P 講者視窗",
-   "← → change slide　F full screen　N notes　P presenter window"
+   "← → 翻頁　F 全螢幕",
+   "← → change slide　F full screen"
   ],
   [
    "zh-Hant",

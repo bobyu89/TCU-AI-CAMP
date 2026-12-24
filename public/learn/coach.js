@@ -118,7 +118,7 @@
   const ranges = {
     slides: [[12,"message"],[19,"choose"],[22,"layers"],[24,"file"],[33,"explain"],[38,"research"]],
     studio: [[6,"file"],[11,"layers"],[22,"gallery"],[25,"story"],[29,"review"]],
-    talk: [[4,"retrieve"],[6,"verify"],[9,"vault"],[18,"plugin"],[25,"paper"],[29,"vault"],[31,"plugin"],[35,"vault"],[36,"key"],[41,"sync"],[42,"retrieve"],[43,"verify"],[47,"sync"],[49,"retrieve"],[51,"manager"],[52,"markdown"],[53,"verify"]],
+    talk: [[4,"retrieve"],[6,"verify"],[9,"vault"],[18,"plugin"],[25,"paper"],[29,"vault"],[31,"plugin"],[35,"vault"],[36,"key"],[41,"sync"],[42,"retrieve"],[43,"verify"],[47,"sync"],[49,"retrieve"],[53,"manager"],[54,"markdown"],[55,"verify"]],
     tools: [[1,"paper"]],
     robot: [[5,"agents"],[6,"scope"],[7,"privacy"],[9,"scope"],[11,"attach"],[12,"scope"],[15,"attach"],[17,"search"],[18,"attach"],[19,"verify"],[24,"report"],[25,"attach"],[27,"privacy"],[28,"verify"]],
     handout: [[1,"attach"]],

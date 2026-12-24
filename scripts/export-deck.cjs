@@ -1,7 +1,7 @@
 /**
  * npm run build && npm run export:decks
  * 每次在空白的瀏覽器開啟原始教材，避免把練習紀錄放進下載檔。
- * 課堂與講義沿用原本列印樣式。投影使用 16:9 截圖，PPTX 附上文字備忘稿。
+ * 課堂與講義沿用原本列印樣式。投影使用 16:9 截圖。PPTX 給學員下載，不放講稿。
  * 長提示詞另用列印文字，PDF 能完整選取，不會只印出捲動區上半部。
  * 可指定單一教材，例如 npm run export:decks -- online
  */
@@ -130,9 +130,8 @@ async function deck(page, key, unit, title, pptx) {
         document.documentElement.scrollWidth - innerWidth),
       prompt: !!document.querySelector("#promptDraft,textarea.prompt"),
       clipped: [...document.querySelectorAll("textarea,.paper")].some(e => e.clientHeight && e.scrollHeight > e.clientHeight+3),
-      notes: window.TcuClass?.pixel
-        ? TcuClass.pixel.slideNotes(TCU.page-1)
-        : window.TcuClass?.notes || document.querySelector(".slide.on")?.innerText.trim().replace(/\n{3,}/g,"\n\n"),
+      // Obsidian decks keep the slide's own text for search and screen readers. Scripts stay out.
+      text: window.TcuClass ? "" : document.querySelector(".slide.on")?.innerText.trim().replace(/\n{3,}/g,"\n\n"),
     }));
     if (current.number !== n || current.overflow > 1 || current.clipped) {
       throw new Error(title + " #" + n + " " + JSON.stringify(current));
@@ -151,7 +150,7 @@ async function deck(page, key, unit, title, pptx) {
       if (pptx) {
         const slide = pptx.addSlide();
         slide.addImage({data:"image/jpeg;base64,"+jpeg.toString("base64"),x:0,y:0,w:13.333,h:7.5});
-        slide.addNotes(current.notes);
+        if (current.text) slide.addNotes(current.text);
       }
     }
   }

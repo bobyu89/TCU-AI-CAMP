@@ -188,10 +188,10 @@ mean(replace(months, is.na(months), 0))  # 2.4`;
   }
   function guide(){
     show(L("上課工具","Class tools"),
-      line(command("speaker",L("開講者視窗","Presenter"),"strong"),command("script",L("本頁講稿","Slide notes")),command("allNotes",L("下載逐頁講稿","Download script")),command("sound",audioLabel()))+
+      line(command("speaker",L("開講者視窗","Presenter"),"strong"),command("sound",audioLabel()))+
       line(btn("note",L("我的筆記","My notes")),btn("large",L("放大文字","Larger text")),btn("full",L("全螢幕","Fullscreen")),command("refsAll",L("所有來源","All sources")))+
       `<p>${L("← → 或簡報筆翻頁，M 地圖，S 講者視窗，F 全螢幕，Esc 關閉。手機可左右滑。音效預設關閉。","Use arrow keys or a clicker, M for map, S for presenter, F for fullscreen and Esc to close. Swipe on mobile. Sound starts off.")}</p>
-      <p>${L("只分享投影分頁。講者視窗有講稿、下頁標題與 60 分鐘計時器。若被擋，允許彈出視窗，或改用下載的講稿。","Share only the slide tab. Presenter includes the script, next title and 60-minute timer. Allow pop-ups or use the downloaded notes.")}</p>`+
+      <p>${L("只分享投影分頁。講者視窗有講稿、下頁標題與 60 分鐘計時器。若被擋，請允許彈出視窗。","Share only the slide tab. Presenter includes the script, next title and 60-minute timer. Allow pop-ups if it is blocked.")}</p>`+
       line(link(sources[16][1],L("A4 講義","A4 handout"))));
   }
   function writing(k=0){
@@ -274,10 +274,7 @@ mean(replace(months, is.na(months), 0))  # 2.4`;
     "PY  - "+r.year,"JO  - "+r.journal,"VL  - "+c.volume,...(c.issue?["IS  - "+c.issue]:[]),
     "SP  - "+c.article,"DO  - "+r.doi,"UR  - "+pmLink(r.id),"AN  - "+r.id,"ER  - ",""
   ].join("\r\n")).join("\r\n");
-  function slideNotes(i){
-    const s=slides[i];
-    return [pad(i+1)+" / 28    "+time(s)+"    "+s.title,L("操作","Cue")+" · "+s.cue,s.talk,s.debrief,...s.refs.map(([t,u])=>t+"  "+u)].join("\n\n");
-  }
+  // For the private exporter only. Nothing on the page links to it.
   function transcript(){
     return ["# "+course.title,L("60 分鐘，28 頁。每個時間是從課程開始累計。","60 minutes, 28 slides. Times run from the start of class."),
       ...slides.flatMap((s,i)=>["## "+num(i+1)+"　"+time(s)+"　"+s.title,s.talk,"**"+L("操作","Cue")+"**　"+s.cue,s.debrief,...s.refs.map(([t,u])=>"- ["+t+"]("+u+")")])
@@ -297,8 +294,6 @@ mean(replace(months, is.na(months), 0))  # 2.4`;
       demoNotes.map(([title],i)=>line(command("oneNote",esc(title),"outline",i))).join("")+
       line(command("saveNotes",L("三篇合成一個檔下載","Download all three in one file"),"strong"),task("notes",L("複製測試指令","Copy test"),"outline"))),
     speaker:()=>{dialog.close();speaker.open()},
-    script:()=>show(current().title,`<b>${time(current())}</b><p>${current().talk}</p><p class="insight">${current().cue}</p><p>${current().debrief}</p>${line(command("allNotes",L("下載逐頁講稿","Download script")))}`),
-    allNotes:()=>download(L("dot-講稿.md","dot-script-en.md"),transcript()),
     sources:()=>show(L("本頁來源","Slide sources"),resourceLinks(current().refs)+command("refsAll",L("完整清單","All sources"))),
     refsAll:()=>show(L("資料來源","Sources"),`<p>${L("dot、專案、排程和榜單在 2026-12-24 查過。Duet、Grok 和 Muse 的方案整理於 2026-12-11。這些會變，用之前到自己的帳號和原網站再看一次。","dot, projects, scheduled tasks and the leaderboard were checked on 24 Dec 2026. Plans for Duet, Grok and Muse were compiled on 11 Dec 2026. They change, so check your own account and the original sites before use.")}</p>`+resourceLinks(Object.values(refs))+
       '<p>Fusion Pixel TC · TakWolf / Press Start 2P · CodeMan38 · SIL OFL 1.1</p>'),
@@ -413,5 +408,5 @@ mean(replace(months, is.na(months), 0))  # 2.4`;
     21:[L("先按「複製試跑指令」，貼到對話送出。它問從哪一天查起，回答上個月的今天。這一頁不用設排程。","Select Copy trial prompt, paste and send. When it asks for a start date, give the same day last month. No schedule on this slide."),L("它說不能搜尋，或沒有附連結，我要怎麼請它再查一次？","It says it cannot search, or gives no links. How do I ask it to try again?")],
     22:[L("課堂上看懂在哪裡設定、在哪裡暫停就好。找不到「排程」，就在行事曆設提醒，每週自己貼一次。","In class, just learn where to set it and where to pause it. If you cannot find Scheduled, set a calendar reminder and paste the prompt yourself."),L("我要怎麼確認下一次是哪一天？不想要了，從哪裡停？","How do I confirm the next run, and where do I stop it?")]
   };
-  return {get help(){return helpText[d.at+1]},render,map,bag,manual,transcript,slideNotes,course,practice};
+  return {get help(){return helpText[d.at+1]},render,map,bag,manual,transcript,course,practice};
 };

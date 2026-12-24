@@ -92,8 +92,17 @@ async function check(file, source) {
     await page.locator('.on .legend > div').nth(2).click()
     await page.locator('.on [data-page="19"]').click()
     assert.match(await page.locator('.on .legend .picked').innerText(), /Gemini/)
+    // The visible button lists sources. The script only opens with the presenter's keys.
+    const script = await page.evaluate(() => info[i][1].slice(0, 40))
+    await page.evaluate(() => reveal())
+    await page.locator('nav [data-cmd="sources"]').click()
+    assert.ok(await page.locator('dialog a').count() > 0)
+    assert.ok(!(await page.locator('dialog').innerHTML()).includes(script))
+    assert.equal(await page.locator('nav [data-cmd="notes"]').count(), 0)
+    await page.keyboard.press('Escape')
     await page.keyboard.press('n')
     await page.locator('dialog[open] h2').waitFor()
+    assert.ok((await page.locator('dialog').innerHTML()).includes(script))
     // The QR code page must show the text that the copy button on slide 23 gives.
     const ask = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
     ask.on('pageerror', error => errors.push(error.message))

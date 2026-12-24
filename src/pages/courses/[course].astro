@@ -171,15 +171,6 @@ const local = (url: string) => url.startsWith("https:") ? url : base + url;
         <h3><Words text={["雙語離線簡報與練習檔","Bilingual slides and practice files"]}/></h3>
         <div class="formats"><a href={base+"files/course-decks/dot-student-kit.zip"} download>ZIP ↓</a></div>
       </div>}
-      {id==="assistant" && <div class="material">
-        <h3><Words text={["逐頁講稿與控時表","Speaker script and timing guide"]}/></h3>
-        <div class="formats">
-          <a href={base+"class/dot-script.pdf"} download>中文 PDF ↓</a>
-          <a href={base+"class/dot-script-en.pdf"} download>English PDF ↓</a>
-          <a href={base+"class/dot-script.md"} download>中文 MD ↓</a>
-          <a href={base+"class/dot-script-en.md"} download>English MD ↓</a>
-        </div>
-      </div>}
       <div class="onward">
         <a href={base+"backpack/"} class="btn btn-quiet"><Words text={["打開學習背包 →","Open my backpack →"]}/></a>
         <a class="next-course" href={nextId ? base+"courses/"+nextId+"/" : base+"#courses"}>

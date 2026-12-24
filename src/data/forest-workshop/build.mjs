@@ -11,6 +11,9 @@ const root = path.join(here, '../../..')
 const out = path.join(root, 'public/nursing-lab/tcu')
 const read = f => fs.readFileSync(path.join(here,f),'utf8')
 const write = (f,data) => fs.writeFileSync(path.join(out,f),data)
+// Bob's own copies. The folder is in .gitignore and is never published.
+const scripts = path.join(root,'speaker-scripts')
+fs.mkdirSync(scripts,{recursive:true})
 const chapters = [
   ['找不到那句話','The lost sentence'],
   ['做好的筆記','The finished note'],
@@ -30,6 +33,11 @@ const refs={
  start:['Zotero 入門','Zotero guide',zot+'support/quick_start_guide'],
  end:['EndNote 官網','EndNote','https://endnote.com/'],
  ntu:['臺大圖書館','NTU Library','https://www.lib.ntu.edu.tw/'],
+ new:['Zotero 11 公告','Zotero 11 announcement',zot+'blog/zotero-11/'],
+ log:['完整更新紀錄','Full changelog',zot+'support/changelog'],
+ buy:['EndNote 價錢','EndNote prices','https://endnote.com/buy/'],
+ store:['Zotero 雲端價錢','Zotero storage',zot+'storage'],
+ fusion:['EndNote Fusion','EndNote Fusion','https://endnote.com/fusion/'],
  migrate:['轉移書目','Importing records',zot+'support/kb/endnote_import'],
  storage:['附件空間','File storage',zot+'storage'],
  word:['插入引用','Citing sources',zot+'support/word_processor_integration'],
@@ -122,7 +130,7 @@ for(const id of new Set(pages.map(p=>p.shot).filter(Boolean))){
 Object.assign(materials,{shots,slidesURL})
 if(process.argv[2]==='--meta'&&process.argv[3])fs.writeFileSync(process.argv[3],JSON.stringify(materials))
 const shell=read('shell.html')
-const js=[speakerScript.toString(),read('activities.js'),read('player.js')].join('\n')
+const js=[read('activities.js'),read('player.js')].join('\n')
 const css=read('style.css').replace(/@@([\w.-]+)/g,(_,f)=>asset(path.join(here,'art',f)))
 const licenses=read('art/fonts.txt').replaceAll('--','—')
 // Keep help, page tracking and the language switch available in a single HTML.
@@ -136,7 +144,7 @@ if(location.protocol==='file:'||!location.pathname.includes('/nursing-lab/tcu/sl
 <script data-tcu="talk" data-campus-base="../../../" data-language="${code}">${shared('core.js')}</script>
 <script>${shared('coach.js')}</script>`
 for(const lang of [0,1]){
- write(lang?'TCU-Script-en.md':'TCU-Script.md',speakerScript(materials,lang))
+ fs.writeFileSync(path.join(scripts,lang?'TCU-Script-en.md':'TCU-Script.md'),speakerScript(materials,lang))
  const html=shell.replace('@@locale',lang?'en':'zh-Hant-TW').replace('@@title',lang?'One Paper, Three Tools':'一篇文章，三個工具')
   .replace('@@campus',()=>campus(lang?'en':'zh')).replace('@@style',()=>css).replace('@@script',()=>[
     'const initialLanguage='+lang,
