@@ -22,3 +22,4 @@ if (previous !== en) writeFileSync(target, en);
 mkdirSync("public/opening", { recursive: true });
 copyFileSync("opening/Opening.html", "public/opening/slides.html");
 copyFileSync("opening/Opening-en.html", "public/opening/slides-en.html");
+for (const page of ["question.html", "question-en.html"]) copyFileSync("opening/" + page, "public/opening/" + page);

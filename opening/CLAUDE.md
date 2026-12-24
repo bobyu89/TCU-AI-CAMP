@@ -53,6 +53,10 @@ node opening/check.cjs
 - 封面用 assets/cover-en.webp（原插畫去掉中文題字），英文題目由 english.css 排版。
 - 證照譯名是意譯，非發證單位的官方英文名稱。完整名稱清單附中文原名。
 
+## 第 23 頁的 QR code
+
+`node opening/build.cjs` 也會產生 question.html 和 question-en.html，內容取自第 23 頁的「練習題」和「追問強調」，網站放在 /opening/question 和 /opening/question-en。QR code 圖檔是 assets/qr.svg 和 qr-en.svg，網址寫死在圖裡，網址有變就要重做。頁面要等網站更新後才掃得到。
+
 ## 半透明浮水印版
 
 保留首圖手繪題字與章節主視覺。內頁以米白紙色或深藍星空為底，插畫使用 CSS 的漸層遮罩與混色，讓畫面邊緣自然淡出。第 3 頁左側放單色貓頭鷹，右側列出五組內容。圖表頁維持左文右圖。星軌、分隔線與文字使用獨立圖層。系統開啟減少動態效果時，直接顯示完成畫面。
