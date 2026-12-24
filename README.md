@@ -184,7 +184,7 @@ npm run check:mobile
 
 ## 講稿
 
-講稿不放在網站，也不放進這個 repo。網站沒有講稿頁和下載按鈕，PowerPoint 的備忘稿是空白的。`npm run build`、`npm run export:decks -- robot` 和 `scripts/forest-handouts.py` 產生的講稿都放在 `speaker-scripts/`，這個資料夾不會進 git，也不會發佈。
+講稿檔不放在網站，也不放進這個 repo。講者視窗要用的文字仍在 `course.txt`、`public/class/pixel/lesson.js` 和 `opening/copy.json`，看得到 repo 的人就看得到。網站沒有講稿頁和下載按鈕，PowerPoint 的備忘稿是空白的。`npm run build`、`npm run export:decks -- robot` 和 `scripts/forest-handouts.py` 產生的講稿都放在 `speaker-scripts/`，這個資料夾不會進 git，也不會發佈。
 
 講課時照常開講者視窗：開場簡報按 N 或 P，文獻課按 P，dot 按 S，研究簡報課點「講者視窗」。講者視窗的文字和投影共用同一份課程資料，改課程文字時兩邊會一起更新。
 
