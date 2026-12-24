@@ -78,12 +78,15 @@
 .campus .browse:hover { color: var(--rust); }
 .campus [data-tcu-continue]:not([hidden]) {
   display: table;
-  margin-top: 1rem;
-  padding: .36rem .7rem;
-  background: #fffaf0ee;
+  margin-top: .7rem;
+  padding-block: .6rem;
+  color: var(--ink);
   font-size: 1rem;
   font-weight: 650;
+  text-decoration-color: var(--gold);
+  text-underline-offset: .35em;
 }
+.campus [data-tcu-continue]:hover { color: var(--rust); }
 
 #courses { padding-block: clamp(1.5rem,3vw,3.4rem); scroll-margin-top: 4.6rem; }
 .campus .section-title, .campus .views:not([hidden]), .campus .views button {
@@ -273,7 +276,9 @@
   .campus .opening .number { font-size: 1.15rem; left: .4rem; }
   .campus .opening svg { display: none; }
   .campus .opening .words span { font-size: .97rem; line-height: 1.6; }
-  .campus [data-tcu-continue]:not([hidden]) { margin: .55rem auto 0; }
+  .campus [data-tcu-continue]:not([hidden]) { margin: .3rem auto 0; }
+  /* The resume link needs its own room above the illustration. */
+  .campus .hero:has([data-tcu-continue]:not([hidden])) .wrap { padding-bottom: 67vw; }
   .campus .coast {
     top: auto;
     height: 69vw;
