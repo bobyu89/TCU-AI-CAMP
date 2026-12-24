@@ -24,7 +24,7 @@ async function check(file, source) {
     if (file === 'Opening-en.html') {
       assert.equal(await page.evaluate(() => document.documentElement.lang), 'en')
       // Notes may quote an original Chinese certificate name. The slides and controls may not.
-      const left = await page.evaluate(() => [...document.querySelectorAll('section, nav')]
+      const left = await page.evaluate(() => [...document.querySelectorAll('section, nav button:not([data-cmd="lang"])')]
         .filter(el => /[\u3400-\u9fff]/.test(el.textContent + el.innerHTML.replace(/data-text="[^"]*"/g, '')))
         .map(el => el.id || el.dataset.id || el.tagName))
       assert.deepEqual(left, [], 'Chinese text left in the English deck')
@@ -103,6 +103,32 @@ async function check(file, source) {
     await page.keyboard.press('n')
     await page.locator('dialog[open] h2').waitFor()
     assert.ok((await page.locator('dialog').innerHTML()).includes(script))
+    await page.keyboard.press('Escape')
+    // The language button opens the same slide in the other deck.
+    const desk = await browser.newContext(), touch = await browser.newContext({ isMobile: true, hasTouch: true })
+    for (const site of [desk, touch]) await site.route('**/*', route => {
+      const name = new URL(route.request().url()).pathname
+      const deck = { '/opening/slides': 'Opening.html', '/opening/slides-en': 'Opening-en.html' }[name.replace(/\.html$/, '')]
+      return deck ? route.fulfill({ path: join(__dirname, deck), contentType: 'text/html' }) : route.abort()
+    })
+    const isEn = file === 'Opening-en.html'
+    for (const ext of ['', '.html']) for (const [width, height] of [[1366,768], [320,568], [390,844], [844,390]]) {
+      const site = width > 1000 ? desk : touch
+      const lang = await site.newPage()
+      lang.on('pageerror', error => errors.push(error.message))
+      await lang.setViewportSize({ width, height })
+      await lang.goto('http://opening.test/opening/slides' + (isEn ? '-en' : '') + ext + '#17')
+      await lang.evaluate(() => reveal())
+      const nav = await lang.locator('nav').boundingBox()
+      assert.ok(nav.x >= 0 && nav.x + nav.width <= width, 'Controls overflow at ' + width)
+      await lang.locator('nav [data-cmd="lang"]').click()
+      await lang.waitForURL('http://opening.test/opening/slides' + (isEn ? '' : '-en') + ext + '#17')
+      assert.equal(await lang.evaluate(() => document.documentElement.lang), isEn ? 'zh-Hant-TW' : 'en')
+      await lang.evaluate(() => reveal())
+      await lang.locator('nav [data-cmd="lang"]').click()
+      await lang.waitForURL('http://opening.test/opening/slides' + (isEn ? '-en' : '') + ext + '#17')
+      await lang.close()
+    }
     // The QR code page must show the text that the copy button on slide 23 gives.
     const ask = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
     ask.on('pageerror', error => errors.push(error.message))
