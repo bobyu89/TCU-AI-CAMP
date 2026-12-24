@@ -232,7 +232,9 @@ def compact(source, count):
 
 
 def plain(text):
-    return re.sub(r'[\s\u200b\xad]+', '', text)
+    # The Mac key symbols come from a fallback font, so PDF extraction can return
+    # them out of order at a line break. Compare everything else.
+    return re.sub(r'[\s\u200b\xad⇧⌘]+', '', text)
 
 
 def main():

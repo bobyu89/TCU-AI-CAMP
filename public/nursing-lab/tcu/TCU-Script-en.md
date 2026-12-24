@@ -467,7 +467,7 @@ We closed this window earlier. Now we open it. Above the list of papers is a row
 
 **Show the class**　Point to the button and open the setup. Wait until everyone sees Step 1 of 5.
 
-**If someone gets stuck**　Can’t see the bottom? Scroll inside the menu. No button? Press Ctrl+Shift+P (⇧⌘P on a Mac) and type setup. Still nothing? Check the switch on slide 18.
+**If someone gets stuck**　On a small screen, scroll down inside the menu. If there is no button, press Ctrl, Shift and P (Command, Shift and P on a Mac) and type setup. If that fails, check the switch on slide 18.
 
 [Setup guide](https://github.com/bobyu89/ZotMax/blob/main/docs/guide/setup.md)
 
@@ -644,7 +644,7 @@ Now let’s look at the result. A folder called Zotero has appeared on the left.
 2. Your comment is below the yellow sentence.
 3. Choose the blue link starting with p. after the sentence.
 
-Notice that two boxes have the same name. The upper one is a summary and cuts long sentences short. The lower one is folded. Open it to see the whole sentence and your comment. A card between them, 下一步 (next step), suggests making an AI note. Ignore it today. Now check three things. Did the sentence arrive? Did your comment arrive? Does the blue p. link take you back to that line? If all three work, you’ve done it. You may see a dash after p. instead of a number, because this PDF has no page labels. The link still works. A letter or two may be missing from the sentence. That happens when text is copied from a PDF, so quote from the original. Other people’s notes may include a summary written by AI. Yours doesn’t, because we didn’t use AI today.
+Notice that two boxes have the same name. The upper one is a summary and cuts long sentences short. The lower one is folded. Open it to see the whole sentence and your comment. A card between them, 下一步 (next step), suggests making an AI note. Ignore it today. Now check three things. Did the sentence arrive? Did your comment arrive? Does the blue p. link take you back to that line? If all three work, you’ve done it. A dash after p. is fine, because this PDF has no page labels. Copied text may lose a letter, so quote from the original. Yours has no AI summary, because we didn’t use AI today.
 
 **Expect to see**　Zotero comes forward and stops at the sentence you highlighted.
 

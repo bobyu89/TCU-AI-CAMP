@@ -496,14 +496,16 @@ S 跳出「ZotMax 設定精靈」，上面寫第 1 步，共 5 步。
 N 看不到最下面，滑鼠停在選單上往下捲。找不到按鈕，按 Ctrl＋Shift＋P（Mac 是 ⇧⌘P），輸入「設定精靈」。還是沒有，回第 {ready} 頁看開關。
 K 剛才跳出來被我們關掉的視窗，現在把它打開。文章清單上面有一排按鈕，「新增筆記」右邊那個就是 ZotMax。按下去選單很長，今天只要找「設定精靈」。以後想改設定，也是從這裡進來。
 A 指按鈕位置，打開精靈。等大家都看到「第 1 步，共 5 步」。
+H 小螢幕看不到最下面，請他滑鼠停在選單上往下捲。沒有按鈕的人，回第 {ready} 頁看開關。
 --
 T Open ZotMax Setup
 W The list in Zotero
 B Choose the ZotMax button above the list, to the right of New Note.|Go to the bottom of the menu and choose Setup Wizard…
 S A window called ZotMax Setup, showing Step 1 of 5.
-N Can’t see the bottom? Scroll inside the menu. No button? Press Ctrl+Shift+P (⇧⌘P on a Mac) and type setup. Still nothing? Check the switch on slide {ready}.
+N Can’t see the bottom? Scroll down in it. No button? Press Ctrl+Shift+P (⇧⌘P on a Mac) and type setup. Still nothing? Check the switch on slide {ready}.
 K We closed this window earlier. Now we open it. Above the list of papers is a row of buttons, and ZotMax sits to the right of New Note. The menu is long. All we want is Setup Wizard. You can come back here later to change your settings.
 A Point to the button and open the setup. Wait until everyone sees Step 1 of 5.
+H On a small screen, scroll down inside the menu. If there is no button, press Ctrl, Shift and P (Command, Shift and P on a Mac) and type setup. If that fails, check the switch on slide {ready}.
 
 [thesis] 5 60 sheet do art=field3 shot=d1 links=setup
 T 第 1 步，選「研究生論文」
@@ -689,7 +691,7 @@ W Obsidian
 B Scroll down and open the lower box called 我的劃線 (my highlights).|Your comment is below the yellow sentence.|Choose the blue link starting with p. after the sentence.
 S Zotero comes forward and stops at the sentence you highlighted.
 N The first time, agree to open Zotero. No highlight? Check on slide {mark} that you marked it inside Zotero, then sync again.
-K Notice that two boxes have the same name. The upper one is a summary and cuts long sentences short. The lower one is folded. Open it to see the whole sentence and your comment. A card between them, 下一步 (next step), suggests making an AI note. Ignore it today. Now check three things. Did the sentence arrive? Did your comment arrive? Does the blue p. link take you back to that line? If all three work, you’ve done it. You may see a dash after p. instead of a number, because this PDF has no page labels. The link still works. A letter or two may be missing from the sentence. That happens when text is copied from a PDF, so quote from the original. Other people’s notes may include a summary written by AI. Yours doesn’t, because we didn’t use AI today.
+K Notice that two boxes have the same name. The upper one is a summary and cuts long sentences short. The lower one is folded. Open it to see the whole sentence and your comment. A card between them, 下一步 (next step), suggests making an AI note. Ignore it today. Now check three things. Did the sentence arrive? Did your comment arrive? Does the blue p. link take you back to that line? If all three work, you’ve done it. A dash after p. is fine, because this PDF has no page labels. Copied text may lose a letter, so quote from the original. Yours has no AI summary, because we didn’t use AI today.
 A Choose the blue p. link and let everyone watch the PDF come back.
 
 [question] 6 150 lab play art=writing2 links=paper
