@@ -384,7 +384,7 @@ function valid(s){
  for(const [k,t] of Object.entries(s.answers)){if(!/^\d+$/.test(k)||page(k)?.kind!=='quiz'||!Number.isInteger(t)||!page(k).info.answers[t])throw Error();r.answers[k]=t}
  r.lab=swap(r.lab,0,1);return r
 }
-// 英文頁由 tools/build-english.mjs 產生，不要手改。存檔一律用中文值（下表左邊寫成 \u，產生英文頁時不會被換掉），兩種語言共用同一份進度。
+// 中英文是兩個檔，改的時候要一起改。存檔一律用中文值（下表左邊寫成 \u），兩種語言共用同一份進度。
 const STATE=[['\u8ab2\u5167\u793a\u7bc4','Course example'],['\u81ea\u5df1\u5be6\u6e2c','My own test'],['\u5c1a\u672a\u95b1\u8b80','Not read yet'],['\u6458\u8981','Abstract'],['\u5168\u6587','Full text'],['\u5c1a\u672a\u67e5\u8a62','Not searched yet'],['\u67e5\u8a62\u6210\u529f','Search worked'],['\u67e5\u8a62\u5931\u6557','Search failed'],['\u5c1a\u672a\u78ba\u8a8d','Not confirmed yet'],['\u5df2\u78ba\u8a8d\u96f6\u547d\u4e2d','Confirmed: no results'],['\u662f','yes'],['\u7df4\u7fd2\u6e05\u55ae\u66fe\u4fee\u6539','practice list edited']]
 const isState=k=>/^(trial|e[012]depth|outcome|condition|synthetic)$/.test(k)
 const swap=(lab,from,to)=>Object.fromEntries(Object.entries(lab).map(([k,x])=>[k,isState(k)?(STATE.find(s=>s[from]===x)||{[to]:x})[to]:x]))

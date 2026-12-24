@@ -159,8 +159,10 @@ async function deck(page, key, unit, title, pptx) {
 }
 
 withSite(async (browser, root) => {
+  let exported = 0;
   for (const [key, unit] of Object.entries(units)) {
     if (!unit.pdf || (only && key !== only && (Object.hasOwn(units, only) || !unit.path.includes(only)))) continue;
+    exported++;
     const samples=[];
     for (const en of [false,true]) {
       const out = path.join("public",unit.pdf + (en ? "-en" : ""));
@@ -201,4 +203,5 @@ withSite(async (browser, root) => {
     }
     if(key==="robot")await require("./dot-kit.cjs")(samples);
   }
+  if (!exported) throw new Error("No such deck: " + only);
 }).catch(error => { console.error(error); process.exitCode = 1; });

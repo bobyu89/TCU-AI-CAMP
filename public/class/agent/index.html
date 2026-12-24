@@ -1,4 +1,13 @@
 <!doctype html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>用 dot 打造你的研究 AI Agent</title>
-<meta http-equiv="refresh" content="0;url=../dot-lab.html?class=1"><style>body{font:18px/1.8 sans-serif;padding:32px 20px}</style></head>
+<script>
+// 舊網址。沿用選過的語言，也留住 ?page=。
+const q = new URLSearchParams(location.search);
+let en = q.get("lang");
+try { en ||= localStorage.getItem("bob-forest-lang"); } catch {}
+q.delete("lang");
+q.set("class", "1");
+location.replace((en === "en" ? "../dot-lab-en.html" : "../dot-lab.html") + (q.size ? "?" + q : ""));
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=../dot-lab.html?class=1"></noscript><style>body{font:18px/1.8 sans-serif;padding:32px 20px}</style></head>
 <body><p>正在打開「用 dot 打造你的研究 AI Agent」。沒有自動打開的話，<a href="../dot-lab.html?class=1">按這裡</a>。</p></body></html>

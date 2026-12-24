@@ -134,7 +134,7 @@ h1{color:#251c54;width:fit-content;background:linear-gradient(transparent 76%,#f
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a href="index.html" target="_top" data-t="forest"></a>
+  <a href="../" target="_top" data-t="forest"></a>
   <a id="other" data-t="other"></a>
 </div></header>
 
@@ -159,7 +159,7 @@ h1{color:#251c54;width:fit-content;background:linear-gradient(transparent 76%,#f
 
 <footer class="foot"><div class="wrap">
   <span data-t="made"></span>
-  <a href="index.html" target="_top" data-t="back"></a>
+  <a href="../courses/assistant/#map" target="_top" data-t="back"></a>
 </div></footer>
 <noscript>這一頁需要開啟瀏覽器的 JavaScript。This page needs JavaScript.</noscript>
 
@@ -170,7 +170,7 @@ const T = {
     title: '三個軟體怎麼接起來',
     lead: '文獻放 Zotero，ZotMax 把它變成筆記，Obsidian 再用概念把筆記連起來。',
     forest: 'Bob 的學習森林',
-    back: '看三堂課',
+    back: '回學習地圖',
     other: 'English',
     made: '12 篇文獻、筆記和助理的回答都是教學用虛構資料。',
     fake: '教學用虛構資料',
@@ -209,7 +209,7 @@ const T = {
     title: 'How three apps work together',
     lead: 'Papers go into Zotero. ZotMax turns them into notes. Obsidian links the notes by idea.',
     forest: 'Bob’s Learning Forest',
-    back: 'See the three classes',
+    back: 'Back to the learning map',
     other: '中文',
     made: 'The 12 papers, the notes and the assistant’s answers are made up for teaching.',
     fake: 'Made-up data',
@@ -4697,6 +4697,12 @@ function el(tag, props, ...kids) {
   e.append(...kids.filter(k => k !== null));
   return e;
 }
+// 記住選的語言，並留在同一步。
+$('#other').addEventListener('click', () => {
+  const next = lang === 'en' ? 'zh' : 'en';
+  try { localStorage.setItem('bob-forest-lang', next); } catch (e) {}
+  $('#other').href = '?lang=' + next + '&step=' + state.step;
+});
 function drawText() {
   document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hant-TW';
   document.title = t.title;

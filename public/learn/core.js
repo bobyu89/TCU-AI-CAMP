@@ -106,6 +106,7 @@
       }
       s.completed = saved.completed === true;
       s.badge = saved.badge === true;
+      if (saved.cleared === true) s.cleared = true;
       if (Object.hasOwn(catalog[key].units, saved.last?.unit) && Number.isInteger(saved.last.page)) s.last = saved.last;
     }
     // Translate the old 17-slide bookmark by topic, without losing checks,
@@ -133,10 +134,9 @@
   }
   function forget(key) {
     if (!Object.hasOwn(catalog,key)) return;
-    if (key === "html") return put(mapKey(key), "{}");
-    memory.delete(prefix + key);
+    // Remember the clearing itself, or resume() would rebuild a bookmark from the class draft.
+    put(mapKey(key), JSON.stringify({cleared:true}));
     try {
-      localStorage.removeItem(prefix + key);
       if (key === "literature") sessionStorage.removeItem("tcu.sim.v1");
     } catch { available = false; }
   }
@@ -153,6 +153,7 @@
   function resume(key) {
     const s = state(key);
     if (s.last) return s.last;
+    if (s.cleared) return null;
     // Returning students may have a bookmark from before the learning map existed.
     const n = key === "html" && read("bob-slide-lesson-v3")?.ix;
     if (n > 0 && n <= 28) return {unit:"studio", page: n + 1, time: 0};

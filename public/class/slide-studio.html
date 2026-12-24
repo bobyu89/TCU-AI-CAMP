@@ -510,8 +510,8 @@ function restoreData(d){
  ({theme,work,mini,reflection,marking,picked,finished,position,whyWrong,promptCache,promptNotes}=d);
  lastLab=d.example.t;Object.assign(D,d.example);
 }
-// 英文頁由 tools/build-english.mjs 產生，不要手改。沒改過的預設文字存檔時一律用中文（下表寫成 \u，產生英文頁時不會被換掉），
-// 換語言就會跟著換；學員自己打的字不動。改 SAMPLES、mini 或 FACTORY 的中文時，這張表要一起改，test-studio.cjs 會檢查。
+// 中英文是兩個檔，改的時候要一起改。沒改過的預設文字存檔時一律用中文（下表寫成 \u），
+// 換語言就會跟著換；學員自己打的字不動。改 SAMPLES、mini 或 FACTORY 的中文時，這張表要一起改。
 const EN=pageLang()==='en';
 const ZH_WORK=[
  '\u8b80\u61c2\u4e00\u5834\u5de5\u4f5c\u574a\u7684\u5230\u5834\u7387',

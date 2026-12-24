@@ -36,6 +36,7 @@
 .deck .slide :is(.cards2, .cards3, .cards4) b { color: var(--rust-deep); }
 body .parts span { color: var(--ink-soft); }
 body .hud { opacity: .9; font-family: var(--sans); }
+body .hud button:disabled { opacity: .35; cursor: default; }
 @media (min-width: 48.01rem) {
   .workshop-cover img {
     position: absolute;
@@ -55,7 +56,7 @@ body .hud { opacity: .9; font-family: var(--sans); }
 }
 @media (min-width: 48.01rem) {
   .deck .divider:not(:has(.part-list)) .lead { max-width: 60%; }
-  .deck .closing :is(h2, .lead, .tcu-end) { max-width: 56%; }
+  .deck .closing :is(.eyebrow, h2, .lead, .tcu-end) { max-width: 56%; }
   .deck :is(.closing, .divider:not(:has(.part-list))) .chapter-art {
     width: 30vw;
     top: 50%;

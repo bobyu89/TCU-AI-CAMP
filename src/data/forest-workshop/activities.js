@@ -326,7 +326,7 @@ function interactive(n){
  case 39:return helper(T('目前開啟的筆記庫','Current vault'))+bold(pathOptions()[1])+quiz(n)
  case 41:return choose(['第一作者 Hsu，年份 2024','First author Hsu, published in 2024'],['篇名含有 Nurse Burnout','Title includes Nurse Burnout'],['PDF 有畫線和我的註解','My highlight and comment appear']).map((t,i)=>`<label class="check"><input type="checkbox" data-check="check${i}" ${paper||state.checks['check'+i]?'checked':''}>${t}</label>`).join('')
  case 42:return (paper?helper(T('看見寫入位置後，到筆記庫搜尋 Hsu。','When the destination appears, search your vault for Hsu.')):inline(btn('sync',T('模擬同步','Simulate sync')),state.synced?btn('go',T('看筆記','See note'),'under',43):''))+(!paper&&state.synced?`<p class="tiny new">${T('模擬寫入','Simulated file')}　${pathOptions()[1]} / Hsu 2024.md</p>`:'')
- case 43:return inline(shotButton('yoga',T('對照這次的原文','Compare the source')),btn('help',T('少了畫線？','Missing highlight?'),'under'))
+ case 43:return inline(shotButton('yoga',T('對照這次的原文','Compare the source')),btn('missing',T('少了畫線？','Missing highlight?'),'under'))
  case 45:return aiPractice()
  case 46:return recall()
  case 47:return paperContent(bold(heading())+hand(personal())+bold(T('下一次，我要查……','Next, I’ll check…'))+(paper?`<p>☐ ${taskDefault()}</p>`:field('todo',state.todo,taskDefault(),70)+inline(btn('useTask',T('用範例','Use example'),'under'),btn('addTask',T('加入待辦','Add task')))))

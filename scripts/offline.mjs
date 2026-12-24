@@ -43,7 +43,7 @@ function adjust(code,key,file,language) {
     const four = read(sourceFile("four-languages.html",file))
       .replace("new URLSearchParams(location.search)","new URLSearchParams('lang="+language+"')")
       .replace("function setLang(next) {", "$('#other').onclick = e => { e.preventDefault(); setLang(lang === 'en' ? 'zh' : 'en'); };\nfunction setLang(next) {")
-      .replaceAll('href="index.html"','href="https://bobyu89.github.io/personal-website/class/"');
+      .replaceAll('href="../','href="https://tcu-ai-camp.pages.dev/');
     code = code.replace(/src="(\.\.\/img\/studio\/slides-3d.webp|img\/python-attendance(?:-en)?.webp)"/g,(_,path) => 'src="'+asset(path)+'"')
       .replace("frame.src='seats-3d.html?'+new URLSearchParams(","const seatParams=new URLSearchParams(")
       .replace("room={frame,box,live:false", () => "frame.srcdoc="+js(seats)+".replace('OFFLINE_SEATS_QUERY',seatParams);\n  room={frame,box,live:false")

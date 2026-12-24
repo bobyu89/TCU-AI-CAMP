@@ -56,7 +56,7 @@ h1{color:#251c54;width:fit-content;background:linear-gradient(transparent 76%,#f
 <footer class="wrap foot">
   <label class="turn"><span id="turnText"></span><input id="turn" type="range" min="-180" max="180" value="-24"></label>
   <p id="note"></p>
-  <a id="back" href="slide-studio.html"></a>
+  <a id="back" href="../courses/html/#map"></a>
 </footer>
 
 <script data-build="seats">
@@ -4448,7 +4448,7 @@ const T = {
     lead: (n, a) => n + ' 人報名，' + a + ' 人到場。實心座位有人來，空心座位沒人來。',
     turn: '拖動滑桿，或直接拖動教室',
     note: '用 Three.js 即時畫出。人數是教學用虛構資料。',
-    back: '← 回 HTML 簡報創作課',
+    back: '← 學習地圖',
     view: (n, a) => '立體教室，共 ' + n + ' 個座位，' + a + ' 個實心，' + (n - a) + ' 個空心',
     sorry: '這台裝置現在畫不出 3D 教室，先看平面座位圖。想看立體的，請換 Chrome 或 Edge 再試一次。',
     flat: (n, a) => '平面座位圖，共 ' + n + ' 個座位，' + a + ' 人到場，' + (n - a) + ' 人沒來',
@@ -4459,7 +4459,7 @@ const T = {
     lead: (n, a) => n + ' people signed up and ' + a + ' came. Solid seats were filled. Outlined seats stayed empty.',
     turn: 'Move the slider, or drag the classroom',
     note: 'Drawn live with Three.js. The numbers are made up for teaching.',
-    back: '← Back to the HTML slides course',
+    back: '← Learning map',
     view: (n, a) => '3D classroom with ' + n + ' seats, ' + a + ' solid and ' + (n - a) + ' outlined',
     sorry: 'This device cannot draw the 3D classroom right now, so here is a flat seat map. To see it in 3D, try Chrome or Edge.',
     flat: (n, a) => 'Flat seat map with ' + n + ' seats. ' + a + ' came and ' + (n - a) + ' did not',
@@ -4490,13 +4490,13 @@ document.title = t.title;
 const otherLang = new URL(location.href);
 otherLang.searchParams.set('lang',lang === 'en' ? 'zh' : 'en');
 $('#other').href = otherLang;
+$('#other').addEventListener('click', () => { try { localStorage.setItem('bob-forest-lang', lang === 'en' ? 'zh' : 'en'); } catch (e) {} });
 $('#other').textContent = lang === 'en' ? '中文' : 'English';
 $('#title').textContent = t.title;
 $('#lead').textContent = t.lead(n, a);
 $('#turnText').textContent = t.turn;
 $('#note').textContent = t.note;
 $('#back').textContent = t.back;
-if (lang === 'en') $('#back').href = 'slide-studio-en.html';
 $('#sorry').textContent = t.sorry;
 
 function classroom() {

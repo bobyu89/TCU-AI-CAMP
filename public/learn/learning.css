@@ -78,6 +78,8 @@ html[data-lesson] [data-tcu-ui] :focus-visible { outline: 3px solid #ee8b00; out
 html[data-lesson=stars] .tcu-end a { color: #ffd66b; }
 html[data-lesson=robot] .tcu-end a { color: #6df0cc; }
 html[data-lesson=slides] .tcu-end { font-size: 16px; margin-top: .4em; }
+/* The PDF and PowerPoint copies of the dot deck leave these links out. */
+html.exporting .tcu-end { display: none; }
 
 /* 續課提醒、任務完成 */
 #tcu-note {
