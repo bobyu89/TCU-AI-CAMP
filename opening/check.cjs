@@ -94,6 +94,15 @@ async function check(file, source) {
     assert.match(await page.locator('.on .legend .picked').innerText(), /Gemini/)
     await page.keyboard.press('n')
     await page.locator('dialog[open] h2').waitFor()
+    // The QR code page must show the text that the copy button on slide 23 gives.
+    const ask = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
+    ask.on('pageerror', error => errors.push(error.message))
+    await ask.goto('file://' + join(__dirname, file === 'Opening.html' ? 'question.html' : 'question-en.html'))
+    assert.equal(await ask.locator('#question').textContent(), source['23'].練習題)
+    assert.ok(source['23'].追問強調.includes(await ask.locator('#followup').textContent()))
+    assert.ok(await ask.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    await ask.locator('button').first().tap()
+    await ask.locator('button', { hasText: /已複製|Copied/ }).first().waitFor()
     assert.deepEqual(errors, [])
     console.log(file + ': 31 slides, AI credentials, navigation, charts and notes OK')
   } finally {
