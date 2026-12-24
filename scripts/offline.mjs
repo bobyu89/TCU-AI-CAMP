@@ -22,10 +22,12 @@ const sourceFile = (path,owner) => {
 };
 
 function inlineCSS(file) {
-  return read(file).replace(/,url\([^)]+\.woff\)format\("woff"\)/g,"")
+  const license = file.endsWith("/pixel/style.css")
+    ? ["fusion", "start"].map(font => "/*\n" + read(sourceFile("LICENSE-"+font+".txt", file)) + "\n*/\n").join("") : "";
+  return license + read(file).replace(/,url\([^)]+\.woff\)format\("woff"\)/g,"")
     .replace(/url\(["']?([^)"']+\.(?:woff2?|png|webp|jpg|svg))["']?\)/g,(_,url) => "url("+data(sourceFile(url,file))+")");
 }
-const native = key => ["slides","studio","robot","independent"].includes(key);
+const native = key => ["slides","studio","robot"].includes(key);
 function adjust(code,key,file,language) {
   const asset = path => data(sourceFile(path,file));
   if (key === "stars") {
@@ -48,14 +50,13 @@ function adjust(code,key,file,language) {
       .replace("const fourLink=()=>", () => "const fourUrl=URL.createObjectURL(new Blob(["+js(four)+"],{type:'text/html;charset=utf-8'}));\nconst fourLink=()=>")
       .replace("four-languages.html?lang='+pageLang()+'","'+fourUrl+'");
   }
-  if (key === "robot" || key === "independent") {
+  if (key === "robot") {
     const map = read(sourceFile("research-map.html",file)).replace("new URLSearchParams(location.search)","new URLSearchParams('embed=1&lang="+language+"')");
     const filename = "dot-handout"+(language==="en"?"-en":"")+".html";
     const handout = read(sourceFile(filename,file)).split('<link rel="stylesheet" href="../learn/')[0]
       .replace('<link rel="stylesheet" href="dot-handout.css">', () => "<style>"+inlineCSS(sourceFile("dot-handout.css",file))+"</style>")
       .replace(/<nav class="bar".*?<\/nav>/,"")+"</body></html>";
-    code = code.replace(/^const CLASS=.*$/m, () => "const CLASS=(new URLSearchParams(location.search).get('class')??'"+(key==="robot"?"1":"0")+"')==='1'")
-      .replace(/^const classURL=.*$/m, "const classURL='?class=1&lang="+language+"',selfURL='?class=0&lang="+language+"',slidesURL='https://bobyu89.github.io/personal-website/class/slides"+(language==="en"?"-en":"")+".html?page=5'")
+    code = code.replace(/^const slidesURL=.*$/m, "const slidesURL='https://bobyu89.github.io/personal-website/class/slides"+(language==="en"?"-en":"")+".html?page=5'")
       .replace(/'dot-handout(?:-en)?\.html'/g, () => "URL.createObjectURL(new Blob(["+js(handout)+"],{type:'text/html;charset=utf-8'}))")
       .replace(/ src="research-map.html\?embed=1[^"]*"/,"")
       .replace("const m=box.firstChild;m.onload=", () => "const m=box.firstChild;m.srcdoc="+js(map)+";m.onload=");

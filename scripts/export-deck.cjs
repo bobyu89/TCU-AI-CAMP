@@ -111,7 +111,9 @@ async function deck(page, key, unit, title, pptx) {
   const pdf = await PDFDocument.create();
   pdf.setTitle(title);
   await page.emulateMedia({media:"screen"});
-  await page.addStyleTag({content:key==="slides"?researchPrint:printStyle});
+  if (key === "robot") {
+    await page.evaluate(() => document.documentElement.classList.add("exporting"));
+  } else await page.addStyleTag({content:key==="slides"?researchPrint:printStyle});
   for (let n = 1; n <= unit.pages; n++) {
     await page.evaluate(n => {
       if (window.TcuClass) {
@@ -119,6 +121,7 @@ async function deck(page, key, unit, title, pptx) {
         document.body.dataset.number = TCU.locationText(TCU.unit, n);
       } else if (n > 1) document.querySelector("[data-next]").click();
     },n);
+    if (key==="robot") await page.evaluate(require("./dot-static.cjs"),n);
     if (key==="slides") await page.evaluate(prepareResearchCopy,n);
     await settle(page);
     const current = await page.evaluate(() => ({
@@ -127,7 +130,9 @@ async function deck(page, key, unit, title, pptx) {
         document.documentElement.scrollWidth - innerWidth),
       prompt: !!document.querySelector("#promptDraft,textarea.prompt"),
       clipped: [...document.querySelectorAll("textarea,.paper")].some(e => e.clientHeight && e.scrollHeight > e.clientHeight+3),
-      notes: window.TcuClass?.notes || document.querySelector(".slide.on")?.innerText.trim().replace(/\n{3,}/g,"\n\n"),
+      notes: window.TcuClass?.pixel
+        ? TcuClass.pixel.slideNotes(TCU.page-1)
+        : window.TcuClass?.notes || document.querySelector(".slide.on")?.innerText.trim().replace(/\n{3,}/g,"\n\n"),
     }));
     if (current.number !== n || current.overflow > 1 || current.clipped) {
       throw new Error(title + " #" + n + " " + JSON.stringify(current));
@@ -156,6 +161,7 @@ async function deck(page, key, unit, title, pptx) {
 withSite(async (browser, root) => {
   for (const [key, unit] of Object.entries(units)) {
     if (!unit.pdf || (only && key !== only && (Object.hasOwn(units, only) || !unit.path.includes(only)))) continue;
+    const samples=[];
     for (const en of [false,true]) {
       const out = path.join("public",unit.pdf + (en ? "-en" : ""));
       const count = unit.pages || 4;
@@ -186,8 +192,13 @@ withSite(async (browser, root) => {
       fs.mkdirSync(path.dirname(out),{recursive:true});
       fs.writeFileSync(out+".pdf",bytes);
       if (pptx) await pptx.writeFile({fileName:out+".pptx"});
+      if (key === "robot") {
+        await require("./dot-script.cjs")(browser,page,en);
+        samples.push(await page.evaluate(()=>TcuClass.pixel.practice()));
+      }
       await page.close();
       console.log(title + " · " + count + " pages → " + out + ".pdf" + (pptx ? " / .pptx" : ""));
     }
+    if(key==="robot")await require("./dot-kit.cjs")(samples);
   }
 }).catch(error => { console.error(error); process.exitCode = 1; });

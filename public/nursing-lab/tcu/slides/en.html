@@ -475,9 +475,7 @@ if(location.protocol==='file:'||!location.pathname.includes('/nursing-lab/tcu/sl
   const offline = document.documentElement.dataset.offline;
   const base = new URL(source.dataset.campusBase || "../", source.src || location.href);
   const params = new URLSearchParams(location.search);
-  const unit = source.dataset.tcu === "dot"
-    ? (window.TcuClass?.classroom ? "robot" : "independent")
-    : source.dataset.tcu;
+  const unit = source.dataset.tcu === "dot" ? "robot" : source.dataset.tcu;
   const units = Object.assign({}, ...Object.values(catalog).map(c => c.units));
   const owner = Object.keys(catalog).find(id => Object.hasOwn(catalog[id].units, unit));
   const id = owner || (unit === "guide" ? document.querySelector("[data-course]")?.dataset.course : null);
@@ -628,10 +626,8 @@ if(location.protocol==='file:'||!location.pathname.includes('/nursing-lab/tcu/sl
     const n = key === "html" && read("bob-slide-lesson-v3")?.ix;
     if (n > 0 && n <= 28) return {unit:"studio", page: n + 1, time: 0};
     if (key === "assistant") {
-      for (const [name, slot] of [["robot","class1"],["independent","d2"]]) {
-        const at = read("bob-forest-dot-" + slot)?.at;
-        if (at > 0 && at < units[name].pages) return {unit:name, page: at + 1, time: 0};
-      }
+      const at = read("bob-forest-dot-class1")?.at;
+      if (at > 0 && at < units.robot.pages) return {unit:"robot", page: at + 1, time: 0};
     }
     if (key === "obsidian") {
       for (const [name, count] of [["next",13],["workshop",48]]) {
@@ -651,17 +647,11 @@ if(location.protocol==='file:'||!location.pathname.includes('/nursing-lab/tcu/sl
     if (u.kind === "steps") return t("步驟 ", "Step ") + number;
     return "";
   }
-  // Learners in the 90-page self-study version get links to the same task in that version.
-  function missionAt(key, k) {
-    const m = catalog[key].missions[k];
-    return m.self && resume(key)?.unit === "independent" ? {...m, ...m.self, unit:"independent"} : m;
-  }
   const bookmark = last => [word(units[last.unit].label), locationText(last.unit, last.page)].filter(Boolean).join(" · ");
 
-  // The class and self-study versions save separately. The one read last comes first.
+  // d2 is a record left by the retired 90-page self-study version. Work already done there still counts.
   function assistantDrafts() {
-    const slots = resume("assistant")?.unit === "independent" ? ["d2","class1"] : ["class1","d2"];
-    return slots.map(slot => read("bob-forest-dot-" + slot)).filter(draft => draft && typeof draft === "object");
+    return ["class1","d2"].map(slot => read("bob-forest-dot-" + slot)).filter(draft => draft && typeof draft === "object");
   }
 
   // Read only the fields the learner explicitly chooses to reuse. Never import
@@ -707,7 +697,7 @@ if(location.protocol==='file:'||!location.pathname.includes('/nursing-lab/tcu/sl
       project = item.project.fields.map((_,i) => typeof s.fields[i] === "string" ? s.fields[i] : "");
       filled = project.filter(value => value.trim()).length;
       if (key === "assistant") {
-        // Either version counts. Self-study asks for the same evidence under two other names.
+        // The retired self-study version kept the same evidence under two other names, lens and agent2.
         const labs = assistantDrafts().map(draft => draft.lab || {});
         const written = text => typeof text === "string" && !!text.trim();
         for (const name of ["agent0","agent1","agent3"]) auto[name] = labs.some(lab => lab[name] === "yes");
@@ -796,7 +786,7 @@ if(location.protocol==='file:'||!location.pathname.includes('/nursing-lab/tcu/sl
   window.TCU = {
     setLessonLanguage,
     catalog, units, id, unit, course, material, offline, native, lang, en, t, word, read,
-    site, openUnit, files, fileName, fileSize, missionAt, restorePlace, state, save, forget, forgetStudio, research, editResearch, clearResearch, suggestions, stats, keepBadge, resume, newest, bookmark, locationText, track, changeLanguage,
+    site, openUnit, files, fileName, fileSize, restorePlace, state, save, forget, forgetStudio, research, editResearch, clearResearch, suggestions, stats, keepBadge, resume, newest, bookmark, locationText, track, changeLanguage,
     get page(){ return page; }, get available(){ return available; }
   };
 })();
@@ -923,8 +913,7 @@ if(location.protocol==='file:'||!location.pathname.includes('/nursing-lab/tcu/sl
     studio: [[6,"file"],[11,"layers"],[22,"gallery"],[25,"story"],[29,"review"]],
     talk: [[5,"retrieve"],[12,"manager"],[14,"paper"],[19,"vault"],[24,"markdown"],[29,"retrieve"],[30,"verify"],[31,"plugin"],[34,"sync"],[37,"plugin"],[39,"vault"],[40,"key"],[41,"paper"],[44,"sync"],[45,"verify"],[48,"retrieve"]],
     tools: [[1,"paper"]],
-    robot: [[4,"scope"],[6,"attach"],[12,"scope"],[15,"search"],[16,"paper"],[18,"sync"],[20,"attach"],[23,"verify"],[26,"report"],[28,"attach"]],
-    independent: [[6,"scope"],[8,"privacy"],[23,"scope"],[26,"privacy"],[29,"scope"],[39,"search"],[47,"verify"],[50,"matrix"],[51,"paper"],[52,"sync"],[54,"attach"],[70,"report"],[82,"handover"],[84,"verify"],[90,"handover"]],
+    robot: [[6,"scope"],[7,"attach"],[16,"scope"],[17,"search"],[18,"attach"],[23,"verify"],[26,"report"],[28,"attach"]],
     handout: [[1,"attach"]],
     online: [[15,"vault"],[24,"markdown"],[33,"manager"],[35,"sync"],[36,"key"],[38,"vault"]],
     workshop: [[4,"vault"],[6,"paper"],[11,"plugin"],[18,"key"],[20,"sync"],[21,"key"],[24,"sync"],[27,"key"],[29,"sync"],[31,"verify"],[47,"backup"],[48,"key"]],
@@ -1025,7 +1014,7 @@ if(location.protocol==='file:'||!location.pathname.includes('/nursing-lab/tcu/sl
     }
     const {checks,n,total} = stats(id);
     const selected = index !== "" && index != null;
-    const active = selected ? app.missionAt(id,+index) : !app.material && checks.includes(false) ? app.missionAt(id,checks.indexOf(false)) : null;
+    const active = selected ? course.missions[+index] : !app.material && checks.includes(false) ? course.missions[checks.indexOf(false)] : null;
     const last = app.resume(id);
     const key = active?.unit || (app.material ? unit : last?.unit || course.missions[0].unit);
     const page = active?.page || (app.material ? app.page : last?.page || 1);

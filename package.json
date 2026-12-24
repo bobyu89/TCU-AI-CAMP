@@ -10,6 +10,8 @@
     "preview": "astro preview",
     "export:decks": "node scripts/export-deck.cjs",
     "check:mobile": "node scripts/check-mobile.cjs",
+    "package:dot": "node scripts/package-dot.cjs",
+    "check:dot": "node scripts/check-dot.cjs",
     "check:decks": "node scripts/check-decks.cjs",
     "check:learning": "node scripts/check-learning.cjs",
     "predev": "npm run build",

@@ -7,7 +7,7 @@ const { courses, units } = require("./catalog.cjs");
 
 const locales = ["zh","en"];
 const selector = key => ["slides","studio"].includes(key) ? "#lang" :
-  ["robot","independent"].includes(key) ? "#shell header [data-do=lang]" : "[data-tcu-lang]";
+  key === "robot" ? "#shell header [data-do=lang]" : "[data-tcu-lang]";
 async function switchLanguage(page) {
   const [unit,lang] = await page.evaluate(() => [TCU.unit,TCU.lang]);
   await page.locator(selector(unit)).first().click();
@@ -157,12 +157,14 @@ async function practice(page,root) {
   await page.waitForSelector("#tcu-position");
   assert.equal(await page.evaluate(()=>TCU.page),18);
   assert.equal(await page.evaluate(()=>TCU.unit),"robot");
+  // Addresses of the retired 90-page version open the class, on the slide last read.
   await go("class/dot-lab-en.html?page=42");
   await switchLanguage(page);
-  assert.equal(await page.evaluate(()=>TCU.unit),"independent");
-  assert.equal(await page.evaluate(()=>TCU.page),42);
+  assert.equal(await page.evaluate(()=>TCU.unit),"robot");
+  assert.equal(await page.evaluate(()=>TCU.page),18);
+  assert.equal(await page.locator("[data-lab=myline]").inputValue(),sample);
   assert.equal((await stats("assistant")).n,5);
-  console.log("✓ Research assistant, five classroom outcomes, independent mode and resume");
+  console.log("✓ Research assistant, five classroom outcomes, old addresses and resume");
 
   await go("workshop/obsidian/?lang=zh#short-agenda");
   assert.ok(await page.locator("#short-agenda").evaluate(e=>e.open));
@@ -304,7 +306,7 @@ async function continuity(browser,root) {
     for (const [path,at,unit,course] of [
       ["nursing-lab/tcu/slides/","#9","talk","literature"],
       ["class/dot-lab.html?class=1","&page=9","robot","assistant"],
-      ["class/dot-lab-en.html","?page=42","independent","assistant"],
+      ["class/dot-lab-en.html","?page=9","robot","assistant"],
       ["class/slides.html","?page=9","slides","html"],
     ]) visit({viewport},async (page,go) => {
       const n = Number(at.match(/\d+/)[0]);
@@ -322,17 +324,20 @@ async function continuity(browser,root) {
     });
   }
 
-  // The 90-page version saves under other names. Its evidence counts, and links stay in it.
+  // Records left by the retired 90-page version still count, and every link opens the class.
   visit({},async (page,go) => {
-    await go("class/dot-lab.html?page=53");
-    await page.locator("[data-lab=lens]").fill("我的解讀");
-    await page.evaluate(() => TcuClass.go(88));
-    for (const i of [0,1,2,3]) await page.locator('[data-tick="agent'+i+'"]').first().click();
+    await go("backpack/");
+    await page.evaluate(() => {
+      const lab = {lens:"我的解讀",agent0:"yes",agent1:"yes",agent2:"yes",agent3:"yes"};
+      localStorage.setItem("bob-forest-dot-d2",JSON.stringify({version:"bob-forest-dot-d2",at:87,lab,fields:{}}));
+      localStorage.setItem("tcu.learning.v1.assistant",JSON.stringify({last:{unit:"independent",page:88,time:1},positions:{independent:88}}));
+    });
+    await go("courses/assistant/?lang=zh");
     assert.equal((await page.evaluate(() => TCU.stats("assistant"))).n,5);
-    await go("courses/assistant/");
-    assert.ok(await page.locator("[data-self-note]").isVisible());
-    for (const link of await page.locator("[data-mission] [data-open]").all())
-      assert.match(await link.getAttribute("href"),/dot-lab\.html\?page=/);
+    const links = await page.locator("[data-mission] [data-open]").evaluateAll(all => all.map(a => a.getAttribute("href")));
+    assert.deepEqual(links.map(href => +href.match(/dot-lab\.html\?class=1&page=(\d+)$/)?.[1]),courses.assistant.missions.map(m => m.page));
+    assert.match(await page.locator("[data-resume]").first().getAttribute("href"),/dot-lab\.html\?class=1/);
+    assert.doesNotMatch(await page.locator("main").innerText(),/自學版/);
   });
 
   // The same paragraph stays in view when the language changes.
@@ -375,14 +380,14 @@ async function continuity(browser,root) {
 
   // Downloads arrive with a readable name, and show their size first.
   visit({},async (page,go) => {
-    for (const [lang,name] of [["zh",/研究機器人.* - .+\.html$/],["en",/^Build your own.* - .+\.html$/]]) {
+    for (const [index,lang] of locales.entries()) {
       await go("courses/assistant/?lang=" + lang);
       const link = page.locator("[data-deck=robot]");
       await link.locator("small").waitFor();
       assert.match(await link.innerText(),/\d\.\d MB/);
       const [file] = await Promise.all([page.waitForEvent("download"),link.click()]);
       const expected = await link.getAttribute("download");
-      assert.match(expected,name);
+      assert.equal(expected,courses.assistant.title[index]+" - "+units.robot.label[index]+".html");
       // Chromium drops Chinese file names when a test machine has no UTF-8 locale.
       assert.ok([expected,"download"].includes(file.suggestedFilename()));
     }
@@ -434,7 +439,7 @@ async function continuity(browser,root) {
       }
     });
   await together(jobs);
-  console.log("✓ Bookmarks, self-study credit, reading position, no language flash, file names, phone toolbar");
+  console.log("✓ Bookmarks, earlier self-study records, reading position, no language flash, file names, phone toolbar");
 }
 
 async function storageTest(browser,root) {
@@ -544,8 +549,8 @@ async function offlineTest(browser) {
         const pdf=await PDFDocument.load(await download(page,"#pdfWork"));
         assert.equal(pdf.getPageCount(),4);
       }
-      if (key === "robot" || key === "independent") {
-        await page.evaluate(n=>TcuClass.go(n),key === "robot" ? 17 : 52);
+      if (key === "robot") {
+        await page.evaluate(()=>TcuClass.go(17));
         await page.locator("[data-map3d]").click();
         const map = page.frameLocator(".map3d iframe");
         await map.getByText(lang === "zh" ? "Save" : "收文獻",{exact:true}).first().waitFor();

@@ -123,7 +123,7 @@ html[data-lesson] [data-tcu-ui] :focus-visible { outline: 3px solid #ee8b00; out
   #tcu-tools > :is(a,button), .tcu-more > button { min-height: 44px; min-width: 44px; }
 }
 @media screen and (max-width: 780px) {
-  html:is([data-lesson=slides],[data-lesson=studio],[data-lesson=robot],[data-lesson=independent]) #tcu-tools > :is(a,[data-tcu-downloads]), .tcu-tucked { display: none !important; }
+  html:is([data-lesson=slides],[data-lesson=studio],[data-lesson=robot]) #tcu-tools > :is(a,[data-tcu-downloads]), .tcu-tucked { display: none !important; }
   .tcu-more { display: block; }
 }
 @media screen and (max-width: 600px) {
@@ -221,10 +221,6 @@ body dialog.tcu-modal button:hover { background: #29197c; }
   #shell .tools > button { padding-inline: 8px; }
   #shell .tools > :is([data-do=map],[data-do=bag]) svg { display: none; }
   #shell #level { margin-right: 4px; }
-  html[data-lesson=independent] #shell .id span { display: none; }
-}
-@media screen and (min-width: 781px) and (max-width: 1200px) {
-  html[data-lesson=independent] #shell #level { display: none; }
 }
 @media screen and (max-width: 380px) {
   #shell header .tools { gap: 2px; }

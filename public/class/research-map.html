@@ -187,8 +187,8 @@ const T = {
     body: [
       '找到的文獻先放這裡。書目和 PDF 都在 Zotero，寫論文要引用時也從這裡拿。',
       '每篇文獻變成一個筆記檔。12 篇文獻，就有 12 個筆記檔放進 Obsidian。每個檔案都記得自己來自哪一篇。',
-      '在筆記裡打 [[角色轉銜]]，這篇筆記就連到這個概念。點一個概念看看。',
-      '你問：新手專師需要什麼支持？點一句回答，看它從哪裡來。'
+      '在筆記裡打 [[倫理意識]]，這篇筆記就連到這個概念。點一個概念看看。',
+      '你問：護理師用 AI 前要注意什麼？點一句回答，看它從哪裡來。'
     ],
     todo: [
       '你要做的：看到合適的文獻，按瀏覽器上的 Zotero 按鈕。',
@@ -201,9 +201,9 @@ const T = {
     paperIs: (n, name) => '文獻 ' + n + '〈' + name + '〉放在 Zotero。',
     noteIs: (n, name) => '筆記 ' + n + ' 來自文獻 ' + n + '〈' + name + '〉。',
     linksTo: list => '它連到：' + list.join('、') + '。',
-    papers: ['新手專師的第一年', '帶領者怎麼陪新人', '交班時的壓力', '模擬訓練與信心', '夜班怎麼開口求助', '轉銜量表的發展', '轉銜量表的重測', '同儕小組的支持', '從護理師到專師', '主管多久回饋一次', '自信量表的翻譯', '離職念頭的訪談'],
-    concepts: ['角色轉銜', '臨床支持', '臨床自信', '量表測量'],
-    said: ['有人固定帶，新手比較敢開口求助。', '第一年的壓力，常出現在交班。', '每家醫院都該成立同儕小組。']
+    papers: ['病房用 AI 的第一個月', '貼進 AI 前先刪什麼', 'AI 寫交班誰負責', 'AI 衛教單的校對', '刪掉姓名還認得出嗎', '倫理量表的發展', '倫理量表的重測', '病人知道你用 AI 嗎', '護理師不用 AI 的理由', '醫院的 AI 使用規範', '查核量表的翻譯', '覺得不對勁的訪談'],
+    concepts: ['倫理意識', '病人隱私', '人工查核', '量表測量'],
+    said: ['只刪掉姓名，還是可能認出病人。', '用 AI 寫交班，常分不清誰負責。', '每家醫院都該禁止護理師用 AI。']
   },
   en: {
     title: 'How three apps work together',
@@ -226,8 +226,8 @@ const T = {
     body: [
       'Put every paper you find here. Zotero keeps the details and the PDF. You also cite from here.',
       'Each paper becomes one note file. 12 papers make 12 files in Obsidian. Each file remembers its paper.',
-      'Type [[Role change]] in a note and it links to that idea. Pick an idea to see.',
-      'You ask: what support do new NPs need? Pick a line to see where it came from.'
+      'Type [[Ethics]] in a note and it links to that idea. Pick an idea to see.',
+      'You ask: what should nurses check before using AI? Pick a line to see where it came from.'
     ],
     todo: [
       'Your part: when you find a good paper, click the Zotero button in your browser.',
@@ -240,9 +240,9 @@ const T = {
     paperIs: (n, name) => 'Paper ' + n + ', “' + name + '”, is in Zotero.',
     noteIs: (n, name) => 'Note ' + n + ' came from paper ' + n + ', “' + name + '”.',
     linksTo: list => 'It links to: ' + list.join(', ') + '.',
-    papers: ['First year as a new NP', 'How mentors help', 'Stress at handover', 'Practice and confidence', 'Asking for help at night', 'Making a role-change scale', 'Retesting the scale', 'Peer group support', 'From nurse to NP', 'How often leaders give feedback', 'Translating a confidence scale', 'Thoughts of leaving'],
-    concepts: ['Role change', 'Support', 'Confidence', 'Scales'],
-    said: ['With a steady mentor, new NPs ask for help more easily.', 'First-year stress often shows up at handover.', 'Every hospital should start a peer group.']
+    papers: ['First month with AI on a ward', 'What to delete before you paste', 'Who owns an AI handover', 'Checking AI patient leaflets', 'No name, still recognizable', 'Making an ethics scale', 'Retesting the scale', 'Do patients know you use AI', 'Why some nurses avoid AI', 'Hospital rules for AI', 'Translating a checking scale', 'When AI felt wrong'],
+    concepts: ['Ethics', 'Privacy', 'Checking', 'Scales'],
+    said: ['Removing the name may still reveal the patient.', 'With AI handovers, it is often unclear who is responsible.', 'Every hospital should ban nurses from using AI.']
   }
 };
 
