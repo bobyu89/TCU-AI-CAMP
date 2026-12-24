@@ -230,6 +230,11 @@
 @media (min-width: 96rem) {
   .campus .hero::before { background: linear-gradient(90deg, transparent, #fff3e4bb 37%, transparent 53%); }
 }
+/* Four columns leave no room for link icons. Without them the Chinese links fit on one row. */
+@media (min-width: 70.01rem) {
+  #course-list:not([data-view=list]) .links { column-gap: .75rem; }
+  #course-list:not([data-view=list]) .links a[data-open] svg { display: none; }
+}
 @media (max-width: 70rem) {
   #course-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem 4%; }
   .campus .hero::before { background: linear-gradient(90deg, #fff3e46b, #fff3e4d4 31%, transparent 53%); }

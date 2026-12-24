@@ -21,7 +21,10 @@ async function checkMotion(browser, root) {
   assert.ok(await task.isChecked());
   assert.ok(!await page.evaluate(() => window.started.includes("scatter")));
 
+  // Reload with the setting on, as a visitor would have it. Switching it mid-page
+  // lets a transition that already started run to its end and fail the check.
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
   await task.press("Space");
   await task.press("Space");
   assert.ok(await task.isChecked());
