@@ -135,6 +135,15 @@ body.studio button:not(.stage button),.tabs button,.learn p,.learn label,.under,
 .studio .eyebrow,.studio aside p,body.studio>header button,body.studio>header #backLesson.line,body.studio>header .solid.solid,.studio main .theme button,.studio .tabs button,.studio .learn button,.studio .badge,.studio .learn .item,#menu button small,.group,.studio .small,.studio small,.studio .bar button,.studio #page,.solo #page,.studio .under,.studio .under a,.studio .stage .tag,.studio .stage .foot,.solo .stage .tag,.solo .stage .foot,.studio .field,.studio pre,.studio #msg{font-size:16px!important}
 .present #page{font-size:max(16px,1.1vw)!important}
 
+/* 封面的網址卡、存檔示意圖 */
+#school .joinCard{display:flex;align-items:center;gap:16px;width:fit-content;margin:2vh auto 0;padding:10px 20px 10px 10px;border:2px solid #4431bc;border-radius:14px;background:#fffdf7;color:#21194e}
+#school.cover .heroArt .joinCard .qr{width:clamp(104px,10vw,190px);height:auto;flex:none}
+#school .joinCard b{display:block;font-size:clamp(17px,1.35vw,26px)}
+#school .joinCard span{color:#4431bc;font-weight:700;font-size:clamp(17px,1.3vw,25px);line-height:1.45}
+.saveSketch{display:block;width:100%;height:auto;margin:4px 0 10px}
+#school a.linkbtn{color:#4431bc;font-weight:700}
+@media(max-width:800px){#school.cover .heroArt .joinCard .qr{display:none}#school .joinCard{padding:10px 16px;margin-block:14px}}
+
 /* A＋ 放大字以後，收掉多餘的留白，讓按鈕留在底部列上方 */
 @media(min-width:801px){
   #school .editor textarea{min-height:0}
@@ -416,7 +425,7 @@ async function copy(x){try{await navigator.clipboard.writeText(x);toast('已複�
 function galleryWork(){
 $('#tabs').innerHTML=['AI 生成','修改內容','驗收成果','看原始碼'].map((s,i)=>'<button aria-pressed="'+(tab===i)+'" data-tab="'+i+'" class="'+(tab===i?'active':'')+'">'+s+'</button>').join('');
 let html;
-if(!tab)html='<h3>入門　／　請 AI 做第一版</h3><p>先試著切換技術和風格，提示詞會跟著更新。複製後可貼到慣用的 AI 工具，這裡不會自動送出。</p><textarea aria-label="提示詞" id="prompt">'+esc(promptText())+'</textarea><div class="row"><button class="solid" id="copy">複製提示詞</button><button data-tab="1" class="line">自己改一版 →</button></div>';
+if(!tab)html='<h3>入門　／　請 AI 做第一版</h3><p>先試著切換技術和風格，指令會跟著更新。複製後可貼到慣用的 AI 工具，這裡不會自動送出。</p><textarea aria-label="指令" id="prompt">'+esc(promptText())+'</textarea><div class="row"><button class="solid" id="copy">複製指令</button><button data-tab="1" class="line">自己改一版 →</button></div>';
 if(tab===1)html='<h3>實作　／　換一組人數再算一次</h3><p>修改下方資料，按「套用」更新四頁簡報與程式範例。只用虛構資料，不填姓名或個資。</p><form id="edit"><div class="form"><label class="field">活動名稱<input maxlength="'+LIMITS.activity+'" name="title" required value="'+esc(D.title)+'"></label><label class="field">報名人數（1 至 60）<input type="number" name="n" required min="1" max="60" value="'+D.n+'"></label><label class="field">到場人數<input type="number" name="a" required min="0" max="60" value="'+D.a+'"></label></div><div role="alert" id="msg"></div><div class="row"><button type="submit" class="solid">套用並回第一頁</button><button type="button" class="line" data-tab="2">開始驗收 →</button></div></form>';
 if(tab===2)html='<h3>驗收　／　這份簡報可以上課了嗎？</h3><p>正確數字是 '+D.a+' ÷ '+D.n+' = '+v()+'。請在播放模式逐頁核對，再勾選符合的項目。</p>'+['資料說的是報名者的到場率，沒有聲稱這是學會的比例。','第三頁的三個選項都有回饋，選錯後能再試。','手機上能讀完所有內容，鍵盤左右鍵和簡報筆也能切換四頁。'].map((x,i)=>'<label class="item"><input type="checkbox" data-ck="'+i+'" '+(okChecks[i]?'checked':'')+'>'+x+'</label>').join('')+'<div class="row"><b id="result">'+okChecks.filter(Boolean).length+' / 3 已檢查</b><button class="line" id="play2">播放核對</button><button id="save2" class="solid">下載離線教學版</button></div>';
 if(tab===3)html='<h3>進階　／　'+m()[0]+' 的核心範例</h3><p>這份原始碼示範核心效果。不想安裝，或想直接播放四頁，就按上方的「下載離線教學版」。</p><p class="howto">'+m()[6]+'</p><div class="row"><button id="copy" class="solid">複製原始碼</button><button id="src" class="line">下載 lesson.'+m()[5]+'</button></div><pre tabindex="0"><code>'+esc(source())+'</code></pre>';
@@ -448,7 +457,7 @@ const methodsGuide=[
 ['Reveal.js','先讓觀眾猜，再揭曉答案','上課先給報名人數，請學員猜到場人數。接著公布實際人數，最後才計算比例。這個先後順序能留出思考時間。','先按「揭曉到場人數」，再按「算出到場率」。每次只出現一個新資訊。','<p class="fragment">到場 18 人</p>\n<b class="fragment">75%</b>','fragment 讓元素等待下一次操作。把第一行的 class 屬性拿掉，開場就會看到 18 人。原始碼使用方向鍵依序顯示。','原生網頁模擬逐步揭曉'],
 ['impress.js','讓觀眾看見部分與全體','先在大畫面放全部報名者，再把鏡頭拉近到有來的人。適合用來說明「這群人是全體的一部分」。','按「聚焦到場者」，再回到全體。試著說出這個百分比的分母。投影時若有人容易暈動，改用逐步揭曉。','<div class="step" data-x="60"\n  data-y="175" data-scale=".28">\n  到場 18 人\n</div>','x、y 指定座標，scale 指定這一區在畫布上的尺寸。把 .28 改成 .65，進入這一區時需要的放大幅度會變小。','原生網頁模擬聚焦'],
 ['Slidev','讓學員自己改變條件','Slidev 的投影片也是用 Markdown 寫，還能放進可以操作的小工具。拉動滑桿，百分比就重算，學員馬上看到結果。','把到場人數拖到報名人數的一半，再拖到最大。試算不會覆蓋原始資料。','<input type="range" min="0"\n  :max="n" v-model.number="a">\n{{ +(100*a/n).toFixed(1) }}%','n 是報名人數，a 是滑桿當下的數字。v-model.number 讓 a 跟著滑桿更新。把小數位從 1 改成 2，觀察 17 ÷ 24。','原生網頁模擬即時試算'],
-['Python + Quarto','用程式重新畫一張圖','Quarto 會在製作簡報時執行 Python。先把報名與到場人數填進變數，讓同一份資料決定長條和百分比。','比較兩條長度。進展示館的「修改內容」，改成 30 人報名、21 人到場。第二條會縮成第一條的七成。','n, a = 24, 18\nax.barh(["Registered", "Attended"], [n, a])\nax.invert_yaxis()','n 與 a 的順序要對應兩個標籤。invert_yaxis 讓報名排在上面。將數值改為 30 與 21 後重新 render，標題應顯示 70.0%。瀏覽已產生的投影片時不會重新跑 Python。','網頁模擬長條圖'],
+['Python + Quarto','用程式重新畫一張圖','Quarto 會在製作簡報時執行 Python。先把報名與到場人數填進變數，讓同一份資料決定長條和百分比。','1. 按「開啟完整範例」，再按「修改內容」。<br>2. 改成 30 和 21，按「套用並回第一頁」。<br>3. 第二條會縮成第一條的七成。這一頁的圖是先畫好的，不會跟著變。','n, a = 24, 18\nax.barh(["Registered", "Attended"], [n, a])\nax.invert_yaxis()','n 與 a 的順序要對應兩個標籤。invert_yaxis 讓報名排在上面。將數值改為 30 與 21 後重新 render，標題應顯示 70.0%。瀏覽已產生的投影片時不會重新跑 Python。','網頁模擬長條圖'],
 ['R + Quarto','讓一個點說清楚比例','點圖把一個比例標在固定的 0 到 100% 刻度。當你要比較兩場人數不同的活動，保留各自的分子與分母，觀眾才能知道每一點代表多少人。','先找 50% 的位置，再看圓點。若改成 9 人到場、12 人報名，圓點會移動嗎？進展示館驗證。','n <- 24\na <- 18\nplot(100*a/n, 1, xlim=c(0,100))','xlim 固定橫軸範圍。9 ÷ 12 和 18 ÷ 24 的位置相同，但人數差了一倍。圖說務必保留人數。','原生網頁模擬統計圖'],
 ['Canvas','一顆星代表一個人','Canvas 是瀏覽器裡的畫布。JavaScript 依序畫出每個報名者，再點亮到場者。用這種對應關係，觀眾就能讀懂動畫。','按「重播」，看哪些星星亮了。就算關掉動畫，最後停住的畫面也要看得懂。','const lit = j < a && now - t > j * 920 / n','j 從 0 開始，每一顆星都晚一點亮起。把 920 改成 500，點亮速度會變快。範例也會依裝置的減少動態效果設定直接畫出結果。','原生 Canvas 動畫'],
 ['Three.js','從不同方向看同一間教室','Three.js 可以建立三維物件、相機與光源。這裡用一個座位表示一位報名者，實心座位表示到場。','拖動旋轉滑桿，找出最容易看清空位的角度。若座位互相遮住，平面的點圖可能更適合這項任務。','scene.rotation.y += (e.clientX - x) * .01','相鄰兩次指標的水平距離決定旋轉量。.01 控制靈敏度。原始碼版可拖動模型，需要支援 WebGL。','CSS 立體示意']
@@ -482,7 +491,7 @@ const SAMPLES=[
     summary:'追蹤到第 6 個月就好，還是延長到第 12 個月？請老師選一個，並告訴我理由。',
   }
 ];
-let ix=0,lastLab=0,opened=0,activeTab=0,frame=0,visited=new Set(),theme=0,marking={},picked={},mini={title:'今天有多少人到場？',color:'#ffda94',size:40},promptCache='',promptNotes='',promptTab=0,quizTab=0,work={...SAMPLES[0]};
+let ix=0,lastLab=0,opened=0,activeTab=0,frame=0,visited=new Set(),theme=0,marking={},picked={},mini={title:'今天的到場率是多少？',color:'#ffda94',size:40},promptCache='',promptNotes='',promptTab=0,quizTab=0,work={...SAMPLES[0]};
 const names={title:'封面標題',lead:'開場的情境',point:'第二頁的重點',detail:'解釋或證據',question:'第三頁的問題',right:'正確選項',wrong:'容易混淆的選項',why:'作答後的解釋',action:'第四頁的標題',summary:'請學員完成的任務'};
 
 // Only known fields are restored. Never evaluate an imported project as markup.
@@ -535,18 +544,18 @@ const ZH_WORK=[
  '\u8acb\u8001\u5e2b\u5e6b\u5fd9\u6c7a\u5b9a',
  '\u8ffd\u8e64\u5230\u7b2c 6 \u500b\u6708\u5c31\u597d\uff0c\u9084\u662f\u5ef6\u9577\u5230\u7b2c 12 \u500b\u6708\uff1f\u8acb\u8001\u5e2b\u9078\u4e00\u500b\uff0c\u4e26\u544a\u8a34\u6211\u7406\u7531\u3002'
 ];
-const ZH_MINI='\u4eca\u5929\u6709\u591a\u5c11\u4eba\u5230\u5834\uff1f',ZH_LAB='\u8b77\u7406\u6559\u5b78\u5de5\u4f5c\u574a';
+const ZH_MINI='\u4eca\u5929\u7684\u5230\u5834\u7387\u662f\u591a\u5c11\uff1f',OLD_MINI='\u4eca\u5929\u6709\u591a\u5c11\u4eba\u5230\u5834\uff1f',ZH_LAB='\u8b77\u7406\u6559\u5b78\u5de5\u4f5c\u574a';
 const MINI_TITLE=mini.title;
 function translate(d,save){
  const swap=(x,here,zh)=>save?(x===here?zh:x):(x===zh?here:x);
  const keys=Object.keys(names),work={...d.work};
  SAMPLES.forEach((one,j)=>keys.forEach((k,i)=>{work[k]=swap(work[k],one[k],ZH_WORK[j*keys.length+i])}));
- return {...d,work,mini:{...d.mini,title:swap(d.mini.title,MINI_TITLE,ZH_MINI)},example:{...d.example,title:swap(d.example.title,FACTORY.title,ZH_LAB)}};
+ return {...d,work,mini:{...d.mini,title:swap(!save&&d.mini.title===OLD_MINI?ZH_MINI:d.mini.title,MINI_TITLE,ZH_MINI)},example:{...d.example,title:swap(d.example.title,FACTORY.title,ZH_LAB)}};
 }
 const stored=()=>translate(copyDraft(),true),opening=raw=>translate(normalize(raw),false);
 function switchLang(){
  persist();
- if(!storageOK){popup('換語言前，請先下載草稿','<p>無法寫入瀏覽器，換語言後這次的修改會不見。</p>'+btns(act('下載草稿','backupDraft','leadbtn'),act('仍要換語言','langAnyway')));return}
+ if(!storageOK){popup('換語言前，請先下載備份檔','<p>無法寫入瀏覽器，換語言後這次的修改會不見。</p>'+btns(act('下載備份檔','backupDraft','leadbtn'),act('仍要換語言','langAnyway')));return}
  openLang();
 }
 function openLang(){
@@ -564,21 +573,21 @@ function persist(){
   let d=stored();if(bridge)storageOK=bridge.save(d);else{localStorage.setItem(draftKey,JSON.stringify(d));storageOK=true;outdated=false}
  }catch{storageOK=false}
  const b=$('#draftBtn');
- b.textContent=storageOK?'作品夾':'⚠ 暫存';b.title=storageOK?'作品、閱讀進度與備份':'無法寫入瀏覽器，請下載草稿';
- if(!storageOK&&!b.dataset.warn){toast('僅暫存本次修改，離開前請從作品夾下載草稿。');b.dataset.warn='1'}
+ b.textContent=storageOK?'作品夾':'⚠ 暫存';b.title=storageOK?'作品、閱讀進度與備份':'無法寫入瀏覽器，請下載備份檔';
+ if(!storageOK&&!b.dataset.warn){toast('僅暫存本次修改，離開前請從作品夾下載備份檔。');b.dataset.warn='1'}
 }
 function draftShelf(){
  const done1=passed.has(10),done2=passed.has(21),progress=Object.values(marking).filter(Boolean).length;
  popup('我的作品夾','<div class="draftCover"><small>四頁作品　／　'+colors[theme][1]+'風格</small><h3>'+esc(work.title||'尚未命名')+'</h3><span>讀過 '+visited.size+' / 28 頁　·　'+(finished?'已完成作品驗收':'已通過 '+passed.size+' / 2 關')+'</span></div>'+btns(goB('編輯作品',22),goB('預演與下載',25),act('下載學習筆記','saveNotes'))+
- '<h3>下次繼續做</h3><p>'+(storageOK?'目前自動保存在這個瀏覽器。':'此頁無法保存到瀏覽器，請先下載草稿。')+'匯出 JSON 草稿可換裝置編輯，包含文字、答案、筆記和進度。成品 HTML 用於播放，請妥善保管草稿。</p>'+
- btns(act('下載草稿','backupDraft','leadbtn'),act('匯入草稿','loadDraft'))+'<div id="fileMessage" role="status"></div><h3>完成條件</h3><div class="stepsV3">'+[goB((done1?'✓ ':'○ ')+'第一關　字級與樣式',10),goB((done2?'✓ ':'○ ')+'第二關　選用互動工具',21),goB((progress===5?'✓ ':'○ ')+'上台前檢查　'+progress+' / 5',26),goB('最後一步　完成作品',28)].join('')+'</div><h3>要把電腦交給別人？</h3>'+btns(act('換人使用：清除這堂課的紀錄','clearDraft')))
+ '<h3>下次繼續做</h3><p>'+(storageOK?'目前自動保存在這個瀏覽器。':'此頁無法保存到瀏覽器，請先下載備份檔。')+'要換電腦，在這裡按「下載備份檔」，到另一台打開這份簡報，再按「打開備份檔」。備份檔裡有文字、答案、筆記和進度。在哪一份簡報下載，就回哪一份打開。</p>'+
+ btns(act('下載備份檔','backupDraft','leadbtn'),act('打開備份檔','loadDraft'))+'<div id="fileMessage" role="status"></div><h3>完成條件</h3><div class="stepsV3">'+[goB((done1?'✓ ':'○ ')+'第一關　字級與樣式',10),goB((done2?'✓ ':'○ ')+'第二關　選用互動工具',21),goB((progress===5?'✓ ':'○ ')+'上台前檢查　'+progress+' / 5',26),goB('最後一步　完成作品',28)].join('')+'</div><h3>要把電腦交給別人？</h3>'+btns(act('換人使用：清除這堂課的紀錄','clearDraft')))
 }
 // 換人使用：只清這堂課的紀錄，分兩步確認。
 let blank=null;
 // 另一個分頁改過或清掉草稿後，這一頁關閉時不再寫回舊資料。
 let outdated=false;
 function askClear(){
-  popup('先把要留的帶走','<p>清除後，這堂課的作品、答案、筆記和進度都會不見。想保留的話，先下載草稿。</p><p>其他課程不受影響。</p>'+btns(act('下載草稿','backupDraft','leadbtn'),act('下一步','clearAgain'),act('取消','closePop')));
+  popup('先把要留的帶走','<p>清除後，這堂課的作品、答案、筆記和進度都會不見。想保留的話，先下載備份檔。</p><p>其他課程不受影響。</p>'+btns(act('下載備份檔','backupDraft','leadbtn'),act('下一步','clearAgain'),act('取消','closePop')));
 }
 // 同一台電腦上，森林裡和單獨開啟時各存一份草稿。清空過的草稿不算。
 const readable=k=>JSON.parse(localStorage.getItem(k)||'null');
@@ -615,20 +624,20 @@ function graduate(){
  if(!valid())return;
  if(passed.size!==2||Object.values(marking).filter(Boolean).length!==5){draftShelf();return}
  finished=finished||Date.now();persist();course(28,false);
- popup('完成了你的第一份簡報','<p>你已通過兩關，也完成五項檢查。'+(bridge&&storageOK?'可以回到「我的背包」查看成果與下載筆記。':'下載作品用來播放，另存草稿可以繼續修改。')+'</p>'+btns(act('下載四頁作品','saveWork','leadbtn'),act('下載 PDF','pdfWork'),act('下載草稿','backupDraft'),bridge?act('回到背包','goForest'):''))
+ popup('完成了你的第一份簡報','<p>你已通過兩關，也完成五項檢查。'+(bridge&&storageOK?'可以回到「我的背包」查看成果與下載筆記。':'下載作品用來播放，備份檔可以繼續修改。')+'</p>'+btns(act('下載我的簡報','saveWork','leadbtn'),act('下載 PDF','pdfWork'),act('下載備份檔','backupDraft'),bridge?act('回到背包','goForest'):''))
 }
 function leaveStudio(){
  persist();
- if(storageOK)bridge.leave();else popup('目前只能暫存','<p>無法寫入瀏覽器，請先下載草稿。若直接離開，本次修改可能遺失。</p>'+btns(act('下載草稿','backupDraft','leadbtn'),act('仍要離開','exitAnyway')))
+ if(storageOK)bridge.leave();else popup('目前只能暫存','<p>無法寫入瀏覽器，請先下載備份檔。若直接離開，本次修改可能遺失。</p>'+btns(act('下載備份檔','backupDraft','leadbtn'),act('仍要離開','exitAnyway')))
 }
 function invalidate(){marking={};finished=0}
 function previewAnswers(){return position?[work.wrong,work.right]:[work.right,work.wrong]}
 const panel=(j,html)=>'<div data-panel="'+j+'" '+(quizTab===j?'':'hidden')+'>'+html+'</div>';
 function answerPlan(){
- return '<label>正確答案放在<select id="answerAt"><option value="0" '+(!position?'selected':'')+'>選項 A</option><option value="1" '+(position?'selected':'')+'>選項 B</option></select></label><label>答錯時的提示（選填）<textarea id="retryText" maxlength="'+LIMITS.note+'" rows="2" placeholder="例如，試著找找有沒有測驗成績。">'+esc(whyWrong)+'</textarea></label>'
+ return '<label>正確答案要排在 A 還是 B？表格照填就好，位置會自動換。<select id="answerAt"><option value="0" '+(!position?'selected':'')+'>選項 A</option><option value="1" '+(position?'selected':'')+'>選項 B</option></select></label><label>答錯時的提示（選填）<textarea id="retryText" maxlength="'+LIMITS.note+'" rows="2" placeholder="例如，試著找找有沒有測驗成績。">'+esc(whyWrong)+'</textarea></label>'
 }
 function checkpoint(){
- return '<div class="stepsV3">'+goB((passed.has(10)?'✓':'○')+'　第一關　排版',10)+goB((passed.has(21)?'✓':'○')+'　第二關　互動',21)+goB('上台前檢查　'+Object.values(marking).filter(Boolean).length+' / 5',26)+'</div>'+btns(act(finished?'查看完成紀錄':'完成作品驗收','finishStudio','leadbtn'),act('下載草稿','backupDraft'))
+ return '<div class="stepsV3">'+goB((passed.has(10)?'✓':'○')+'　第一關　排版',10)+goB((passed.has(21)?'✓':'○')+'　第二關　互動',21)+goB('上台前檢查　'+Object.values(marking).filter(Boolean).length+' / 5',26)+'</div>'+btns(act(finished?'查看完成紀錄':'完成作品驗收','finishStudio','leadbtn'),act('下載備份檔','backupDraft'))
 }
 function installV3(){
  blank=JSON.parse(JSON.stringify(copyDraft()));
@@ -640,16 +649,16 @@ function installV3(){
    if(f.size>250000)throw Error('size');
    let data=JSON.parse(await f.text());if(data.type!=='bob-slide-draft')throw Error('type');
    imported=opening(data.data);
-   popup('載入這份草稿？','<p>「'+esc(imported.work.title)+'」會取代本課的作品、進度和筆記。可先下載目前的草稿，其他課程不受影響。</p>'+btns(act('先下載目前草稿','backupDraft'),act('確定載入','confirmDraft','leadbtn'),act('取消','closePop')))
-  }catch{popup('無法載入草稿','<p>請選擇本課匯出的 JSON 草稿。原本的作品和進度都已保留。</p>')}
+   popup('打開這份備份檔？','<p>「'+esc(imported.work.title)+'」會取代本課的作品、進度和筆記。可以先下載目前的備份檔，其他課程不受影響。</p>'+btns(act('先下載目前的備份檔','backupDraft'),act('確定打開','confirmDraft','leadbtn'),act('取消','closePop')))
+  }catch{popup('打不開這個檔案','<p>請選在這份簡報下載的備份檔，檔名最後是 .json。第一堂課那份簡報的備份檔要回那邊打開。你原本的作品和進度都還在。</p>')}
  };
  school.addEventListener('click',e=>{
  let b=e.target.closest('button');if(!b)return;
  switch(b.id){
  case 'draftBtn':draftShelf();break;
- case 'backupDraft':saveFile('簡報創作課_可編輯草稿.json',JSON.stringify({type:'bob-slide-draft',data:stored()},null,2));break;
+ case 'backupDraft':saveFile('簡報創作課_備份檔.json',JSON.stringify({type:'bob-slide-draft',data:stored()},null,2));break;
  case 'loadDraft':file.click();break;
- case 'confirmDraft':if(imported){if(saveBlocked&&!bridge)try{const old=localStorage.getItem(draftKey);if(old)localStorage.setItem(draftKey+'-unreadable-'+Date.now(),old);saveBlocked=false}catch{}else if(saveBlocked)saveBlocked=false;restoreData(imported);imported=null;course(opened||1);persist();toast('已載入草稿')}break;
+ case 'confirmDraft':if(imported){if(saveBlocked&&!bridge)try{const old=localStorage.getItem(draftKey);if(old)localStorage.setItem(draftKey+'-unreadable-'+Date.now(),old);saveBlocked=false}catch{}else if(saveBlocked)saveBlocked=false;restoreData(imported);imported=null;course(opened||1);persist();toast('已打開備份檔')}break;
  case 'lang':switchLang();break;
  case 'langAnyway':openLang();break;
  case 'clearDraft':askClear();break;
@@ -703,7 +712,9 @@ function showPick(chosen){
 }
 function checklist(items){return box(over('上台前逐項確認')+'<div class="checklist">'+items.map((x,i)=>'<label><input type="checkbox" data-check="'+i+'" '+(marking[i]?'checked':'')+'>'+x+'</label>').join('')+'</div><div class="hint" role="status" id="tally">'+Object.values(marking).filter(Boolean).length+' / '+items.length+' 已確認</div>')}
 function notesPrompt(){
-  return `請把我貼上的研究筆記，做成一份四頁的繁體中文 HTML 簡報。從 <!doctype html> 到 </html>，只給我程式碼，前後不要加 \`\`\` 符號。
+  return `畫面風格：深藍星空背景，暖白大字。
+
+請把我貼上的研究筆記，做成一份四頁的繁體中文 HTML 簡報。從 <!doctype html> 到 </html>，只給我程式碼，前後不要加 \`\`\` 符號。
 
 第 1 頁寫我的研究問題。
 第 2 頁寫一個有出處的發現。
@@ -712,7 +723,7 @@ function notesPrompt(){
 
 內容只能用我貼上的筆記，不要加新的資訊。每個發現後面都要寫作者和年份。筆記裡沒有的，寫「筆記裡沒有」，不要猜。
 
-採用深藍星空背景，暖白大字。CSS 和 JavaScript 都寫在同一份檔案，不依賴網路或外部字型。要有上一頁、下一頁和目前頁碼，支援鍵盤左右鍵、PageDown 和 PageUp。用手機直著看時，改成一頁一頁往下捲動，字也要夠大。
+CSS 和 JavaScript 都寫在同一份檔案，不依賴網路或外部字型。要有上一頁、下一頁和目前頁碼，支援鍵盤左右鍵、PageDown 和 PageUp。用手機直著看時，改成一頁一頁往下捲動，字也要夠大。
 
 我的筆記：
 （把筆記貼在這裡，先刪掉姓名、病歷號和其他個資。）`;
@@ -744,9 +755,9 @@ function useSample(j){
 function pickSample(j){
   if(sampleAt()===j&&!whyWrong)return;
   if(sampleAt()>=0&&!whyWrong){useSample(j);return}
-  popup('換成這組範例？','<p>你寫的四頁文字和答錯提示會被取代。想保留的話，先下載草稿。</p>'+btns(act('先下載目前草稿','backupDraft'),button('確定換掉','data-samplego="'+j+'"','leadbtn'),act('取消','closePop')));
+  popup('換成這組範例？','<p>你寫的四頁文字和答錯提示會被取代。想保留的話，先下載備份檔。</p>'+btns(act('先下載目前的備份檔','backupDraft'),button('確定換掉','data-samplego="'+j+'"','leadbtn'),act('取消','closePop')));
 }
-function manual(){return '我想教第一次做簡報的同學讀懂到場率。請直接輸出一份繁體中文 HTML 完整檔案，從 <!doctype html> 到 </html>。只給我程式碼，前後不要加 ``` 符號。\n\n第 1 頁先讓人猜，24 人報名、18 人到場，到場率是多少？\n第 2 頁點按鈕才顯示 18 ÷ 24 = 75%。\n第 3 頁問「可以說 75% 的人學會了嗎？」提供兩個選項、解釋與重試。答對用綠色加「✓ 答對了」，答錯用橘色加「再想一下」。\n第 4 頁請學員想一個測量學習表現的方法。請勿編造成績。\n\n採用深藍星空背景，暖白大字。CSS 和 JavaScript 都寫在同一份檔案，不依賴網路或外部字型。要有上一頁、下一頁和目前頁碼，支援鍵盤左右鍵、PageDown 和 PageUp。用手機直著看時，改成一頁一頁往下捲動，字也要夠大。請在原始碼註解標示標題、顏色及答案的修改位置。'}
+function manual(){return '畫面風格：深藍星空背景，暖白大字。\n\n我想教第一次做簡報的同學讀懂到場率。請直接輸出一份繁體中文 HTML 完整檔案，從 <!doctype html> 到 </html>。只給我程式碼，前後不要加 ``` 符號。\n\n第 1 頁先讓人猜，24 人報名、18 人到場，到場率是多少？\n第 2 頁點按鈕才顯示 18 ÷ 24 = 75%。\n第 3 頁問「可以說 75% 的人學會了嗎？」提供兩個選項、解釋與重試。答對用綠色加「✓ 答對了」，答錯用橘色加「再想一下」。\n第 4 頁請學員想一個測量學習表現的方法。請勿編造成績。\n\nCSS 和 JavaScript 都寫在同一份檔案，不依賴網路或外部字型。要有上一頁、下一頁和目前頁碼，支援鍵盤左右鍵、PageDown 和 PageUp。用手機直著看時，改成一頁一頁往下捲動，字也要夠大。請在原始碼註解標示標題、顏色及答案的修改位置。'}
 function tiny(){return '<!doctype html>\n<html lang="zh-Hant">\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'+esc(mini.title)+'</title>\n<style>\nbody{background:#0a263d;color:white;font:22px/1.65 system-ui;margin:0;display:grid;place-items:center;min-height:100vh}\nmain{width:min(83vw,900px);padding:24px 0;overflow-wrap:anywhere}\nh1{color:'+mini.color+';font-size:'+mini.size+'px;line-height:1.35}\nbutton{padding:12px 20px;font:inherit;border-radius:10px;border:0;cursor:pointer}\n</style>\n<main>\n  <h1>'+esc(mini.title)+'</h1>\n  <p>24 人報名，18 人到場。</p>\n  <button id="ask" aria-expanded="false">揭曉到場率</button>\n  <p id="answer" hidden>18 ÷ 24 = 75%</p>\n</main>\n<script>\nconst btn = document.querySelector("#ask");\nconst answer = document.querySelector("#answer");\nbtn.onclick = () => {\n  answer.hidden = !answer.hidden;\n  btn.textContent = answer.hidden ? "揭曉到場率" : "收起答案";\n  btn.setAttribute("aria-expanded", String(!answer.hidden));\n};\n<\/script>\n</html>'}
 function widget(tap=false){return '<div class="sample"><h3 id="tinyTitle" style="font-size:'+mini.size+'px;color:'+mini.color+'">'+esc(mini.title)+'</h3><p>24 人報名，18 人到場。</p>'+(tap?act('揭曉到場率','askMini','')+'<p hidden id="answerMini" role="status">18 ÷ 24 = 75%</p>':'')+'</div>'}
 function questionEditor(keys){return keys.map(k=>{let long=longFields.includes(k)||choiceFields.includes(k)&&window.innerWidth<=800;return '<label>'+names[k]+(long?'<textarea rows="2" maxlength="'+maxOf(k)+'" data-work="'+k+'">'+esc(work[k])+'</textarea>':'<input maxlength="'+maxOf(k)+'" data-work="'+k+'" value="'+esc(work[k])+'">')+'</label>'}).join('')}
@@ -766,30 +777,40 @@ function pickPy(j){
   book.querySelectorAll('[data-py]').forEach(el=>el.hidden=+el.dataset.py!==j);
   $('#pyTag').innerHTML=pyTag();
 }
-function drawTech(j){let [title,goal,principle,exercise,raw,note,mode]=methodsGuide[j];if(j===0)exercise='先數空心圓。'+D.n+' 人中有 '+(D.n-D.a)+' 人沒來，亮起的 '+D.a+' 個圓點對應 '+v()+'。切換紙本，比較數字是否更清楚。';if(j===4)exercise='把到場人數先拖到 0，再拖到最大，看看百分比如何變化。試算不會覆蓋原始資料。';if(j===6)exercise='找出圓點的位置。再到展示館試兩組數字，先填 24 人報名、18 人到場，再填 12 人報名、9 人到場。圓點會移動嗎？';if(j===8)exercise='拖動滑桿，找出最容易看清空位的角度。<span id="roomDrag" hidden>也可以直接拖動教室。</span>若座位互相遮住，平面的點圖可能更適合這項任務。';const demo='<div id="stage" class="stage night" aria-label="互動示範"></div>'+swatches(D.f,'palette')+hint((j===8?'<span id="roomMode">'+roomMode()+'</span>':mode)+'　／　'+D.n+' 人報名，'+D.a+' 人到場');return spread(title+(j===8?'<span id="roomTag">'+runTag(j)+'</span>':j===5?'<span id="pyTag">'+pyTag()+'</span>':runTag(j))+'<br><em>'+goal+'</em>',desc(principle)+task(exercise)+btns(labB('開啟完整範例',j),act('拆解原始碼','seeCode'))+(j===8?hint(fourLink()):''),'<div class="techbox">'+(j===5?pyBox(demo):demo)+'</div>','handsOn tech')}
+function drawTech(j){let [title,goal,principle,exercise,raw,note,mode]=methodsGuide[j];if(j===0)exercise='先數空心圓。'+D.n+' 人中有 '+(D.n-D.a)+' 人沒來，亮起的 '+D.a+' 個圓點對應 '+v()+'。切換紙本，比較數字是否更清楚。';if(j===4)exercise='把到場人數先拖到 0，再拖到最大，看看百分比如何變化。試算不會覆蓋原始資料。';if(j===6)exercise='1. 按「開啟完整範例」，再按「修改內容」。<br>2. 改成 12 和 9，按「套用並回第一頁」。<br>3. 圓點會移動嗎？';if(j===8)exercise='拖動滑桿，找出最容易看清空位的角度。<span id="roomDrag" hidden>也可以直接拖動教室。</span>若座位互相遮住，平面的點圖可能更適合這項任務。';const demo='<div id="stage" class="stage night" aria-label="互動示範"></div>'+swatches(D.f,'palette')+hint((j===8?'<span id="roomMode">'+roomMode()+'</span>':mode)+'　／　'+D.n+' 人報名'+(j===2?'':'，'+D.a+' 人到場'));return spread(title+(j===8?'<span id="roomTag">'+runTag(j)+'</span>':j===5?'<span id="pyTag">'+pyTag()+'</span>':runTag(j))+'<br><em>'+goal+'</em>',desc(principle)+task(exercise)+btns(labB('開啟完整範例',j),act('拆解原始碼','seeCode'))+(j===8?hint(fourLink()):''),'<div class="techbox">'+(j===5?pyBox(demo):demo)+'</div>','handsOn tech')}
+// 這份簡報的網址和 QR code。直接寫在頁面裡，離線版也看得到。
+const joinCard=()=>'<div class="joinCard"><svg class="qr" viewBox="0 0 41 41" role="img" aria-label="QR code" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h41v41H0z"/><path fill="#21194e" d="M4 4h7v1h-7zM15 4h2v1h-2zM18 4h3v1h-3zM22 4h2v1h-2zM26 4h2v1h-2zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h2v1h-2zM19 5h3v1h-3zM25 5h1v1h-1zM27 5h2v1h-2zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM13 6h1v1h-1zM16 6h1v1h-1zM18 6h2v1h-2zM21 6h1v1h-1zM27 6h2v1h-2zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM26 7h3v1h-3zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM15 8h1v1h-1zM20 8h1v1h-1zM23 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM15 9h2v1h-2zM24 9h2v1h-2zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM13 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM21 11h5v1h-5zM27 11h2v1h-2zM4 12h1v1h-1zM7 12h1v1h-1zM9 12h2v1h-2zM12 12h2v1h-2zM15 12h1v1h-1zM17 12h3v1h-3zM23 12h7v1h-7zM31 12h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM13 13h2v1h-2zM16 13h1v1h-1zM20 13h1v1h-1zM24 13h2v1h-2zM28 13h4v1h-4zM36 13h1v1h-1zM6 14h1v1h-1zM8 14h4v1h-4zM13 14h1v1h-1zM16 14h1v1h-1zM20 14h2v1h-2zM23 14h2v1h-2zM26 14h1v1h-1zM29 14h1v1h-1zM31 14h2v1h-2zM34 14h1v1h-1zM36 14h1v1h-1zM4 15h2v1h-2zM12 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h4v1h-4zM25 15h1v1h-1zM28 15h1v1h-1zM30 15h1v1h-1zM32 15h2v1h-2zM36 15h1v1h-1zM5 16h1v1h-1zM7 16h2v1h-2zM10 16h1v1h-1zM12 16h4v1h-4zM23 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM29 16h2v1h-2zM33 16h1v1h-1zM36 16h1v1h-1zM4 17h2v1h-2zM8 17h1v1h-1zM13 17h2v1h-2zM16 17h2v1h-2zM19 17h3v1h-3zM26 17h1v1h-1zM28 17h1v1h-1zM30 17h1v1h-1zM32 17h2v1h-2zM35 17h2v1h-2zM4 18h2v1h-2zM7 18h4v1h-4zM13 18h1v1h-1zM17 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM29 18h2v1h-2zM32 18h1v1h-1zM35 18h1v1h-1zM5 19h1v1h-1zM8 19h2v1h-2zM12 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM21 19h3v1h-3zM25 19h2v1h-2zM30 19h1v1h-1zM32 19h1v1h-1zM35 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM10 20h4v1h-4zM15 20h2v1h-2zM18 20h1v1h-1zM21 20h1v1h-1zM23 20h4v1h-4zM28 20h1v1h-1zM30 20h1v1h-1zM32 20h2v1h-2zM35 20h1v1h-1zM4 21h2v1h-2zM7 21h1v1h-1zM11 21h1v1h-1zM14 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM27 21h1v1h-1zM31 21h1v1h-1zM33 21h1v1h-1zM35 21h1v1h-1zM8 22h3v1h-3zM13 22h1v1h-1zM15 22h2v1h-2zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM29 22h2v1h-2zM34 22h3v1h-3zM5 23h1v1h-1zM7 23h1v1h-1zM12 23h1v1h-1zM14 23h2v1h-2zM17 23h1v1h-1zM19 23h1v1h-1zM21 23h2v1h-2zM25 23h1v1h-1zM27 23h2v1h-2zM31 23h1v1h-1zM4 24h1v1h-1zM6 24h2v1h-2zM10 24h2v1h-2zM13 24h1v1h-1zM15 24h2v1h-2zM20 24h3v1h-3zM25 24h1v1h-1zM27 24h1v1h-1zM29 24h1v1h-1zM35 24h2v1h-2zM9 25h1v1h-1zM12 25h3v1h-3zM16 25h1v1h-1zM18 25h8v1h-8zM28 25h3v1h-3zM33 25h1v1h-1zM35 25h2v1h-2zM4 26h2v1h-2zM7 26h1v1h-1zM9 26h2v1h-2zM12 26h1v1h-1zM15 26h3v1h-3zM19 26h1v1h-1zM24 26h2v1h-2zM30 26h4v1h-4zM36 26h1v1h-1zM5 27h2v1h-2zM12 27h5v1h-5zM20 27h1v1h-1zM22 27h1v1h-1zM25 27h2v1h-2zM28 27h4v1h-4zM35 27h2v1h-2zM4 28h1v1h-1zM8 28h1v1h-1zM10 28h4v1h-4zM16 28h1v1h-1zM19 28h3v1h-3zM23 28h1v1h-1zM25 28h1v1h-1zM27 28h6v1h-6zM36 28h1v1h-1zM12 29h2v1h-2zM15 29h1v1h-1zM22 29h3v1h-3zM26 29h1v1h-1zM28 29h1v1h-1zM32 29h2v1h-2zM36 29h1v1h-1zM4 30h7v1h-7zM14 30h1v1h-1zM18 30h1v1h-1zM20 30h1v1h-1zM24 30h2v1h-2zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h4v1h-4zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM14 31h2v1h-2zM20 31h1v1h-1zM23 31h4v1h-4zM28 31h1v1h-1zM32 31h1v1h-1zM36 31h1v1h-1zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM13 32h1v1h-1zM17 32h1v1h-1zM19 32h2v1h-2zM24 32h1v1h-1zM28 32h6v1h-6zM35 32h2v1h-2zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM12 33h1v1h-1zM15 33h1v1h-1zM19 33h1v1h-1zM23 33h3v1h-3zM27 33h2v1h-2zM30 33h1v1h-1zM32 33h3v1h-3zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM14 34h1v1h-1zM16 34h1v1h-1zM21 34h2v1h-2zM24 34h1v1h-1zM26 34h1v1h-1zM28 34h1v1h-1zM32 34h2v1h-2zM36 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h1v1h-1zM16 35h7v1h-7zM25 35h1v1h-1zM27 35h3v1h-3zM4 36h7v1h-7zM12 36h3v1h-3zM17 36h2v1h-2zM20 36h1v1h-1zM22 36h1v1h-1zM25 36h1v1h-1zM27 36h3v1h-3zM32 36h1v1h-1zM35 36h1v1h-1z"/></svg><div><b>用電腦打開這份簡報</b><span>tcu-ai-camp.pages.dev<br>/class/slide-studio</span></div></div>';
+// 存檔示意圖。之後有真的截圖，把圖片路徑填進 SHOT_H1 就會換掉（和第一堂第 24 頁同一張）。
+const SHOT_H1='';
+const dotLab=(window.TCU?.offline?'https://tcu-ai-camp.pages.dev/class/dot-lab':'dot-lab.html')+'?class=1';
+function saveSketch(){
+  if(SHOT_H1)return '<img class="saveSketch" src="'+SHOT_H1+'" alt="記事本的另存新檔視窗">';
+  const row=(y,name,value,letter)=>'<text x="158" y="'+(y+20)+'" font-weight="700">'+name+'</text><rect x="272" y="'+y+'" width="170" height="28" rx="6" fill="#fff" stroke="#e9802d" stroke-width="4"/><text x="284" y="'+(y+20)+'" font-weight="700">'+value+'</text><circle cx="458" cy="'+(y+14)+'" r="13" fill="#e9802d"/><text x="458" y="'+(y+20)+'" text-anchor="middle" font-weight="800" fill="#fff" style="fill:#fff">'+letter+'</text>';
+  return '<svg class="saveSketch" viewBox="0 0 690 196" role="img" aria-label="示意圖：記事本另存新檔。檔案名稱 ai-first.html，存檔類型選所有檔案，編碼選 UTF-8，再點兩下打開" font-size="17"><g fill="none" stroke="#3c317a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="6" width="190" height="180" rx="6" fill="#fffdf7"/><path d="M4 36h190"/><path d="M20 62h92m-80 18h70m-70 18h84m-92 18h84m-76 18h62" stroke="#b3a5e6" stroke-width="4"/><rect x="142" y="14" width="340" height="176" rx="6" fill="#eeeaff"/><path d="M496 100h24m-10-10 10 10-10 10" stroke="#e9802d" stroke-width="5"/><path d="M572 34h42l22 22v62h-64z" fill="#fff"/><path d="M614 34v22h22" fill="#ffdf62"/><path d="m587 88-9 9 9 9m33-18 9 9-9 9m-12-22-10 26" stroke="#4631bd"/></g><g fill="#2b2156"><text x="16" y="27" font-weight="800">記事本</text><text x="158" y="38" font-weight="800">另存新檔</text>'+row(48,'檔案名稱','ai-first.html','A')+row(82,'存檔類型','所有檔案','B')+row(116,'編碼','UTF-8','C')+'<rect x="352" y="152" width="90" height="30" rx="6" fill="#4631bd"/><text x="397" y="173" text-anchor="middle" font-weight="800" style="fill:#fff">存檔</text><text x="604" y="146" text-anchor="middle" font-weight="800">ai-first.html</text><text x="604" y="172" text-anchor="middle" font-weight="700" style="fill:#b3540c">點兩下打開</text></g></svg>';
+}
 function current(){
-if(ix===0)return '<div class="heroArt"><img src="../img/studio/slides-3d.webp" alt="" width="768" height="512"></div><div class="heroCopy"><div class="cap">做東西　／　簡報創作課</div><h1>做出你的第一份<br><span>HTML 簡報</span></h1><p>從一行標題開始，加上顏色和互動。<br>最後帶走一份能離線播放的四頁作品。</p><div class="buttons">'+goB('從頭開始　→',1,'cta')+(opened?goB('接續第 '+num(opened)+' 頁',opened,'jump'):goB('先看成品',25,'jump'))+'</div></div>';
+if(ix===0)return '<div class="heroArt"><img src="../img/studio/slides-3d.webp" alt="" width="768" height="512">'+joinCard()+'</div><div class="heroCopy"><div class="cap">做東西　／　簡報創作課</div><h1>做出你的第一份<br><span>HTML 簡報</span></h1><p>從一行標題開始，加上顏色和互動。<br>最後帶走一份能離線播放的四頁作品。</p><div class="buttons">'+goB('從頭開始　→',1,'cta')+(opened?goB('接續第 '+num(opened)+' 頁',opened,'jump'):goB('先看成品',25,'jump'))+goB('直接填表格',22,'jump')+'</div></div>';
 if(ix>=12&&ix<=20)return drawTech(ix-12);
 switch(ix){
-case 1:return spread('一個網頁檔，<br>也能當簡報？',desc('可以。瀏覽器開啟 HTML 檔案後，會依照裡面的文字、樣式與操作指令，把內容呈現在螢幕上。')+task('點一下「揭曉到場率」，再按一次收起答案。這個小動作就是你今天要做的第一個互動。')+hint('用下方按鈕或鍵盤左右鍵翻頁。想放大內容，點上方的 A＋。'),box(over('親手操作　／　虛構教學資料')+widget(true)+hint('同一張投影片可以先提問，等大家想好再顯示解答。'),'white'),'handsOn');
-case 2:return spread('開始前，<br>準備哪些工具？',desc('先在桌面新增「我的簡報」資料夾，把每次下載的練習檔放進去。這堂課會用到三種工具。')+task('現在只有手機也能完成課內練習。若要直接修改檔案裡的原始碼，用電腦會比較方便。','手機也能跟著做'),box(rows([['瀏覽器','用 Chrome 或 Edge 開啟 .html，檢查簡報是否能播放。'],['純文字編輯器','Windows 用記事本，Mac 用「文字編輯」，兩種電腦都能用 VS Code。Word 的文件格式不適合這個練習。'],['你慣用的 AI 工具','把第 4 頁的提示詞貼進去，取得初稿。也可以直接使用本課提供的範例。']])));
-case 3:return spread('先決定聽眾要學會什麼',desc('想像你要對同學報告一場工作坊。24 人報名，18 人到場。你希望大家能判斷哪些結論有資料支持。')+task('先問「到場率 75%，可以說有 75% 的人學會嗎？」讓同學回答後，再翻到解釋。','試著口頭開場'),box(over('四頁故事草稿')+rows([['提問','24 人報名，18 人到場。能看出什麼？'],['解釋','18 ÷ 24 = 75%，分母是全部報名者。'],['練習','「有到場」和「已學會」，哪一句有證據？'],['應用','設計一個能觀察實作表現的任務。']]),'white'));
-case 4:return spread('讓 AI 知道你要教誰',desc('把教學對象、每頁任務、視覺和播放條件寫清楚。這樣拿到檔案後，就能逐項驗收。')+task('把「深藍星空」換成自己喜歡的風格，按複製，再貼入慣用的 AI 工具。提示詞會存於此瀏覽器，請使用虛構資料。')+task('選「用我的研究筆記做四頁」，把 Obsidian 筆記貼在最後，再交給 AI。','已經有研究筆記')+hint('這裡只提供提示詞，不會傳送資料。沒有開 AI 也可以直接往下做。'),box(segment(['到場率示範','用我的研究筆記做四頁'],'prompt',promptTab)+'<label>可編輯的提示詞<textarea id="promptDraft" maxlength="10000" rows="10">'+esc(promptNow())+'</textarea></label>'+btns(act('複製提示詞','copyAI','leadbtn'),act('還原提示詞','restoreAI')),'white'),'handsOn');
-case 5:return spread('把收到的程式碼<br>存成網頁',desc('如果 AI 已提供 .html 檔，下載後直接開啟。若收到的是一段文字，照著這三步把它存成檔案。')+btns(act('下載練習檔','saveMini','leadbtn'),act('看完整程式碼','readMini'))+hint('下載的是本課單頁範例。直接用瀏覽器開啟，就能測試答案按鈕。'),box(rows([['複製完整內容','從 <!doctype html> 複製到 </html>。如果前後有 ``` 這三個符號，不要一起複製。'.replaceAll('<','&lt;')],['存成 first.html','Windows 用記事本另存新檔，選「所有檔案」，編碼選 UTF-8。Mac 用「文字編輯」，先選「格式 → 製作純文字格式」，再存成 first.html。'],['打開來試試看','連按兩下，或按右鍵選「開啟檔案」再選瀏覽器。修改後記得儲存，再按 Ctrl＋R（Mac 按 ⌘＋R）重新整理。']])));
-case 6:return spread('HTML 讓瀏覽器<br>認得標題',desc('HTML 是標記語言。&lt;h1&gt; 表示主標題的開始，&lt;/h1&gt; 表示結束。兩個標記包住的文字，就是觀眾看到的標題。')+task('試著輸入「這堂課的到場率是多少？」下方程式碼會一起變動，標記仍然保留。')+hint('這三頁的修改會帶進第 9 頁的下載檔。'),box('<label>改寫標題<input id="firstTitle" maxlength="'+LIMITS.first+'" value="'+esc(mini.title)+'"></label><div id="htmlCode">'+code('<h1>'+mini.title+'</h1>',mini.title)+'</div>'+widget(),'white'),'handsOn');
+case 1:return spread('一個網頁檔，<br>也能當簡報？',desc('可以。瀏覽器開啟 HTML 檔案後，會照著裡面寫的文字、樣式和動作，把內容顯示在螢幕上。')+task('點一下「揭曉到場率」，再按一次收起答案。這個小動作就是你今天要做的第一個互動。')+hint('用下方按鈕或鍵盤左右鍵翻頁。想放大內容，點上方的 A＋。你寫的東西都放在上方的「作品夾」。卡住時按「我跟不上」，會看到這一頁的提示。'),box(over('親手操作　／　虛構教學資料')+widget(true)+hint('同一張投影片可以先提問，等大家想好再顯示解答。'),'white'),'handsOn');
+case 2:return spread('開始前，<br>準備哪些工具？',desc('先在桌面新增「我的簡報」資料夾，把每次下載的練習檔放進去。這堂課會用到三種工具。')+task('手機可以填表格、預演、答題。存檔和看程式碼要用電腦。','只有手機的人'),box(rows([['瀏覽器','用 Chrome 或 Edge 開啟 .html，檢查簡報是否能播放。'],['純文字編輯器','Windows 用記事本，Mac 用「文字編輯」，兩種電腦都能用 VS Code。Word 的文件格式不適合這個練習。'],['你慣用的 AI 工具','把第 4 頁的指令貼進去，取得初稿。也可以直接使用本課提供的範例。']])));
+case 3:return spread('先決定聽眾要學會什麼',desc('想像你要對同學報告一場工作坊。24 人報名，18 人到場。你希望大家能判斷哪些結論有資料支持。')+task('先問「到場率 75%，可以說有 75% 的人學會嗎？」讓同學回答後，再翻到解釋。','試著口頭開場'),box(over('四頁故事大綱')+rows([['提問','24 人報名，18 人到場。能看出什麼？'],['解釋','18 ÷ 24 = 75%，分母是全部報名者。'],['練習','「有到場」和「已學會」，哪一句有證據？'],['應用','設計一個能觀察實作表現的任務。']]),'white'));
+case 4:return spread('讓 AI 知道你要教誰',desc('打給 AI 的那段話，就叫指令。這一步可做可不做，最後要帶走的作品，是第三章填表格做出來的。')+task('只改「深藍星空」四個字就好。其他是寫給 AI 看的，不用懂，也不要刪。改好按複製，貼到你平常用的 AI。')+task('選「用我的研究筆記做四頁」，把讀書筆記貼在最後。用 Obsidian（第二堂會用到的筆記軟體）寫的也可以，沒有就跳過。病人資料不要貼，還沒公開的研究先問過規定。','已經有研究筆記'),box(segment(['到場率示範','用我的研究筆記做四頁'],'prompt',promptTab)+'<label>可以修改的指令<textarea id="promptDraft" maxlength="10000" rows="10">'+esc(promptNow())+'</textarea></label>'+btns(act('複製指令','copyAI','leadbtn'),act('還原指令','restoreAI')),'white'),'handsOn');
+case 5:return spread('把收到的程式碼<br>存成網頁',desc('AI 給你 .html 檔，下載後點兩下打開。給你一長串文字，就照步驟 1、2 存。')+task('多半是存成 ai-first.html.txt 了，回來重存一次。看不到檔名最後的 .txt，按下面的「顯示副檔名」。','打開還是滿滿的程式碼？')+btns(act('下載練習檔','saveMini','leadbtn'),act('看完整程式碼','readMini'),act('顯示副檔名','showExt'))+hint('沒用 AI 的人按「下載練習檔」，打開 my-first-page.html 試試。用手機的人看過就好，直接按下一頁。'),box(rows([['整段複製','從 <!doctype html> 複製到 </html>，前後的說明和 ``` 不要複製。'.replaceAll('<','&lt;')],['Windows 打開「記事本」貼上，按「檔案」→「另存新檔」','A ai-first.html、B 所有檔案、C UTF-8，按「存檔」。']])+saveSketch()+hint('<b>Mac</b>　在「文字編輯」按「格式」→「製作純文字格式」，貼上。按「檔案」→「儲存」，檔名打 ai-first.html，再按「使用 .html」。'),'white'));
+case 6:return spread('HTML 讓瀏覽器<br>認得標題',desc('HTML 是標記語言。&lt;h1&gt; 表示主標題的開始，&lt;/h1&gt; 表示結束。兩個標記包住的文字，就是觀眾看到的標題。')+task('把標題換成你自己的說法，例如「有報名的人，幾成有來？」下方程式碼會一起變動，標記仍然保留。')+hint('這三頁的修改會帶進第 9 頁的下載檔。'),box('<label>改寫標題<input id="firstTitle" maxlength="'+LIMITS.first+'" value="'+esc(mini.title)+'"></label><div id="htmlCode">'+code('<h1>'+mini.title+'</h1>',mini.title)+'</div>'+widget(),'white'),'handsOn');
 case 7:return spread('CSS 決定字有多大、<br>用什麼顏色',desc('CSS 是樣式語言。先選定 h1，再用 color 指定文字顏色、font-size 指定字級。px 是這裡使用的尺寸單位。')+task('拖動滑桿，把標題放大到 48 px，再換一個顏色。若換行後不好讀，可以回上一頁縮短標題。'),box('<label>標題大小　<span id="px">'+mini.size+' px</span><input id="size" type="range" min="24" max="58" value="'+mini.size+'"></label><div class="swatches">'+['#ffda94','#a2f2cf','#ffffff'].map((x,j)=>button(['暖金','薄荷','白色'][j],'data-ink="'+x+'" aria-pressed="'+(mini.color===x)+'"','')).join('')+'</div><div id="cssCode">'+styleSample()+'</div>'+widget(),'white'),'handsOn');
-case 8:return spread('JavaScript 讓按鈕<br>有反應',desc('JavaScript 是程式語言。先找到按鈕和答案，再告訴瀏覽器，按下按鈕時要改變答案的顯示狀態。')+task('按兩次按鈕，觀察 hidden 的值。true 代表隱藏，false 代表顯示。驚嘆號會把目前的值反轉。'),box(widget(true)+code('btn.onclick = () => {\n  answer.hidden = !answer.hidden;\n};','!answer.hidden')+'<div id="stateMini" aria-live="polite">目前 hidden = true，答案隱藏中。</div>','white'),'handsOn');
-case 9:return spread('你的第一張<br>互動投影片',desc('這張投影片已經包含標題、配色與揭曉按鈕。下載後，用瀏覽器開啟，再用純文字編輯器開啟同一份檔案，比較兩種畫面。')+btns(act('下載我的單頁','saveMini','leadbtn'),act('查看完整程式碼','readMini'))+hint('Mac 的「文字編輯」要先到「設定 → 打開和儲存」，勾選「將 HTML 檔案顯示為 HTML 碼，而非格式文字」，才看得到程式碼。也可以改用 VS Code。')+hint('這一份只包含單頁。第三章會把四頁串起來，加入翻頁和測驗。'),box(over('目前作品　／　first.html')+widget(true)+hint('驗收時看三件事。標題有沒有改？顏色是否清楚？按鈕能不能開合？'),'white'),'handsOn');
-case 10:return spread('<small class="gate">第一關</small>該從哪裡改起？',desc('同學坐在最後一排，看不清楚標題。你想保留原本的題目和按鈕行為，只把標題放大。')+btns(goB('回顧字級練習',7)),problem('哪一處最適合修改？',['HTML 裡的標題文字','CSS 裡的 font-size','JavaScript 裡的 onclick'],['改文字會改變題目的內容。','font-size 直接控制字級。改完還要檢查有沒有換行。','onclick 控制點擊後發生的事。'],1));
-case 11:return spread('同一個問題，<br>九種呈現方式',desc('接下來都用同一組到場紀錄。每頁先看這個方法適合教什麼，再實際操作、讀一小段原始碼。')+task('語言、工具和配色可以分開選。先固定星空主題比較操作，再切換同一個範例的四種配色。','比較方法')+hint('標題旁寫「真的在跑」，就是用那個工具做的。寫「網頁模擬」，是用一般網頁模仿，真正的程式在「拆解原始碼」裡。寫「程式畫的」，是先用程式畫好再放進來的圖。')+hint(fourLink()),box(over('依照任務選擇起點')+rows([['排版與筆記','HTML + CSS、Marp'],['互動教學','Reveal.js、impress.js、Slidev'],['資料分析','Python 或 R 搭配 Quarto'],['視覺創作','Canvas、Three.js']])+btns(labB('進入簡報展示館',0)),'white'));
+case 8:return spread('JavaScript 讓按鈕<br>有反應',desc('JavaScript 是程式語言。先找到按鈕和答案，再告訴瀏覽器，按下按鈕時要改變答案的顯示狀態。')+task('按兩次按鈕，觀察 hidden 的值。true 代表隱藏，false 代表顯示。驚嘆號會把目前的值反轉。'),box(widget(true)+code('// 按鈕被按下時\nbtn.onclick = () => {\n  // 藏著就打開，開著就藏起來\n  answer.hidden = !answer.hidden;\n};','!answer.hidden')+hint('看得懂中文就夠了，不用背。')+'<div id="stateMini" aria-live="polite">目前 hidden = true，答案隱藏中。</div>','white'),'handsOn');
+case 9:return spread('你的第一張<br>互動投影片',desc('這張投影片已經有標題、配色和揭曉按鈕。下載後點兩下，會用瀏覽器打開。')+task('按「查看完整程式碼」，在裡面找到你剛才打的標題。找到就成功，其他看不懂沒關係。')+btns(act('下載我的單頁','saveMini','leadbtn'),act('查看完整程式碼','readMini'))+hint('用手機的人看過就好，直接按下一頁。')+hint('這一份只有單頁，留著自己玩。第三章填表格，會做出四頁作品。'),box(over('目前作品　／　my-first-page.html')+widget(true)+hint('驗收時看三件事。標題有沒有改？顏色是否清楚？按鈕能不能開合？'),'white'),'handsOn');
+case 10:return spread('<small class="gate">第一關</small>該從哪裡改起？',desc('同學坐在最後一排，看不清楚標題。你想保留原本的題目和按鈕行為，只把標題放大。')+hint('名字不用背，忘了就回去看一眼。')+btns(goB('回顧字級練習',7)),problem('哪一處最適合修改？',['HTML 裡的標題文字','CSS 裡的 font-size','JavaScript 裡的 onclick'],['改文字會改變題目的內容。','font-size 直接控制字級。改完還要檢查有沒有換行。','onclick 控制點擊後發生的事。'],1));
+case 11:return spread('同一個問題，<br>九種呈現方式',desc('這一章像逛展覽，不用安裝，名字不用背。挑兩三個玩，或直接跳到第三章。')+btns(goB('跳到第三章，填表格',22,'leadbtn'))+hint('跳過的人，之後記得回第 21 頁答第二關。')+hint('標題旁寫「真的在跑」，就是用那個工具做的。寫「網頁模擬」，是用一般網頁模仿，真正的程式在「拆解原始碼」裡。寫「程式畫的」，是先用程式畫好再放進來的圖。')+hint(fourLink()),box(over('依照任務選擇起點')+rows([['排版與筆記','HTML + CSS、Marp'],['互動教學','Reveal.js、impress.js、Slidev'],['資料分析','Python 或 R 搭配 Quarto'],['視覺創作','Canvas、Three.js']])+btns(labB('進入簡報展示館',0)),'white'));
 case 21:return spread('<small class="gate">第二關</small>這次需要哪個工具？',desc('教室裡有人問「如果只來 12 個人呢？」你希望他自己拖動滑桿，立刻看到百分比改變。')+btns(goB('回顧滑桿範例',16)),problem('哪一個現成範例最符合？',['Marp 的分頁筆記','Quarto 的固定長條圖','Slidev 的互動元件'],['分頁適合整理講稿，這裡還需要即時改變數值。','這個圖在產生簡報時就已經畫好。','滑桿更新數值後，百分比也跟著改變。'],2));
-case 22:return spread('現在換你的題目',desc('四頁作品的前兩頁先提出問題，再給一個可查核的解釋。可以直接用預填案例，或換成自己要教的內容。')+task('把聽眾想知道的事寫進開場，接著只解釋一個重點。標題盡量短，細節留給口頭說明。')+samplePicker()+hint('上方「作品夾」可以匯出可編輯草稿。公用電腦請勿輸入私人內容或真實個案資料。'),box(questionEditor(['title','lead','point','detail']),'white'),'editor handsOn');
+case 22:return spread('現在換你的題目',desc('四頁作品的前兩頁先提出問題，再給一個可查核的解釋。可以直接用預填案例，或換成自己要教的內容。')+task('把聽眾想知道的事寫進開場，接著只解釋一個重點。標題盡量短，細節留給口頭說明。')+samplePicker()+hint('內容會存在這個瀏覽器。要換電腦，到上方「作品夾」按「下載備份檔」，在另一台按「打開備份檔」。')+hint('題目可以是自己的，病人資料不能放，還沒公開的研究先問過規定。'),box(questionEditor(['title','lead','point','detail']),'white'),'editor handsOn');
 case 23:return spread('先看清楚，<br>再加裝飾',desc('投影出去時，觀眾第一眼只要看到一句重點。其他說明用小一點的字，或留著口頭講。')+task('切換四種風格，觀察自己的第二頁。若必須停下來讀整段，回上一頁，把解釋濃縮成一到兩句。')+btns(goB('修改前兩頁',22)),box(over('作品預覽　／　第 2 頁')+'<div id="sampleWork">'+workSample(1)+'</div><br>'+swatches(theme,'design')+hint('選擇的風格會帶入四頁作品。'),'white'),'editor handsOn');
-case 24:return spread('加上一題能重試的測驗',desc('一個選項放正確說法，另一個放大家常有的誤解。答錯時，告訴他漏看了什麼。')+task('如果更換主題，記得一起換掉題目、選項、解釋和最後的任務。')+panel(0,answerPlan()),box(segment(['測驗題','最後任務'],'quiz',quizTab)+panel(0,questionEditor(['question','right','wrong','why']))+panel(1,questionEditor(['action','summary'])),'white'),'editor handsOn');
+case 24:return spread('加上一題能重試的測驗',desc('一個選項放正確說法，另一個放大家常有的誤解。答錯時，告訴他漏看了什麼。')+task('換了主題，題目、選項和解釋也要一起換。填完這頁，再按「最後任務」，填第四頁。')+panel(0,answerPlan()),box(segment(['測驗題','最後任務'],'quiz',quizTab)+panel(0,questionEditor(['question','right','wrong','why']))+panel(1,questionEditor(['action','summary'])),'white'),'editor handsOn');
 case 25:return spread('把四頁串起來播放',desc('用預演檢查開場、解釋、測驗與應用。故意選一次錯誤答案，再選正確答案，確認兩種回饋都有意義。')+btns(act('預演四頁','tryWork','leadbtn'),act('下載我的簡報','saveWork'),act('下載 PDF','pdfWork'),act('翻頁怎麼做？','showPaging'))+btns(goB('修改第 1、2 頁',22),goB('修改第 3、4 頁',24))+hint('下載的 HTML 內含自己的文字、樣式和翻頁程式。瀏覽器可以離線開啟。'),box(over('點頁碼看內容')+'<div id="sampleWork">'+workSample(frame)+'</div>'+btns(...['提問','解釋','測驗','應用'].map((s,j)=>button(num(j+1)+' '+s,'data-frame="'+j+'"',frame===j?'leadbtn':'outline')))+hint('目前風格為'+colors[theme][1]+'。可回第 23 頁調整。'),'white'),'editor handsOn');
-case 26:return spread('先坐到最後一排看一次',desc('在要簡報的那台電腦上打開下載檔。調整視窗寬度，試試同一張圖在投影幕與手機上能不能看懂。')+task('可以先切斷網路再開檔，檢查圖、字和互動是否都保留。測試完記得恢復連線。')+btns(act('再預演一次','tryWork'),act('下載作品','saveWork','leadbtn'),act('下載 PDF','pdfWork')),checklist(['數字和引用已核對，沒有真實個資。','遠看標題清楚，手機直式不會截字。','用鍵盤或簡報筆能翻頁，也能選答案和重試。','下載後重新開啟，四頁都能操作。','備妥另一份檔案或靜態講義。']));
-case 27:return spread('把正確的檔案交給聽眾',desc('要看作品，分享「我的簡報.html」。要讓同學跟著上課，才分享這份完整教材。先用另一台裝置試開一次。')+task('某些通訊軟體的預覽會停用程式。先下載，再用瀏覽器開啟。如果裝置限制本機 HTML，可改在電腦開啟。','手機上看不到互動時'),box(rows([['打開都是程式碼','檢查是否存成 .html.txt，並確認使用瀏覽器開啟。Mac 要先在「文字編輯」選「格式 → 製作純文字格式」再存檔。'],['中文字變成亂碼','回到文字編輯器，以 UTF-8 編碼另存一份。'],['原始碼檔打不開','展示館的 .md 和 .qmd 需用對應工具轉成簡報。請看各頁的原始碼說明。'],['想放到個人網站','先保留本機副本，確認公開內容與圖片授權，再把成品放到獨立目錄。這堂課不會自動上傳。']]),'white'));
-case 28:return spread('把今天的成果<br>帶回去',desc('最後用自己的話說一次，這份簡報要讓誰學會什麼？如果只能保留一個互動，你會留下哪一個？')+btns(act('下載四頁作品','saveWork','leadbtn'),act('下載 PDF','pdfWork'),act('下載學習筆記','saveNotes'))+hint('筆記是 Markdown 檔，可放進 Obsidian。答對兩關並完成五項檢查，再按「完成作品驗收」。')+hint('想做自己的研究主題？研究內容可以從「從零打造自己的研究機器人」那堂課帶過來，再用下面的提示詞做成四頁。')+btns(button('用我的研究筆記做四頁','data-go="4" data-notes="1"')),box(over('學習回顧')+'<h3>已看過 '+visited.size+' / 28 頁</h3><label>我選這種做法的理由<textarea id="reflection" maxlength="3000" rows="2" placeholder="例如，先讓學員預測答案，再逐步揭曉。">'+esc(reflection)+'</textarea></label>'+checkpoint(),'white'));
+case 26:return spread('先坐到最後一排看一次',desc('在要簡報的那台電腦上打開下載檔。調整視窗寬度，試試同一張圖在投影幕與手機上能不能看懂。')+task('可以先切斷網路再開檔，檢查圖、字和互動是否都保留。測試完記得恢復連線。')+btns(act('再預演一次','tryWork'),act('下載我的簡報','saveWork','leadbtn'),act('下載 PDF','pdfWork')),checklist(['數字和引用已核對，沒有真實個資。','遠看標題清楚，手機直式不會截字。','用鍵盤或簡報筆能翻頁，也能選答案和重試。','下載後重新開啟，四頁都能操作。','備妥另一份檔案或靜態講義。']));
+case 27:return spread('把正確的檔案交給聽眾',desc('要看作品，分享「我的簡報.html」。要讓同學跟著上課，才分享這份完整教材。先用另一台裝置試開一次。')+task('某些通訊軟體的預覽會停用程式。先下載，再用瀏覽器開啟。如果裝置限制本機 HTML，可改在電腦開啟。','手機上看不到互動時'),box(rows([['打開都是程式碼','多半是存成 .html.txt 了。回第 5 頁照步驟重存一次，存檔類型選「所有檔案」。Mac 要先選「格式」→「製作純文字格式」。'],['中文字變成亂碼','回到文字編輯器，以 UTF-8 編碼另存一份。'],['原始碼檔打不開','展示館的 .md 和 .qmd 需用對應工具轉成簡報。請看各頁的原始碼說明。'],['想放到個人網站','先保留本機副本，確認公開內容與圖片授權，再把成品放到獨立目錄。這堂課不會自動上傳。']]),'white'));
+case 28:return spread('把今天的成果<br>帶回去',desc('最後用自己的話說一次，這份簡報要讓誰學會什麼？如果只能保留一個互動，你會留下哪一個？')+btns(act('下載我的簡報','saveWork','leadbtn'),act('下載 PDF','pdfWork'),act('下載學習筆記','saveNotes'))+hint('筆記是 Markdown 檔，可放進 Obsidian。答對兩關並完成五項檢查，再按「完成作品驗收」。')+hint('想做自己的研究主題？研究內容可以從第三堂「<a class="linkbtn" href="'+dotLab+'" target="_blank" rel="noopener">用 dot 打造你的研究 AI Agent</a>」帶過來，再用下面的指令做成四頁。')+btns(button('用我的研究筆記做四頁','data-go="4" data-notes="1"')),box(over('學習回顧')+'<h3>已看過 '+visited.size+' / 28 頁</h3><label>我選這種做法的理由<textarea id="reflection" maxlength="3000" rows="2" placeholder="例如，先讓學員預測答案，再逐步揭曉。">'+esc(reflection)+'</textarea></label>'+checkpoint(),'white'));
 }}
 let reflection='';
 function styleSample(){return code('h1 { color: '+mini.color+'; font-size: '+mini.size+'px; }')}
@@ -885,9 +906,9 @@ case 'wide':try{if(document.fullscreenElement)await document.exitFullscreen();el
 case 'contents':contents();break;
 case 'closePop':case 'closeMap':closeAll();break;
 case 'askMini':{let a=$('#answerMini');a.hidden=!a.hidden;b.textContent=a.hidden?'揭曉到場率':'收起答案';b.setAttribute('aria-expanded',String(!a.hidden));if($('#stateMini'))$('#stateMini').textContent=a.hidden?'目前 hidden = true，答案隱藏中。':'目前 hidden = false，答案已顯示。';break}
-case 'saveMini':saveFile('first.html',tiny());break;
-case 'readMini':popup('first.html 的完整內容',btns(act('下載單頁','saveMini','leadbtn'))+code(tiny()));break;
-case 'copyAI':try{await navigator.clipboard.writeText($('#promptDraft').value);toast('提示詞已複製')}catch{$('#promptDraft').focus();$('#promptDraft').select();toast('已選取提示詞，請手動複製')}break;
+case 'saveMini':saveFile('my-first-page.html',tiny());break;
+case 'showExt':popup('讓電腦顯示副檔名',box(rows([['Windows 11','打開檔案總管，按「檢視」→「顯示」→「檔案副檔名」。'],['Windows 10','打開檔案總管，按「檢視」，勾選「副檔名」。'],['看檔名最後面','寫 ai-first.html.txt，就是多了 .txt。回記事本重存一次，存檔類型選「所有檔案」。']]),'white'));break;case 'readMini':popup('my-first-page.html 的完整內容',btns(act('下載單頁','saveMini','leadbtn'))+code(tiny()));break;
+case 'copyAI':try{await navigator.clipboard.writeText($('#promptDraft').value);toast('指令已複製')}catch{$('#promptDraft').focus();$('#promptDraft').select();toast('已選取指令，請手動複製')}break;
 case 'restoreAI':setPrompt(promptTab?notesPrompt():manual());$('#promptDraft').value=promptNow();break;
 case 'seeCode':{let j=ix-12,u=methodsGuide[j];popup(u[0]+' 的核心做法',over('語法講解　／　以 24 人報名、18 人到場為例')+code(u[4])+'<p>'+u[5]+'</p><h3>怎麼打開？</h3><p>不想安裝，或想直接播放四頁，就到展示館按「下載離線教學版」。</p><p class="howto">'+m()[6]+'</p>'+btns(act('下載 lesson.'+m()[5],'takeCode','leadbtn'),'<a href="'+m()[4]+'" target="_blank" rel="noopener">技術參考 ↗</a>')+'<p>以下是對應工具的核心範例。</p>'+code(source()));break}
 case 'takeCode':saveFile('lesson.'+m()[5],source());break;

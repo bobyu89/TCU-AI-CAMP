@@ -16,14 +16,14 @@
     ],
     explain: [
       ["先辨認分母和分子，再挑選適合聽眾的圖。","Identify the denominator and numerator before choosing a chart."],
-      ["怎麼讓聽眾看懂追蹤率和衛教成效的差別？","How can I distinguish follow-up from intervention outcomes?"]
+      ["怎麼讓聽眾看懂追蹤完成率和衛教成效的差別？","How can I distinguish follow-up from intervention outcomes?"]
     ],
     research: [
       ["第 34 頁寫五個段落，第 35 頁加互動，第 37 頁試講並打勾。","Write five parts on slide 34. Add interaction on 35 and rehearse on 37."],
       ["我的五頁有沒有回答研究問題？上台前還缺哪個檢查？","Do my slides answer the question? Which preflight check am I missing?"]
     ],
     file: [
-      ["先用純文字存成 first.html，確認檔名最後沒有多一個 .txt，再用瀏覽器開啟。","Save plain text as first.html. Verify there is no .txt at the end, then open the file in your browser."],
+      ["存檔類型選「所有檔案」，確認檔名最後是 .html，沒有多一個 .txt。再點兩下，用瀏覽器打開。","Set the file type to All files. Check that the name ends in .html with no .txt after it. Then double-click to open it in your browser."],
       ["我看到的是程式碼。可以示範怎麼檢查副檔名，再用瀏覽器開一次嗎？","I see code on screen. Could you show me how to check the extension and reopen the file?"]
     ],
     layers: [
