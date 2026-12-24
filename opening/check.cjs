@@ -4,7 +4,7 @@ const { existsSync } = require('node:fs')
 const { join } = require('node:path')
 const { chromium } = require('playwright')
 
-async function check() {
+async function check(file, source) {
   const executablePath = process.env.CHROMIUM_PATH ||
     (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined)
   const browser = await chromium.launch({ executablePath })
@@ -15,12 +15,20 @@ async function check() {
     page.on('pageerror', error => errors.push(error.message))
     const url = 'http://opening.test/'
     const offline = route => route.request().url() === url
-      ? route.fulfill({ path: join(__dirname, 'Opening.html'), contentType: 'text/html' })
+      ? route.fulfill({ path: join(__dirname, file), contentType: 'text/html' })
       : route.abort()
     await page.route('**/*', offline)
     await page.goto(url)
-    assert.deepEqual(await page.evaluate(() => copy), require('./copy.json'), 'Rebuild Opening.html')
+    assert.deepEqual(await page.evaluate(() => copy), source, 'Rebuild ' + file)
     assert.equal(await page.locator('section').count(), 31)
+    if (file === 'Opening-en.html') {
+      assert.equal(await page.evaluate(() => document.documentElement.lang), 'en')
+      // Notes may quote an original Chinese certificate name. The slides and controls may not.
+      const left = await page.evaluate(() => [...document.querySelectorAll('section, nav')]
+        .filter(el => /[\u3400-\u9fff]/.test(el.textContent + el.innerHTML.replace(/data-text="[^"]*"/g, '')))
+        .map(el => el.id || el.dataset.id || el.tagName))
+      assert.deepEqual(left, [], 'Chinese text left in the English deck')
+    }
     await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())))
 
     for (const [width, height] of [[1280,720], [1366,768], [1920,1080], [390,844]]) {
@@ -65,6 +73,14 @@ async function check() {
     await page.locator('.on .details').click()
     assert.equal(await page.locator('dialog li').count(), 12)
     await page.keyboard.press('Escape')
+    const both = await page.evaluate(() => {
+      act('version')
+      const issues = checkFit(), rows = document.querySelector('.on table').getBoundingClientRect().bottom
+      const clear = rows <= document.querySelector('.on footer').getBoundingClientRect().top
+      act('version')
+      return { issues, clear }
+    })
+    assert.deepEqual(both, { issues: [], clear: true }, 'Check slide 3 with all 22 credentials')
     await page.keyboard.press('m')
     await page.locator('dialog [data-page="10"]').click()
     await page.locator('.on .hit').nth(1).click()
@@ -79,9 +95,13 @@ async function check() {
     await page.keyboard.press('n')
     await page.locator('dialog[open] h2').waitFor()
     assert.deepEqual(errors, [])
-    console.log('31 slides, AI credentials, navigation, charts and notes OK')
+    console.log(file + ': 31 slides, AI credentials, navigation, charts and notes OK')
   } finally {
     await browser.close()
   }
 }
-check().catch(error => { console.error(error); process.exitCode = 1 })
+async function checkAll() {
+  await check('Opening.html', require('./copy.json'))
+  await check('Opening-en.html', require('./copy-en.json'))
+}
+checkAll().catch(error => { console.error(error); process.exitCode = 1 })

@@ -21,3 +21,4 @@ if (previous !== en) writeFileSync(target, en);
 // The opening talk is edited and built in opening/. The site only serves a copy.
 mkdirSync("public/opening", { recursive: true });
 copyFileSync("opening/Opening.html", "public/opening/slides.html");
+copyFileSync("opening/Opening-en.html", "public/opening/slides-en.html");

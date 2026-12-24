@@ -1,0 +1,6 @@
+/* English edition only. Same design, with the title set in type because the Chinese title is painted into the cover art. */
+.cover{color:#1d3f9c}
+.cover h1{position:absolute;left:78px;top:134px;width:700px;margin:0;font-size:86px;line-height:1.14;letter-spacing:-2.6px;rotate:-1.6deg;text-wrap:balance}
+.cover h1 em{font:inherit;margin:0;color:#d8321f}
+.cover p{position:absolute;left:80px;top:548px;font:700 34px/1.62 serTC,serif;color:#142f53;letter-spacing:.6px}
+.cover p b{font-size:39px;letter-spacing:0}

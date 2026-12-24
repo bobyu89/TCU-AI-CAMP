@@ -1,0 +1,271 @@
+{
+ "title": "Where do you start with AI in research? | TCU AI CAMP",
+ "page": {
+  "目錄": "Contents",
+  "講稿與來源": "Notes and sources",
+  "全螢幕": "Full screen",
+  "關閉": "Close"
+ },
+ "cover": "<h1><span data-text=\"標題\"></span></h1><p>TCU AI CAMP<br><b>Bob Yu</b></p>",
+ "layout": {
+  "查看 22 項完整名稱　↗": "See all 22 full names　↗",
+  "證照、訓練與進修": "Certificates, training and courses",
+  "領域": "Area",
+  "固定用量估算　USD": "Cost for the same usage　USD",
+  "語詞推理分數　／　滿分 100": "Word-puzzle score　/　out of 100",
+  "公開專案 ↗": "Public project ↗",
+  "Extended Connections　940 題　 ·　 LiteLLM　輸入 1 萬、輸出 2 千 tokens　 ·　 2026.12.24": "Extended Connections, 940 puzzles　·　LiteLLM, 10,000 input and 2,000 output tokens　·　2026-12-24",
+  "還沒有分數": "No score yet",
+  "Lech Mazur　·　Creative Story-Writing　·　模型評審，high 設定節選": "Lech Mazur　·　Creative Story-Writing　·　Judged by models. Selected results at the high setting",
+  "語詞推理": "Word puzzles",
+  "創意寫作": "Story writing",
+  "成本與分數四象限，詳見右表": "Cost and score in four quadrants. See the table on the right",
+  "橫軸為美元，採對數刻度　·　教學分界 $0.03 與 90 分　·　固定輸入 10,000、輸出 2,000 tokens": "US dollars on a log scale　·　Teaching thresholds: $0.03 and 90 points　·　10,000 input and 2,000 output tokens",
+  "橫軸為美元，採對數刻度　·　教學分界 $0.03 與 70%　·　固定輸入 10,000、輸出 2,000 tokens": "US dollars on a log scale　·　Teaching thresholds: $0.03 and 70%　·　10,000 input and 2,000 output tokens",
+  "模型與設定": "Model and setting",
+  "模型": "Model",
+  "分數": "Score",
+  "勝率": "Win %",
+  "首次通過": "First try",
+  "兩次內通過": "Within two tries",
+  "通過率": "Pass rate",
+  "Aider Polyglot　·　225 道程式題　·　2025 年紀錄　·　各列為當時的設定": "Aider Polyglot　·　225 coding exercises　·　2025 results　·　Settings used at the time",
+  "無答案卻編造 ↓": "Invented an answer ↓",
+  "有答案卻未答 ↓": "Missed an answer ↓",
+  "Mazur　·　RAG Confabulations　·　無答案 201 題、有答案 2,612 題　·　兩欄越低越好": "Mazur　·　RAG Confabulations　·　201 questions without an answer, 2,612 with one　·　Lower is better",
+  "複製題目與兩則筆記": "Copy the question and both notes",
+  "第一堂 ・ AI 時代的研究簡報表達力": "Lesson 1 · Presenting your research with AI",
+  "第二堂 ・ 一篇文章，三個工具": "Lesson 2 · One paper, three tools",
+  "第三堂 ・ 用 dot 打造你的研究 AI Agent": "Lesson 3 · Build your research AI agent with dot",
+  "https://tcu-ai-camp.pages.dev/class/slides/": "https://tcu-ai-camp.pages.dev/class/slides-en",
+  "https://tcu-ai-camp.pages.dev/nursing-lab/tcu/": "https://tcu-ai-camp.pages.dev/nursing-lab/tcu/?lang=en",
+  "https://tcu-ai-camp.pages.dev/class/agent/": "https://tcu-ai-camp.pages.dev/class/agent/en/",
+  "Extended Connections ・ 940 題語詞推理": "Extended Connections · 940 word puzzles",
+  "Creative Story-Writing ・ 75 款模型": "Creative Story-Writing · 75 models",
+  "Confabulations ・ 文件問答": "Confabulations · Questions about documents",
+  "LiteLLM ・ API 計價表": "LiteLLM · API price list",
+  "Aider Polyglot ・ 程式修正": "Aider Polyglot · Fixing code",
+  "AI 倫理意識量表原版 ・ PMID 40414799": "AI ethical awareness scale, original · PMID 40414799",
+  "AI 倫理意識量表中文版 ・ PMID 42661199": "AI ethical awareness scale, Chinese version · PMID 42661199",
+  "Google ・ Gemini API 官方價格": "Google · Official Gemini API prices",
+  "DeepSeek ・ 官方價格": "DeepSeek · Official prices"
+ },
+ "script": [
+  [
+   "if(id==='01')return",
+   "if(id==='01'){const t=sec.querySelector('h1 span');t.innerHTML=esc(t.textContent).replace('AI','<em>AI</em>');return}"
+  ],
+  [
+   "'<em>AI</em> 證照與研習'",
+   "'<em>AI</em> credentials'"
+  ],
+  [
+   "AI 證照與研習",
+   "AI credentials"
+  ],
+  [
+   "專業認證",
+   "Certifications"
+  ],
+  [
+   "應用與素養",
+   "Applied skills"
+  ],
+  [
+   "工具與開發",
+   "Tools"
+  ],
+  [
+   "培訓與實作",
+   "Workshops"
+  ],
+  [
+   "'查看 '+",
+   "'See all '+"
+  ],
+  [
+   "' 項完整名稱　↗'",
+   "' full names　↗'"
+  ],
+  [
+   "文稿已匯入",
+   "Script imported"
+  ],
+  [
+   "'請檢查第 '+issues.join('、')+' 頁的文字長度。'",
+   "'Check the text length on slide '+issues.join(', ')+'.'"
+  ],
+  [
+   "已套用到全套簡報。",
+   "Applied to every slide."
+  ],
+  [
+   " 變更只在這個視窗生效，請另存簡報。",
+   " Changes exist only in this window, so save a copy."
+  ],
+  [
+   "無法匯入",
+   "Could not import"
+  ],
+  [
+   "請保留原本的頁碼、欄位和封面標題，並確認檔案為有效的 JSON。",
+   "Keep the original slide numbers, fields and cover title, and check that the file is valid JSON."
+  ],
+  [
+   "a.download='Opening-'",
+   "a.download='Opening-en-'"
+  ],
+  [
+   "' ／ '",
+   "' / '"
+  ],
+  [
+   "延伸閱讀與來源",
+   "Further reading and sources"
+  ],
+  [
+   "<hr>下一頁　",
+   "<hr>Next: "
+  ],
+  [
+   "'結束'",
+   "'End'"
+  ],
+  [
+   "獨立講稿視窗 P",
+   "Open notes in a new window (P)"
+  ],
+  [
+   "課程目錄",
+   "Contents"
+  ],
+  [
+   "第 3 頁改為'+(aiOnly?'護理與 AI':'僅 AI')+'",
+   "Slide 3: show '+(aiOnly?'nursing and AI':'AI only')+'"
+  ],
+  [
+   "匯入文稿",
+   "Import script"
+  ],
+  [
+   "另存簡報",
+   "Save a copy"
+  ],
+  [
+   "浮水印濃度　[ 減淡　] 加深　",
+   "Artwork strength　[ lighter　] darker　"
+  ],
+  [
+   "← → 翻頁　F 全螢幕　N 講稿　P 講者視窗",
+   "← → change slide　F full screen　N notes　P presenter window"
+  ],
+  [
+   "zh-Hant",
+   "en"
+  ],
+  [
+   "講者筆記",
+   "Presenter notes"
+  ],
+  [
+   "← 上一頁",
+   "← Previous"
+  ],
+  [
+   "下一頁 →",
+   "Next →"
+  ],
+  [
+   "已複製題目和筆記",
+   "Copied"
+  ],
+  [
+   "請選取並複製",
+   "Select and copy"
+  ],
+  [
+   "所有項目",
+   "All items"
+  ],
+  [
+   "'，'+points",
+   "': '+points"
+  ],
+  [
+   ".score+' 分'",
+   ".score+' points'"
+  ],
+  [
+   " 分</span>",
+   " points</span>"
+  ],
+  [
+   "固定用量估算　／　USD",
+   "Cost for the same usage　/　USD"
+  ],
+  [
+   "固定用量",
+   "Same usage"
+  ],
+  [
+   "無對應費率",
+   "No matching price"
+  ],
+  [
+   "選取資料點查看費用",
+   "Select a point to see its cost"
+  ]
+ ],
+ "credentials": {
+  "護理與急救": "Nursing",
+  "護理師證書": "Registered nurse licence",
+  "長庚醫院執業執照": [
+   "Practice licence, Chang Gung",
+   "Practice licence, Chang Gung Hospital"
+  ],
+  "基礎急重症證明": [
+   "Basic critical care",
+   "Basic emergency and critical care certificate"
+  ],
+  "照護與諮商": "Counselling",
+  "預立醫療照護諮商人員": "Advance care planning counsellor",
+  "戒菸服務人員證明": "Smoking cessation service certificate",
+  "護理研究與進修": "Research",
+  "IRB 證書": "IRB certificate",
+  "醫學影像課程研習證書": "Medical imaging course certificate",
+  "衛福部護理師繼續教育積分": "Continuing education credits for nurses, MOHW",
+  "衛生福利部護理師繼續教育積分": "Continuing education credits for nurses, Ministry of Health and Welfare",
+  "AI 能力認證": "AI certifications",
+  "iPAS AI 應用規劃師（初級）": "iPAS AI Application Planner (entry level)",
+  "IPAS AI 應用規劃師初階": "iPAS AI Application Planner, entry level (IPAS AI 應用規劃師初階)",
+  "資策會生成式 AI 能力認證": [
+   "Generative AI certification (III, Taiwan)",
+   "Generative AI certification, Institute for Information Industry (資策會生成式 AI 能力認證)"
+  ],
+  "生成式 AI 辦公室應用能力認證": [
+   "Generative AI for office work, certification",
+   "Certification in generative AI for office work (生成式 AI 辦公室應用能力認證)"
+  ],
+  "公民 AI 素養合格行動家證明": [
+   "Citizen AI literacy certificate",
+   "Citizen AI literacy certificate (公民 AI 素養合格行動家證明)"
+  ],
+  "AI 實務研習": "AI in practice",
+  "google AI essential": "Google AI Essentials",
+  "產業 AI 人才培訓": [
+   "AI training for industry",
+   "AI training for industry (產業 AI 人才培訓)"
+  ],
+  "AI 職涯訓練營": [
+   "AI career camp",
+   "AI career camp (AI 職涯訓練營)"
+  ],
+  "百工百業用 AI": "AI for every trade",
+  "「百工百業用AI」：生成式AI工具應用與實戰案例解析": "AI for every trade: generative AI tools and case studies (「百工百業用AI」：生成式AI工具應用與實戰案例解析)",
+  "生成式 AI 研習": "Generative AI",
+  "Amazon Bedrock 的 RAG 效能評估與優化": "RAG performance with Amazon Bedrock",
+  "Evaluate and Enhance RAG Performance with Amazon Bedrock（繁體中文）": "Evaluate and Enhance RAG Performance with Amazon Bedrock (in Traditional Chinese)",
+  "生成式 AI 入門": "Introduction to generative AI",
+  "Introduction to Generative AI - Art of the Possible（繁體中文）": "Introduction to Generative AI - Art of the Possible (in Traditional Chinese)"
+ }
+}
