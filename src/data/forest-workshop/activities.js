@@ -87,7 +87,7 @@ function quizData(n){
  39:pathOptions().map((v,j)=>[v,v,...[['同名但位置不同。先核對最前面的資料夾。','Same name, different parent. Check the first folder.'],['對！這是正在開啟的筆記庫。按下一步儲存。','Correct. This is the open vault. Choose Next to save it.'],['多了一層。回到包含 .obsidian 的筆記庫根目錄。','One level too deep. Go back to the folder containing .obsidian.']][j]]),
  40:[
   ['先不用 AI','Leave AI off','先這樣做。基本同步不會向 AI 服務傳送文字。','Use this today. The basic sync sends no text to an AI service.'],
-  ['網頁版 AI','Web AI','選用。要手動複製貼上，先檢查是否能分享文字和批註。','Optional. Check permission to share text and comments before pasting.'],
+  ['網頁版 AI','Web AI','選用。要手動複製貼上，先檢查是否能分享文字和註解。','Optional. Check permission to share text and comments before pasting.'],
   ['API 金鑰','API key','選用。費用依服務而定，請勿把私人金鑰貼進投影或聊天。','Optional. Terms and fees vary. Keep your key off slides and chats.']]
  }
  return bank[n]
@@ -103,19 +103,22 @@ function quiz(n,initial=''){
 function tabs(list,kind,selected){
  return `<div class="tabs">${list.map((name,k)=>`<button data-act="${kind}" data-v="${k}" aria-pressed="${selected===k}">${name}</button>`).join('')}</div>`
 }
+// Learners may fill the whole limit. Longer answers use smaller handwriting so every word stays on the slide.
+const isLong=text=>Array.from(String(text)).reduce((n,c)=>n+(c>'\u2e7f'?1:.55),0)>36
+const fitField=el=>el.classList.toggle('long',isLong(el.value))
 function field(id,text,desc,limit=60){
- return `<textarea id="${id}" rows="2" maxlength="${limit}" aria-label="${desc}" placeholder="${desc}">${escapeHTML(text)}</textarea>`
+ return `<textarea id="${id}" class="${isLong(text)?'long':''}" rows="2" maxlength="${limit}" aria-label="${desc}" placeholder="${desc}">${escapeHTML(text)}</textarea>`
 }
 function actionLabel(n){
  return ({
  5:T('看線索','Reveal clues'),7:T('插入引用','Insert citation'),9:T('只有書目怎麼辦？','Missing the PDF?'),16:T('打開資料夾','Open the folder'),20:T('加上標題','Add heading'),
- 25:T('再讀自己的問題','Read my question'),27:T('翻開我的註記','Reveal my comment'),31:T('看它整理了什麼','What does it collect?'),32:T('再讀一次','Read again'),
+ 25:T('再讀自己的問題','Read my question'),27:T('翻開我的註解','Reveal my comment'),31:T('看它整理了什麼','What does it collect?'),32:T('再讀一次','Read again'),
  44:T('模擬第二次同步','Simulate another sync')
  })[n]
 }
 const flipped=n=>paper||state.flips[n]
 const flipBtn=n=>paper?'':btn('flip',state.flips[n]?T('回到原來的畫面','Show original'):actionLabel(n),'under')
-const hand=text=>`<p class="hand">${escapeHTML(text)}</p>`
+const hand=text=>`<p class="hand${isLong(text)?' long':''}">${escapeHTML(text)}</p>`
 const row=(label,text)=>`<div class="lineRow"><b>${label}</b><div>${text}</div></div>`
 const helper=t=>`<p class="tiny">${t}</p>`
 const bold=t=>`<p class="em">${t}</p>`
@@ -197,7 +200,7 @@ function editReadingEntry(){
  const input=(caption,body)=>`<label>${caption}${body}</label>`
  const steps=progressLabels().map((s,j)=>`<option value="${j}" ${j===item.stage?'selected':''}>${s}</option>`).join('')
  show(T('幫這篇文章記一筆','Log this reading session'),
-   noteLead()+bold(titleOfRecord())+helper(T('只填你自己讀這篇的時間。上面三筆是一週示例，不會寫進你的筆記。','Enter only the time you spent on this paper. The three examples for the week stay out of your note.'))+
+   noteLead()+bold(titleOfRecord())+helper(T('只填你自己讀這篇的時間。上面三筆是一週範例，不會寫進你的筆記。','Enter only the time you spent on this paper. The three examples for the week stay out of your note.'))+
    `<form id="entryForm">
     ${input(T('閱讀日期','Date'),`<input type="date" id="logDate" value="${item.date}" required>`)}
     ${input(T('我讀到哪裡','Progress'),`<select id="stage">${steps}</select>`)}
@@ -257,13 +260,13 @@ const promptSets=()=>choose(
 )
 function aiPractice(){
  const a=promptSets(), index=paper?2:state.prompt
- return `<div class="excerpt">${noteLead()}<blockquote lang="en">${quote.replace('yoga','<mark>yoga</mark>')}</blockquote>${shotButton('yoga',T('看原文截圖','View the excerpt'))}</div><div class="aiPanel">${tabs(a.map(x=>x[0]),'prompt',index)}<p>${a[index][1]}</p><div class="response">${bold(T('回覆示例','Example reply'))}${a[index][2]}</div>${inline(btn('copy',T('複製指令和原句','Copy prompt'),'under','prompt'),btn('manual',T('免金鑰流程','Without a key'),'under'))}${helper(T('這裡不連線。單句示例不能直接匯入外掛。','Offline example. A short answer cannot be imported as a full ZotMax note.'))}</div>`
+ return `<div class="excerpt">${noteLead()}<blockquote lang="en">${quote.replace('yoga','<mark>yoga</mark>')}</blockquote>${shotButton('yoga',T('看原文截圖','View the excerpt'))}</div><div class="aiPanel">${tabs(a.map(x=>x[0]),'prompt',index)}<p>${a[index][1]}</p><div class="response">${bold(T('回覆範例','Example reply'))}${a[index][2]}</div>${inline(btn('copy',T('複製指令和原句','Copy prompt'),'under','prompt'),btn('manual',T('免金鑰流程','Without a key'),'under'))}${helper(T('這裡不連線。單句範例不能直接匯入外掛。','Offline example. A short answer cannot be imported as a full ZotMax note.'))}</div>`
 }
 function records(){
  return [
-  [T('一堂睡前練習','A bedtime routine'),T('課堂示例　#瑜伽　#睡眠品質','Practice entry　#yoga　#sleep-quality')],
+  [T('一堂睡前練習','A bedtime routine'),T('課堂範例　#瑜伽　#睡眠品質','Practice entry　#yoga　#sleep-quality')],
   [titleOfRecord(),T('Hsu 等人（2024）　#護理師　#瑜伽','Hsu et al. (2024)　#nurses　#yoga')],
-  [T('輪班後的休息時間','Rest after a shift'),T('課堂示例　#護理師　#睡眠品質','Practice entry　#nurses　#sleep-quality')]]
+  [T('輪班後的休息時間','Rest after a shift'),T('課堂範例　#護理師　#睡眠品質','Practice entry　#nurses　#sleep-quality')]]
 }
 function searchResults(){
  const word=(paper?T('瑜伽','yoga'):state.search).trim().toLowerCase().replace(/^#/,'').replaceAll(' ','-')
@@ -307,7 +310,7 @@ function interactive(n){
  case 20:return formatPractice()
  case 21:return mdPractice()
  case 22:return tagTypes()
- case 23:return paperContent(hand(T('夜班護理師能出席嗎？','Can night nurses attend?'))+quiz(n)+btn('copy',T('複製模板','Copy template'),'under','template'))
+ case 23:return paperContent(hand(T('夜班護理師能出席嗎？','Can night nurses attend?'))+quiz(n)+btn('copy',T('複製範本','Copy template'),'under','template'))
  case 24:case 28:return writeQuestion(n)
  case 25:return (chosen?hand(personal()):'')+flipBtn(n)
  case 26:return readingLog()
