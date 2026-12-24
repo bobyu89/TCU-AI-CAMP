@@ -525,6 +525,7 @@ async function offlineTest(browser) {
         await switchLanguage(page);
         assert.equal(await page.locator("#done").textContent(),"85");
         await page.evaluate(()=>TcuClass.go(24));
+        await page.locator("#route1").click();
         const title = "Example <test> & 75%";
         await page.locator("#first").fill(title);
         const first = await download(page,"#firstSave");

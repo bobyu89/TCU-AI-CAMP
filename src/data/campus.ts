@@ -55,7 +55,7 @@ export const courses: Record<string, Course> = {
     prep: [
       { title: ["用電腦開啟瀏覽器，確認能下載並開啟 .html 檔", "Open a browser and check that you can download and open an .html file"] },
       { title: ["準備常用的 AI 工具，或使用課內離線範例", "Choose an AI tool or use the offline example"] },
-      { title: ["選一個護理研究題目，練習只用虛構資料", "Pick a nursing research topic and practice with fictional data only"] },
+      { title: ["選一個護理研究題目，可以是自己的，病人資料不能放", "Pick a nursing research topic. Your own is fine, but no patient data"] },
     ],
     units: {
       slides: { label: ["研究簡報表達力", "Research slides"], path: "class/slides.html", en: "class/slides-en.html", pages: 38, pdf: "files/course-decks/slides", ppt: "files/course-decks/slides.pptx" },
@@ -66,8 +66,8 @@ export const courses: Record<string, Course> = {
     missions: [
       { unit: "slides", page: 9, title: ["說出一句重點", "Make one point"], task: ["選一位聽眾，寫下想讓對方記得的一句話。", "Choose a listener and write one sentence for them to remember."] },
       { unit: "slides", page: 22, auto: "layout", title: ["第一關 · 讓按鈕動起來", "Check 1 · Make the button work"], task: ["切換內容、外觀、互動三層，答對第一關。", "Explore structure, style and behavior. Pass the first quiz."] },
-      { unit: "slides", page: 24, title: ["試做四頁草稿", "Make a four-slide draft"], task: ["換一個標題，下載 first.html，打開測試按鈕。", "Change the title, save first.html and test its button."] },
-      { unit: "slides", page: 33, auto: "interaction", title: ["第二關 · 分辨追蹤率與成效", "Check 2 · Interpret the result"], task: ["試過九種展示後，回答模擬口試的追問。", "Try the nine demonstrations and answer the examiner’s question."] },
+      { unit: "slides", page: 24, title: ["做出四頁練習", "Make a four-slide practice deck"], task: ["換一個標題，下載 practice-4pages.html，打開按按看按鈕。", "Change the title, save practice-4pages.html and test its button."] },
+      { unit: "slides", page: 33, auto: "interaction", title: ["第二關 · 分辨追蹤完成率與成效", "Check 2 · Interpret the result"], task: ["試過九種展示後，回答模擬口試的追問。", "Try the nine demonstrations and answer the examiner’s question."] },
       { unit: "slides", page: 34, auto: "ready", title: ["完成五頁研究簡報", "Build a five-slide research talk"], task: ["第 34–37 頁編輯、加互動、試講並完成五項檢查。", "On slides 34–37, write, add interaction, rehearse and check five items."] },
       { unit: "slides", page: 38, auto: "graduate", title: ["驗收作品", "Review your work"], task: ["確認兩關與五項檢查都已通過，驗收並下載。", "Pass both quizzes and the five checks, then review and download."] },
     ],

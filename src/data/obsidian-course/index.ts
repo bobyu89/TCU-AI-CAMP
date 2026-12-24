@@ -95,7 +95,7 @@ export const compare = {
 export const beforeWorkshop = [
   "筆電一台（Windows 或 Mac 都可以），實體課要帶",
   "裝好 Obsidian，建好「研究筆記」儲存庫和四個資料夾（線上課做過的）",
-  "到 zotero.org 下載 Zotero 10，先裝起來就好",
+  "到 zotero.org 下載 Zotero（現在下載到的是 11，10 也可以用），先裝起來就好",
   "到 openrouter.ai 用 Google 帳號註冊（先不用付錢），實體課一起拿 API key",
   "想好一個你正在讀、或想讀的題目，實體課會放三篇文獻進 Zotero",
 ];
