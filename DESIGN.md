@@ -4,6 +4,7 @@
 
 首頁用花蓮山海和學習森林的三個角色串起四堂課。米白紙底、深藍標題和金色細線只套用在首頁。各課入口直接使用課堂的手繪講者、森林研究室、dot 像素場景和立體筆記本。圖文和清單共用同一份內容、連結與進度。
 
+- 課程目錄最上面是開場，用兔子對小鳥說話的插圖。標題、說明和連結在 `src/data/campus.ts` 的 `opening`。
 - 首頁版面在 `src/pages/index.astro` 和 `src/styles/campus.css`。新增課程時，在 `covers` 指定插圖，並在 `links` 指定教材入口。首頁標誌和山海主圖放在 `public/img/campus/`。
 - 中文標題使用 Noto Serif CJK TC Bold 的字型子集，授權見 `src/assets/OFL.txt`。替換標題時可同步更新 `src/assets/campus.woff`。
 - 課程頁、投影與講義各自保留原來的主題。首頁圖像與樣式不會套用到教材。

@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Progress from "../components/Progress.astro";
-import { courses } from "../data/campus";
+import { courses, opening } from "../data/campus";
 import forest from "../data/forest-workshop/art/lab0.webp";
 import "../styles/campus.css";
 
@@ -14,9 +14,9 @@ const covers: Record<string, string> = {
 };
 const links: Record<string, [string, string][]> = {
   html: [["打開課堂簡報", "slides"]],
-  literature: [["打開資料頁", "tools"]],
+  literature: [["打開課堂簡報", "talk"], ["資料頁", "tools"]],
   assistant: [["打開課堂簡報", "robot"], ["講義", "handout"]],
-  obsidian: [["進入課程", "overview"]],
+  obsidian: [["打開課堂簡報", "online"], ["完整課綱", "overview"]],
 };
 ---
 
@@ -29,12 +29,20 @@ const links: Record<string, [string, string][]> = {
         <h1><span data-en="Tzu Chi University">慈濟大學</span>
           <span><em>AI</em> <span data-en="Research Camp">研究營</span></span>
         </h1>
-        <a class="explore" href="#courses">
-          <span data-en="Explore courses">探索課程</span>
-          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 3v17m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-          </svg>
-        </a>
+        <div class="start">
+          <a class="explore" href={base + opening.path}>
+            <span data-en="Start with the opening">從開場開始</span>
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </a>
+          <a class="browse" href="#courses">
+            <span data-en="Explore courses">探索課程</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v17m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </a>
+        </div>
         <a data-tcu-continue hidden></a>
       </div>
     </div>
@@ -59,6 +67,17 @@ const links: Record<string, [string, string][]> = {
         </button>
       </div>
     </div>
+    <a class="opening" href={base + opening.path}>
+      <img src={base + "img/forest/course-03.webp"} alt="" width="760" height="760" />
+      <span class="number" aria-hidden="true">00</span>
+      <span class="words">
+        <strong data-en={opening.title[1]}>{opening.title[0]}</strong>
+        <span data-en={opening.summary[1]}>{opening.summary[0]}</span>
+      </span>
+      <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+    </a>
     <div id="course-list">
       {Object.entries(courses).map(([id, item], index) => (
         <article data-course={id}>

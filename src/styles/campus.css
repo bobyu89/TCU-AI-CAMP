@@ -84,6 +84,18 @@ body.campus {
   letter-spacing: .08em;
 }
 .campus .explore:hover { background: var(--rust); }
+.campus .start { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.6rem; }
+.campus .browse {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration-color: var(--gold);
+  text-underline-offset: .35em;
+}
+.campus .browse:hover { color: var(--rust); }
 .campus [data-tcu-continue]:not([hidden]) {
   display: table;
   margin-top: 1rem;
@@ -125,12 +137,33 @@ body.campus {
   box-shadow: inset 0 -2px currentColor;
 }
 
+.campus .opening {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(7rem, 13vw, 11rem) 1fr auto;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.6rem);
+  margin-bottom: 2rem;
+  padding: .5rem clamp(1rem, 3vw, 2.4rem) .5rem clamp(2.6rem, 5vw, 4.5rem);
+  color: var(--ink);
+  background: linear-gradient(90deg, #fbe7bd, #fdf1da 45%, #e3efe9);
+  text-decoration: none;
+  --accent: var(--ink);
+}
+.campus .opening img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.campus .opening .number { left: clamp(.6rem, 1.2vw, 1rem); }
+.campus .opening .words > * { display: block; }
+.campus .opening strong { font: 700 clamp(1.5rem, 2.1vw, 2.1rem)/1.4 var(--title); letter-spacing: .06em; }
+.campus .opening .words span { color: #415263; }
+.campus .opening:hover strong { color: var(--rust); text-decoration: underline; }
+
 #course-list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 2.4rem 2.25%;
 }
-.campus article { display: flex; flex-direction: column; --accent: #a14122; }
+/* Rows line up across a row of cards, so a wrapped link does not shift one card's divider. */
+.campus article { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; --accent: #a14122; }
 .campus [data-course=literature] { --accent: #20604d; }
 .campus [data-course=assistant] { --accent: #34438e; }
 .campus [data-course=obsidian] { --accent: #63459c; }
@@ -182,7 +215,7 @@ body.campus {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1rem;
-  margin-top: auto;
+  align-content: start;
   padding-top: .45rem;
   border-top: 1px solid var(--line);
 }
@@ -203,7 +236,8 @@ body.campus {
 .campus .tcu-meter progress::-moz-progress-bar { background: var(--accent); }
 #course-list[data-view=list] { grid-template-columns: 1fr; gap: 0; }
 #course-list[data-view=list] article {
-  display: grid;
+  grid-row: auto;
+  grid-template-rows: none;
   grid-template-columns: min(16%, 11rem) 1fr auto;
   gap: 2.6%;
   align-items: center;
@@ -255,6 +289,11 @@ body.campus {
   .campus:lang(en) h1 { font-size: 6.7vw; }
   .campus:lang(en) h1 > span { display: block; }
   .campus .explore { padding: .55rem 1.3rem; font-size: 1rem; gap: 1rem; }
+  .campus .start { justify-content: center; gap: .1rem 1.2rem; }
+  .campus .opening { gap: 1rem; padding: .3rem 1rem .3rem 2.2rem; margin-bottom: 1.6rem; grid-template-columns: min(30%, 7.5rem) 1fr; }
+  .campus .opening .number { font-size: 1.15rem; left: .4rem; }
+  .campus .opening svg { display: none; }
+  .campus .opening .words span { font-size: .97rem; line-height: 1.6; }
   .campus [data-tcu-continue]:not([hidden]) { margin: .55rem auto 0; }
   .campus .coast {
     top: auto;

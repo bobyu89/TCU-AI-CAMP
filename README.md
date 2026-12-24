@@ -4,7 +4,7 @@ Bob 在慈濟大學的教材，從 [個人網站](https://bobyu89.github.io/pers
 
 ## 從這裡上課
 
-從首頁選一堂課，先看課綱、準備工具與這堂課會完成的作品。進度條記錄已完成的任務，書籤另外記錄讀到哪一頁，重開封面時會問要不要接著讀。在課堂裡完成任務會跳出提示，告訴你下一步。遇到困難可以按「我跟不上」，先試著排錯，再複製問題問老師或自己選擇的 AI 工具。按複製只會把文字放到剪貼簿。
+從首頁的「開場」開始，或直接選一堂課。先看課綱、準備工具與這堂課會完成的作品。進度條記錄已完成的任務，書籤另外記錄讀到哪一頁，重開封面時會問要不要接著讀。在課堂裡完成任務會跳出提示，告訴你下一步。遇到困難可以按「我跟不上」，先試著排錯，再複製問題問老師或自己選擇的 AI 工具。按複製只會把文字放到剪貼簿。
 
 | 課程介紹與地圖 | 小專案 |
 | --- | --- |
@@ -61,6 +61,7 @@ Obsidian 線上課以 90 分鐘為主，`/workshop/obsidian/#short-agenda` 保�
 | 內容 | 頁面路徑 | 要改哪裡 |
 | --- | --- | --- |
 | 入口 | `/` | `src/pages/index.astro` |
+| 開場（目前是佔位頁） | `/opening/` | `public/opening/index.html` |
 | **Obsidian 研究筆記課** 首頁 | `/workshop/obsidian/` | `src/pages/workshop/obsidian/index.astro` |
 | 線上課投影 | `/workshop/obsidian/online/slides/` | `src/pages/workshop/obsidian/online/slides/index.astro` |
 | Markdown 練習頁 | `/workshop/obsidian/online/practice/` | 同上資料夾的 `practice/` |
