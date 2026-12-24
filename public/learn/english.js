@@ -48,7 +48,7 @@ window.TcuEnglish = {
   "一篇文章，三個工具的 QR code": "QR code for One paper, three tools",
   "把 Zotero、ZotMax、Obsidian 接起來，找回讀過的那句話。": "Connect Zotero, ZotMax and Obsidian to find a passage you read.",
   "示範包，回家可以自己試一次": "A demo kit to try at home",
-  "48 頁・中英文": "48 slides · Chinese / English",
+  "60 分鐘・中英文": "60 min · Chinese / English",
   "從零打造自己的研究機器人的 QR code": "QR code for the research assistant lesson",
   "從零打造自己的": "Build your own",
   "研究機器人": "research assistant",

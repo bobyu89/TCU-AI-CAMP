@@ -1,575 +1,868 @@
-01
-一篇文章，~三個工具
-上個月讀過的那句話，還找得到嗎？
-大家好，我是游明勳，叫我 Bob 就好。請想一篇上個月讀過、當時覺得很重要的文章。現在不看電腦，你還記得為什麼要留下它嗎？今天跟著這台頭上長芽的小機器人，一起讀一篇護理研究。離開前，你會有一則自己的筆記，上面有原句、出處，還有只有你才會問的問題。
-請大家用電腦開簡報。按「走進研究室」，先別急著安裝。
-只有手機也能跟著做題和下載筆記。桌面軟體的安裝可以回家接著做。
-One Paper,~Three Tools
-Can you find the line you read last month?
-Hello, I’m Bob Yu. Think of a paper you saved last month because it seemed important. Without looking at your computer, can you say why you kept it? Today our little robot with the sprout will help us follow one nursing paper. You’ll leave with a note that holds the original sentence, a way back to it and a question of your own.
-Ask everyone to open the slides. Choose “Enter the lab” before installing anything.
-Phone users can take part in the exercises and download a note. They can install the desktop tools later.
+# 一篇文章，三個工具　逐頁內容（中英文放在一起，改一邊就要改另一邊）
+#
+# [頁面代號] 章 秒數 版面 性質 art=插圖 shot=截圖代號 links=來源
+#   性質：story 說明　play 練習（不會動到電腦）　do 真的操作
+# T 標題（~ 換行）　W 現在看哪個程式　B 內文或步驟（| 分步）　S 你會看到　N 沒看到的話
+# K 講稿　A 現場操作　H 有人跟不上時（沒寫就用 N）
+# {代號} 會換成那一頁的頁碼。
 
-02
-「先存起來，~有空再看。」
-那陣子，我每天都在找護理師倦怠的研究。只要跟題目沾得上邊，我就把它收進來。
-想像老師剛給你一個題目，叫你先看看護理師倦怠有哪些介入方式。你打開資料庫，看一篇就多開三個分頁。這篇談正念，那篇談運動，連睡眠品質都很有意思。捨不得關掉，乾脆全都存起來。小機器人的桌子就這樣滿了。來，時間快轉一個月。老師現在只問一句，哪一篇提到瑜伽？
-按「翻到一個月後」，請大家說說會先找檔名、翻畫線，還是重新搜尋。
-靜態版請直接問「一個月後只記得瑜伽，你會怎麼找？」等兩個人回答。
-“I’ll save it now~and read it later.”
-I was looking for ways to address nurse burnout. Anything related to the topic went straight into my library.
-Imagine your adviser asks you to look for ways to address burnout in nurses. Each paper you open leads to three more tabs. One mentions mindfulness, another exercise, and now sleep quality looks interesting too. You save them all. Look at our little robot’s desk. A month goes by and your adviser asks just one question. Which paper mentioned yoga?
-Choose “A month later.” Ask who would search file names, check highlights or start a new search.
-With a static slide, ask the question aloud and wait for two different approaches.
+[cover] 1 60 splash story art=hero
+T 一篇文章，~三個工具
+B 上個月讀過的那句話，還找得到嗎？
+K 大家好，我是游明勳，叫我 Bob 就好。請先想一篇你上個月讀過、當時覺得很重要的文章。不看電腦，你還記得為什麼要留下它嗎？今天我們就用一篇護理研究，做出一則自己找得回來的筆記。先請大家用電腦打開右下角這個網址，等一下要做的每一步，上面都有圖。
+A 請大家用電腦掃 QR code 或輸入網址，打開這份簡報。先不急著安裝。
+H 手機也能看圖和做練習。軟體只能裝在電腦上，可以回家再裝。
+--
+T One Paper,~Three Tools
+B Can you find the line you read last month?
+K Hello, I’m Bob Yu. Think of a paper you read last month because it seemed important. Without looking at your computer, can you say why you kept it? Today we’ll take one nursing paper and make a note you can find again. Please open the address in the corner on your computer. Every step we take later has a picture there.
+A Ask everyone to open the slides on a computer with the QR code or the address. Nothing to install yet.
+H A phone can show the pictures and run the exercises. The programs need a computer, so install them at home if necessary.
 
-03
-想得起「瑜伽」，~卻想不起篇名
-老師想看的是研究裡那一句。小機器人只記得中文，文章卻是英文。你會先試哪一種找法？
-我們先試著重建當時的情況。電腦裡有 PDF，檔名只有作者和年份。你記得中文「瑜伽」，但文章寫的是英文 yoga。這時在檔名搜尋中文，結果可能一片空白。就算重搜資料庫找到一百篇，也未必認得當初那一篇。請替小機器人選一個辦法，看看當時少留了哪一條線索。
-依次試檔名和自己的註解。請學員講一個自己常用、卻不一定出現在英文篇名的詞。
-先前沒有加註解也沒關係。知道英文詞時可以先查全文，等一下再補上自己的詞。
-You remember yoga.~What was the title?
-Your adviser wants to see the sentence. The file names list only authors and years. Where would you look first?
-Let’s reconstruct the problem. All the PDFs are here. You remember the idea, but the title says nothing about yoga. Searching a database again might return a hundred plausible papers. If you left a comment next to the original sentence, though, the words you used at the time give you another way back. Choose a search strategy and see what it can recover.
-Try the file name and then the personal comment. Invite someone to name a term that may not be in a title.
-Without a comment, try searching the full text. You can add a memorable search term when you find the line.
+[desk] 1 60 hero story art=pile
+T 「先存起來，~有空再看。」
+B 那陣子，我每天都在找護理師倦怠的研究。只要跟題目沾得上邊，我就把它收進來。
+K 想像老師給你一個題目，叫你先看看護理師倦怠有哪些介入方式。你打開資料庫，看一篇就多開三個分頁。這篇談正念，那篇談運動，連睡眠品質都很有意思，乾脆全都存起來。小機器人的桌子就這樣滿了。時間快轉一個月，老師現在只問一句，哪一篇提到瑜伽？
+A 按「翻到一個月後」，請大家說說會先找檔名、翻畫線，還是重新搜尋。
+H 用 PPT 或 PDF 上課時，直接問「一個月後只記得瑜伽，你會怎麼找？」，等兩個人回答。
+--
+T “I’ll save it now~and read it later.”
+B I was looking for ways to address nurse burnout. Anything related to the topic went straight into my library.
+K Imagine your adviser asks you to look for ways to address burnout in nurses. Each paper you open leads to three more tabs. One mentions mindfulness, another exercise, and now sleep quality looks interesting too. You save them all. Look at our little robot’s desk. A month goes by and your adviser asks just one question. Which paper mentioned yoga?
+A Choose “A month later.” Ask who would search file names, check highlights or start a new search.
+H With a PowerPoint or PDF, ask the question aloud and wait for two different answers.
 
-04
-從「我看過」到~「我知道去哪裡找」
-光看資料夾，看不出哪篇讀完了、哪幾篇談同一件事，更猜不到那天讀了多久。
-請跟我做一個小實驗。我給你看一篇 PDF，它最後修改的時間是昨天晚上十一點。你能確定我昨天讀了兩小時嗎？當然不能，我也可能只是改了檔名。要回答不同的問題，就得留下不同的紀錄。現在選一件你最常忘記的事，我們替小機器人想一個最省事的記法。
-選一個困難，讀出對應的方法。問大家今天願意多記哪一項。
-學員若想自動算時間，說明今天只示範自己記日期和分鐘數，不會自動追蹤。
-What would help~you find it again?
-A folder of PDFs tells you little about what you finished, which papers share a topic or how long you spent reading.
-Suppose a file says I changed it at eleven last night. Did I spend two hours reading? I might simply have renamed it. Different questions call for different records. Pick one thing you tend to forget. Let’s find the smallest addition to a note that would help our robot answer that question next week.
-Choose a difficulty and read the matching suggestion. Ask what people are willing to record today.
-For reading time, we’ll enter the date and minutes ourselves. This exercise does not track time automatically.
+[find] 1 60 lab play art=field3
+T 想得起「瑜伽」，~卻想不起篇名
+B 我只記得中文的「瑜伽」，文章寫的是英文 yoga。檔名又只有作者和年份。你會先試哪一種找法？
+K 電腦裡有 PDF，檔名只有作者和年份。我記得中文「瑜伽」，文章寫的是英文 yoga，所以在檔名裡找中文，什麼都找不到。重搜資料庫會跑出一大堆文章，也認不出是哪一篇。如果當時我在那句旁邊寫下「瑜伽」兩個字呢？請大家選一個辦法試試看。
+A 先選「查 PDF 檔名」，再選「搜尋我留下的註解」，比較兩個結果。
+H 以前沒寫過註解也沒關係。今天就從一篇開始寫。
+--
+T You remember yoga.~What was the title?
+B Your adviser wants to see the sentence. The file names list only authors and years. Where would you look first?
+K All the PDFs are here, but the file names only give an author and a year. I remember yoga and nothing else. Searching the database again brings up a pile of papers and I can’t tell which one I read. What if I had written one word next to that sentence at the time? Pick a way of searching and see what it finds.
+A Choose the file name first, then your own comment. Compare the two results.
+H It’s fine if you have never written a comment. We start with one paper today.
 
-05
-一則筆記，要替~明天的我留下什麼？
-小機器人把這張筆記夾回書裡。先寫作者說了什麼，再寫自己想到什麼，下次就從問題接著讀。
-看看右邊這則短筆記。第一行讓我找到文章，第二行是我讀到的內容，最後那個問號是我自己的。請注意，作者提到瑜伽，不代表作者已經研究過輪班的人能不能固定出席。把這兩件事分開，未來寫論文時才不會把自己的猜想寫成研究結果。現在先幫這張紙找個放得穩的地方。
-請一位同學指出哪一句需要再查證。按「看線索」分辨出處、摘要與問題。
-有人問要不要每篇都寫很長，先示範只留一個問題和一處能回去的頁碼就好。
-What should a note~do for you tomorrow?
-The robot slips this note back into the book. Write what the authors said first, then what you thought. Next time, pick up from the question.
-The first line helps me find the paper. The next line says what I read. The question mark belongs to me. The fact that an article mentions yoga does not tell us whether nurses working shifts can attend a weekly class. Keeping those statements apart prevents me from presenting an idea of my own as a finding. Now let’s give the source a reliable home.
-Ask which line needs new evidence. Reveal the clues to distinguish the source, the paraphrase and the question.
-If this feels like too much work, start with one question and one precise location in the paper.
+[plan] 1 60 hero story art=shelves0
+T 今天只用一篇文章，~也不用 AI 金鑰
+B 照這六步走就好。頁面寫「練習」，按了不會動到你的電腦。寫「真的操作」，再換到自己的電腦做。
+K 今天要走的路就這六步，順序不會跳。全程只用一篇文章，第一次同步不用 AI，所以不用申請金鑰。畫面上如果寫「練習」，按了不會動到你的電腦。寫「真的操作」，就請換到自己的電腦做，旁邊會寫現在該看哪個程式。中途跟不上，按右上角的問號，會告訴你這一頁先檢查什麼。
+A 指出右上角的「?」。請大家認一下「練習」和「真的操作」這兩個標籤。
+H 有人問 AI 筆記，請他先把這六步做完，課後再看第 {ai} 頁。
+--
+T One paper today,~and no AI key
+B Six steps, in this order. Slides marked Practice change nothing on your computer. On “Do it for real,” switch to your own programs.
+K These are our six steps, in this order. We use one paper all the way through, and the first sync does not use AI, so nobody needs a key. When a slide says Practice, nothing happens on your computer. When it says Do it for real, switch to your own computer. The label also tells you which program to look at. If you fall behind, press the question mark at the top right. It tells you what to check on that slide.
+A Point to the question mark. Show the Practice and Do it for real labels.
+H If someone asks about AI notes, finish these six steps first and look at slide {ai} after class.
 
-06
-抽屜裡該放 PDF，~還是整理表？
-PDF 保留原文，試算表方便把不同研究並排比較。可是寫論文時，要去哪裡查這份 PDF 的作者和年份？
-小機器人走進圖書館，一手拿著全文，一手拿著整理表。全文適合確認作者到底怎麼說，表格適合比較不同研究收了哪些人。到了寫論文的時候，你又需要作者、年份、期刊和 DOI。這些資料合在一起就叫書目。文獻管理工具可以把書目和 PDF 放在一起，用同一筆資料處理引用。
-點選「要核對原句」和「要插入引用」，看看要從哪裡開始。
-表格可以繼續用。請在表內留 DOI，讓比較結果也找得到來源。
-A PDF, a spreadsheet~or a library record?
-A PDF preserves the article. A spreadsheet helps you compare studies. When you cite a paper, where will you get its authors, year and journal?
-Our robot arrives at the library with the paper in one hand and a spreadsheet in the other. I open the paper to check the authors’ wording. I use the spreadsheet to compare participants across studies. For a citation I also need the authors, year, journal and DOI. Together these details form a bibliographic record. A reference manager keeps that record with the PDF and can use it to create citations.
-Choose the tasks for checking a sentence and inserting a citation. Ask which source each requires.
-Keep the comparison spreadsheet. Include a DOI in each row so a reader can trace the source.
+[result] 2 60 lab play art=lab0 links=paper
+T 做好以後，~筆記會長這樣
+B 上面是文章的句子和頁碼，程式會自動放進來。下面的問題要自己寫。
+K 先看今天要做出來的東西。第一行告訴我這是哪一篇。黃色那句是文章裡的原文，旁邊「瑜伽」是我讀的時候加的。後面的 p. 1 可以點，點了就回到 PDF 那一行。最下面這個問號是我自己想問的。文章提到瑜伽，沒有說輪班的人能不能固定去上課，所以這兩件事要分開寫。
+A 請一個人指出哪一句是作者寫的、哪一句是我想的，再按「看哪一段是誰寫的」。
+H 有人覺得要寫很多，就說今天只要一句畫線、一個問題。
+--
+T This is the note~you’ll end up with
+B The sentence and page number at the top arrive by themselves. The question at the bottom is yours to write.
+K Here is what we’re making today. The first line tells me which paper it is. The yellow sentence comes from the paper, and “yoga” next to it is the word I added while reading. The p. 1 link takes me back to that line in the PDF. The question at the bottom is mine. The paper mentions yoga. It doesn’t say whether people on rotating shifts could attend, so I keep the two apart.
+A Ask someone which line the authors wrote and which one I wrote. Then choose “Who wrote what?”
+H If it looks like a lot of work, say that today needs one highlight and one question.
 
-07
-使用 EndNote 的人，~怎麼寫出引用？
-把資料庫匯出的書目收進 EndNote，將 PDF 附在同一筆資料下。寫 Word 文件時，用 Cite While You Write 選那筆書目，文末就能產生參考文獻。
-老師說這次請用 APA 格式，你會一個字一個字重排嗎？EndNote 是商業文獻管理軟體。安裝好 Word 外掛，先在句末插入引用，再選學校或期刊要的格式。換格式時可以一起更新。可是如果作者名字一開始就匯錯，排得再漂亮還是錯的。我習慣在讀文章時先比對一次。
-把游標停在例句末端，按「插入引用」示範，再指出文末對應的條目。
-這是簡報內的示意。實機若沒有 EndNote 選單，先確認 Word 外掛已安裝並啟用。
-How does EndNote~create a citation?
-Import the reference into EndNote and attach its PDF. In Word, use Cite While You Write to select the record and build the reference list.
-Suppose your adviser asks for APA style. Do you retype every entry? EndNote is a commercial reference manager. Its Word add-in lets you insert a citation at the end of a sentence and apply a style across the document. If you imported an author’s name incorrectly, changing the style won’t fix it. I check the record while the paper is still open.
-Choose “Insert citation” in the example. Point out the matching entry at the end.
-This is a simulation. If Word has no EndNote tab, check that its add-in is installed and enabled.
+[source] 2 60 lab play art=lab3 links=paper,pdf
+T 點頁碼，~就回到英文那一句
+B 這是 Hsu 等人（2024）摘要裡的句子。哪個英文詞是「瑜伽」？點點看。
+K 剛才筆記上的 p. 1，點下去會回到這裡。這句在摘要的 Results。先點一個詞試試看，等一下我們就在真的 PDF 上畫這一句。它只列出常見的介入，沒有說哪一種最有效，所以我不會拿這句話說瑜伽最好。
+A 先故意點錯一個，再點 yoga。按「放大原文截圖」，讓大家看左邊的註解和右邊的原文。
+H 英文看不懂沒關係，找 physical activities 前面那個詞。
+--
+T Follow the page link~back to the sentence
+B This sentence comes from the abstract of Hsu et al. (2024). Which word would you look for? Choose it.
+K The p. 1 link in the note brings me back here, to the Results part of the abstract. Try choosing a word. In a few minutes we’ll highlight this same sentence in the real PDF. It lists common interventions. It doesn’t say which one works best, so I wouldn’t use it to claim that yoga is the best choice.
+A Choose a wrong term first, then yoga. Enlarge the PDF picture and compare the comment on the left with the sentence on the right.
+H Look just before “physical activities.”
 
-08
-臺大教 Zotero，~EndNote 停訂了嗎？
-臺大圖書館在 2025 年 10 月把 EndNote 列為當時訂購的軟體，11 月開了 Zotero 課。這兩份講義都沒有說明 2026 年的授權。
-看到學校開 Zotero 課，你會不會擔心，原來存在 EndNote 的幾百篇文章怎麼辦？我們先把日期看清楚。臺大圖書館十月的講義同時列出訂購的 EndNote 和免費的 Zotero。十一月的課程示範了收書目、在 PDF 畫線、在 Word 插入引用。光是做這三件事，Zotero 就夠我們練習了。至於 2026 年能不能繼續用 EndNote，要看學校最新的授權公告。
-點開三個問題。資料出自臺大圖書館范蔚敏、陳芷洛《讓 AI 懂你～學術研究的資料蒐集策略與倫理》（2025/10/16）第 71 頁，及范蔚敏《寫作研究的神助手：Zotero 活用技巧全公開》（2025/11/5）第 4–8 頁。
-若有人問停訂日期或原因，請說明講義沒有記載。查校方公告時，分開確認新安裝、舊版本和畢業後的使用權。
-NTU teaches Zotero.~Did it drop EndNote?
-In October 2025, NTU Library listed EndNote as a subscription. In November it taught Zotero. Neither handout confirms the terms for 2026.
-If your university runs a Zotero class, what happens to the hundreds of papers in your EndNote library? Look at the dates. NTU Library listed its EndNote subscription alongside the free Zotero option in October. The November workshop showed how to collect records, mark up a PDF and cite a paper in Word. Zotero covers all three jobs in this class. Check the latest campus notice before deciding what to do with your existing library.
-Open the three questions. Sources from NTU Library include the workshop on research data collection and ethics, 16 October 2025, p. 71, and W.-M. Fan’s Zotero workshop, 5 November 2025, pp. 4–8.
-Neither handout gives a cancellation date or reason. Check the current campus notice for new installs, existing copies and use after graduation.
+[why] 2 50 hero story art=memory0 links=project
+T 我自己也常這樣，~所以做了 ZotMax
+B 我會翻到自己畫的線，卻想不起當時為什麼畫。篇名、頁碼、句子一項一項搬到筆記，又很花時間。
+K 這件事就是我自己的毛病。找文獻的時候，稍微相關就先收進來。過一陣子再打開，某一頁有我畫的線，我卻想不起來為什麼畫。後來我開始寫筆記，可是每次都要搬篇名、年份、句子和頁碼，搬到最後就懶得寫。所以我做了 ZotMax，搬東西交給它，我只要寫自己的問題。
+A 請大家想一篇自己畫過線、卻忘記原因的文章。不用說出來。
+H 有人問要不要付錢或用 AI，先說今天要做的同步不會呼叫 AI。
+--
+T It happens to me too,~so I built ZotMax
+B I find my own highlights and can’t remember why I made them. Copying titles, pages and sentences into a note takes time as well.
+K This is my own bad habit. When I search, I save anything that looks related. Weeks later I open a paper, see a line I marked and have no idea why. So I started writing notes. Then I had to copy the title, the year, the sentence and the page every single time, and I gave up. That’s why I built ZotMax. It does the copying. I write the question.
+A Ask people to think of a paper they marked and then forgot. They don’t have to say it aloud.
+H If someone asks about AI or cost, say that today’s sync does not call an AI service.
 
-09
-在瀏覽器看到好文章，~怎麼留下來？
-Zotero 是免費的開放原始碼文獻管理工具。電腦版用來整理文章，瀏覽器的 Connector 則把網頁上的篇名、作者和年份送進文獻庫。
-想像我正在期刊網站讀文章。開著 Zotero，先選好「護理師倦怠」這個分類，再到網頁按 Connector。回頭看電腦版，剛才的文章就有一張書目卡了。這個時候我一定會展開它，確認底下有沒有 PDF。網站提供的權限不同，有時候只抓得到書目。
-看圖找出瀏覽器和桌面版各負責哪一步，點開「只有書目怎麼辦」。
-如果網站只有摘要，先保留書目。再用合法取得的全文，拖到對應書目下方當附件。
-Save a paper while~you are browsing
-Zotero is a free, open-source reference manager. The desktop app organizes your library. Its browser extension, Zotero Connector, can send the title, authors and year to that library.
-I leave Zotero open, select my nurse burnout collection, then click the Connector on the journal page. Back in Zotero I see a new record. I always expand it to check for a PDF. Access rights and the website determine whether the extension can save a full-text attachment as well as the citation.
-Identify which tool runs in the browser. Open the help for a record that has no PDF.
-If only the abstract is available, keep the record and attach a legally obtained copy of the article later.
+[jobs] 2 50 lab play art=link1 links=setup
+T 三個工具，~各做一件事
+B 一個放文章，一個搬資料，一個寫筆記。哪一步要用哪個工具？選選看。
+K Zotero 放文章，也在裡面畫線。ZotMax 是裝在 Zotero 裡面的外掛，負責把畫線搬出去。Obsidian 打開搬出來的筆記，讓我接著寫。請大家猜猜看，畫線、搬資料、寫問題，各是哪一個。選錯也沒關係。
+A 請台下選三次，做完把三行一起念一次。
+H 記不住就先記兩個：讀文章在 Zotero，寫筆記在 Obsidian。
+--
+T Three tools,~one job each
+B One keeps the paper, one moves the text and one holds your notes. Which tool does each step?
+K Zotero keeps the paper, and that’s where I highlight. ZotMax is a plugin that lives inside Zotero and carries the highlights out. Obsidian opens the note so I can keep writing. Guess which one does the highlighting, the moving and the writing. A wrong guess is fine.
+A Let the class choose three times, then read the three lines together.
+H Remember two of them for now. Read in Zotero and write in Obsidian.
 
-10
-EndNote 和 Zotero，怎麼選？
-兩套都能整理書目、讀 PDF，也能在 Word 插入引用。選之前先想：跟誰一起寫、離校後怎麼用、筆記要放哪裡？
-如果實驗室正在用 EndNote 一起改同一份 Word 檔，我會先跟大家講好，避免中途把引用換成另一套格式。如果你正要建立第一個文獻庫，希望離校後繼續用自己的電腦整理，Zotero 很方便。請特別分清楚，Zotero 軟體免費，官方雲端存放大量附件可能要付費，這跟自己電腦能存多少是兩回事。
-沿著表格從左到右讀。請一位同學說出會選 EndNote 的理由，再請另一位說出選 Zotero 的理由。
-要轉移既有文獻庫，先備份。試匯少量 RIS，逐一查附件、中文作者和註解，確認後再決定。
-Choosing between EndNote and Zotero
-Both organize references, open PDFs and insert Word citations. Consider who edits the document with you and how you will keep access to the library and notes.
-If a lab is already editing a Word manuscript with EndNote, I would agree on a plan before changing its citation fields. If you’re starting a personal library and want to keep using it after graduation, Zotero is an attractive option. Remember that a free desktop app can still offer paid storage for large collections of attachments. Local disk space and online storage are separate.
-Read across one row. Ask for a good reason to choose each product.
-Before migrating, back up your library and test a few RIS records. Check authors, attachments, groups and comments separately.
+[folder] 2 50 lab play art=writing1 links=intro
+T 筆記庫，~就是電腦裡的一個資料夾
+B Obsidian 中文畫面叫它「儲存庫」，英文叫 vault，三個名字是同一個東西。我們今天都說「筆記庫」。
+K 這裡先把名字說清楚。筆記庫、儲存庫、vault，都是同一個資料夾。ZotMax 把筆記寫進這個資料夾，Obsidian 打開同一個資料夾，就看得到。所以等一下兩邊一定要選到同一個。裡面每則筆記是一個 .md 檔，那是純文字檔，用記事本也打得開。
+A 按「打開資料夾」，指出哪個是筆記庫，哪個是一則筆記。
+H 資料夾只存在自己的電腦，記得另外備份。
+--
+T A vault is just~a folder on your computer
+B Obsidian calls it a vault. ZotMax writes notes into this folder and Obsidian opens the same one.
+K Let’s get the name straight. A vault is an ordinary folder. ZotMax writes notes into it. Obsidian opens that same folder and shows them. So both programs have to point to the same place. Each note is an .md file. That’s plain text, and any text editor can open it.
+A Choose “Open the folder” and point to the vault and to a single note.
+H The folder lives only on this computer, so back it up somewhere else as well.
 
-11
-我們今天選 Zotero，~是為了哪件事？
-小機器人要把畫線帶回自己的筆記本。Zotero 能保留原句和頁碼，也能加裝外掛。離開學校後，免費的桌面版還是能整理自己電腦裡的資料。
-我們需要的基本工作，從收文獻到寫 Word 引用，兩套都能做。今天更想試的是，能不能把讀文章時畫下的線，送到一個我願意天天打開的筆記本。Zotero 的外掛讓這件事做得到。已經在用 EndNote 的同學，今天拿一篇公開文章練習就可以，不用搬整座圖書館。
-選一個情境，看看「先用一篇練習」和「直接搬整個研究室」差在哪裡。
-RIS 是交換書目資料的文字檔。保留原始庫，尤其不要刪除正在撰寫中的 Word 文件所依賴的資料。
-Why use Zotero~for this workshop?
-Our robot wants its highlights in a personal notebook. Zotero keeps a link to the page and supports plugins. Its free desktop app can stay with you after graduation.
-Either tool can help me cite a paper. Today I want to move a highlight into a notebook I will actually open again. Zotero lets a plugin read that annotation and keep its source location. If you already work in EndNote, leave your main library alone. One open-access paper is enough to test today’s idea.
-Ask whether the class should try one paper or move the whole lab’s library today. Reveal the trade-off.
-RIS is a text format for exchanging references. Keep the original library and any files used by a manuscript in progress.
+[prep] 3 60 lab story art=shelves1 links=zot,obs,max
+T 上課前先裝好~這三個程式
+B 已經裝好的人，請幫旁邊的人看一下。電腦不能安裝，就跟著圖看，或和旁邊的人用同一台。
+K 裝軟體最花時間，所以我請大家上課前先裝。還沒裝的人現在裝，接下來八頁一頁做一個動作。順序是 Zotero、Obsidian，最後才是 ZotMax，因為 ZotMax 要裝在 Zotero 裡面。學校的電腦如果跳出要管理員密碼，就先不要裝，跟著圖看就好。
+A 請大家舉手，分成「三個都裝好」、「裝了一部分」、「不能裝」，把能互相幫忙的人坐在一起。
+H 只剩一個沒裝好，直接跳到那一頁：Zotero 第 {zotero} 頁、Obsidian 第 {obsidian} 頁、ZotMax 第 {xpi} 頁。
+--
+T Three programs~to install before class
+B If you’re done, help the person next to you. If your computer won’t let you install, follow the pictures or share a screen.
+K Installing takes the most time, so I asked everyone to do it beforehand. If you haven’t, do it now. Each of the next eight slides has one thing to do. We go Zotero, Obsidian, then ZotMax, because ZotMax goes inside Zotero. If a campus computer asks for an administrator password, stop there and follow the pictures.
+A Ask for a show of hands for all installed, partly installed and can’t install. Seat people so they can help one another.
+H If only one is missing, go straight to it. Zotero is slide {zotero}, Obsidian {obsidian}, ZotMax {xpi}.
 
-12
-先裝桌面版，再裝 Connector
-在電腦開啟 Zotero 下載頁。今天用 Zotero 10，等一下的外掛要這一版。下載完成後打開程式，再用平常查文獻的瀏覽器安裝 Connector。
-請先看看你是 Windows 還是 Mac。Windows 下載後執行安裝程式，Mac 打開磁碟映像檔，把 Zotero 拖進「應用程式」。打開後，你會看到文獻庫。回到剛才的網頁，第二個下載項目才是瀏覽器用的 Connector。兩個圖示很像，裝好擴充功能不代表電腦版已經在執行。
-切換 Windows 和 Mac 的示意圖。請大家開啟 Zotero，從「關於 Zotero」核對版本，再找瀏覽器擴充功能。
-電腦沒有安裝權限可先用簡報練習。只有 Connector 裝不起來也能繼續，下一頁用 DOI 加入文章。
-Install the desktop app and Connector
-Open Zotero’s download page on a computer. Use Zotero 10 for the plugin in this workshop. Launch the app, then install Zotero Connector in the browser you use for research.
-Check whether you are on Windows or macOS. On Windows, run the installer. On a Mac, open the disk image and drag Zotero to Applications. Launch the program and look for the library window. Return to the download page in your usual browser for the Connector. Installing the browser extension alone won’t open a desktop library.
-Switch between the two platform screenshots. Check About Zotero for the version and look for the extension in the browser.
-Without installation rights, use the exercises in the slides. If the Connector is unavailable, the next step works with a DOI alone.
+[zotero] 3 120 sheet do art=shelves3 shot=a1 links=zot
+T 下載 Zotero，裝起來
+W 瀏覽器
+B 打開 zotero.org/download。|按左邊藍色的 Download。|打開下載的檔案，照畫面按到完成。
+S 桌面或程式清單裡多了紅色 Z 的 Zotero。
+N 找不到檔案，先看電腦的「下載」資料夾。Mac 要把 Zotero 拖進「應用程式」。
+K 請打開瀏覽器，到 Zotero 的下載頁。頁面會認出你是 Windows 還是 Mac。左邊那一塊是電腦程式，今天要的是這個。右邊的 Connector 是裝在瀏覽器上的，可以之後再裝。現在下載到的是 Zotero 11。已經裝了 10 的人不用換，今天的步驟都一樣。
+A 放大圖，指左邊的 Download。開自己的電腦示範一次，邊裝邊巡。
+H 找不到檔案就看「下載」資料夾。要管理員密碼的電腦先不裝，和旁邊的人一起看。
+--
+T Download and install Zotero
+W Your browser
+B Go to zotero.org/download.|Choose the blue Download button on the left.|Open the file you downloaded and follow the installer to the end.
+S Zotero, with a red Z, appears on your desktop or in your list of programs.
+N Can’t find the file? Look in Downloads. On a Mac, drag Zotero into Applications.
+K Open your browser and go to the Zotero download page. It recognizes Windows or Mac. The box on the left is the desktop program, and that’s the one we need. The Connector on the right goes in your browser and can wait. The page now gives you Zotero 11. If you already have 10, you can stay on it. Today’s steps are the same.
+A Enlarge the picture and point to the Download button on the left. Install it once on your own computer while you walk around.
+H Look in Downloads for the file. If it needs an administrator password, share a neighbour’s screen.
 
-13
-把今天的文章放進文獻庫
-在 Zotero 左邊選分類，點上方的魔術棒，貼上這篇文章的 DOI，再按 Enter。中間會多出一筆，再看右邊，作者是 Hsu、年份是 2024 就對了。
-DOI 就像文章的固定識別碼。我們今天讀的是一篇整合多篇回顧研究的文章，主題是減輕護理師倦怠。請先在文獻庫搜尋 Hsu，已經有了就不要重複匯入。第一次做的人複製投影上的號碼，用魔術棒加入。核對標題裡的 Nurse Burnout，再展開書目。如果沒有 PDF，從公開全文頁下載，拖到這一列。
-示範複製 DOI、貼上、按 Enter。確認 PDF 縮排在書目底下，並從這裡打開。
-網路不穩可以從示範包匯入 Hsu-2024.ris。RIS 只含書目，沒有 PDF。沒有全文時先用下一頁的原句練習。
-Add today’s paper to the library
-Select a collection on the left. Click the magic wand, paste the DOI below and press Enter. Select the new row in the middle and check the author Hsu and year 2024 on the right.
-A DOI is a persistent identifier for a publication. Our paper is an umbrella review, which brings together existing reviews on ways to reduce nurse burnout. Search your library for Hsu before importing it again. Check that the title includes “Nurse Burnout.” Expand the record. If there is no PDF, download it from the open article page and drag the file onto that row.
-Copy the DOI and use Add Item by Identifier. Verify that the PDF appears indented under the record and open it there.
-Offline, import Hsu-2024.ris from the demo pack. A RIS file contains the reference only. Use the next slide’s excerpt if the PDF is unavailable.
+[first] 3 45 sheet do art=shelves0 shot=a5 links=start
+T 打開 Zotero，認識三塊地方
+W Zotero
+B 點兩下 Zotero 的圖示，把它打開。|看左邊、中間、右邊三塊。
+S 左邊是「我的文獻庫」，中間是文章清單，右邊是點到的那一篇的資料。現在中間是空的，很正常。
+N 畫面是英文也沒關係，位置都一樣。我的文獻庫叫 My Library。
+K 第一次打開，中間什麼都沒有，這是對的。只要記得左邊選地方、中間選文章、右邊看資料。等一下加進文章，就會出現在中間。
+A 用滑鼠把三塊各圈一次。
+H 跳出歡迎頁或要你登入，先關掉。今天不用帳號。
+--
+T Open Zotero and find the three areas
+W Zotero
+B Double-click the Zotero icon to open it.|Look at the left, the middle and the right.
+S My Library is on the left, the list of papers is in the middle and details of the selected paper are on the right. An empty middle is normal.
+N If your window is in another language, the three areas are in the same places.
+K The first time you open it, the middle is empty, and that’s right. Choose a place on the left, a paper in the middle and read the details on the right. The paper we add later will show up in the middle.
+A Circle each of the three areas with the mouse.
+H Close any welcome page or sign-in prompt. You don’t need an account today.
 
-14
-哪個詞，~讓你想到瑜伽？
-先點出那個英文詞。再到 Zotero 的 PDF 第 1 頁搜尋 yoga，畫下整句，註解寫「瑜伽」。
-小機器人終於找到摘要的 Results 了。先請大家在投影片上點一個詞。接下來換到真的 PDF，用搜尋找到 yoga，在內建閱讀器把整句選起來，選黃色，再點左邊那條畫線，補上自己會用的說法。這裡列出常見介入，單看這句並不能說瑜伽最有效。我們待會還要回來查一次。
-先點錯一次，再選 yoga。放大原文截圖，指出左邊的註解與右邊的英文各是誰寫的。
-若在瀏覽器畫線，Zotero 未必會讀到。從書目底下重開 PDF，在 Zotero 內重畫並確認註解出現。
-Which word would~you highlight?
-Choose the word for yoga. In Zotero, search page 1 for yoga, highlight the entire sentence and add a comment you will remember.
-The robot has found the Results section of the abstract. Choose a term in the slide first, then switch to the PDF in Zotero. Search for yoga, select the whole sentence and choose yellow. Click the annotation on the left and add your own words, perhaps “yoga for nurses.” This sentence identifies common interventions. On its own, it cannot tell us that yoga worked best.
-Choose a different term first, then yoga. Enlarge the original and distinguish the reader’s comment from the authors’ sentence.
-A browser highlight may not appear in Zotero. Open the attachment from the library and make the annotation in Zotero’s reader.
+[obsidian] 3 75 sheet do art=writing0 shot=a3 links=obs
+T 下載 Obsidian，裝起來
+W 瀏覽器
+B 打開 obsidian.md/download。|按你電腦的那一個，Windows 或 macOS。|打開下載的檔案，裝好後打開 Obsidian。
+S 紫色石頭的圖示，和一個問你要建立還是開啟儲存庫的畫面。看到就先停在這裡。
+N 直接跑進以前的筆記，表示你裝過了。先放著，第 {vault} 頁再處理。
+K 第二個程式是 Obsidian，圖示像一顆紫色的石頭。裝法跟剛才一樣。裝好打開，它會問你要建立還是開啟儲存庫，儲存庫就是我們說的筆記庫。先停在這個畫面，我們先把第三個裝完。
+A 指出圖上自己電腦的那個按鈕。請大家裝好後停在第一個畫面。
+H 有人看到登入或付費同步，跳過就好，今天用不到。
+--
+T Download and install Obsidian
+W Your browser
+B Go to obsidian.md/download.|Choose the button for your computer, Windows or macOS.|Open the file, install it and start Obsidian.
+S A purple crystal icon and a screen asking you to create or open a vault. Stop there for now.
+N If your old notes open instead, you already have it. Leave it for now. We come back on slide {vault}.
+K The second program is Obsidian. Its icon looks like a purple crystal. Install it the same way. When it opens, it asks you to create or open a vault. Stop on that screen. We’ll install the third one first.
+A Point to the button for each system. Ask people to stop at the first screen.
+H Skip any sign-in or paid sync offer. We don’t use them today.
 
-15
-原句找到了，~我的想法放哪裡？
-「如果病房每個月都要排班，誰能每週固定來上課？」小機器人想把這句寫在原文旁邊，免得翻頁就忘了。
-請先把手從鍵盤上移開，想一想剛才讀到 yoga 的那一刻，你腦中多了什麼問題？我想到的是，如果白班換成大夜班，原先排好的瑜伽課還去得了嗎？這句問題日後可能帶我去找出席率、退出的原因，或彈性排課的研究。現在先決定它屬於哪一種紀錄。
-請大家分辨「文獻提到瑜伽」和「輪班的人能參加嗎」哪一句出自讀者。
-還沒有問題的人，可以從「這篇研究跟我的對象有哪裡不同」開始想。
-What belongs beside~the highlight?
-“If the roster changes every month, who can make it to a weekly class?” Our robot wants to write this down before turning the page.
-Take your hands off the keyboard for a moment. When you saw yoga, what question came to mind? I wondered what would happen if a nurse switched to nights after signing up. That question might lead me to search for attendance rates, reasons for dropping out or flexible scheduling. For now, let’s decide where to put it.
-Ask which line came from the reader rather than the authors. Choose an answer together.
-If no question comes to mind, start with how the study population might differ from the people you work with.
+[xpi] 3 60 sheet do art=field0 shot=a4 links=max,setup
+T 下載 ZotMax 的 .xpi 檔
+W 瀏覽器
+B 按下面的「ZotMax 下載頁」。|往下找到 Assets。|按檔名最後是 .xpi 的那一個。
+S 「下載」資料夾裡多了 zotero-bridge 開頭的 .xpi 檔。不用點開，也不用解壓縮。
+N 用 Firefox 會想直接裝進瀏覽器。先取消，在檔名上按右鍵，另存連結。
+K 第三個是 ZotMax。網址請確認是 bobyu89 的 ZotMax。Assets 下面有好幾個檔案，只要認最後三個字 xpi。Source code 是給寫程式的人看的，不用下載。下載完先不要點它，因為它要從 Zotero 裡面裝。用 Firefox 的人要小心，它會以為那是瀏覽器的外掛。
+A 放大圖，指 Assets 底下的 .xpi。按「練習選檔」讓大家選一次。
+H Firefox 要裝進瀏覽器時先取消，再用右鍵另存連結。沒看到檔案清單，就點一下 Assets 展開。
+--
+T Download the ZotMax .xpi file
+W Your browser
+B Open the ZotMax release page with the button below.|Scroll down to Assets.|Choose the file whose name ends in .xpi.
+S A file starting with zotero-bridge and ending in .xpi in Downloads. Don’t open or unzip it.
+N Firefox may try to install it in the browser. Cancel, right-click the file name and save the link.
+K The third one is ZotMax. Check that the page belongs to bobyu89. There are several files under Assets. Look for the letters xpi at the end. Source code is for programmers. Don’t open the file after downloading, because we install it from inside Zotero. In Firefox, be careful. It thinks the file is a browser add-on.
+A Enlarge the picture and point to the .xpi under Assets. Let the class try “Pick the file.”
+H In Firefox, cancel the installation and save the link with a right-click. If the list is hidden, click Assets to open it.
 
-16
-打開 Obsidian，~筆記存在哪裡？
-把筆記庫想成電腦上的一個資料夾。Obsidian 把你寫的內容存成副檔名為 .md 的文字檔。下次只記得一兩個詞，也能搜尋整個筆記庫。
-小機器人有一本可以拆頁的筆記本。這一頁寫護理師倦怠，另一頁寫睡眠。Obsidian 把每一頁存成一個檔案。左邊看到的資料夾，在檔案總管或 Finder 也找得到。你可以整個搬走或備份。請記得，存在自己的電腦上，電腦壞了仍有可能遺失，所以回去後要把整個資料夾另外備份。
-點開資料夾，找出哪個是筆記庫，哪個才是單一筆記檔。
-有人把 PDF 當筆記庫，請先讓他從 Obsidian 選「建立新的儲存庫」，不要直接開一份 PDF。
-Where does Obsidian~keep a note?
-A vault is a folder on your computer. Obsidian saves each note as a text file ending in .md. You can search the whole folder even when you remember just a word or two.
-Think of the robot’s notebook as a binder with removable pages. Burnout goes on one page and sleep on another. Each page has its own file. The folders in Obsidian also appear in File Explorer or Finder. That makes them portable. A local copy can still be lost if the computer fails, so back up the whole folder separately.
-Open the example folder. Identify the vault and a single note inside it.
-If someone selects a PDF, return to the vault chooser and create a new vault instead.
+[menu] 3 35 sheet do art=lab2 shot=a6 links=setup
+T 在 Zotero 打開「附加元件」
+W Zotero
+B 回到 Zotero。|按上面的「工具」。|選「附加元件」。
+S 跳出一個視窗，標題是 Manage Your Plugins。
+N 找不到「工具」，先確認最上面的視窗是 Zotero，不是瀏覽器。英文介面是 Tools，再選 Plugins。
+K 現在從瀏覽器換到 Zotero。ZotMax 要從這裡面裝，所以先打開管理外掛的地方。按「工具」，選「附加元件」。
+A 示範一次，等大家都看到新視窗再翻頁。
+--
+T Open Plugins in Zotero
+W Zotero
+B Switch to Zotero.|Open the Tools menu at the top.|Choose Plugins.
+S A window with the heading Manage Your Plugins.
+N No Tools menu? Make sure the front window is Zotero, not your browser.
+K We leave the browser and go to Zotero. ZotMax is installed from in here, so we open the place that manages plugins. Choose Tools, then Plugins.
+A Do it once. Wait until everyone sees the new window.
 
-17
-三則筆記裡，~哪一則串起兩個主題？
-機器人把同一個詞貼在不同筆記上。點「瑜伽」，再改點「睡眠品質」，看看哪一則兩次都出現。
-先不要急著分類。這三則是練習用的筆記，沒有在報告新的研究結果。A 談護理師與瑜伽，B 談輪班和睡眠，C 同時談瑜伽與睡眠。一篇文章可以跟好幾個方向有關。切換兩次標籤，哪一則把兩個方向連起來？等一下我們就用這個方法整理自己的閱讀。
-讓學員先猜，再切換標籤。請他們說出 C 為什麼出現兩次。
-兩個標籤只是共同主題。不能從交集直接推論瑜伽會改善睡眠。
-Which note connects~the two topics?
-Choose “Yoga,” then switch to “Sleep quality.” Watch which note appears both times. The robot has given each note more than one tag.
-These are practice notes, not research findings. A mentions nurses and yoga. B is about shift work and sleep. C covers yoga and sleep. A paper can matter to more than one question. After we switch filters twice, which note connects the two topics? We’ll use the same approach for your own reading in a moment.
-Invite a prediction before switching tags. Ask why C appears in both lists.
-Sharing a topic does not establish that yoga improves sleep. We would need to examine the studies for that.
+[gear] 3 35 sheet do art=lab2 shot=a7 links=setup
+T 按齒輪，選「從檔案安裝」
+W Zotero 的外掛視窗
+B 按右上角的齒輪。|選 Install Plugin From File…
+S 跳出選檔案的視窗。
+N 沒看到齒輪，把視窗拉大一點，它在搜尋欄旁邊。
+K 這個視窗的字目前是英文。右上角有一個小齒輪，按下去，選 Install Plugin From File，意思是「從檔案安裝外掛」。
+A 指齒輪的位置，念一次英文選項。
+--
+T Use the gear to install from a file
+W Zotero’s plugin window
+B Choose the gear at the top right.|Choose Install Plugin From File…
+S A window for choosing a file.
+N No gear? Make the window wider. It sits next to the search box.
+K There’s a small gear at the top right. Open it and choose Install Plugin From File.
+A Point to the gear and read the menu item aloud.
 
-18
-第一次啟動 Obsidian
-從官網下載適合你電腦的版本。安裝後開啟 Obsidian，找「建立新的儲存庫」。已經在用的人，請另開一個練習用的筆記庫。
-請先看軟體名稱和圖示，它像一顆紫色的石頭。Windows 的同學執行安裝程式，Mac 的同學把圖示拖進應用程式後再開。第一次進來可能會看到登入、同步或開啟既有資料夾。今天要在這台電腦上新建一個資料夾，所以找到建立新庫的入口就可以。
-切換到對應的作業系統。確認每位同學都看得到建立新庫的選項。
-已打開舊筆記的人，可從左下角筆記庫名稱進入管理筆記庫。今天不需要購買同步服務。
-Open Obsidian for the first time
-Download the version for your computer. Install and open Obsidian, then look for “Create new vault.” If you already use it, make a separate practice vault.
-Look for the purple crystal icon. On Windows, run the installer. On a Mac, drag the app to Applications before opening it. The opening screen may also offer an existing folder, sign-in or a sync service. All we need is a new folder on this computer.
-Show the download screen for the platform people use. Check that everyone can see the option to create a vault.
-If an existing notebook opens, use the vault name near the lower left to manage vaults. No paid sync plan is required.
+[file] 3 40 sheet do art=field0 shot=a8 links=setup
+T 選剛才下載的 .xpi
+W 選檔案的視窗
+B 左邊點「下載」。|點 zotero-bridge 開頭的 .xpi。|按「開啟」。
+S 視窗關起來，回到外掛清單。跳出詢問時，按同意安裝。
+N 資料夾裡沒有它，回第 {xpi} 頁再下載一次。
+K 剛才的檔案大多在「下載」資料夾。點它，按「開啟」。如果問你要不要安裝，按同意。
+A 示範選檔。請找不到檔案的人舉手，過去看他的下載資料夾。
+--
+T Choose the .xpi you downloaded
+W The file window
+B Choose Downloads on the left.|Choose the .xpi file starting with zotero-bridge.|Choose Open.
+S The window closes and you’re back at the plugin list. If it asks, agree to install.
+N Not in the folder? Go back to slide {xpi} and download it again.
+K The file is most likely in Downloads. Select it and choose Open. If Zotero asks whether to install it, agree.
+A Choose the file once on screen. Help anyone who can’t find it look in Downloads.
 
-19
-把新筆記庫命名為「研究筆記」
-在名稱欄輸入「研究筆記」，位置選「文件」，再按「建立」。記下完整位置，等一下外掛會把檔案送到這裡。
-想像要寄信給小機器人，只寫收件人的名字不夠，還要有地址。今天的地址是文件底下的研究筆記。如果你選桌面也可以，請照實記下來。打開檔案總管或 Finder，比對剛才建立的資料夾。這就是等一下要交給外掛的地址。
-讓學員指出自己的筆記庫在哪裡。可以用旁邊的練習切換路徑，第 39 頁會再用。
-若同名資料夾已存在，選另一個空資料夾或改名，別覆蓋原本的筆記。
-Name the vault “Research Notes”
-Enter “Research Notes” as the vault name, choose Documents as its location and click Create. Remember the full path. The plugin will send files there later.
-To mail a letter to our robot you need an address as well as a name. Our address is the Research Notes folder inside Documents. Desktop is fine too. Just remember which one you chose. Open File Explorer or Finder and locate the folder you just created. That is the address we will give the plugin.
-Ask everyone to point to their own vault. Choose the matching practice location on screen. We will use it again.
-If the name is taken, use a new empty folder or another name. Leave existing notes intact.
+[ready] 3 90 sheet do art=lab1 shot=a9 links=setup,faq
+T 看到 ZotMax，三個就裝好了
+W Zotero 的外掛視窗
+B 在清單找到 ZotMax。|確認右邊的開關是藍色。|關掉這個視窗。
+S 如果自己跳出「ZotMax 設定精靈」，先按 Esc 關掉。第 {wizard} 頁再打開它。
+N 沒看到 ZotMax，關掉 Zotero 再開一次。寫著不相容，就重新下載最新的 .xpi。
+K 清單上有 ZotMax，開關是藍色，就裝好了。它可能會很熱心地跳出設定精靈，這是正常的。現在還沒有文章可以試，所以先按 Esc 關掉，等一下我們再一起打開。裝好的人請幫忙看一下旁邊的人。
+A 停一分鐘等大家。請三個都裝好的人舉手，沒裝好的人和旁邊的人用同一台。
+H 沒看到就重開 Zotero。不相容就下載最新的 .xpi 再裝一次。還是不行，先跟著旁邊的人做。
+--
+T When ZotMax is listed, all three are ready
+W Zotero’s plugin window
+B Find ZotMax in the list.|Check that its switch is blue.|Close this window.
+S If ZotMax Setup opens by itself, press Esc to close it. We open it again on slide {wizard}.
+N No ZotMax? Close Zotero and start it again. If it says incompatible, download the latest .xpi.
+K If ZotMax is in the list and the switch is blue, it’s installed. The setup window may pop up on its own. That’s normal. We have no paper to try yet, so press Esc and we’ll open it together later. If you’re done, please check on the person next to you.
+A Wait a minute. Ask for a show of hands from those with all three. Pair the rest with a neighbour.
+H Restart Zotero if ZotMax is missing. If it is incompatible, install the latest .xpi. If it still fails, share a screen.
 
-20
-不用背語法，先寫一句話
-在 Obsidian 按「新增筆記」，取名「閱讀練習」。先打「輪班護理師能固定參加嗎？」，再到它上面加一行「## 我的問題」。井字號用半形，後面空一格。
-Markdown 是用少數文字符號整理內容的寫法。先把想法寫完，完全不加符號也可以。現在請到那句話的上面加一行，先打兩個半形井字號和一個半形空格，再打「我的問題」。打完把游標移到下一行，即時預覽就會把它顯示成小標題。你學到的這一招，就夠把原文和自己的想法分開。
-在投影上按「加上標題」，再切換寫法和結果。請學員照著輸入一次。
-符號一直顯示時，先移開游標，確認使用即時預覽或閱讀檢視，也檢查是否打成全形井字號。
-Start with a sentence
-Create a note called “Reading practice.” Type “Can shift nurses attend regularly?” On the line above, type two hash signs, a space and “My question.”
-Markdown uses ordinary characters to organize writing. Write the thought first. Plain text works just fine. Now add a line above that sentence. Type two hash signs and one space, then “My question.” Move your cursor to the next line. In Live Preview, those words become a heading. You already know enough to separate an author’s sentence from your own thinking.
-Choose “Add heading,” switch between the typed text and its appearance, and have everyone try it.
-If the marks stay visible, move the cursor away and check Live Preview or Reading view. Verify that there is a space after the hashes.
+[wand] 4 45 sheet do art=shelves2 shot=b1 links=start
+T 按上面的魔術棒
+W Zotero
+B 左邊點「我的文獻庫」。|按清單上面的魔術棒。
+S 跳出一個小框，可以貼號碼。
+N 還沒有分類沒關係，今天不用建。找不到魔術棒，滑鼠停在圖示上會出現名稱，找「依辨識符號加入」。
+K 裝好了，現在來收今天的文章。左邊點「我的文獻庫」。剛裝好的人沒有任何分類，不用管它。清單上面有一排小圖示，長得像魔術棒的那個，就是用號碼加文章。
+A 示範一次，讓大家看到小框再翻頁。
+--
+T Choose the magic wand
+W Zotero
+B Choose My Library on the left.|Choose the magic wand above the list.
+S A small box where you can paste a number.
+N You don’t need a collection today. Can’t find the wand? Hold the mouse over the icons and look for Add Item(s) by Identifier.
+K Everything is installed, so let’s bring in today’s paper. Choose My Library on the left. A new library has no collections, and that’s fine. Above the list is a row of small icons. The one that looks like a magic wand adds a paper by its number.
+A Do it once and wait until everyone sees the box.
 
-21
-讀書筆記常用的八種寫法
-從左邊選一個寫法，看看右邊的文字怎麼變。今天先會打小標題、清單和待辦事項，就可以開始整理文章。
-一個井字號用在大標題，兩個用在章節，三個再往下分。兩邊各加兩顆星號，可以把關鍵字標粗。短橫線加空格是清單。需要順序就用數字、句點和空格。要提醒自己去查全文，方括號中間要留一格。最後是引用符號，它只改變排版，還是得寫上作者和頁碼。
-請大家選待辦事項，在「回到原文」前打出空核取方塊。再試著把它勾起來。
-若時間不夠，先練小標題和待辦事項。其餘六種保留在這頁供課後查詢。
-Eight ways to format a reading note
-Choose a line to see how Markdown displays it. A heading, a list and a task are enough to organize your first paper.
-One hash makes a heading, two make a section and three make a subsection. A pair of asterisks on either side gives emphasis. A dash and a space start a list. A number, period and space give you an ordered list. To make a task, leave a space between the brackets. Finally, a greater-than sign formats a quotation. You still have to name the author and page.
-Choose the task example. Type the empty checkbox before “Check the paper” and tick it once.
-If time is short, practise only a subheading and a task. The other examples are here for later reference.
+[doi] 4 60 sheet do art=shelves3 shot=b2 links=doi
+T 貼上這篇文章的 DOI
+W Zotero 的小框
+B 按下面的「複製 DOI」。|回到 Zotero，貼進小框。|按 Enter。
+S 等幾秒，中間的清單多了一筆 Hsu。
+N 沒反應就看看有沒有多貼到空白。沒有網路，用示範包裡的 Hsu-2024.ris，從「檔案」匯入。
+K DOI 就像文章的身分證號碼，每篇不一樣。按簡報上的「複製 DOI」，回到 Zotero 貼進小框，按 Enter。Zotero 會自己把篇名、作者、年份抓回來。貼一次就好，貼兩次會有兩筆。
+A 示範複製、貼上、按 Enter。請大家等清單出現 Hsu。
+--
+T Paste the paper’s DOI
+W The small box in Zotero
+B Choose “Copy DOI” below.|Go back to Zotero and paste it in the box.|Press Enter.
+S After a few seconds, Hsu appears in the list.
+N If nothing happens, check for extra spaces. With no internet, use File to import Hsu-2024.ris from the practice files.
+K A DOI is like an ID number for a paper. Copy it from the slide, paste it into the box in Zotero and press Enter. Zotero fetches the title, the authors and the year. Paste it once. Twice gives you two records.
+A Copy, paste and press Enter. Wait until everyone sees Hsu.
 
-22
-差一個空格，~結果大不同
-井字號後面空一格是標題，不空格就變標籤。用兩組中括號包住「瑜伽」，點了會開啟同名筆記。
-我們在同一個詞前後換幾個符號。第一種用來分段，作用只在這一頁。第二種讓 Obsidian 找出所有同標籤的筆記。第三種是在文中留一條路，點了就能前往「瑜伽」那一頁；還沒寫過，也可以現在建立。後兩種是我們在 Obsidian 裡用的功能，在別的文字編輯器裡不一定會有相同效果。
-輪流點三個寫法，再問「如果我要找所有談瑜伽的文獻，應該選哪一個？」
-若搜不到標籤，請檢查用的是半形 #，而且 # 與「瑜伽」之間沒有空白。
-One space changes~what a hash does
-A space after the hash makes a heading. No space makes a tag. Double square brackets make a link to a note called Yoga.
-Let’s keep the word and change the punctuation. A heading organizes just this page. A tag lets Obsidian find other notes with that same tag. A link is a path to one particular note. If the destination doesn’t exist, you can create it. Tags and internal links depend on the app. Other text editors may display the characters without making them clickable.
-Choose each spelling, then ask which one finds all the papers you tagged with yoga.
-If a tag fails, check for an ordinary hash character and remove any space between the hash and the word.
+[check] 4 45 sheet do art=shelves0 shot=b3 links=paper
+T 點 Hsu，核對是不是這一篇
+W Zotero
+B 點中間清單裡的 Hsu。|看右邊的資料。
+S 作者第一位是 Hsu，日期是 2024，篇名裡有 Nurse Burnout。
+N 是別篇就刪掉，回第 {doi} 頁再貼一次。
+K 點一下 Hsu 這一筆，右邊會換成它的資料。對三個地方，作者 Hsu、年份 2024、篇名裡有 Nurse Burnout。這篇是回顧研究，作者把別人已經做好的回顧再整理一次。
+A 一項一項念，請大家跟著看自己的畫面。
+--
+T Select Hsu and check the record
+W Zotero
+B Select Hsu in the middle list.|Look at the details on the right.
+S The first author is Hsu, the date is 2024 and the title includes Nurse Burnout.
+N If it is another paper, delete it and paste the DOI again on slide {doi}.
+K Select Hsu, and the right side shows its details. Check three things. The author is Hsu, the year is 2024 and the title says Nurse Burnout. This is a review that brings together other reviews.
+A Read the three items aloud while everyone checks their own screen.
 
-23
-這兩句，~該放在同一欄嗎？
-「作者列出瑜伽」可以回到摘要核對。「夜班護理師有空上課嗎？」是讀者的疑問。把兩者分開，寫論文時才不會把自己的疑問當成作者說的話。
-假設三個月後，你只剩一份筆記，裡面寫著「瑜伽適合夜班護理師」。這句是作者發現的，還是我自己的想法？要避免混淆，筆記可以分成原文和位置、自己整理的重點、想追問的地方。精讀時再補研究目的、方法、結果和限制。沒有讀到的先留白，或寫待查。
-請學員分辨畫面上的句子，點一下要收在哪裡。按「複製範本」保留一份空白筆記。
-如果已經把自己的意見寫進摘要，把那句剪下來放到「我的問題」，再補一個可回查的出處。
-Whose words~are these?
-“The authors listed yoga” can be checked in the abstract. “Can night nurses attend?” is the reader’s question. Keep them apart so your own question never reads as the authors’ words.
-Imagine opening a note months later that says “Yoga suits night nurses.” Did the authors find that or did I just wonder about it? I keep the quotation and its location, a paraphrase and my own questions in distinct sections. When reading more closely, I add the aim, methods, results and limitations. If I haven’t checked a detail, I mark it for follow-up.
-Ask where the statement should go. Choose a section, then copy a blank template.
-If an opinion has slipped into the summary, move it to “My question” and add a precise source for the summary.
+[pdf] 4 105 sheet do art=field1 shot=b4 links=paper
+T 把 PDF 放在 Hsu 下面
+W Zotero
+B 點 Hsu 左邊的小箭頭，看下面有沒有 PDF。|沒有的話，在 Hsu 上按右鍵，選「搜尋全文」。|還是沒有，按下面的「取得全文」下載 PDF，拖到 Hsu 這一筆上放開。
+S Hsu 下面多了一行，前面是 PDF 的小圖示。
+N 拖完變成另外一筆，就再把它拖到 Hsu 上面。
+K 有的電腦貼完 DOI，PDF 就自己下載好了，有的只有書目。先點開小箭頭看看。沒有的話，請 Zotero 幫你找一次。再沒有，這篇是公開的，直接到網頁下載，用滑鼠把檔案拖到 Hsu 這一筆上面再放開。畫線要畫在這份 PDF 上，所以這一步要等大家。
+A 三種做法各示範一次。等多數人看到 PDF 再往下。
+H 沒有 PDF 的人先看旁邊的人，或用下一頁的圖。下載太慢，先到公開全文的網頁看同一句。
+--
+T Put the PDF under Hsu
+W Zotero
+B Open the small arrow beside Hsu and look for a PDF.|If there is none, right-click Hsu and choose Find Full Text.|Still none? Choose “Get the PDF” below, download it and drop the file on Hsu.
+S One more line under Hsu, with a small PDF icon.
+N If the file lands as a separate record, drag it onto Hsu.
+K On some computers the PDF arrives with the DOI. On others you only get the reference. Open the arrow and look. If it’s missing, ask Zotero to find it. If that fails, the paper is open access, so download it from the web page and drop the file on Hsu. We highlight in this PDF, so we wait for everyone here.
+A Show all three ways. Move on when most people can see the PDF.
+H Without a PDF, share a screen or follow the picture. If the download is slow, read the same sentence on the open web page.
 
-24
-為什麼我會~畫下這個詞？
-先寫下你的問題，再貼到 Obsidian 的「閱讀練習」，加上標籤。等一下機器人會帶著它去找原文。
-現在換你當讀者。看到瑜伽，你想多知道哪一件事？可能是一次上幾分鐘、誰沒辦法參加，或研究到底追蹤了多久。請用自己的話寫一個完整問句，避開病人或同事的個人資料。按下收好問題，投影練習會暫時記住它。接著複製到自己的筆記庫，這樣即使關掉簡報也找得到。
-安靜留一分鐘。請用「複製這則筆記」，到 Obsidian 貼上，再點一次 #瑜伽。
-剪貼簿被擋時可以手動選取。沒裝好軟體的人可以繼續在簡報裡做，最後下載 .md 檔。
-Why did I~highlight that?
-Write a question here. Copy it to “Reading practice” in Obsidian and add a tag. Later the robot will help you use your question to find the paper.
-It’s your turn as the reader. What do you want to know about yoga? Perhaps how long a session lasted, who could not attend or how long the researchers followed participants. Write one complete question in your own words. Leave out any identifying details about patients or colleagues. Save the question here for this session, then copy it to your own vault so it survives closing the slides.
-Allow a quiet minute. Use “Copy note,” paste it into Obsidian and try clicking #yoga.
-If the clipboard is blocked, select the text manually. Anyone without the app can keep going and download a Markdown file at the end.
+[yoga] 4 60 sheet do art=field1 shot=b5 links=pdf
+T 打開 PDF，搜尋 yoga
+W Zotero 的 PDF
+B 在 Hsu 下面的 PDF 點兩下，它會在 Zotero 裡打開。|按 Ctrl 和 F（Mac 按 ⌘ 和 F）。|輸入 yoga，按 Enter。
+S 停在第 1 頁摘要，yoga 那個字有顏色。
+N 打開的是瀏覽器或別的程式，關掉它，回 Zotero 重新點兩下。
+K 一定要從 Zotero 裡面打開，這樣畫的線 ZotMax 才讀得到。打開以後按 Ctrl 和 F，輸入 yoga。第一個就在摘要的 Results，跟剛才練習的是同一句。
+A 示範搜尋，停在那一句。
+H 用別的程式開的，請先關掉，再從 Zotero 裡打開。
+--
+T Open the PDF and search for yoga
+W The PDF in Zotero
+B Double-click the PDF under Hsu. It opens inside Zotero.|Press Ctrl and F (⌘ and F on a Mac).|Type yoga and press Enter.
+S You land on page 1, in the abstract, with yoga marked.
+N If it opened in a browser or another program, close that and double-click it in Zotero again.
+K Open the file from inside Zotero. Otherwise ZotMax can’t read your highlight. Press Ctrl and F and type yoga. The first one is in the Results part of the abstract. It’s the sentence we practised with.
+A Search once and stop on that sentence.
+H If another program opened the file, close it and open the PDF from Zotero.
 
-25
-其實，我的書桌~也長這個樣子
-我常常一口氣收進很多文獻。等到有空，有的文章我根本忘了打開，有的明明讀過，卻說不出當時為什麼覺得重要。
-剛剛大家替機器人寫了一個問題。你可能覺得，這麼簡單的事，讀完再做就好了。我以前也這樣想。每次開始找文獻，有一段時間我會找得很密集，題目稍微相關就先加進來。等我再打開，發現某一頁有自己的畫線，卻怎麼也想不起來我為什麼畫。這是我後來想動手做外掛的起點。
-回頭看看第 24 頁留下的問題。請大家想像拿掉這句話後，還剩下哪些線索。
-若沒有人願意分享，就念範例問題。不要要求學員把私人筆記投影出來。
-My desk looked~like that too
-I would collect papers in bursts. Later I’d find some I had never opened and others I’d clearly read without remembering why they mattered.
-You just helped the robot write a question. It sounds easy to leave that until after reading. I used to think so too. When I was searching intensely, I would save anything that seemed related. Later, I would open a PDF, recognize my own highlighting and still have no idea why I marked it. That was the beginning of my interest in building a plugin.
-Look back at the question from slide 24. Ask what clues would survive if it disappeared.
-If no one wants to share, read the example. Keep personal notebooks off the projector.
+[mark] 4 75 sheet do art=lab3 shot=b6 links=pdf
+T 選起整句，按黃色
+W Zotero 的 PDF
+B 從 The interventions 拖到 education，把整句選起來。|在跳出來的小框按黃色。
+S 那句變成黃底，左邊的欄位多了一條。
+N 只畫到半句，點那條黃線，按 Delete，再選一次。
+K 按住滑鼠，從 The interventions 開始，一路拖到最後的 education，整句選起來再放開。會跳出一排顏色，按黃色。畫整句是為了以後看得懂前後文，不要只畫 yoga 一個字。
+A 慢慢拖一次給大家看，再請大家自己做。
+H 選不到文字，先確認滑鼠沒有停在抓手或圖片工具。真的不行，先用旁邊的人的電腦。
+--
+T Select the whole sentence and choose yellow
+W The PDF in Zotero
+B Drag from “The interventions” to “education” to select the sentence.|Choose yellow in the small box that appears.
+S The sentence turns yellow and one item appears in the left panel.
+N If you caught only half of it, click the highlight, press Delete and select it again.
+K Hold the mouse button at “The interventions” and drag to “education.” Let go. A row of colors appears. Choose yellow. I highlight the whole sentence, not only yoga, so I can still understand it later.
+A Drag slowly once, then let everyone do it.
+H If text can’t be selected, check that the hand or image tool is not active. Otherwise share a screen.
 
-26
-這週，我把時間~花在哪些方向？
-小機器人試著替自己記一週的帳。把讀過的主題和實際分鐘數放在一起，就看得出哪些題目只碰了一下，哪些真的花了時間。
-我很想回答自己，最近到底在讀什麼？讀了多久？有時候看起來存了好多篇，真正花時間的卻是同一個主題。請看看這三筆假想的閱讀紀錄。把瑜伽的時間改成你剛才花的分鐘數。總時間變了，有閱讀紀錄的主題數也可能跟著變。這就是我想留下的學習歷程。
-把一項改成 0，讓大家看看主題數的變化。按「幫這篇文章記一筆」，示範填寫日期、閱讀進度和實際分鐘數。
-用自己的時間就好。三筆範例不會寫進下載的筆記。同一次閱讀即使包含不同主題，也只記一次。
-Where did my~reading time go?
-Our robot kept a reading log for a week. Minutes by topic can reveal the difference between a quick glance and a question you spent time exploring.
-I wanted to know where my attention had actually gone. A long list of saved papers might hide the fact that I spent most of my time on one topic. These three entries are examples. Change the minutes for yoga. Watch what happens to the total and to the number of topics with recorded time.
-Set a topic to zero to show how the count changes. Choose “Log my own reading” and enter the date, progress and actual minutes.
-Only the personal entry goes into the downloaded note. Count each session once, even if it covers several topics.
+[comment] 4 60 sheet do art=lab0 shot=b7 links=pdf
+T 在那條線旁邊寫「瑜伽」
+W Zotero 的 PDF
+B 點左邊欄位裡剛畫的那一條。|按「新增評論」。|打「瑜伽」。
+S 左邊那一條下面出現你打的字。打完就存好了，不用按儲存。
+N 左邊沒有欄位，按 PDF 左上角的側邊欄按鈕把它打開。
+K 開頭那個問題，就是在這裡解決的。文章是英文，一個月後我記得的是中文，所以在旁邊寫下我會想起來的詞。你也可以多寫幾個，像「運動」、「護理師」。這兩個字等一下會跟著一起搬到筆記。
+A 打完「瑜伽」，讓大家看左邊那一條。做完的人可以幫忙旁邊的人。
+--
+T Write “yoga” next to the highlight
+W The PDF in Zotero
+B Click the new item in the left panel.|Choose Add comment.|Type yoga, or any word you would search for later.
+S Your word appears under the highlight. It saves by itself.
+N No panel on the left? Open the sidebar with the button at the top left of the PDF.
+K This is what solves the problem we started with. I write down the word I’ll remember in a month. My own comments are in Chinese because that’s how I remember things. Use whatever language you’d search in. This word travels to the note along with the highlight.
+A Type the comment and point to the left panel. People who finish can help a neighbour.
 
-27
-翻譯愈來愈方便，~我還是會忘記
-以前我逐句貼到 Google 翻譯，後來請 AI 做中英對照的 HTML 或 PDF。譯文留住了作者的意思，可是我讀到一半冒出的疑問，還是常常不見。
-以前碰到一句英文，我會先複製、翻譯，再貼回去。後來有了 AI，整份中英對照看得很快。可是等我再次打開那份檔案，眼前有兩種語言，卻少了當時那個「等一下，這跟我病房的情況不一樣」的念頭。你們剛才寫的那一句，正是我以前最容易漏掉的部分。
-按「翻開我的註解」，把譯文和讀者自己的想法放在一起，請學員指出差別。
-如果學生不需要翻譯，可改問「讀摘要時，哪一個地方讓你想看全文？」。
-Translation got easier.~I still forgot.
-I used to paste sentences into Google Translate. Later I asked AI for bilingual HTML or PDF files. The translation stayed on the page. My questions often disappeared.
-I used to copy an English sentence, translate it and paste the result back. Later I could read two languages side by side. But when I reopened the file, I had two versions of the article and no trace of the thought that had stopped me. Something about it was different from my own ward. The sentence you wrote earlier is exactly what I used to lose.
-Reveal the reader’s comment beside the translation. Ask what new information the comment preserves.
-For people who read the original comfortably, ask what made them want to open the full paper.
+[vault] 5 60 sheet do art=writing0 shot=c1 links=intro
+T 建一個新的筆記庫
+W Obsidian
+B 換到剛才停著的 Obsidian。|找到「建立新的儲存庫」。|按旁邊的「建立」。
+S 跳出填名稱和位置的畫面。
+N 已經在用 Obsidian，就點左下角的筆記庫名稱，選「管理儲存庫」，另外建一個練習用的。
+K 文章畫好了，再來要準備放筆記的地方。請換到 Obsidian。畫面上的「儲存庫」就是筆記庫。我們要建一個新的，不要開舊的，這樣練習不會弄亂你原來的筆記。
+A 指「建立新的儲存庫」那一列的按鈕。
+--
+T Create a new vault
+W Obsidian
+B Switch to Obsidian, where we left it.|Find “Create new vault.”|Choose Create.
+S A screen asking for a name and a location.
+N Already using Obsidian? Click the vault name at the lower left, choose Manage vaults and make a separate one for practice.
+K The paper is marked. Now we need somewhere to put the note. Switch to Obsidian and create a new vault. Leave your old one alone, so practice doesn’t get mixed with your real notes.
+A Point to the button in the “Create new vault” row.
 
-28
-把那一刻的念頭~留在原句旁
-「適合我們嗎？」隔幾週就看不懂了。把對象和情境寫清楚。比方說，「病房每週輪班，護理師能固定參加瑜伽課嗎？」
-有時我會留下一句「這個很好，可以做」。下次打開，卻不知道是哪個好，想怎麼做。所以我現在提醒自己，多寫幾個字，先說我想到的是哪一群人，再說我還想查什麼。如果剛才寫得很短，現在就幫未來的自己補一個情境。
-把第 24 頁的問題改得更具體，再按「更新我的問題」。稍後再同步一次時，讓大家檢查這句有沒有保留。
-若畫面顯示範例，改寫其中一個條件即可。不要把個案姓名、病歷號或可辨識的細節寫進來。
-Leave the thought~beside the sentence
-“Would it work here?” may mean little in a month. Name the people and the situation. Could nurses on rotating shifts attend a regular yoga class?
-Sometimes my old notes just say “Good idea. Try this.” When I reopen the file, I have no idea what I liked or what I wanted to try. Now I try to add a few words about the people I had in mind and what I still need to check. If your first question was vague, give your future self a little more context.
-Edit the question from slide 24 and choose “Update question.” Later we’ll check whether the revised question survives another sync.
-If you see an example, change one condition. Omit names, record numbers and details that could identify individuals.
+[name] 5 60 sheet do art=writing3 shot=c2 links=intro
+T 取名「研究筆記」，放在「文件」
+W Obsidian
+B 名稱打「研究筆記」。|按「瀏覽」，選「文件」。|按「建立」。
+S Obsidian 打開一個新的、空的筆記庫。
+N 說資料夾已經存在，就換個名字，例如「研究筆記2」。
+K 名稱打「研究筆記」，位置選「文件」。你要放桌面也可以，但請記住放在哪裡，因為等一下 ZotMax 會問你同一個地方。
+A 示範輸入名稱、選位置。提醒大家把位置記下來。
+--
+T Name it Research Notes and keep it in Documents
+W Obsidian
+B Type Research Notes as the name.|Choose Browse and pick Documents.|Choose Create.
+S Obsidian opens a new, empty vault.
+N If it says the folder exists, use another name, such as Research Notes 2.
+K Type Research Notes and choose Documents. Desktop is fine too. Just remember where you put it, because ZotMax will ask for the same place in a minute.
+A Type the name and choose the location. Remind people to note where it is.
 
-29
-分散的文章，~怎麼放在一起讀？
-我有時先讀護理師倦怠，過幾天又讀睡眠品質。替文章加上共同的標籤，下次想看「瑜伽」時，就能一次找到來自不同方向的筆記。
-還記得前面的三則練習筆記嗎？我把「瑜伽」和「睡眠品質」一起選起來。如果只要有其中一個主題，三則都可能有用。如果我現在只想看兩個主題都談到的，就剩一則。標籤幫我決定從哪裡開始重讀。要不要引用，還是得打開文章看方法和結果。
-切換「符合任一個」與「兩個都符合」。請大家說出哪一則留下，以及它為什麼留下。
-若學員把這個篩選當成文獻資料庫的完整檢索，提醒他範圍只是自己已經整理好的筆記。
-Read across topics~with shared tags
-I may read about nurse burnout today and sleep quality next week. A shared tag like #yoga lets me bring notes from different projects back together.
-Remember our three practice notes? This time I am considering yoga and sleep quality together. If either topic is useful, I might read all three. If I want papers that discuss both, only one note remains. Tags help me decide where to start rereading. I still need the methods and results before I decide what to cite.
-Switch from “Either tag” to “Both tags.” Ask which note remains and why it qualifies.
-The filter covers notes that you have already organized. It does not perform a comprehensive literature search.
+[opened] 5 40 sheet do art=writing1 shot=c3 links=intro
+T 看一眼左下角的名字
+W Obsidian
+B 找到左下角的筆記庫名稱。
+S 寫著「研究筆記」。左邊的檔案清單幾乎是空的，很正常。
+N 名字不對，點它，選「管理儲存庫」，再打開「研究筆記」。
+K 筆記庫建好了。左下角會寫現在打開的是哪一個。空空的沒關係，等一下同步，筆記就會出現在左邊。Obsidian 不用關，先放著。
+A 請大家指左下角，確認名字一樣。
+--
+T Check the name at the lower left
+W Obsidian
+B Find the vault name at the lower left.
+S It says Research Notes. The file list is almost empty, and that’s normal.
+N If the name is wrong, click it, choose Manage vaults and open Research Notes.
+K The vault is ready. The name at the lower left tells you which one is open. It’s empty for now. After the sync, a note will appear on the left. Leave Obsidian open.
+A Ask everyone to point to the name.
 
-30
-隔了幾個月，~先讓 AI 幫我回想
-我想先知道這篇在問什麼、怎麼做、發現什麼。AI 的摘要可以帶我回到相關段落，再由我核對研究對象、數字和研究限制。
-假如只有三分鐘準備跟老師討論，我會先看 AI 整理的問題和方法，然後找到原文。這篇的篇名寫 Umbrella Review，意思是研究者再把既有的回顧研究整理起來。如果 AI 把它寫成作者親自招募一班護理師去做瑜伽，就已經把研究設計說錯了。請先從題名和摘要把這件事查清楚。
-請學員選出能由篇名支持的敘述。點開全文連結，指出 Umbrella Review 這兩個字。
-這裡使用準備好的回覆範例。真要輸入 AI 服務前，先確認機構規定、資料授權與隱私。
-Use AI to get~your bearings
-I want a reminder of the question, methods and findings. An AI draft can point me to sections where I can check the population, numbers and limitations myself.
-Imagine you have three minutes before meeting your adviser. I’d read the draft question and methods, then open the paper. The title says “Umbrella Review.” The authors brought together existing reviews. If a summary says they personally recruited a class of nurses for yoga, it has changed the study design. Let’s check the title and abstract before we trust that account.
-Ask which description the title supports. Open the article and locate the words “Umbrella Review.”
-These are prepared examples. Before sharing any material with an AI service, check your institution’s rules, permissions and privacy requirements.
+[path] 5 60 lab play art=writing0 links=setup
+T 先練習一次，~該選哪個資料夾？
+B 等一下 ZotMax 會問筆記要放哪裡。先告訴我筆記庫建在哪裡，再選出一樣的位置。
+K 這一步最容易選錯，所以先練習。上面按你剛才放的地方，文件或桌面。下面三個，哪一個才是 Obsidian 現在打開的那個？名字一樣還不夠，要從前面一路對到最後，也不要多點進去一層。
+A 先故意選多一層的那個，讓大家看說明，再選對的。
+H 你的電腦可能有 OneDrive 或帳號名稱，路徑會比較長。只要跟自己建的地方一樣就對了。
+--
+T Practise first.~Which folder is right?
+B ZotMax is about to ask where your notes go. Tell me where you created your vault, then choose the matching folder.
+K This is the easiest place to go wrong, so we practise. First choose where you put your vault, Documents or Desktop. Which of the three folders is the one Obsidian has open? The same name isn’t enough. Compare the whole path, and don’t go one level too deep.
+A Choose the folder that goes too deep, read the hint, then choose the right one.
+H Your real path may include OneDrive or a user name. It only has to match the place you chose.
 
-31
-所以，我做了 ZotMax
-我想把書目、畫線和頁碼整理到同一則筆記，旁邊留給我寫問題。ZotMax 是我做的 Zotero 外掛，需要時也可以請 AI 協助整理初稿。
-每次讀完我都希望能留下一張小紙條，下次看到它就知道自己停在哪裡。最耗工的是把篇名、年份、原文、頁碼一項項搬過來。所以我把這些重複動作交給外掛。ZotMax 可以協助研究從提問走到寫作，今天我們先用最貼近這張紙條的「閱讀與評讀」。請把自己的問題留在手上。
-按「看它整理了什麼」，把外掛能搬的內容跟研究者才知道的想法分開。
-自動產生 AI 筆記是選用功能。學員若擔心費用，先說清楚接下來的基本同步完全可以不呼叫 AI。
-Why I built ZotMax
-I wanted one note with the reference, highlights and page links, plus space for my question. I built ZotMax as a Zotero plugin. It can also help prepare an optional AI draft.
-I wanted to leave a little bookmark that told me exactly where I had stopped thinking. The tedious part was moving the title, year, sentences and page numbers by hand. I gave those repetitive tasks to a plugin. ZotMax supports several stages of research, from shaping a question to writing. Today we’ll stay in Reading and Appraisal, the part closest to that bookmark.
-Reveal what the plugin can collect and what only the researcher can contribute.
-If people are concerned about cost, make clear that the basic sync we are about to run does not call an AI service.
+[pick] 5 45 sheet do art=field2 shot=b3 links=setup
+T 回到 Zotero，先點 Hsu
+W Zotero 的文章清單
+B 換回 Zotero。|關掉 PDF 分頁，或點最左邊「我的文獻庫」的分頁。|點 Hsu 這一筆。
+S Hsu 這一筆有底色，表示選到了。
+N 點到下面的 PDF 也沒關係，往上點一格就是 Hsu。
+K 為什麼要先點 Hsu？因為等一下設定精靈會拿你選到的這一篇來試。沒有選的話，它會拿清單裡的第一篇，你就會看到別篇文章。所以先點好 Hsu，再打開精靈。
+A 示範回到文章清單，點 Hsu。確認大家選到的是同一筆。
+--
+T Go back to Zotero and select Hsu
+W The list in Zotero
+B Switch to Zotero.|Close the PDF tab, or choose the My Library tab on the far left.|Select Hsu.
+S Hsu is highlighted in the list.
+N If you selected the PDF below it, click one line higher.
+K Why select Hsu first? Because the setup window tries out the paper you selected. If nothing is selected, it takes the first paper in the list. So choose Hsu, then open setup.
+A Go back to the list and select Hsu. Check that everyone has the same one.
 
-32
-又多畫了一句，~要從頭整理嗎？
-第一次手動整理，要貼篇名、作者、頁碼和畫線。重讀又多畫了一句，還得找出哪份筆記要更新，哪些話是我自己寫的。
-機器人要把這疊紙從圖書館搬到書桌。我會先請它停一下。搬一次還好，可是每讀一篇都要搬，還得想這段以前貼過沒有，很容易漏掉。請按「再讀一次」，想一想哪一段可以讓外掛更新。處理檔案可以重複做，判斷一篇文章適不適合你的研究，卻要靠你了解現場。
-按「再讀一次」加入第二條線索。請學員找出哪一段應該保留原樣。
-若大家覺得只要整份覆蓋就好，指給他看自己的研究問題也會一起消失。
-What changes when~you highlight again?
-The first time you make a note by hand, you copy the title, authors, page and quotation. When you mark another line, which note should change and which words should stay?
-The robot has a stack of paper to carry from the library to the desk. One trip seems easy. Repeat it for every paper and you soon forget which passage you already copied. Let’s add another clue. What could the plugin update safely? Deciding whether the study applies to your own setting still needs someone who knows that setting.
-Choose “Read again” to add a second clue. Ask which part of the note should remain unchanged.
-If someone suggests replacing the whole file, point out that the reader’s research question could vanish too.
+[wizard] 5 75 sheet do art=link0 shot=d2 links=setup
+T 打開 ZotMax 設定精靈
+W Zotero 的文章清單
+B 按清單上方、「新增筆記」右邊的 ZotMax 按鈕。|選單往下找，選「設定精靈…」。
+S 跳出「ZotMax 設定精靈」，上面寫第 1 步，共 5 步。
+N 找不到按鈕，按 Ctrl＋Shift＋P（Mac 是 ⇧⌘P），輸入「設定精靈」。還是沒有，回第 {ready} 頁看開關。
+K 剛才跳出來被我們關掉的視窗，現在把它打開。文章清單上面有一排按鈕，「新增筆記」右邊那個就是 ZotMax。按下去選單很長，今天只要找「設定精靈」。以後想改設定，也是從這裡進來。
+A 指按鈕位置，打開精靈。等大家都看到「第 1 步，共 5 步」。
+--
+T Open ZotMax Setup
+W The list in Zotero
+B Choose the ZotMax button above the list, to the right of New Note.|Go down the menu and choose Setup Wizard…
+S A window called ZotMax Setup, showing Step 1 of 5.
+N No button? Press Ctrl+Shift+P (⇧⌘P on a Mac) and type setup. Still nothing? Check the switch on slide {ready}.
+K We closed this window earlier. Now we open it. Above the list of papers is a row of buttons, and ZotMax sits to the right of New Note. The menu is long. All we want is Setup Wizard. You can come back here later to change your settings.
+A Point to the button and open the setup. Wait until everyone sees Step 1 of 5.
 
-33
-這一趟，誰負責哪一步？
-在 Zotero 的 PDF 畫線，請 ZotMax 整理到指定資料夾，再用 Obsidian 開啟筆記，補上自己的問題。試著替小機器人分派工作。
-同一篇文章要走過三個地方。Zotero 管原始文章，ZotMax 是安裝在 Zotero 裡面的外掛，負責把資料寫出去。Obsidian 讀得到那份檔案，所以我能接著寫。現在我交給你一個任務，你來說該打開哪一個工具。選錯也沒關係，看看它告訴你的理由。
-請台下分別決定畫線、整理和寫問題要用哪個工具。完成三題後回顧一次。
-若兩個選項都能寫字，提醒大家這裡問的是今天約定的工作流程，不是軟體所有可能的功能。
-Which tool handles each step?
-Highlight the PDF in Zotero. Ask ZotMax to organize the material in a folder. Open the note in Obsidian and add your question. Give the robot one job at a time.
-Zotero keeps the source paper. ZotMax runs inside Zotero and writes out the material we choose. Obsidian can read that file, so I can continue writing there. I’ll name a task and you pick the tool you would open. If your first choice is different, read the explanation and try again.
-Let the audience assign the highlight, the transfer and the question. Review all three answers.
-More than one app can hold text. The quiz asks about the workflow we are practising, not every feature the apps support.
+[thesis] 5 60 sheet do art=field3 shot=d1 links=setup
+T 第 1 步，選「研究生論文」
+W 設定精靈，第 1 步
+B 點「研究生論文」。|按下面比較長的按鈕「套用，再接上筆記工具和 AI」。
+S 換到第 2 步，問你筆記要放在哪裡。
+N 不小心按了「開始使用」，精靈會直接跳到最後。回第 {wizard} 頁再打開一次就好。
+K 這裡有兩個按鈕，按錯最多的就是這一頁。「開始使用」會跳過後面，筆記就沒有地方放。請按比較長的那一個。老師們也選研究生論文，這只是決定選單上先放哪些功能。
+A 念出兩個按鈕的名字，請大家先指再按。
+--
+T Step 1: choose Thesis
+W ZotMax Setup, step 1
+B Choose Thesis (graduate student).|Choose the longer button, “Apply, then connect a note app and AI.”
+S Step 2, asking where your notes should go.
+N Pressed “Start using ZotMax”? That skips to the end. Open setup again from slide {wizard}.
+K There are two buttons, and this is where most people press the wrong one. “Start using ZotMax” skips the rest and your notes have nowhere to go. Take the longer one. Teachers can choose Thesis too. It only decides which features come first in the menu.
+A Read both buttons aloud. Ask people to point before they press.
 
-34
-讓兩邊認得~同一個資料夾
-ZotMax 把資料寫成 .md 檔，Obsidian 開啟同一個筆記庫就看得到。這一步只整理書目和畫線，先不用 AI。
-剛才建立筆記庫時，我請大家記住它的地址。現在可以看出原因了。假如外掛把檔案放到桌面，我卻一直在文件裡找，就算兩個資料夾都叫研究筆記，我還是找不到。先在畫面模擬走一趟。注意看，最後多出來的是筆記檔，原本的 PDF 還留在 Zotero。
-按「走一次」逐步帶大家看原句、寫檔、開啟和回查。下一頁開始請學員自己做。
-這個動畫不會讀寫電腦裡的資料夾。真正的設定要到 Zotero 操作。
-One folder connects~the two apps
-ZotMax writes a Markdown file to your vault. Open the same vault in Obsidian. Try it first with just the record and highlights, with AI off.
-Now you can see why we kept the folder address. If the plugin writes to Desktop while I search Documents, identical folder names won’t help. Follow a sentence through the example. The new file is a note. The source PDF remains in Zotero, and a page link lets us travel back.
-Run the sequence. Point to the original sentence, the new file, the note and the return path. Then move to the live installation.
-This illustration cannot touch local folders. Set the real destination inside Zotero.
+[notes] 5 50 sheet do art=link3 shot=d3 links=setup
+T 第 2 步，筆記放到 Obsidian
+W 設定精靈，第 2 步
+B 選 Obsidian。|按「選擇資料夾…」。
+S 跳出選資料夾的視窗。
+N 沒有「選擇資料夾…」，先確認選到的是 Obsidian，不是一般資料夾。
+K 第二步問筆記要放哪裡。選 Obsidian，再按「選擇資料夾」。這時候就用到剛才練習的那一題了。
+A 示範選 Obsidian，按「選擇資料夾…」。
+--
+T Step 2: send notes to Obsidian
+W ZotMax Setup, step 2
+B Choose Obsidian.|Choose “Choose Folder…”
+S A window for choosing a folder.
+N If the button is missing, check that you chose Obsidian and not a plain folder.
+K Step 2 asks where the notes go. Choose Obsidian, then Choose Folder. This is the question we just practised.
+A Choose Obsidian and open the folder window.
 
-35
-下載 ZotMax，找到 .xpi
-請先在 Zotero 選好 Hsu（2024）。接著打開 ZotMax 的 GitHub 發布頁，展開 Assets，下載檔名以 .xpi 結尾的檔案，不用解壓縮。
-現在請把 Zotero 留在背景，因為安裝完會用到剛才那篇。打開下載頁先看網址，確認是 bobyu89 的 ZotMax 專案。每次更新，檔案中間的版本數字會變，認最後的 .xpi 就行。下面也可能有 Source code，那是程式原始碼，今天不用。下載好了，先確認它放在哪個資料夾。
-放大截圖指向 Assets。請學員在下載項目裡找出以 zotero-bridge 開頭的 .xpi 檔。
-若 Firefox 要把它裝到瀏覽器，取消後對下載連結按右鍵，選「另存連結」。若沒有管理權限，先跟著圖示走。
-Find the ZotMax .xpi file
-Select Hsu (2024) in Zotero first. Open the ZotMax release page on GitHub, expand Assets and download the file ending in .xpi. Keep the file intact.
-Leave Zotero open on the paper because we will need it after installation. Check that you are on the bobyu89/ZotMax project. The version number changes with each release. Look at the ending of the file name. The Source code archives are for people working on the software. For this class we want the plugin itself.
-Enlarge the picture and point to Assets. Ask participants to locate the downloaded zotero-bridge file ending in .xpi.
-If Firefox offers to install the file in the browser, cancel and right-click the link to save it instead. Follow the pictures if installation is restricted.
+[target] 5 75 sheet do art=writing0 shot=d4 links=setup
+T 選「研究筆記」這個資料夾
+W 選資料夾的視窗
+B 左邊點「文件」。|點一下「研究筆記」，不要再點進去。|按「選擇資料夾」。
+S 回到精靈，上面寫著你選的位置。
+N 建在桌面的人，左邊改點「桌面」。都找不到「研究筆記」，回第 {name} 頁再建一次。
+K 剛才建在文件，就點文件。看到「研究筆記」，點一下就好，不要再點進去。按鈕上的字，每台電腦可能不太一樣，是「選擇資料夾」或「開啟」。
+A 示範選到「研究筆記」這一層就停。巡一圈看大家選的位置。
+H 選錯沒關係，再按一次「選擇資料夾…」重選。
+--
+T Select the Research Notes folder
+W The folder window
+B Choose Documents on the left.|Click Research Notes once. Don’t go inside it.|Choose Select Folder.
+S Setup shows the folder you chose.
+N If your vault is on the Desktop, choose Desktop on the left instead.
+K If you created it in Documents, choose Documents. Click Research Notes once and stop there. The button may say Select Folder or Open, depending on your computer.
+A Stop at the Research Notes level. Walk around and check what people chose.
+H A wrong choice is easy to fix. Choose “Choose Folder…” again.
 
-36
-在 Zotero 裡安裝外掛
-回到 Zotero 10，選「工具」裡的「附加元件」或「外掛」。按右上角齒輪，選 Install Plugin From File…，打開剛下載的 .xpi，確認安裝。
-這個外掛要裝在 Zotero 裡。請先確認螢幕上方現在寫的是 Zotero。選工具，打開管理外掛的視窗。跟我一起點右上角的齒輪，找到從檔案安裝的選項。挑剛才的檔案，確認來源後再同意安裝。現在清單應該會多出 ZotMax，旁邊的開關要是開啟的。
-在四張操作圖間切換。請每位學員在清單中找到 ZotMax，再前進。
-找不到檔案就先查下載位置和副檔名。若顯示不相容，核對 Zotero 10 與外掛版本，按要求重新啟動。
-Install the plugin inside Zotero
-In Zotero 10, choose Tools, then Plugins. Open the gear menu at the top right and choose Install Plugin From File… Select the .xpi you downloaded and confirm.
-Make sure the active application says Zotero. Open its plugin manager, use the gear in the upper right and select the option to install from a file. Locate the download and confirm its source before accepting the installation. You should now see ZotMax in the list with the switch turned on.
-Move through the four pictures. Pause until participants can identify ZotMax in the plugin list.
-If the file is missing, check Downloads and the file extension. For a compatibility message, verify Zotero 10 and the plugin release. Restart if prompted.
+[known] 5 40 sheet do art=link3 shot=d5 links=setup
+T 看到這一行，再按「下一步」
+W 設定精靈，第 2 步
+B 找到「是 Obsidian vault」這一行。|按右下角的「下一步」。
+S 換到第 3 步，AI（選填）。
+N 寫著「裡面沒有 .obsidian」，表示選錯一層。按「選擇資料夾…」再選一次「研究筆記」。
+K 精靈會幫你檢查。寫著「是 Obsidian vault」，就是選對了，vault 就是我們說的筆記庫。如果它說裡面沒有 .obsidian，多半是選到外面或裡面一層，重選一次就好。
+A 請大家念出自己畫面上的那一行，再按「下一步」。
+--
+T Look for this line, then choose Next
+W ZotMax Setup, step 2
+B Find the line “This is an Obsidian vault.”|Choose Next at the lower right.
+S Step 3, AI (optional).
+N If it says there is no .obsidian folder, you are one level off. Choose the folder again.
+K Setup checks your choice. If it says this is an Obsidian vault, you’re right. If it says there is no .obsidian folder, you’re probably one level too high or too low. Choose again.
+A Ask people to read that line on their own screen before choosing Next.
 
-37
-選「研究生論文」，接著設定筆記
-第一次啟動時選「研究生論文」。這堂課還要指定筆記庫，請按「套用，再接上筆記工具和 AI」。只選「開始使用」會先結束精靈。
-這裡是今天最容易按太快的地方。第一題是在問打算用它做什麼，讓外掛把常用的功能放在前面。選研究生論文之後，有兩條路。一條是直接開始，另一條會繼續問筆記要放哪裡。今天我們要走第二條。先在畫面上選一次，等看到筆記位置的問題，再回到自己的電腦按。
-指給大家看兩個選項，請他們先在簡報試選。實機按完後應該看到筆記儲存位置。
-若已結束精靈，在 ZotMax 選單重開設定精靈。也可以在 Windows 按 Ctrl+Shift+P，Mac 按 Shift+Command+P，搜尋「設定精靈」。
-Choose the thesis workflow and continue
-Select the graduate thesis option. Choose the longer button that applies the settings and continues to notes and AI. “Start using” ends the wizard before you choose a vault.
-This is an easy place to click too soon. The first question tells ZotMax which features to show. Once you choose the thesis workflow, the wizard offers two paths. One finishes immediately. The other asks where notes should go. Try the second path in the exercise. When you know which screen to expect, make the same choice in Zotero.
-Show both choices and let people try them. Look for the screen that asks where notes should be stored.
-Reopen the setup wizard from ZotMax if needed. For quick commands, use Ctrl+Shift+P on Windows or Shift+Command+P on Mac and search for the setup wizard.
+[noai] 5 50 sheet do art=field2 shot=d6 links=setup,faq
+T 第 3 步，按「先不用 AI」
+W 設定精靈，第 3 步
+B 不用填任何東西。|按「先不用 AI」。
+S 換到第 4 步，「同步一篇看看」。
+N 已經填過金鑰的人也按這個。今天的同步不會呼叫 AI。
+K 這一頁會問 AI 金鑰，今天整頁跳過。搬畫線和頁碼用不到 AI。金鑰就像密碼，不要投影，也不要給別人看。
+A 只指「先不用 AI」，不要在台上打開自己的金鑰。
+--
+T Step 3: choose No AI for now
+W ZotMax Setup, step 3
+B Leave everything empty.|Choose “No AI for now.”
+S Step 4, “Sync one paper.”
+N If you already saved a key, choose this too. Today’s sync doesn’t call AI.
+K This step asks for an AI key, and we skip it. Moving highlights and page numbers doesn’t need AI. A key is like a password. Don’t show it on the projector or to anyone else.
+A Point only to “No AI for now.” Never open your own key on screen.
 
-38
-把筆記送進 Obsidian 的筆記庫
-選 Obsidian，按選擇資料夾，找到先前建立的「研究筆記」。選到這一層就好，不要再往裡點。看到精靈辨識出 Obsidian vault，再按「下一步」儲存。
-請拿出第十九頁記下的地址。假設研究筆記住在文件裡，就打開文件，選研究筆記。不要為了整齊又選到裡面的文獻筆記。外掛會找一個叫 .obsidian 的設定資料夾，幫你判斷這裡是不是筆記庫。它常常是隱藏的，不必自己去建立。確認後記得按下一步，這個動作才會儲存。
-請學員在精靈裡指出選擇的完整位置，核對畫面有辨識為筆記庫。
-若辨識失敗，回 Obsidian 查看目前開啟的位置。若剛建的是普通資料夾，先用 Obsidian 把它開成庫。
-Choose the Obsidian vault folder
-Choose Obsidian and browse to the Research Notes folder you created. Select the vault itself. When the wizard recognizes an Obsidian vault, choose Next to save.
-Use the address you recorded on slide 19. If Research Notes is inside Documents, open Documents and select Research Notes. Stop there, even if you made a folder for papers inside it. The plugin looks for a settings folder named .obsidian. It is often hidden. You do not need to create it yourself. Choose Next to save the selection.
-Ask people to point to the full path in the wizard and confirm that it recognizes a vault.
-If recognition fails, check which folder Obsidian has open. For an ordinary folder, first open it as a vault in Obsidian.
+[sync] 5 105 sheet do art=link2 shot=d7 links=setup,read
+T 第 4 步，確認是 Hsu 再同步
+W 設定精靈，第 4 步
+B 看「你選取的」後面是不是 Hsu。|按「同步這一篇」。
+S 等一下，下面出現「已寫入 Obsidian」。
+N 寫的是別篇，到清單點 Hsu，再回精靈按「改用目前選取的文獻」。
+K 停一下，先看是哪一篇。寫著 Hsu 才按「同步這一篇」。如果是別篇，精靈可以先放著，到後面的清單點 Hsu，再回來按「改用目前選取的文獻」。按下同步，ZotMax 就把書目、你畫的那句、你寫的「瑜伽」，寫成一則筆記。這裡不會呼叫 AI。
+A 讓大家先念出篇名再按。等多數人看到「已寫入 Obsidian」。
+H 同步失敗就把訊息念給我聽。多半是資料夾選錯，按「上一步」重選。
+--
+T Step 4: check it says Hsu, then sync
+W ZotMax Setup, step 4
+B Check that “Selected” is followed by Hsu.|Choose “Sync This Paper.”
+S After a moment, “Written to Obsidian” appears below.
+N If it names another paper, select Hsu in the list, come back and choose “Use the Item Selected Now.”
+K Stop and read which paper it is. If it says Hsu, choose Sync This Paper. If not, select Hsu in the list behind this window, come back and choose Use the Item Selected Now. ZotMax then writes the reference, your highlighted sentence and your comment into one note. No AI is called.
+A Ask people to read the title before they press. Wait until most see “Written to Obsidian.”
+H If it fails, read the message aloud. Usually the folder is wrong. Go Back and choose it again.
 
-39
-同名資料夾，~哪一個才對？
-小機器人看見兩個同名的「研究筆記」。比對前面的「文件」或「桌面」，再看最後是不是多選了一層。請幫它選對地址。
-我們先用簡報演練一次。上面一行是 Obsidian 真正打開的筆記庫，下面是小機器人可以選的地址。兩邊名字相同還不夠，要從前面一直比到最後。如果你剛才選了桌面，答案就會跟旁邊選文件的同學不一樣。選到正確的那一層之後，再回精靈確認一次。
-先選錯一層給大家看，再讓學員選。用剛才的路徑解釋為什麼它是正確答案。
-實際電腦的磁碟、帳號和雲端資料夾可能不同。請核對自己的完整位置，不需要跟老師的路徑一樣。
-Which folder has~the right address?
-The robot found two folders with the same name. Check whether the path starts with Documents or Desktop and whether it goes one folder too far.
-The first line shows the vault open in Obsidian. Below are the destinations the robot could choose. Compare every part of the address. If you chose Desktop earlier, the correct answer may differ from the one your neighbor sees. Once you recognize the correct level, confirm it in the actual wizard.
-Pick the nested folder first. Let participants correct it and explain what matches the path from slide 19.
-Drive names, user accounts and synced folders vary. Compare the full paths on your own computer rather than copying mine.
+[written] 5 45 sheet do art=link2 shot=d8 links=setup
+T 筆記寫進筆記庫了
+W 設定精靈，第 4 步
+B 找到「已寫入 Obsidian」這一行。|按「下一步」。
+S 後面寫著檔案放在哪裡，在 Zotero 資料夾裡。
+N 沒有這一行，回第 {target} 頁看資料夾有沒有選對。
+K 看到「已寫入 Obsidian」，就成功了。後面那串是檔案的位置。ZotMax 會在筆記庫裡開一個叫 Zotero 的資料夾，筆記都放在裡面，不會跟你自己寫的混在一起。
+A 指那一行，念出檔案位置。
+--
+T The note is in your vault
+W ZotMax Setup, step 4
+B Find the line “Written to Obsidian.”|Choose Next.
+S The line also shows where the file went, inside a folder called Zotero.
+N If it isn’t there, check the folder again on slide {target}.
+K If you see Written to Obsidian, it worked. The rest of the line is the location. ZotMax makes a folder called Zotero inside your vault and keeps its notes there, apart from the ones you write yourself.
+A Point to the line and read the location.
 
-40
-第一次同步，選「先不用 AI」
-這次只把書目和畫線整理成筆記，不需要 API 金鑰。選「先不用 AI」，按下一步。日後再決定要不要把允許分享的內容交給 AI。
-如果大家才剛學會存筆記，我就請大家申請帳號、填金鑰，很容易卡住，也不知道卡在哪裡。今天先把基本同步做好。金鑰是讓程式以你的帳號使用服務的憑證，可能牽涉費用，千萬不要投影。私人註解、病人資料和未公開稿件也先留在自己電腦上。
-指出「先不用 AI」。提醒學員停在試同步畫面，先確認下一頁要處理的文章。
-如果先前已設好 AI，不用刪掉設定。這次從選單明確選「同步但不呼叫 AI」，避免誤按重新產生。
-For the first sync, leave AI off
-Choose the option to skip AI for now and continue. Moving the record and highlights requires no API key. Later you can decide whether any material may be shared.
-Let’s first make sure the note reaches the right folder. Adding a new service account now would make problems harder to diagnose. An API key is a credential that lets software use your account and may incur charges. Keep it off the projector. Keep patient information, private annotations and unpublished manuscripts on your own computer.
-Point out the option to leave AI off. Stop at the test sync screen and check the article before proceeding.
-If AI is already configured, leave the settings alone. Use the explicit command to sync without calling AI rather than regenerating a note.
+[finish] 5 35 sheet do art=link1 shot=d9 links=setup
+T 第 5 步，按「完成」
+W 設定精靈，第 5 步
+B 看一眼設定，AI 那一行寫「不使用」。|按「完成」。
+S 精靈關起來，回到 Zotero。
+N 按到關閉也沒關係，前面的設定都留著。
+K 最後一步只是把剛才的選擇列出來。AI 寫「不使用」，就對了。按「完成」。這個設定做一次就好，以後不用再來。
+A 按「完成」，回到 Zotero 的清單。
+--
+T Step 5: choose Finish
+W ZotMax Setup, step 5
+B Check that the AI line says “not used.”|Choose Finish.
+S Setup closes and you’re back in Zotero.
+N If you closed the window instead, your settings are still saved.
+K The last step lists what you chose. AI should say not used. Choose Finish. You only need to do this once.
+A Choose Finish and return to the list.
 
-41
-核對 Hsu、2024 和那條畫線
-回到 Zotero 清單，點 Hsu 等人（2024）的書目那一列。打開附件，確認摘要裡的 yoga 已畫線，左邊還看得到自己的註解。
-精靈會以選取的文獻試跑。如果你沒有選文章，有可能拿清單第一篇去跑，這就是我請大家先選好 Hsu 的原因。現在對一下，篇名有 Nurse Burnout，作者 Hsu，年份二〇二四。展開後開啟附件，在第一頁看到那條線。確認完，回到清單選文章本身。
-讓學員勾選三個核對項目。若精靈擋住畫面，可先切回主視窗確認。
-如果試跑顯示另一篇，先不要用那篇做練習。完成或離開精靈後選正確書目，再依下一頁的手動路徑同步。
-Check Hsu, 2024 and your highlight
-In the Zotero list, select the parent record for Hsu and colleagues (2024). Open the attachment and confirm that yoga is highlighted and your comment appears on the left.
-The test run uses the selected item. If nothing is selected, it may use the first paper in the list. That’s why we selected Hsu earlier. Check for Nurse Burnout in the title, Hsu as the first author and 2024 as the year. Open its attachment and find the line on page one. Then return to the list and select the parent record.
-Tick the three checks. Switch to the main library window if the wizard is covering the list.
-If the wizard shows another paper, do not use it for this exercise. Finish or exit and manually sync the correct record as shown next.
+[pause] 5 180 lab story art=lab1 links=faq,setup
+T 停三分鐘，~等大家一起到這裡
+B 做到「已寫入 Obsidian」的人，請看看旁邊的人。還沒到的人，看你卡在哪裡，按那一行回去。
+K 我們停一下，不趕。到這裡的人已經把最難的做完了。還沒到的人，看畫面上這五行，哪一行像你的情況，按下去就會回到那一頁。真的裝不起來，就和旁邊的人用同一台，後面都看得懂。
+A 走下台看大家的畫面。三分鐘到了就往下，沒做完的課後再補。
+H 一次只解決一個問題。先裝好，再收文章，再畫線，最後才同步。
+--
+T A three-minute stop~so everyone can catch up
+B If you’ve reached “Written to Obsidian,” check on a neighbour. If not, find your problem below and go back to that slide.
+K Let’s stop here for a moment. If you made it, the hardest part is over. If you didn’t, look at these five lines. Choose the one that sounds like you and it takes you back to the right slide. If it won’t install at all, share a neighbour’s screen. You’ll still be able to follow the rest.
+A Walk around and look at people’s screens. After three minutes, go on. The rest can be done after class.
+H Solve one thing at a time. Install, add the paper, highlight, then sync.
 
-42
-同步這一篇，先不呼叫 AI
-精靈裡確認是 Hsu，就按「同步這一篇」。若已離開精靈，在 ZotMax 選「5 閱讀與評讀」裡的「AI 筆記」，再選「同步但不呼叫 AI」。兩條路選一條。
-大家現在可能在不同的畫面，先看看自己在哪裡。精靈還開著，而且文章對了，就用精靈的試同步。已經回到清單的同學，點文獻清單上方的 ZotMax。展開第五區，找到 AI 筆記，仔細選不用 AI 的那一個指令。等畫面顯示筆記位置，記住這個路徑再切換到 Obsidian。
-切換兩條示範路線，再按「模擬同步」。接著請學員回到自己的 Zotero 真正執行一次。
-找不到選單時用快速指令搜尋「同步但不呼叫 AI」。若沒有產生檔案，先回第 39 頁核對位置和寫入權限。
-Sync one paper without calling AI
-If the wizard shows Hsu, use its test sync. From the library, open ZotMax, choose “5 Reading and Appraisal,” open AI Notes and select the command to sync without calling AI. Use one route.
-Some of you are still in the wizard and others are back in the library. Look at your screen before clicking. If the wizard has the right article, use its test button. In the library, look above the list for ZotMax and open section five. Read the sync command carefully. When you see the note location, remember it before switching to Obsidian.
-Show both routes, then run the simulation. Ask everyone to perform the actual sync once in Zotero.
-Use quick commands to search for sync without AI if the menu is missing. If there is no file, recheck slide 39 and folder permissions.
+[open] 6 90 sheet do art=field3 shot=e2 links=read
+T 在 Obsidian 打開 Hsu 那則筆記
+W Obsidian
+B 換到 Obsidian。|左邊點開 Zotero、10 文獻、未分類這三層資料夾。|點 Hsu 開頭、最後沒有寫「全文」的那則。
+S 上面是篇名，下面有「我的劃線」。
+N 左邊沒有 Zotero 資料夾，看左下角是不是「研究筆記」。不是的話，打開對的筆記庫。
+K 現在換到 Obsidian 看成果。左邊會多一個 Zotero 資料夾，一層一層點進去，就會看到 Hsu。旁邊還有一則檔名最後寫「全文」的，那是整篇文章的文字，每次同步都會重做，不要寫東西在裡面。我們要開的是另一則。
+A 一層一層點給大家看，打開 Hsu 那則。
+--
+T Open the Hsu note in Obsidian
+W Obsidian
+B Switch to Obsidian.|On the left, open the folders Zotero, 10 文獻 (papers) and 未分類 (unfiled).|Choose the note starting with Hsu that does not end in 全文 (full text).
+S The title is at the top. Below it is 我的劃線 (my highlights).
+N No Zotero folder? Check that the name at the lower left is Research Notes and open the right vault.
+K Now let’s look at the result. A folder called Zotero has appeared on the left. Open it level by level until you see Hsu. ZotMax writes its folder names and headings in Chinese, whatever language you use, so I’ve added the meaning. The file ending in 全文 is the full text. It’s rebuilt with every sync, so don’t write in it. Open the other one.
+A Open the folders one by one and choose the Hsu note.
 
-43
-打開筆記，從頁碼回到原文
-在 Obsidian 搜尋 Hsu 或英文篇名，展開「我的劃線與筆記」。找到中文註解和英文原句，再點頁碼，看看是否回到 Zotero 裡的同一段。
-文章標題對了還不夠。我要請你在筆記裡指出三件事，書目是不是這篇，左邊那句自己的話有沒有過來，點頁碼能不能回到那條線。右邊截圖用的是另一篇研究，請跟著區塊名稱找，不要照抄它的資料。第一次開啟本機連結，系統可能會詢問是否用 Zotero 開啟。
-放大筆記圖。示範在實機點頁碼，對照 Hsu 摘要 Results 的原句。
-只有書目沒有畫線時，請確認畫線是在同筆書目的 Zotero PDF 裡完成，再手動同步。示範包的網頁連結只會開公開全文。
-Open the note and follow its page link
-In Obsidian, search for Hsu or the English title. Expand the highlights and notes section. Find your comment and the original sentence, then follow the page link back to Zotero.
-The title alone is not enough. Check that this is the right paper, your own words arrived and the page link returns to the original highlight. The picture uses another study to illustrate the layout. Follow the section labels and use your own record. Your system may ask permission to open Zotero the first time you follow a local link.
-Enlarge the example. In the real note follow the page link and compare it against the Results sentence in the Hsu abstract.
-Missing highlights often mean the annotation is in another attachment. Check the PDF in Zotero and sync again. Demo links open the public paper only.
+[line] 6 100 sheet do art=field1 shot=e3 links=read
+T 點頁碼，回到 PDF 那一行
+W Obsidian
+B 找到「我的劃線」，點它展開。|找到黃色那句和「瑜伽」。|點後面的 p. 1。
+S 跳回 Zotero，停在你畫的那一句。
+N 第一次會問要不要用 Zotero 打開，按同意。筆記裡沒有畫線，回第 {mark} 頁看線是不是畫在 Zotero 裡，再同步一次。
+K 這裡要看三件事。那句英文有沒有過來，你寫的「瑜伽」有沒有過來，點 p. 1 能不能回到那一行。三個都有，你就成功了。網路上看到別人的筆記有 AI 寫的重點，你的沒有，那是因為我們今天沒用 AI。
+A 點 p. 1，讓大家看畫面跳回 PDF。
+--
+T Use the page link to go back to the PDF
+W Obsidian
+B Find 我的劃線 (my highlights) and open it.|Find the yellow sentence and your comment.|Choose p. 1 beside it.
+S Zotero comes forward and stops at the sentence you highlighted.
+N The first time, agree to open Zotero. No highlight? Check on slide {mark} that you marked it inside Zotero, then sync again.
+K Check three things. Did the sentence arrive? Did your comment arrive? Does p. 1 take you back to that line? If all three work, you’ve done it. Other people’s notes may include a summary written by AI. Yours doesn’t, because we didn’t use AI today.
+A Choose p. 1 and let everyone watch the PDF come back.
 
-44
-再同步一次，~我的問題還在嗎？
-把剛才寫的問題和標籤貼到「我的筆記」。回 Zotero 多畫一句，再同步。這時會多出新的畫線，原來的問題也還在。
-請先找對地方。外掛會更新它管理的內容，自己的想法要放在「我的筆記」或外掛管理區塊外。現在讓機器人再跑一次。上方多了一筆畫線，下面的問題有改變嗎？在電腦上練習時，請用今天新建的筆記庫做，重要資料先備份。確認這件事以後，才適合把更多文章交給它整理。
-改寫一句問題，按「模擬第二次同步」，比對修改前後。請大家在實機找出「我的筆記」。
-若找不到個人區域，先存成獨立筆記。別把自己的文字打進自動產生的全文檔或外掛更新區塊。
-Will my question~survive another sync?
-Paste your question and tags into My Notes. Add another highlight in Zotero and sync again. Look for the new annotation and your earlier question.
-The plugin refreshes the content it manages. Put your own thinking in My Notes or outside the managed block. Now watch the robot run a second sync. There’s a new highlight above. Did the question below it change? Work in today’s practice vault and back up important notes before trying a larger collection.
-Change the question, then simulate a second sync and compare the text. Locate My Notes in the real file.
-If you cannot find the personal section, use a separate note for now. Avoid generated full-text files and plugin-managed blocks.
+[question] 6 150 lab play art=writing2 links=paper
+T 讀到這句，~你想問什麼？
+B 作者只寫了有人用瑜伽。你想知道什麼？寫清楚是哪一群人、什麼情況，一個月後才看得懂。
+K 換你了。我看到瑜伽，想到的是，如果這個月排大夜，白天的瑜伽課還去得了嗎？你可能想問一次上多久、誰沒辦法參加。以前我只會寫「這個很好」，下次打開完全不知道好在哪裡。所以請寫出是哪一群人、什麼情況。寫完按「複製這則筆記」，下一頁要貼進 Obsidian。這個網頁不會幫你留著，重新整理就會不見。
+A 安靜留一分鐘讓大家寫。念範例，不要請人把私人筆記投影出來。
+H 想不到就按「用範例」，再改一個地方。不要寫病人或同事的個人資料。
+--
+T What do you want to ask~about this sentence?
+B The authors only say that yoga was used. What do you want to know? Name the people and the situation so it still makes sense in a month.
+K Your turn. When I saw yoga, I wondered whether someone on nights could still make a daytime class. You might ask how long a session lasts or who couldn’t attend. I used to write “good idea” and later had no clue what was good. So name the people and the situation. Then choose “Copy this note.” We paste it into Obsidian on the next slide. This web page doesn’t keep it. If you refresh, it’s gone.
+A Give everyone a quiet minute. Read the example aloud. Don’t project anyone’s private notes.
+H If nothing comes to mind, choose “Use example” and change one detail. Leave out personal details about patients or colleagues.
 
-45
-請 AI 幫忙讀，也要知道哪裡沒寫
-問它「瑜伽每週上幾次？」，這句話其實沒寫。把 AI 的回覆和原句放在一起核對，沒寫到的再去全文找。
-前面我們建立的筆記已經可以使用，這是額外示範。我先請 AI 列出介入，再找英文詞，最後故意問一個這句沒有回答的問題。如果它說一週三次，我會請它指出哪幾個字支持這個數字。找不到就不能寫進結果。若你要把完整的 AI 筆記存回 ZotMax，請走外掛自己的提示詞流程。
-切換三個問題，打開「免金鑰流程」。說明正式存回時要檢查資料範圍、完整回答和最後一段 JSON。
-課堂用預寫範例，不用登入。別把單句練習貼回外掛。若 AI 漏了結構化資料，先補齊且通過格式檢查。
-What did the AI leave out?
-Ask how often yoga sessions took place. This sentence does not say. Compare each answer with the original and mark gaps for a full-text check.
-The note we made already works. This is an optional demonstration. I’ll ask AI to list the interventions, locate a term and answer a question the sentence cannot resolve. If it says three times a week, which words support that number? Without evidence I cannot report it. To save a full AI note back to ZotMax, use the plugin’s own prompt.
-Try all three questions and open the no-key instructions. Review what may be shared and why the full response and final JSON block matter.
-Use the prepared examples without signing in. A one-sentence answer will not import. Complete the structured response and pass the format check first.
+[mine] 6 150 sheet do art=writing2 shot=e4 links=read
+T 貼到「我的筆記」下面
+W Obsidian，Hsu 那則筆記
+B 捲到最下面，找到「✍️ 我的筆記」。|點它下面的空白行，貼上你的問題。|再打一個 #瑜伽。
+S 你的問題出現在「我的筆記」下面。Obsidian 會自己存。
+N 找不到「我的筆記」，看看是不是打開了檔名有「全文」的那則。
+K 以後都寫在這裡，網頁上的只是練習。上面那些是 ZotMax 管的，下次同步會更新。「我的筆記」下面是你的，它不會去動。井字號後面直接接字，不要空格，就是標籤，之後點一下就能找到同樣標籤的筆記。
+A 捲到最下面，貼上問題，打 #瑜伽。
+H 沒裝好的人，按「下載練習筆記」把這段帶回家。
+--
+T Paste it under My Notes
+W The Hsu note in Obsidian
+B Scroll to the bottom and find ✍️ 我的筆記 (my notes).|Click the empty line below it and paste your question.|Add #yoga.
+S Your question sits under that heading. Obsidian saves it by itself.
+N Can’t find the heading? You may have opened the 全文 (full text) file.
+K From now on, write here. The web page was only practice. ZotMax looks after the part above and updates it when you sync. Everything under 我的筆記, my notes, is yours and it leaves that alone. A hash with no space makes a tag. Click it later to find notes with the same tag.
+A Scroll down, paste the question and type #yoga.
+H If your programs aren’t installed, download the practice note and take it home.
 
-46
-我只記得「瑜伽」。~那篇文章在哪裡？
-試著點「瑜伽」，再從結果裡打開護理師倦怠那一篇。也可以輸入你剛才寫下的幾個字。
-現在把篇名忘掉。想像我在走廊碰到你，問上次提到瑜伽的研究是哪一篇。你可以在這裡先用自己的詞找，再到 Obsidian 做一次。兩則筆記可能都有瑜伽，請用護理師倦怠這條線索分辨。找到了嗎？請把你自己寫的問題念給自己聽，然後回到原文。
-點標籤、選文章，打開原文截圖。實機用 Obsidian 的搜尋功能，結果應包含自己的文獻筆記。
-投影只搜尋三則練習資料。實機找不到時先查 Hsu，再確認標籤和資料夾，或回第 43 頁排錯。
-I remember yoga.~Where is the paper?
-Choose the yoga tag and find the record about nurse burnout. You can also search for a few words from the question you wrote earlier.
-Forget the title. Suppose I stop you in the hall and ask about that paper mentioning yoga. Try your own words here and then in Obsidian. Two notes might mention yoga. Use nurse burnout to identify the right one. Read your question to yourself and go back to the original sentence.
-Choose a tag, open the paper and view the source image. Repeat the search in Obsidian with your own note.
-The slide searches three practice records only. In Obsidian try Hsu first, then check the tag and vault or revisit slide 43.
+[again] 6 90 sheet do art=lab3 shot=b6 links=pdf
+T 回 PDF，再多畫一句
+W Zotero 的 PDF
+B 換回 Zotero，打開 Hsu 的 PDF。|在摘要再選一句你在意的。|按黃色。
+S 左邊的欄位變成兩條。
+N 畫完沒有出現在左邊，看看是不是只選了字，還沒按顏色。
+K 讀文章不會只讀一次。這次多畫一句，隨便哪一句都可以，我想讓你看兩件事。新的線會不會進來？你剛才寫的問題會不會不見？
+A 自己也多畫一句。只求快，不用寫註解。
+--
+T Go back to the PDF and highlight one more
+W The PDF in Zotero
+B Switch to Zotero and open the Hsu PDF.|Select another sentence in the abstract that interests you.|Choose yellow.
+S The left panel now shows two items.
+N Nothing new on the left? You may have selected the text without choosing a color.
+K Nobody reads a paper only once. Highlight one more sentence. Any sentence will do. I want you to see two things. Does the new one arrive? Is your question still there?
+A Highlight another sentence yourself. Skip the comment this time.
 
-47
-下一篇，~要帶著什麼問題讀？
-把今天的問題變成下一次的搜尋方向。如果你在意夜班，就查課排在什麼時段、多少人出席、誰中途退出。這些都要另外找證據。
-把今天的問題拿出來。假如我接著要找的是輪班者的出席率，明天就可以帶著這個條件選下一篇，而不用重新想一次為什麼在找瑜伽。請把一個做得到的小動作寫下來，例如查原研究的課程表。下一篇也用相同標籤，就能把兩篇放在一起比較。
-寫一項下次要查的事，再按「加入待辦」。這行會跟著第 48 頁的 Markdown 檔一起下載。
-若還沒決定題目，先用「查全文是否交代上課次數」。提醒大家這是待查事項，不能寫成結果。
-What will you look~for next?
-Turn the question into a search task. If night shifts matter, look for class times, attendance and reasons people dropped out. Each detail still needs evidence.
-If I’m interested in attendance among shift workers, tomorrow I can choose my next paper with that in mind. I won’t need to rediscover why I was searching for yoga. Write one manageable action, such as finding the original schedule. Use the same tag on the next paper so you can compare them.
-Add one task. It will travel with your question in the Markdown download on slide 48.
-A useful default is to check the full text for session frequency. A task is still an open question, not a finding.
+[resync] 6 150 sheet do art=link3 shot=e1 links=read
+T 再同步一次，選「不呼叫 AI」
+W Zotero 的文章清單
+B 回到清單，點 Hsu。|按上方的 ZotMax 按鈕，在「5 閱讀與評讀」找到「AI 筆記」。|選「同步但不呼叫 AI」。
+S 畫面角落跳出同步的訊息，跑完就好了。
+N 找不到，按 Ctrl＋Shift＋P（Mac 是 ⇧⌘P），輸入「不呼叫 AI」。
+K 以後同步都用這個方法，不用再開精靈。選單的名字叫「AI 筆記」，看起來怪怪的。選裡面的「同步但不呼叫 AI」，就不會用到 AI。旁邊還有一個「同步（沒有 AI 筆記才產生）」，那個會去叫 AI，今天不要按。
+A 慢慢走一次選單，每一層停一下。
+H 按到別的同步也不用緊張。今天沒有設定金鑰。
+--
+T Sync again and choose Without AI
+W The list in Zotero
+B Go back to the list and select Hsu.|Choose the ZotMax button. Under “5 Reading and appraisal,” find “AI notes.”|Choose “Sync Without AI.”
+S A sync message appears in the corner. Wait for it to finish.
+N Can’t find it? Press Ctrl+Shift+P (⇧⌘P on a Mac) and type without AI.
+K From now on, sync this way. You don’t need the setup window. The menu is called AI notes, which looks odd. If you choose Sync Without AI inside it, no AI is used. Another command nearby creates an AI note when there isn’t one. Leave that one alone today.
+A Go through the menu slowly and stop at each level.
+H If someone chose the other sync, don’t worry. No key has been set up today.
 
-48
-這次，我記得自己~為什麼讀這篇了。
-把下載的 .md 檔放進 Obsidian 筆記庫。下次從自己的問題開始讀，點原文連結回去核對。謝謝大家陪小機器人走這一趟。
-離開之前，請確認你帶走了三樣東西：找回那一句的路、自己的問題、下一步要查的事。請現在就下載，或確認已經寫進自己的 Obsidian。簡報裡的練習重新整理就會消失。下次我再問你那篇文章在哪裡，希望你能打開它，還能告訴我，你當時為什麼想繼續讀。
-等學員確認檔案已經存好。提醒他們練習檔連到公開全文，實際同步的頁碼才連到自己的 Zotero。
-下載受限時，選「複製筆記」貼到新筆記。不要用練習檔覆蓋已經同步好的檔案。
-Now I remember~why I saved it.
-Put the downloaded .md file in your Obsidian vault. Start with your own question next time, then follow the source link to check the evidence.
-Before you leave, check for a way back to the sentence, a question of your own and a next step. Please download the file now or confirm that you have saved the text in Obsidian. Reloading this presentation clears the practice entries. Next time I ask about the paper, I hope you can find it and tell me why you wanted to read on.
-Wait for people to confirm the file is saved. Practice notes link to the public paper. Real synced page links lead to their own Zotero library.
-If downloads are blocked, copy the text into a new note. Keep the practice file separate from the note you synced.
+[kept] 6 100 sheet do art=return1 shot=e5 links=read
+T 新的線進來，自己的話還在
+W Obsidian，Hsu 那則筆記
+B 換到 Obsidian，看「我的劃線」。|再捲到「我的筆記」。
+S 劃線變成 2 條，你的問題一個字都沒少。
+N 還是只有 1 條，確認剛才點的是 Hsu，再照第 {resync} 頁同步一次。
+K 看上面，數字從一變成二。看下面，你的問題還在。以後可以放心，讀到哪裡就畫到哪裡，同步幾次都沒關係。只要記得，自己的話寫在「我的筆記」下面。
+A 先看上面，再看下面，請大家確認自己的問題還在。
+--
+T The new line is in and your words are still there
+W The Hsu note in Obsidian
+B Switch to Obsidian and look at 我的劃線 (my highlights).|Then scroll to 我的筆記 (my notes).
+S There are now 2 highlights, and your question hasn’t changed.
+N Still one? Check that Hsu was selected and sync again as on slide {resync}.
+K At the top, the number has gone from one to two. At the bottom, your question is still there. So you can highlight as you read and sync as often as you like. Just keep your own words under 我的筆記, my notes.
+A Show the top, then the bottom. Ask everyone to check their own question.
+
+[search] 6 150 sheet do art=lab4 shot=e6 links=paper
+T 一個月後，只記得「瑜伽」
+W Obsidian
+B 按左上角的放大鏡。|輸入「瑜伽」。|點 Hsu 那一筆。
+S 打開就是你的筆記，問題和頁碼都在。
+N 找不到放大鏡，按 Ctrl＋Shift＋F（Mac 是 ⇧⌘F）。搜不到，回 Zotero 看註解有沒有打「瑜伽」。
+K 回到一開始的問題。現在假裝過了一個月，篇名忘了，作者也忘了，只剩「瑜伽」。按放大鏡，輸入這兩個字。找到了。點進去，先看到自己當時想問什麼，再點 p. 1 回到英文原文。這次不用重搜資料庫。
+A 請大家自己搜尋一次。找到的人換一個自己的詞再試試。
+--
+T A month later, all you remember is yoga
+W Obsidian
+B Choose the magnifying glass at the top left.|Type yoga, or the word you wrote.|Choose the Hsu note that doesn’t end in 全文.
+S Your note opens, with the question and the page link.
+N No magnifying glass? Press Ctrl+Shift+F (⇧⌘F on a Mac). No result? Check your comment in Zotero.
+K Back to where we started. Imagine a month has gone by. You’ve lost the title and the author. Only yoga is left. Choose the magnifying glass and type it. There it is. First you see what you wanted to ask, then p. 1 takes you back to the sentence. No need to search the database again.
+A Ask everyone to search. If they find it, let them try another word of their own.
+
+[end] 6 120 hero story art=lab5 links=paper,doi
+T 這次，我記得自己~為什麼讀這篇了
+B 你帶走三樣東西：一條回到原文的路、一個自己的問題、一個下次還能用的筆記庫。
+K 今天只做了一篇，可是下一篇的步驟完全一樣：收進來、畫一句、寫一個詞、同步、寫問題。設定不用再做了。沒裝好的人，請下載練習筆記，回家照著圖慢慢做，簡報會一直在這個網址。下次我問你那篇文章在哪裡，希望你能打開它，還能告訴我當時為什麼想讀。謝謝大家。
+A 留時間給大家問問題。提醒沒做完的人，簡報每一頁都有圖，可以課後補。
+H 下載不了，就用「複製筆記」貼到任何地方。
+--
+T Now I remember~why I read it
+B You leave with a way back to the sentence, a question of your own and a vault you can keep using.
+K We did one paper today, but the next one works the same way. Save it, highlight a sentence, add a word, sync and write a question. You won’t have to set anything up again. If your programs aren’t ready, download the practice note and follow the pictures at home. The slides stay at the same address. Next time I ask about that paper, I hope you can open it and tell me why you wanted to read it. Thank you.
+A Leave time for questions. Remind people that every step has a picture to follow after class.
+H If downloads are blocked, choose “Copy note” and paste it anywhere.
+
+[connector] 7 0 sheet do art=shelves1 shot=a2 links=zot,start
+T 以後看到文章，按一下就收進來
+W 瀏覽器
+B 回 Zotero 下載頁，按右邊的 Install Connector。|讓 Zotero 開著。|在文章網頁按瀏覽器上的 Zotero 圖示。
+S Zotero 的清單多了一筆。
+N 只有書目沒有 PDF，照第 {pdf} 頁的方法補上。
+K 今天用 DOI 收文章。平常在網路上看文章，可以裝這個小工具，按一下就收進 Zotero。每個網站給的權限不一樣，有時候只抓得到書目。
+A 課後自己試。用平常查文獻的瀏覽器安裝。
+--
+T Save papers from your browser with one click
+W Your browser
+B Go back to the Zotero download page and choose Install Connector on the right.|Keep Zotero open.|On a paper’s web page, choose the Zotero icon in your browser.
+S A new record appears in Zotero.
+N If the PDF is missing, add it as on slide {pdf}.
+K We used a DOI today. When you’re browsing, this small add-on saves a paper to Zotero with one click. Sites differ in what they allow, so sometimes you only get the reference.
+A Try it after class in the browser you use for research.
+
+[endnote] 7 0 hero story art=shelves2 links=word,end,migrate
+T 已經在用 EndNote，~不用整個搬過來
+B 兩套都能管文獻，也都能在 Word 插入引用。正在寫的論文先留在原來那一套，用一篇新文章試 Zotero 就好。
+K 有人問，我在用 EndNote，要換嗎？不用急。寫到一半的 Word 檔先不要換，不然引用會亂掉。想試的話，拿一篇新的文章照今天的步驟做。Zotero 也能在 Word 插入引用，今天沒有練，說明放在下面的連結。學校現在有沒有 EndNote 可以用，請問圖書館。
+A 課後需要的人再看。要搬資料前，先備份原來的文獻庫。
+H 先匯出幾筆試試看，檢查作者、附件和註解有沒有跟著過去。
+--
+T Already on EndNote?~No need to move everything
+B Both manage references and both can cite in Word. Keep the paper you’re writing where it is and try Zotero with one new article.
+K People ask whether they should switch. There’s no rush. Don’t change a Word document halfway through, or the citations may break. If you’re curious, take one new paper and follow today’s steps. Zotero can also cite in Word. We didn’t practise that, but the guide is linked below. Ask the library whether your campus provides EndNote.
+A For those who need it after class. Back up your library before you move anything.
+H Export a few records first. Check authors, attachments and notes.
+
+[newnote] 7 0 sheet do art=writing3 shot=c4 links=md,tag,link
+T 想自己開一則新筆記
+W Obsidian
+B 按左邊檔案清單上面的新增筆記。|先打標題，再寫一句話。|前面打 ## 加一個空格，就會變成小標題。
+S 左邊多了一則筆記，不用按儲存。
+N ## 沒有變大，看看是不是打成全形，或忘了空格。
+K 不是每則筆記都要從文章來。上課、開會、突然想到的，也可以自己開一則。符號不用背，會用小標題就很夠了。井字號後面有空格是標題，沒有空格就是標籤。
+A 課後自己試一則。
+--
+T Start a note of your own
+W Obsidian
+B Choose the new note icon above the file list.|Type a title, then write one sentence.|Type ## and a space in front of a line to make a heading.
+S A new note on the left. It saves by itself.
+N If ## doesn’t turn into a heading, check for the space after it.
+K A note doesn’t have to come from a paper. Start one for a class, a meeting or a sudden idea. You don’t need to learn all the symbols. A heading is enough. A hash with a space makes a heading. Without a space it’s a tag.
+A Try one after class.
+
+[ai] 7 0 wide play art=return2 links=paper,setup
+T 之後想用 AI，先學會問「哪裡沒寫」
+B 瑜伽課每週上幾次？這句話沒有寫。AI 如果回答三次，就請它指出是哪幾個字。
+K 筆記做好了，不用 AI 也很好用。之後想試的人，先記住一件事，AI 很會把沒寫的東西補上去。所以我會故意問一個原文沒有的問題，看它會不會老實說沒有。要請 AI 寫整篇筆記，請從 ZotMax 裡面的「AI 筆記（複製貼上，免 API key）」開始，步驟在「免金鑰流程」。
+A 課後切換三個問題看看。這裡是寫好的範例，不會連線。
+H 只能把可以分享的內容給 AI。病人資料、私人註解和還沒發表的稿子都不要貼。
+--
+T Before using AI, learn to ask what is missing
+B How many yoga sessions a week? This sentence doesn’t say. If an AI answers three, ask it which words say so.
+K Your note already works without AI. If you want to try it later, remember one thing. AI is good at filling in what isn’t there. So I ask a question the text can’t answer and see whether it admits that. For a full AI note, start from the copy-and-paste AI note inside ZotMax. The steps are under “Without a key.”
+A Try the three questions after class. These are prepared examples. Nothing goes online.
+H Share only what you’re allowed to share. Keep patient data, private comments and unpublished drafts out.

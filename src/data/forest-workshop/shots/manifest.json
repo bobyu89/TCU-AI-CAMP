@@ -1,0 +1,352 @@
+{
+ "a1": {
+  "alt": [
+   "Zotero 下載頁，左邊是電腦程式的 Download 按鈕",
+   "The Zotero download page with the desktop Download button on the left"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "a2": {
+  "alt": [
+   "Zotero 下載頁右邊，瀏覽器用的 Connector 按鈕",
+   "The Connector button on the right of the Zotero download page"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "a3": {
+  "alt": [
+   "Obsidian 下載頁和各系統的下載按鈕",
+   "The Obsidian download page with a button for each system"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "a4": {
+  "alt": [
+   "ZotMax 發布頁，Assets 底下的 .xpi 檔",
+   "The ZotMax release page with the .xpi file under Assets"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "a5": {
+  "alt": [
+   "第一次打開的 Zotero，左邊文獻庫、中間清單、右邊資料",
+   "Zotero on first launch with the library, list and details areas"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "a6": {
+  "alt": [
+   "Zotero 的「工具」選單，附加元件",
+   "The Tools menu in Zotero with Plugins"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "a7": {
+  "alt": [
+   "外掛視窗的齒輪選單，Install Plugin From File…",
+   "The gear menu with Install Plugin From File…"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "a8": {
+  "alt": [
+   "選檔案的視窗，選到 zotero-bridge 的 .xpi",
+   "A file window with the zotero-bridge .xpi selected"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "a9": {
+  "alt": [
+   "外掛清單裡的 ZotMax，開關是藍色",
+   "ZotMax in the plugin list with a blue switch"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "b1": {
+  "alt": [
+   "文章清單上方的魔術棒按鈕",
+   "The magic wand button above the list"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "b2": {
+  "alt": [
+   "魔術棒的小框，貼上 10.1155/2024/8544725",
+   "The identifier box with 10.1155/2024/8544725 pasted in"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "b3": {
+  "alt": [
+   "清單裡的 Hsu 2024，右邊是它的資料",
+   "Hsu 2024 in the list with its details on the right"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "b4": {
+  "alt": [
+   "Hsu 這一筆下面有 PDF",
+   "The PDF attached under the Hsu record"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "b5": {
+  "alt": [
+   "在 Zotero 的 PDF 裡搜尋 yoga",
+   "Searching for yoga in the PDF inside Zotero"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "b6": {
+  "alt": [
+   "摘要裡整句畫成黃色",
+   "The whole sentence in the abstract highlighted in yellow"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "b7": {
+  "alt": [
+   "畫線旁邊寫了「瑜伽」",
+   "The comment “yoga” beside the highlight"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "c1": {
+  "alt": [
+   "Obsidian 第一個畫面，建立新的儲存庫",
+   "The first Obsidian screen with Create new vault"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "c2": {
+  "alt": [
+   "儲存庫名稱填「研究筆記」，位置選「文件」",
+   "The vault name Research Notes and its location in Documents"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "c3": {
+  "alt": [
+   "剛建好、還是空的「研究筆記」",
+   "The new, empty Research Notes vault"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "c4": {
+  "alt": [
+   "檔案清單上面的新增筆記按鈕",
+   "The new note button above the file list"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "d1": {
+  "alt": [
+   "設定精靈第 1 步，研究生論文和下面比較長的按鈕",
+   "Setup step 1 with Thesis and the longer button"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "d2": {
+  "alt": [
+   "ZotMax 按鈕選單裡的「設定精靈…」",
+   "Setup Wizard… in the ZotMax button menu"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "d3": {
+  "alt": [
+   "設定精靈第 2 步，Obsidian 和「選擇資料夾…」",
+   "Setup step 2 with Obsidian and Choose Folder…"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "d4": {
+  "alt": [
+   "選資料夾的視窗，選到「研究筆記」",
+   "A folder window with Research Notes selected"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "d5": {
+  "alt": [
+   "設定精靈寫著「是 Obsidian vault」",
+   "Setup showing that the folder is an Obsidian vault"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "d6": {
+  "alt": [
+   "設定精靈第 3 步，「先不用 AI」",
+   "Setup step 3 with No AI for now"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "d7": {
+  "alt": [
+   "設定精靈第 4 步，選取的是 Hsu，按「同步這一篇」",
+   "Setup step 4 with Hsu selected and Sync This Paper"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "d8": {
+  "alt": [
+   "設定精靈顯示「已寫入 Obsidian」",
+   "Setup showing Written to Obsidian"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "d9": {
+  "alt": [
+   "設定精靈第 5 步，「完成」",
+   "Setup step 5 with Finish"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "e1": {
+  "alt": [
+   "ZotMax 選單，AI 筆記裡的「同步但不呼叫 AI」",
+   "The ZotMax menu with Sync Without AI under AI notes"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "e2": {
+  "alt": [
+   "Obsidian 裡 Hsu 那則筆記",
+   "The Hsu note in Obsidian"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "e3": {
+  "alt": [
+   "「我的劃線」裡的句子、註解和頁碼連結",
+   "The highlighted sentence, comment and page link in the note"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "e4": {
+  "alt": [
+   "在「我的筆記」下面打字",
+   "Typing under the My Notes heading"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "e5": {
+  "alt": [
+   "第二條畫線進來了，自己寫的問題還在",
+   "A second highlight has arrived and the question is still there"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ },
+ "e6": {
+  "alt": [
+   "在 Obsidian 搜尋「瑜伽」，找到 Hsu 那則筆記",
+   "Searching Obsidian and finding the Hsu note"
+  ],
+  "marks": [
+   [],
+   []
+  ]
+ }
+}

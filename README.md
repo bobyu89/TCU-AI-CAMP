@@ -51,7 +51,7 @@ Obsidian 線上課以 90 分鐘為主，`/workshop/obsidian/#short-agenda` 保�
 
 ## 一篇文章，三個工具
 
-60 分鐘，48 頁。從一篇護理研究出發，在 Zotero 畫線、在 Obsidian 寫下問題，再用 ZotMax 同步。最後用自己的關鍵字回到原文，下載第一份 Markdown 文獻筆記。
+60 分鐘，上課 49 頁，另有課後延伸 4 頁。先看做好的筆記，再一次裝好 Zotero、Obsidian、ZotMax，收一篇護理研究、畫一句，同步到 Obsidian，寫下自己的問題，最後用「瑜伽」找回來。標「真的操作」的頁面一頁一個動作，標「練習」的頁面不會動到電腦。
 
 | 語言 | 互動投影 | 簡報下載 | 逐頁講稿 |
 | --- | --- | --- | --- |
@@ -60,9 +60,9 @@ Obsidian 線上課以 90 分鐘為主，`/workshop/obsidian/#short-agenda` 保�
 
 在 GitHub 檔案頁選 **Download raw file**。把 HTML 存到電腦後用瀏覽器開啟，按 **P** 另開講者視窗，按 **M** 選頁，按 **G** 看森林地圖，按 **F** 全螢幕。PowerPoint 的備忘稿也有每頁的時間、講稿、示範和備案。PDF 和 PowerPoint 會顯示練習解答，帶互動時請先開 HTML。
 
-課前先看[講師準備與時間表](public/nursing-lab/tcu/00-Start-here.txt)，下載[雙語練習包](public/nursing-lab/tcu/TCU-demo.zip)及 [Hsu 等人（2024）的公開文章](https://pmc.ncbi.nlm.nih.gov/articles/PMC11918503/)。練習包內含 RIS 書目和示例筆記。簡報裡的同步和搜尋是課堂模擬，不會讀寫本機文獻庫。第 48 頁可以下載自己寫的筆記，請在重新整理或關閉前儲存。
+課前先看[講師準備與時間表](public/nursing-lab/tcu/00-Start-here.txt)，下載[雙語練習包](public/nursing-lab/tcu/TCU-demo.zip)及 [Hsu 等人（2024）的公開文章](https://pmc.ncbi.nlm.nih.gov/articles/PMC11918503/)。練習包內含 RIS 書目和示例筆記。簡報裡的同步和搜尋是課堂模擬，不會讀寫本機文獻庫。第 49 頁可以下載自己寫的筆記，請在重新整理或關閉前儲存。
 
-**English** · See the [facilitator checklist and running order](public/nursing-lab/tcu/00-Start-here.txt). Download the raw HTML and open it in a browser. Press **P** for the timed script, **M** for contents, **G** for the chapter map, or **F** for full screen. The [practice kit](public/nursing-lab/tcu/TCU-demo.zip) includes a reference and sample notes. The simulations work offline. Save your own note on slide 48 before closing the file.
+**English** · See the [facilitator checklist and running order](public/nursing-lab/tcu/00-Start-here.txt). Download the raw HTML and open it in a browser. Press **P** for the timed script, **M** for contents, **G** for the chapter map, or **F** for full screen. The [practice kit](public/nursing-lab/tcu/TCU-demo.zip) includes a reference and sample notes. The simulations work offline. Save your own note on slide 49 before closing the file.
 
 ## 有哪些內容
 
@@ -164,9 +164,9 @@ npm run check:learning
 - 學習流程檢查涵蓋答錯重試、語言切換與閱讀位置、課堂紀錄、續課、以前的自學版紀錄、勾選、專案、徽章、下載檔名、手機工具列、匯出和離線檔。離線測試只讓瀏覽器載入指定的 HTML 檔並封鎖其他請求。
 - `dist/downloads/` 有 7 套、共 14 份 HTML。建置時會把每份教材的檔案大小寫進 `dist/learn/sizes.json`，下載連結旁的大小從這裡來。簡報的樣式、翻頁、操作圖和內嵌練習跟著存進檔案。外部網站、第三方服務與進階連線示範仍需網路。個人學習地圖和背包請從網站開啟，下載的檔案不會和網站同步進度。
 
-### 單獨更新 48 頁文獻筆記課
+### 單獨更新文獻筆記課
 
-`src/data/forest-workshop/course.txt` 每頁依序是頁碼、中文五行與英文五行。五行分別為標題、投影片說明、講稿、示範動作和備案。`build.mjs` 管理插圖、頁面秒數、操作圖和引用。`npm run build` 會重建兩個單檔 HTML、Markdown 講稿和練習包。請保留原來的操作截圖和正式網站 QR code。
+`src/data/forest-workshop/course.txt` 每頁有代號、章、秒數、版面、插圖、截圖代號和來源，接著是中文與英文的內容，欄位說明寫在檔案開頭。頁碼自動計算，增減頁後要一起改 `campus.ts` 的頁數與任務頁碼、`core.js` 的書籤對照和 `coach.js` 的範圍。操作圖放在 `shots/`，檔名是代號，做法見 [shots/README.txt](src/data/forest-workshop/shots/README.txt)。還沒有截圖的步驟會先用舊圖或示意圖。`npm run build` 會重建兩個單檔 HTML、Markdown 講稿和練習包。請保留原來的操作截圖和正式網站 QR code。
 
 需要 Node.js 24、Chromium、LibreOffice、Noto Sans/Serif CJK TC，以及 Python 的 `python-docx`、`Pillow` 和 `PyMuPDF`。下列指令只更新這堂課的投影及講稿。`--compact` 用於剛從 Chromium 匯出的投影 PDF。
 

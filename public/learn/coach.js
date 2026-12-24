@@ -118,7 +118,7 @@
   const ranges = {
     slides: [[12,"message"],[19,"choose"],[22,"layers"],[24,"file"],[33,"explain"],[38,"research"]],
     studio: [[6,"file"],[11,"layers"],[22,"gallery"],[25,"story"],[29,"review"]],
-    talk: [[5,"retrieve"],[12,"manager"],[14,"paper"],[19,"vault"],[24,"markdown"],[29,"retrieve"],[30,"verify"],[31,"plugin"],[34,"sync"],[37,"plugin"],[39,"vault"],[40,"key"],[41,"paper"],[44,"sync"],[45,"verify"],[48,"retrieve"]],
+    talk: [[4,"retrieve"],[6,"verify"],[9,"vault"],[18,"plugin"],[25,"paper"],[29,"vault"],[31,"plugin"],[35,"vault"],[36,"key"],[41,"sync"],[42,"retrieve"],[43,"verify"],[47,"sync"],[49,"retrieve"],[51,"manager"],[52,"markdown"],[53,"verify"]],
     tools: [[1,"paper"]],
     robot: [[6,"scope"],[7,"attach"],[16,"scope"],[17,"search"],[18,"attach"],[23,"verify"],[26,"report"],[28,"attach"]],
     handout: [[1,"attach"]],
@@ -226,7 +226,9 @@
     const key = active?.unit || (app.material ? unit : last?.unit || course.missions[0].unit);
     const page = active?.page || (app.material ? app.page : last?.page || 1);
     const pageHelp = key === unit && page === app.page && !selected && window.TcuClass?.help;
-    const [check, ask] = pageHelp || hints[ranges[key]?.find(([end]) => page <= end)?.[1] || "verify"];
+    const [hint, ask] = pageHelp || hints[ranges[key]?.find(([end]) => page <= end)?.[1] || "verify"];
+    // The literature deck carries its own “what to check” line for every slide.
+    const check = key === unit && page === app.page && !selected && window.TcuSlideHelp?.(page) || hint;
     const name = active ? word(active.title) : titleHere(key,page);
     const context = [word(units[key].label), app.locationText(key,page), name].filter(Boolean).join(" · ");
     const body = dialog(t("我跟不上","Help me catch up"));

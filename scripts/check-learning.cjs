@@ -191,26 +191,22 @@ async function practice(page,root) {
   }
   console.log("✓ Both agendas, Markdown practice, contextual help, 48 workshop and 13 follow-up steps");
 
-  await go("nursing-lab/tcu/slides/?lang=en#44");
+  await go("nursing-lab/tcu/slides/?lang=en#43");
   await page.locator("#question").fill(sample);
-  await click("[data-act=second]");
   await switchLanguage(page);
   assert.equal(await page.locator("#question").inputValue(),sample);
-  assert.equal(await page.locator(".slip .new").count(),1);
   await switchLanguage(page);
-  await page.evaluate(()=>go(46));
-  await page.locator("#query").fill("yoga");
-  await click('[data-act=result][data-v="1"]');
-  assert.ok((await page.locator("#inside").innerText()).includes(sample));
-  assert.equal(await page.locator("#inside mark").innerText(),"yoga");
-  await page.keyboard.press("Escape");
-  await page.locator("#query").fill("abcxyz");
-  assert.match(await page.locator("#found").innerText(),/No match/);
+  // The question carries on to the drawn note and the take-home file.
+  await page.evaluate(()=>go(49));
+  assert.ok((await page.locator(".activity .hand").innerText()).includes(sample));
+  await page.evaluate(()=>go(6));
+  await click('[data-select="1"]');
+  assert.equal(await page.locator(".term.hit").innerText(),"yoga");
   await click("header [data-act=kit]");
   const pack = await download(page,"#inside [data-act=pack]");
   assert.ok(pack.equals(fs.readFileSync("dist/nursing-lab/tcu/TCU-demo.zip")));
   assert.ok(pack.includes("TCU-Demo-EN/Hsu 2024.md"));
-  console.log("✓ Teacher demo, sync, language, local search, bilingual practice pack");
+  console.log("✓ Teacher demo, question, language, source exercise, bilingual practice pack");
 
   for (const key of ["assistant","literature","obsidian"]) {
     await go("courses/"+key+"/?lang=zh#project");
@@ -285,21 +281,36 @@ async function continuity(browser,root) {
     })));
     await go("nursing-lab/tcu/slides/?lang=zh");
     await page.locator("#tcu-note button").first().click();
-    assert.equal(await page.evaluate(()=>TCU.page),44);
+    assert.equal(await page.evaluate(()=>TCU.page),46);
+    await page.evaluate(()=>go(43));
     await page.locator("#question").fill("My temporary question");
+    await page.evaluate(()=>go(46));
     await switchLanguage(page);
     await page.locator("[data-tcu-help]").click();
-    assert.match(await page.locator(".tcu-context").innerText(),/44 \/ 48.*sync/i);
+    assert.match(await page.locator(".tcu-context").innerText(),/46 \/ 53.*sync/i);
     await page.locator(".tcu-row button").first().click();
-    assert.equal(await page.evaluate(()=>TCU.page),43);
+    assert.equal(await page.evaluate(()=>TCU.page),45);
     await page.reload();
     const saved = await page.evaluate(()=>TCU.state("literature"));
-    assert.equal(saved.positions.talk,43);
-    assert.equal(saved.positions.talkPages,48);
+    assert.equal(saved.positions.talk,45);
+    assert.equal(saved.positions.talkPages,53);
     assert.equal(saved.fields[0],"My own source");
     assert.equal(saved.checks[1],true);
     assert.equal(await page.evaluate(()=>TCU.lang),"en");
     assert.ok(!await page.evaluate(()=>JSON.stringify(localStorage).includes("My temporary question")));
+  });
+  // The 48-slide edition kept its sync exercise on slide 44.
+  visit({},async (page,go) => {
+    await go("courses/literature/?lang=zh");
+    await page.evaluate(() => localStorage.setItem("tcu.learning.v1.literature",JSON.stringify({
+      last:{unit:"talk",page:44,time:1},positions:{talk:44,talkPages:48},checks:{0:true}
+    })));
+    await go("nursing-lab/tcu/slides/?lang=zh");
+    await page.locator("#tcu-note button").first().click();
+    assert.equal(await page.evaluate(()=>TCU.page),46);
+    const saved = await page.evaluate(()=>TCU.state("literature"));
+    assert.equal(saved.positions.talkPages,53);
+    assert.equal(saved.checks[0],true);
   });
   // Opening a cover must offer the bookmark, not replace it.
   for (const viewport of [{width:390,height:844},{width:1366,height:768}]) {

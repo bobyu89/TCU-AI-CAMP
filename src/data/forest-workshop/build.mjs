@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import JSZip from 'jszip'
 import {speakerScript} from './speaker.mjs'
 import {courses} from '../campus.ts'
+import {readShots,standIn} from './shots.mjs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -10,33 +11,16 @@ const root = path.join(here, '../../..')
 const out = path.join(root, 'public/nursing-lab/tcu')
 const read = f => fs.readFileSync(path.join(here,f),'utf8')
 const write = (f,data) => fs.writeFileSync(path.join(out,f),data)
-const timing = [
-  [55,80,75,80,70],
-  [50,55,65,55,90,45,125,125,110],
-  [50,55,60,75,90,70,70,60,70,120],
-  [55,60,50,60,60,65,70],
-  [65,85,90],
-  [80,100,80,85,75,65,70,115,90,100,100],
-  [65,55,60]
-]
 const chapters = [
-  ['那句話在哪裡？','Finding the lost sentence'],
-  ['文獻管理','Reference management'],
-  ['研究筆記','A notebook for research'],
-  ['我為什麼做 ZotMax','Why I built ZotMax'],
-  ['三個工具的分工','How the tools work together'],
-  ['跟著做一遍','Your first sync'],
-  ['找回原文','Back to the paper']
+  ['找不到那句話','The lost sentence'],
+  ['做好的筆記','The finished note'],
+  ['裝好三個工具','Install three tools'],
+  ['收一篇，畫一句','One paper, one highlight'],
+  ['接起來，同步','Connect and sync'],
+  ['一個月後找得回來','Find it a month later'],
+  ['延伸，課後再看','Extras for after class']
 ]
-const art = [
- 'hero','pile','field3','lab1','lab0',
- 'shelves0','shelves3','shelves2','shelves3','shelves1','shelves1','shelves0','shelves3','lab3',
- 'writing0','writing3','writing1','writing0','writing3','lab2','writing0','writing1','writing2','lab2',
- 'memory0','return0','memory2','memory1','writing2','return2','memory3',
- 'link0','link1','link2',
- 'field0','link3','field0','writing0','field1','field2','lab3','link2','field3','return1','return2',
- 'lab4','return3','lab5'
-]
+const slidesURL='https://tcu-ai-camp.pages.dev/nursing-lab/tcu/slides/'
 const zot='https://www.zotero.org/', obs='https://help.obsidian.md/', git='https://github.com/bobyu89/ZotMax/', guide=git+'blob/main/docs/guide/'
 const refs={
  site:['正式網站','Course website','https://bobyu89.github.io/personal-website/nursing-lab/tcu/'],
@@ -61,35 +45,40 @@ const refs={
  read:['閱讀與評讀','Reading guide',guide+'5-read.md'],
  faq:['常見問題','Troubleshooting',guide+'faq.md']
 }
-const sources=[
- '','','','','paper','start','end','ntu','start','end word storage','migrate','zot','paper doi','paper pdf',
- 'paper','intro','tag','obs','intro','md','md','tag link','md','tag',
- '','','','','tag','paper','project','read','setup','setup',
- 'max setup','setup','setup','setup','setup','setup faq','paper','read setup','read','read','paper setup','paper','paper','paper doi'
-]
-const shots = {
- 9:['zt-01-home'],12:['zm-01-zotero-win','zm-01-zotero-mac'],13:['zm-14-wand','zm-15-library'],14:['yoga'],
- 18:['zm-02-obsidian-win','zm-02-obsidian-mac','ob-01-welcome'],19:['ob-02-vault','ob-03-first-open'],
- 20:['md-head-reading'],31:['ws-toolbar'],
- 35:['zm-03-zotmax-release'],36:['zm-04-tools-menu','zm-05-gear','zm-06-pick-xpi','zm-07-installed'],
- 37:['ws-wiz1'],38:['ws-wiz2','ws-ob-picker'],41:['yoga','zm-15-library'],
- 42:['ws-wiz4','ws-toolbar'],43:['note','ws-note1'],44:['note'],
- 45:['zm-19-manual-ai','zm-20-pasted','zm-21-saved'],46:['yoga'],48:['yoga']
-}
-const times=timing.flatMap((sec,chapter)=>sec.map(duration=>({chapter,duration})))
+// course.txt keeps every page's words, layout and time together. Pages are
+// addressed by name, so adding one never means renumbering the exercises.
+const keys={T:'title',W:'where',B:'body',S:'see',N:'stuck',K:'script',A:'action',H:'help'}
+const views=['splash','hero','lab','sheet','wide'], kinds=['story','play','do']
 let elapsed=0
-const pages=read('course.txt').trim().split(/\r?\n\s*\r?\n/).map((entry,i)=>{
- const lines=entry.split(/\r?\n/)
- const n=i+1
- if (+lines.shift()!==n||lines.length!==10) throw Error('Expected a number and ten lines for slide '+n)
- const lang=[0,5].map(j=>({title:lines[j],body:lines[j+1],script:lines[j+2],action:lines[j+3],help:lines[j+4]}))
- const page={n, ...times[i],start:elapsed,lang,art:art[i],shots:shots[n]||[],links:sources[i].split(' ').filter(Boolean)}
+const pages=read('course.txt').split(/\r?\n/).filter(l=>!l.startsWith('# ')&&l!=='#').join('\n').trim().split(/\n(?=\[)/).map((entry,i)=>{
+ const [head,...rest]=entry.trim().split('\n')
+ const [,id,chapter,seconds,view,kind,extra]=head.match(/^\[(\w+)\] (\d) (\d+) (\w+) (\w+)(.*)$/)||[]
+ if(!id||!views.includes(view)||!kinds.includes(kind))throw Error('Check the heading '+head)
+ const option=Object.fromEntries(extra.trim().split(/\s+/).map(x=>x.split('=')))
+ const lang=rest.join('\n').split('\n--\n').map(block=>{
+  const words=Object.fromEntries(block.trim().split('\n').map(l=>{
+   if(!keys[l[0]]||l[1]!==' ')throw Error(id+' has an unknown line: '+l)
+   return [keys[l[0]],l.slice(2).trim()]
+  }))
+  words.help||=words.stuck
+  for(const k of ['title','body','script','action','help',...(kind==='do'?['where','see','stuck']:[])])if(!words[k])throw Error(id+' needs '+k)
+  return words
+ })
+ if(lang.length!==2)throw Error(id+' needs both languages')
+ const page={id,n:i+1,chapter:chapter-1,duration:+seconds,start:elapsed,view,kind,lang,art:option.art,shot:option.shot||'',links:(option.links||'').split(',').filter(Boolean)}
  elapsed+=page.duration
  return page
 })
-if(elapsed!==3600||pages.length!==48||art.length!==48||sources.length!==48) throw Error('Check timing, pages, art or source links')
-const materials={chapters,pages,refs}
-if(process.argv[2]==='--meta'&&process.argv[3])fs.writeFileSync(process.argv[3],JSON.stringify(materials))
+const numbers=Object.fromEntries(pages.map(p=>[p.id,p.n]))
+for(const p of pages)for(const t of p.lang)for(const k in t)t[k]=t[k].replace(/\{(\w+)\}/g,(_,id)=>{
+ if(!numbers[id])throw Error(p.id+' points to a missing page '+id)
+ return numbers[id]
+})
+const last=pages.findIndex(p=>p.chapter===chapters.length-1)
+if(elapsed!==3600||pages.some((p,i)=>i&&(p.chapter<pages[i-1].chapter||p.chapter>pages[i-1].chapter+1))||pages.slice(last).some(p=>p.duration)) throw Error('Check timing and chapter order: '+elapsed+' seconds')
+if(pages.length!==courses.literature.units.talk.pages) throw Error('Update the page count in campus.ts to '+pages.length)
+for(const p of pages)for(const k of p.links)if(!refs[k])throw Error(p.id+' has an unknown source '+k)
+const materials={chapters,pages,refs,classPages:last}
 const asset=(file)=>{
  const mime={woff:'font/woff',jpg:'image/jpeg',webp:'image/webp',png:'image/png',svg:'image/svg+xml',zip:'application/zip'}[file.split('.').pop()]
  return 'data:'+mime+';base64,'+fs.readFileSync(file).toString('base64')
@@ -111,12 +100,27 @@ for (const file of fs.readdirSync(kitDir, {recursive:true}).sort()) {
 }
 write('TCU-demo.zip',await zip.generateAsync({type:'nodebuffer',compression:'DEFLATE'}))
 write('TCU-demo-en.zip',await englishZip.generateAsync({type:'nodebuffer',compression:'DEFLATE'}))
-const assets={qr:asset(path.join(out,'qr.svg')),pack:asset(path.join(out,'TCU-demo.zip'))}
-for(const name of new Set([...art,...Object.values(shots).flat()])){
- const file=name==='yoga'?'yoga.jpg':name==='note'?'note.png':name+'.webp'
+const assets={qr:asset(path.join(out,'qr.svg')),open:asset(path.join(out,'slides-qr.svg')),pack:asset(path.join(out,'TCU-demo.zip'))}
+const picture=name=>{
+ const file=name==='yoga'?'yoga.jpg':name+'.webp'
  const location=name.startsWith('zm-')?'zotmax':/^(ob|md|ws|zt)-/.test(name)?'obsidian-course':''
  assets[name]=asset(name==='hero'?path.join(out,'forest.webp'):location?path.join(root,'public/img',location,file):path.join(here,'art',file))
 }
+for(const name of new Set([...pages.map(p=>p.art),'yoga','zm-19-manual-ai','zm-20-pasted','zm-21-saved']))picture(name)
+// Per language: [image, caption, alternative text]. No image means a drawn sketch.
+const shotOf=readShots(path.join(here,'shots')), shots={}, waiting=[]
+for(const id of new Set(pages.map(p=>p.shot).filter(Boolean))){
+ const {files,alt,marks}=shotOf(id), old=standIn[id]
+ shots[id]=[0,1].map(l=>{
+  if(files[l]){assets[id+(l?'-en':'')]=asset(files[l]);return [id+(l?'-en':''),marks[l],alt[l]]}
+  if(l&&files[0]&&old){assets[id]=asset(files[0]);return [id,'Screenshot in Chinese. The buttons are in the same places.',alt[1]]}
+  if(old){picture(old[0]);return [old[0],old[1+l],alt[l]]}
+  return ['','',alt[l]]
+ })
+ if(!files[0])waiting.push(id)
+}
+Object.assign(materials,{shots,slidesURL})
+if(process.argv[2]==='--meta'&&process.argv[3])fs.writeFileSync(process.argv[3],JSON.stringify(materials))
 const shell=read('shell.html')
 const js=[speakerScript.toString(),read('activities.js'),read('player.js')].join('\n')
 const css=read('style.css').replace(/@@([\w.-]+)/g,(_,f)=>asset(path.join(here,'art',f)))
@@ -142,3 +146,4 @@ for(const lang of [0,1]){
  write(lang?'slides/en.html':'slides/index.html',html)
 }
 console.log('Forest workshop · 2 × '+pages.length+' slides · '+elapsed/60+' minutes')
+if(waiting.length)console.log('Waiting for screenshots: '+waiting.join(' '))

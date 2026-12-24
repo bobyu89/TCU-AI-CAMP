@@ -5,7 +5,7 @@ Explore a finished example
 Extract this ZIP on your computer. In Obsidian choose “Open folder as vault” and select TCU-Demo-EN. Open Teaching, then follow [[Hsu 2024]]. You can also read the .md files with a text editor. These hand-written examples point to the public paper. Links back to a local Zotero PDF only appear after you sync your own record.
 
 Build your own note
-1. Install the Zotero 10 desktop app and Obsidian. Install ZotMax from its .xpi file in Zotero. Only use a release you trust.
+1. Install the Zotero desktop app and Obsidian. The download is now Zotero 11, and version 10 also works. Install ZotMax from its .xpi file in Zotero. Only use a release you trust.
 2. Import Hsu-2024.ris via File → Import in Zotero OR enter 10.1155/2024/8544725 using the identifier wand. Check for Hsu and 2024. Import once.
 3. Open https://pmc.ncbi.nlm.nih.gov/articles/PMC11918503/ and download the permitted PDF. Drag it onto the Hsu record if it is missing. The PDF is not included in this kit.
 4. Open the PDF inside Zotero. Find yoga on page 1 in the Results section of the abstract. Highlight the sentence and add a comment in your own words.
