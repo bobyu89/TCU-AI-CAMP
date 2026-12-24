@@ -2822,6 +2822,71 @@
         #book .audience .say { text-align: center; max-width: 41em; margin: 0.2em auto 0.6em; }
         #book .supplies .tick { margin-block: 0; }
       }
+      /* Slide 1: address and QR. Slide 24: two routes and the save steps. */
+      .openRow { display: flex; align-items: center; justify-content: center; gap: 1.5em; width: 100%; }
+      #book .openRow .formats { width: 76%; }
+      .joinCard { width: 17em; flex-shrink: 0; padding: 0.9em 1em 0.8em; background: #fffdf7; border: 0.13em solid #4631bd; border-radius: 0.8em; box-shadow: 0.3em 0.35em #bdaef0; text-align: center; }
+      .joinCard b { display: block; line-height: 1.4; color: var(--ink); }
+      .joinCard b { font-size: 1.25em; }
+      .qr { display: block; width: 13em; margin: 0.4em auto 0; }
+      #book .opening { gap: 0.9em; }
+      #book .opening h1 { font-size: 4.5em; }
+      :lang(en) #book .opening h1 { font-size: 3.8em; }
+      .joinLine strong span { white-space: nowrap; }
+      #book .joinLine { display: flex; align-items: center; justify-content: center; gap: 1em; font-size: 1.55em; }
+      .joinLine strong { font-size: 1.24em; color: var(--blue); letter-spacing: 0.01em; background: linear-gradient(transparent 62%, var(--gold) 62% 92%, transparent 92%); }
+      #book .audience { padding-block: 0.6em; }
+      #book .audience .actors svg { width: 88%; }
+      :lang(en) .broken :is(b, q) { font-size: 1.36em; }
+      #book .layers .window { min-height: 0; }
+      #book .closing .clay { width: 72%; margin-top: 0; }
+      #book .layers h2 { margin-top: 0.15em; }
+      :lang(en) #book .sentence p { font-size: 1.58em; }
+      #book .makeFour { grid-template-columns: 38% 58%; grid-template-rows: 1fr auto; gap: 0.9em 4%; align-content: center; padding-block: 0.9em; }
+      #book .makeFour h2 { font-size: 3.1em; margin: 0.18em 0 0.2em; }
+      #book .makeFour > div > p { font-size: 1.5em; line-height: 1.5; }
+      #book .makeFour .tabs { margin: 0.7em 0 0.8em; }
+      #book .makeFour .tabs button { font-size: 1.5em; }
+      .steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: 0.55em; }
+      .steps li { counter-increment: step; position: relative; padding-left: 2.1em; font-size: 1.55em; line-height: 1.45; font-weight: 600; }
+      .steps li:before { content: counter(step); position: absolute; left: 0; top: 0.05em; width: 1.45em; height: 1.45em; display: grid; place-items: center; border-radius: 50%; background: var(--blue); color: #fff; font-size: 0.95em; font-weight: 800; line-height: 1; }
+      #book .steps textarea { font-size: 1em; }
+      #book .steps .field { font-size: 1em; margin: 0 0 0.3em; }
+      #book .makeFour .cta { margin-top: 0.9em; }
+      .guide { background: #fff; border: 0.12em solid #5a46a344; border-radius: 0.9em; padding: 0.9em 1.5em 0.7em; box-shadow: 0.3em 0.4em 0 #d7cef8; }
+      .guide h3 { font-size: 1.85em; margin: 0; }
+      .guide .steps { margin: 0.6em 0 0.7em; gap: 0.28em; }
+      .guide .steps li { font-size: 1.46em; }
+      #book .draft .guide .art { width: 46%; margin: 0 auto 1em; }
+      .osPick { gap: 0.3em; }
+      .osPick button { font-size: 1.35em; padding: 0.25em 0.8em; border: 0.1em solid var(--blue); color: var(--blue); }
+      .osPick [aria-pressed="true"] { background: var(--blue); color: #fff; }
+      .saveSketch { display: block; width: 100%; max-height: 22em; object-fit: contain; font-family: inherit; }
+      .sketchNote .aside { margin: 0; }
+      #book .sketchNote .textBtn { font-size: 1.35em; padding: 0.2em; }
+      .broken { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 1.6em; padding: 0.8em 1.5em; background: linear-gradient(#fff4c0, #fff6d3); box-shadow: 0.25em 0.3em #eee4c0; }
+      .broken b, .broken q { font-size: 1.5em; line-height: 1.45; }
+      .broken q { font-weight: 700; color: var(--blue); }
+      .broken small { display: block; font-size: 1.3em; color: var(--gray); }
+      .broken button { flex-shrink: 0; }
+      .broken .tick { margin: 0; flex-shrink: 0; }
+      #book .canWrite { font-size: 1.42em; min-height: 0; margin-top: 1.1em; text-wrap: wrap; }
+      .canWrite b { color: var(--blue); }
+      .must { font-style: normal; font-size: 0.82em; font-weight: 800; margin-left: 0.7em; padding: 0.1em 0.6em; border-radius: 1em; background: #ffdf62; color: #4a2f00; white-space: nowrap; }
+      @media (max-aspect-ratio: 6/5) {
+        .openRow { flex-direction: column; }
+        #book .openRow .formats { width: 100%; }
+        .joinCard { width: 100%; padding: 1em; }
+        #book .closing .clay { width: 52%; }
+        .joinCard .qr, .joinCard br { display: none; }
+        #book .opening h1 { font-size: 3.1em; }
+        :lang(en) #book .opening h1 { font-size: 2.7em; }
+        #book .joinLine { flex-direction: column; gap: 0.4em; font-size: 1.4em; }
+        .joinLine strong { font-size: 1.1em; }
+        #book .makeFour { grid-template-columns: 100%; grid-template-rows: none; gap: 1.8em; }
+        .guide { padding: 1.2em; }
+        .broken { flex-direction: column; align-items: flex-start; gap: 0.9em; }
+      }
     </style>
   </head>
   <body>
@@ -2875,8 +2940,8 @@
           [5, 20, T("研究表達力", "Communication")],
           [13, 15, T("認識 HTML", "HTML slides")],
           [20, 20, T("AI 實作", "Making slides")],
-          [25, 20, T("九種展示", "Nine techniques")],
-          [34, 15, T("研究小專案", "Your project")],
+          [25, 10, T("九種展示", "Nine techniques")],
+          [34, 25, T("研究小專案", "Your project")],
         ];
         const names = T(
           [
@@ -2902,8 +2967,8 @@
             "我也做得到嗎？",
             "需要準備什麼？",
             "讓按鈕動起來",
-            "把需求說清楚",
-            "做出四頁草稿",
+            "把指令說清楚",
+            "做出四頁練習",
             "比較圖表",
             "數字揭曉",
             "時間軸",
@@ -2942,8 +3007,8 @@
             "Can I do this?",
             "Getting ready",
             "Making a button work",
-            "A specific request",
-            "Four-slide draft",
+            "A specific prompt",
+            "Four practice slides",
             "Comparisons",
             "Reveal a number",
             "Timeline",
@@ -3005,6 +3070,9 @@
           defense = false,
           closing = -1,
           asking = false;
+        // Slide 24: which route (AI or the built-in example) and which computer. Not saved.
+        let route = null,
+          os = /Mac/.test(navigator.platform) && navigator.maxTouchPoints < 2 ? 1 : 0;
         let lectureWindow = null,
           mediaId = null,
           playing = false,
@@ -3178,8 +3246,8 @@
         }
         const langNote = () =>
           T(
-            "只用虛構資料，請勿輸入個資或病歷。",
-            "Use fictional data only. Never enter personal or patient information.",
+            "題目可以是自己的，病人資料不能放，還沒公開的研究先問過規定。",
+            "Your own topic is fine. No patient information. Check the rules before using unpublished research.",
           );
         const savedNote = () =>
           app.available
@@ -3190,8 +3258,62 @@
             ? ""
             : `<label class="tick"><input type="checkbox" data-manual="${index}" ${app.stats("html").checks[index] ? "checked" : ""}>${T("我完成這個練習了", "I’ve done this exercise")}</label>`;
         }
+        // Printed address and QR for this deck. The code is inline so the offline copy needs no extra file.
+        const address = "tcu-ai-camp.pages.dev/class/" + T("slides", "slides-en");
+        const qrCode = () =>
+          '<svg class="qr" viewBox="0 0 ' + T(37, 41) + ' ' + T(37, 41) + '" role="img" aria-label="QR code　' + address + '" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h99v99H0z"/><path fill="#21194e" d="' +
+          T(
+            "M4 4h7v1h-7zM14 4h4v1h-4zM21 4h2v1h-2zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM17 5h1v1h-1zM20 5h2v1h-2zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h4v1h-4zM18 6h1v1h-1zM20 6h1v1h-1zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h4v1h-4zM17 7h1v1h-1zM19 7h3v1h-3zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h1v1h-1zM15 8h3v1h-3zM22 8h3v1h-3zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM12 11h4v1h-4zM19 11h1v1h-1zM4 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM17 12h5v1h-5zM24 12h3v1h-3zM29 12h3v1h-3zM5 13h3v1h-3zM9 13h1v1h-1zM12 13h1v1h-1zM16 13h4v1h-4zM23 13h1v1h-1zM27 13h2v1h-2zM30 13h2v1h-2zM6 14h2v1h-2zM9 14h4v1h-4zM15 14h2v1h-2zM19 14h4v1h-4zM25 14h1v1h-1zM27 14h2v1h-2zM5 15h4v1h-4zM11 15h2v1h-2zM16 15h1v1h-1zM18 15h2v1h-2zM23 15h3v1h-3zM27 15h1v1h-1zM29 15h1v1h-1zM5 16h1v1h-1zM7 16h1v1h-1zM10 16h1v1h-1zM14 16h2v1h-2zM19 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM26 16h2v1h-2zM32 16h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM12 17h2v1h-2zM19 17h5v1h-5zM26 17h1v1h-1zM28 17h1v1h-1zM31 17h2v1h-2zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h5v1h-5zM18 18h4v1h-4zM25 18h6v1h-6zM4 19h1v1h-1zM7 19h3v1h-3zM13 19h1v1h-1zM15 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM24 19h5v1h-5zM30 19h1v1h-1zM32 19h1v1h-1zM5 20h1v1h-1zM8 20h3v1h-3zM13 20h1v1h-1zM16 20h4v1h-4zM21 20h1v1h-1zM24 20h2v1h-2zM27 20h1v1h-1zM29 20h2v1h-2zM4 21h1v1h-1zM6 21h2v1h-2zM12 21h1v1h-1zM14 21h3v1h-3zM19 21h2v1h-2zM22 21h3v1h-3zM26 21h3v1h-3zM30 21h3v1h-3zM4 22h3v1h-3zM8 22h4v1h-4zM13 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM19 22h3v1h-3zM23 22h1v1h-1zM29 22h1v1h-1zM32 22h1v1h-1zM4 23h1v1h-1zM6 23h2v1h-2zM11 23h3v1h-3zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM24 23h2v1h-2zM28 23h1v1h-1zM4 24h1v1h-1zM10 24h2v1h-2zM14 24h1v1h-1zM16 24h3v1h-3zM21 24h1v1h-1zM23 24h6v1h-6zM30 24h3v1h-3zM12 25h2v1h-2zM16 25h1v1h-1zM19 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h2v1h-2zM4 26h7v1h-7zM14 26h2v1h-2zM17 26h1v1h-1zM19 26h2v1h-2zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h3v1h-3zM4 27h1v1h-1zM10 27h1v1h-1zM13 27h4v1h-4zM18 27h2v1h-2zM23 27h2v1h-2zM28 27h1v1h-1zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM13 28h3v1h-3zM17 28h4v1h-4zM23 28h7v1h-7zM31 28h1v1h-1zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM13 29h3v1h-3zM19 29h2v1h-2zM23 29h1v1h-1zM25 29h1v1h-1zM29 29h2v1h-2zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM15 30h1v1h-1zM19 30h3v1h-3zM25 30h7v1h-7zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM18 31h2v1h-2zM22 31h1v1h-1zM26 31h1v1h-1zM28 31h3v1h-3zM32 31h1v1h-1zM4 32h7v1h-7zM12 32h3v1h-3zM17 32h2v1h-2zM21 32h3v1h-3zM26 32h5v1h-5z",
+            "M4 4h7v1h-7zM13 4h2v1h-2zM16 4h1v1h-1zM18 4h2v1h-2zM21 4h5v1h-5zM27 4h1v1h-1zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h2v1h-2zM16 5h1v1h-1zM19 5h2v1h-2zM22 5h1v1h-1zM24 5h2v1h-2zM27 5h2v1h-2zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM18 6h3v1h-3zM23 6h1v1h-1zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM22 7h1v1h-1zM26 7h1v1h-1zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM15 8h1v1h-1zM17 8h2v1h-2zM21 8h1v1h-1zM23 8h1v1h-1zM25 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM14 9h4v1h-4zM19 9h1v1h-1zM23 9h2v1h-2zM26 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM13 11h1v1h-1zM15 11h2v1h-2zM18 11h1v1h-1zM21 11h2v1h-2zM26 11h1v1h-1zM28 11h1v1h-1zM5 12h3v1h-3zM9 12h2v1h-2zM13 12h3v1h-3zM17 12h3v1h-3zM21 12h7v1h-7zM34 12h2v1h-2zM6 13h1v1h-1zM8 13h1v1h-1zM12 13h2v1h-2zM15 13h1v1h-1zM18 13h3v1h-3zM22 13h3v1h-3zM27 13h1v1h-1zM30 13h2v1h-2zM33 13h2v1h-2zM36 13h1v1h-1zM10 14h1v1h-1zM12 14h2v1h-2zM16 14h4v1h-4zM21 14h1v1h-1zM24 14h1v1h-1zM26 14h3v1h-3zM30 14h4v1h-4zM36 14h1v1h-1zM6 15h2v1h-2zM9 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM16 15h5v1h-5zM24 15h1v1h-1zM26 15h1v1h-1zM28 15h1v1h-1zM30 15h2v1h-2zM33 15h1v1h-1zM36 15h1v1h-1zM4 16h1v1h-1zM7 16h2v1h-2zM10 16h2v1h-2zM13 16h2v1h-2zM16 16h2v1h-2zM19 16h2v1h-2zM22 16h2v1h-2zM26 16h4v1h-4zM31 16h3v1h-3zM6 17h1v1h-1zM11 17h5v1h-5zM17 17h5v1h-5zM23 17h1v1h-1zM25 17h1v1h-1zM31 17h1v1h-1zM34 17h2v1h-2zM10 18h4v1h-4zM16 18h2v1h-2zM20 18h1v1h-1zM23 18h2v1h-2zM28 18h1v1h-1zM30 18h2v1h-2zM34 18h1v1h-1zM6 19h3v1h-3zM11 19h1v1h-1zM15 19h1v1h-1zM18 19h2v1h-2zM21 19h1v1h-1zM24 19h7v1h-7zM32 19h3v1h-3zM5 20h1v1h-1zM8 20h3v1h-3zM12 20h2v1h-2zM21 20h7v1h-7zM29 20h2v1h-2zM32 20h3v1h-3zM6 21h4v1h-4zM14 21h1v1h-1zM16 21h2v1h-2zM19 21h2v1h-2zM22 21h1v1h-1zM25 21h3v1h-3zM30 21h1v1h-1zM32 21h2v1h-2zM36 21h1v1h-1zM7 22h4v1h-4zM14 22h2v1h-2zM19 22h2v1h-2zM22 22h1v1h-1zM25 22h1v1h-1zM29 22h4v1h-4zM34 22h2v1h-2zM4 23h1v1h-1zM6 23h1v1h-1zM12 23h2v1h-2zM15 23h1v1h-1zM17 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM26 23h3v1h-3zM30 23h1v1h-1zM32 23h1v1h-1zM35 23h2v1h-2zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h3v1h-3zM16 24h1v1h-1zM19 24h3v1h-3zM23 24h1v1h-1zM25 24h1v1h-1zM28 24h1v1h-1zM33 24h2v1h-2zM4 25h3v1h-3zM12 25h1v1h-1zM17 25h1v1h-1zM21 25h3v1h-3zM25 25h1v1h-1zM27 25h1v1h-1zM30 25h2v1h-2zM33 25h2v1h-2zM36 25h1v1h-1zM7 26h4v1h-4zM12 26h1v1h-1zM14 26h4v1h-4zM19 26h1v1h-1zM21 26h1v1h-1zM25 26h1v1h-1zM27 26h4v1h-4zM32 26h2v1h-2zM35 26h2v1h-2zM5 27h2v1h-2zM9 27h1v1h-1zM11 27h5v1h-5zM21 27h1v1h-1zM27 27h1v1h-1zM29 27h1v1h-1zM31 27h3v1h-3zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h2v1h-2zM15 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM26 28h1v1h-1zM28 28h5v1h-5zM35 28h2v1h-2zM12 29h3v1h-3zM17 29h7v1h-7zM28 29h1v1h-1zM32 29h2v1h-2zM4 30h7v1h-7zM16 30h5v1h-5zM23 30h2v1h-2zM27 30h2v1h-2zM30 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h3v1h-3zM16 31h1v1h-1zM18 31h2v1h-2zM22 31h1v1h-1zM24 31h2v1h-2zM27 31h2v1h-2zM32 31h5v1h-5zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM14 32h1v1h-1zM17 32h3v1h-3zM21 32h3v1h-3zM25 32h8v1h-8zM34 32h3v1h-3zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM12 33h2v1h-2zM16 33h2v1h-2zM19 33h1v1h-1zM21 33h1v1h-1zM24 33h1v1h-1zM26 33h3v1h-3zM31 33h1v1h-1zM33 33h1v1h-1zM35 33h2v1h-2zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM12 34h2v1h-2zM15 34h1v1h-1zM17 34h3v1h-3zM21 34h2v1h-2zM24 34h2v1h-2zM28 34h1v1h-1zM30 34h2v1h-2zM33 34h2v1h-2zM4 35h1v1h-1zM10 35h1v1h-1zM12 35h2v1h-2zM15 35h5v1h-5zM21 35h2v1h-2zM26 35h1v1h-1zM28 35h1v1h-1zM30 35h3v1h-3zM36 35h1v1h-1zM4 36h7v1h-7zM15 36h2v1h-2zM18 36h6v1h-6zM25 36h1v1h-1zM27 36h1v1h-1zM32 36h3v1h-3z",
+          ) +
+          '"/></svg>';
+        // Slot h1: set the path of a real Notepad "Save as" picture here and it replaces the drawing on slide 24.
+        const shots = { h1: "" };
+        const mark = (letter, x, y) =>
+          `<circle cx="${x}" cy="${y}" r="13" fill="#e9802d" stroke="none"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" stroke="none">${letter}</text>`;
+        function saveSketch() {
+          const mac = os === 1;
+          if (!mac && shots.h1)
+            return `<img class="saveSketch" src="${shots.h1}" alt="${T("記事本的另存新檔視窗", "The Notepad Save as window")}">`;
+          const word = (x, y, text, more = "") => `<text x="${x}" y="${y}" stroke="none" fill="#2b2156" font-size="17" ${more}>${text}</text>`;
+          const box = (x, y, w, h, fill = "#fff", more = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${fill}" ${more}/>`;
+          const ring = 'stroke="#e9802d" stroke-width="4"';
+          const code = `<g stroke="#b3a5e6" stroke-width="4"><path d="M24 104h92m-80 17h70m-70 17h104m-92 17h64m-76 17h92m-80 17h50"/></g>`;
+          const rows = mac
+            ? [[T("儲存為", "Save As"), "first.html"]]
+            : [
+                [T("檔案名稱", "File name"), "first.html"],
+                [T("存檔類型", "Save as type"), T("所有檔案", "All files")],
+                [T("編碼", "Encoding"), "UTF-8"],
+              ];
+          const dialog = rows
+            .map(
+              ([name, value], i) =>
+                word(210, 88 + i * 38, name, 'font-weight="700"' + T("", ' style="font-size:15.5px"')) +
+                box(322, 67 + i * 38, 176, 30, "#fff", ring) +
+                word(334, 88 + i * 38, value, 'font-weight="700"') +
+                mark("ABC"[i], 512, 82 + i * 38),
+            )
+            .join("");
+          return `<svg class="saveSketch" viewBox="0 0 740 250" role="img" aria-label="${mac ? T("示意圖：在「文字編輯」把檔案儲存成 first.html，再點兩下打開", "Drawing: save first.html in TextEdit, then double-click it") : T("示意圖：記事本另存新檔。檔案名稱 first.html，存檔類型選所有檔案，編碼選 UTF-8，再點兩下打開", "Drawing: Notepad Save as. File name first.html, type All files, encoding UTF-8. Then double-click the file")}" fill="none" stroke="#3c317a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+ ${box(6, 14, 260, 224, "#fffdf7")}<path d="M6 48h260"/>${word(20, 38, mac ? T("文字編輯", "TextEdit") : T("記事本", "Notepad"), 'font-weight="800"')}${word(20, 72, mac ? T("檔案　格式", "File　Format") : T("檔案　編輯", "File　Edit"), 'font-size="14"')}<path d="M6 82h260" stroke-width="1.5"/>${code}
+ ${box(198, 24, 336, 206, "#eeeaff")}${word(214, 50, mac ? T("儲存", "Save") : T("另存新檔", "Save as"), 'font-weight="800"')}
+ ${dialog}
+ ${mac ? box(214, 112, 284, 62, "#fff") + word(228, 137, T("要使用哪個副檔名？", "Which extension?"), 'style="font-size:15px"') + box(368, 140, 120, 28, "#fff", ring) + word(381, 160, T("使用 .html", "Use .html"), 'style="font-size:15px" font-weight="700"') + mark("B", 512, 154) : ""}
+ ${box(402, 188, 96, 32, "#4631bd")}<text x="450" y="210" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" stroke="none">${mac ? T("儲存", "Save") : T("存檔", "Save")}</text>
+ <path d="M546 126h26m-10-10 10 10-10 10" stroke="#e9802d" stroke-width="5"/>
+ <path d="M612 52h44l22 22v66h-66z" fill="#fff"/><path d="M656 52v22h22" fill="#ffdf62"/><path d="m627 108-9 9 9 9m35-18 9 9-9 9m-13-22-10 26" stroke="#4631bd"/>
+ <text x="645" y="166" text-anchor="middle" font-size="18" font-weight="800" fill="#2b2156" stroke="none">first.html</text>
+ <path d="m666 100 5 34 8-10 12-1z" fill="#ffdf62"/><path d="m692 88 9-9m-3 20 12-2" stroke="#e9802d" stroke-width="4"/>
+ <text x="645" y="196" text-anchor="middle" font-size="18" font-weight="700" fill="#b3540c" stroke="none">${T("點兩下打開", "Double-click")}</text></svg>`;
+        }
+        const brokenLine = () =>
+          T(
+            "我按下按鈕，畫面沒有反應，我預期會出現答案。請修好，並給我完整的新檔案。",
+            "I clicked the button and nothing happened. I expected the answer to appear. Please fix it and give me the complete new file.",
+          );
         const cardFooter = (s) => '<small class="aside">' + s + "</small>";
-        const tipButton = () => button("prompt", icon("copy") + T("查看給 AI 的需求", "Get the AI request"), "textBtn");
+        const tipButton = () => button("prompt", icon("copy") + T("回家用：給 AI 的指令", "For later: the AI prompt"), "textBtn");
         const saveButtons = () =>
           cta(
             button("preview", icon("play") + T("預覽", "Preview")),
@@ -3278,8 +3400,8 @@
         }
         const task = () =>
           T(
-            "我是護理研究生，要向指導教授報告追蹤進度。請把下列虛構資料做成一份可離線開啟的四頁 HTML 簡報。依序呈現研究問題、追蹤人數、資料限制、下一步討論。用 100 個小人表示結果，附上可切換的表格。100 人參加衛教研究，三個月後 75 人完成追蹤。請勿推測未完成的原因或衛教成效。",
-            "I am a nursing graduate student reporting to my advisor. Create four offline HTML slides from this fictional study. Cover the question, follow-up counts, limitations and next steps. Let me switch between 100 icons and a table. Of 100 participants in a patient education study, 75 completed three-month follow-up. Do not infer reasons for missing data or effects of education.",
+            "我是護理研究生，要向指導教授報告追蹤進度。請把下列虛構資料做成一份可離線開啟的四頁 HTML 簡報。依序呈現研究問題、追蹤人數、資料限制、下一步討論。用 100 個小人表示結果，附上可切換的表格。每頁要有上一頁、下一頁按鈕。100 人參加衛教研究，三個月後 75 人完成追蹤。請勿推測未完成的原因或衛教成效。",
+            "I am a nursing graduate student reporting to my advisor. Create four offline HTML slides from this fictional study. Cover the question, follow-up counts, limitations and next steps. Let me switch between 100 icons and a table. Put Back and Next buttons on every slide. Of 100 participants in a patient education study, 75 completed three-month follow-up. Do not infer reasons for missing data or effects of education.",
           );
 
         function avatar(i) {
@@ -3387,7 +3509,7 @@
         // Keep both languages together, including on the downloaded copy.
         const teaching = [
           [
-            "請全班舉手，聽兩位同學說說平常用什麼。點選其中一種，先不評好壞。投影只記住這台裝置的選擇。",
+            "先請大家打開電腦，輸入畫面上的網址，或用手機掃碼。確認每個人都看到這一頁，知道「下載」資料夾在哪裡，也試按一次「我跟不上」。接著請全班舉手，聽兩位同學說說平常用什麼。點選其中一種，先不評好壞。",
             "兩個人都選 PPT，原因一定一樣嗎？",
             "可以同時準備兩種格式嗎？",
             "想想上台時要操作什麼，會後要留下什麼。",
@@ -3429,13 +3551,13 @@
             "先比對原文中的對象、數字、研究設計和限制。",
           ],
           [
-            "先用一句話介紹虛構案例，招募 100 人，三個月後 75 人完成追蹤。再各選一位同學扮演教授、委員與護理長。先讀問題，邀請大家試答，再看示範。也可以延伸到病人、家屬與管理者。",
+            "先用一句話介紹虛構案例，招募 100 人，三個月後 75 人完成追蹤。說明完成追蹤是還聯絡得到、有收到資料。再各選一位同學扮演教授、委員與護理長。先讀問題，邀請大家試答，再看示範。也可以延伸到病人、家屬與管理者。",
             "面對這位聽眾，你最希望他記得哪一句？",
             "研究資料都一樣，為什麼要調整說法？",
             "研究事實維持相同，先回答每位聽眾最關心的問題。",
           ],
           [
-            "給大家半分鐘寫一句話。請同桌聽完後轉述，看看有沒有抓到同一個重點。",
+            "給大家半分鐘寫一句話。有題目寫自己的，沒有就用衛教案例。病人資料不能放，還沒公開的研究先問過規定。請同桌聽完後轉述，看看有沒有抓到同一個重點。",
             "有了要帶走的一句話，接下來怎麼帶他們走到這裡？",
             "有三個重點怎麼選？",
             "先選最能影響對方下一步判斷的那一個。",
@@ -3507,31 +3629,31 @@
             "先練習說清楚按在哪裡、按下後要看到什麼。",
           ],
           [
-            "請大家找出下載資料夾和瀏覽器。沒有 AI 帳號的同學可用課內範例完成練習。",
+            "請大家找出下載資料夾和瀏覽器。沒有 AI 帳號的同學，範例在第 24 頁。",
             "接下來只認識一張網頁的三個部分。",
             "我只有手機，也能跟著練嗎？",
             "可以先用手機操作範例。若系統只提供檔案預覽，請改用瀏覽器或電腦開啟。",
           ],
           [
-            "由左至右開啟三層。前兩步按鈕還沒有動作。第三步按揭曉，再請學生回答第一關。",
-            "知道按鈕需要的動作後，怎麼把需求交代給 AI？",
+            "由左至右開啟三層。前兩步按鈕還沒有動作。第三步按揭曉，再請學生回答第一關。告訴大家英文不用背，會說「按了沒反應」就夠了。這題答對才能完成最後的驗收，答錯可以重選。",
+            "知道按鈕需要的動作後，怎麼跟 AI 說？",
             "按鈕看得見，為什麼按了沒反應？",
             "切到第三層，再測試揭曉和收起。",
           ],
           [
-            "先看簡短版，請同學找出缺的資訊。再看完整要求，指出聽眾、頁數、資料與不可推測的事。",
+            "先看簡短版，請同學找出缺的資訊。再看完整的指令，指出聽眾、頁數、資料與不可推測的事。",
             "拿到結果後，要怎麼存檔、怎麼試？",
             "AI 每次產生的內容不一樣怎麼辦？",
             "指定聽眾、頁數、已知數字和互動方式，再核對輸出。",
           ],
           [
-            "示範改標題、預覽、下載並用瀏覽器開啟 first.html。到第二頁試按表格。課內版是固定的離線範例。",
-            "手邊有第一份草稿後，我們走一圈九種展示，各挑一個適合自己的做法。",
-            "開啟後只看到程式文字怎麼辦？",
-            "確認副檔名是 .html，前後沒有夾著說明文字或多餘的反引號。",
+            "先說清楚兩條路選一條，這四頁不用交。慢慢示範一次有 AI 的做法：回第 23 頁複製，貼給 AI，把整段程式碼貼進記事本，另存成 first.html，存檔類型選「所有檔案」，再點兩下打開。沒有 AI 的人改標題、試播、下載 practice-4pages.html。最後唸一次「我按下按鈕，畫面沒有反應，我預期會出現答案」，請做出來怪怪的人照這句請 AI 修。",
+            "四頁練習先放一邊。接著看九種展示，看過就好，喜歡的記下頁碼。",
+            "打開後只看到一長串文字怎麼辦？",
+            "多半是存成 .html.txt 了。回記事本重存一次，存檔類型選「所有檔案」。",
           ],
           [
-            "另設一個分組的虛構情境。先看人數，換到比率再問一次。分母不同，排名會改變。",
+            "九種展示一共 10 分鐘，每頁大約一分鐘，今天只看不做。另設一個分組的虛構情境。先看人數，換到比率再問一次。分母不同，排名會改變。",
             "如果只留一個關鍵數字，怎麼讓大家知道它的來源？",
             "甲組人數比較多，為什麼完成率較低？",
             "分別以 60 人和 40 人當分母。40/60 約為 66.7%，35/40 是 87.5%。",
@@ -3579,46 +3701,46 @@
             "讀字幕或由講者口述。拖動進度可以重看任何一幕。",
           ],
           [
-            "這是預先寫好的模擬追問。請同學先回答，再按選項看解釋。強調要評估因果還需要合適的研究設計。",
-            "現在把最有用的一種互動帶進你的研究。",
+            "這是預先寫好的模擬追問。請同學先回答，再按選項看解釋。這題答對才能完成最後的驗收，答錯可以重選。強調要評估因果還需要合適的研究設計。",
+            "看完九種，換你做自己的五頁。",
             "完成追蹤等於有改善嗎？",
             "這組資料只記錄誰有追蹤資料，沒有前後的健康結果。",
           ],
           [
-            "先填研究題目，再選其餘四個欄位。時間有限可用範例補空白。提醒只用虛構資料，下載備份才方便換裝置。",
+            "這一段共 25 分鐘。這頁留 8 分鐘。先說剛才的四頁放一邊，這五格才是今天要上台的。自己寫第 1 格題目和第 4 格結果，再按「用範例補空白」。補上的是衛教案例，和自己的題目不一樣沒關係，試講時說一聲就好，回家再換掉。沒有資料就寫預期，沒有題目就用課堂案例。病人姓名、病歷號、真的收案資料都不能寫。",
             "哪一個互動最能幫聽眾看懂這五頁？",
             "寫到一半怎麼帶回家繼續？",
-            "按備份，換裝置後在這一頁按還原。備份與可播放的 HTML 是不同檔案。",
+            "按「下載備份檔」，回家在這一頁按「打開備份檔」。備份檔和可以播放的 HTML 是不同的檔案。",
           ],
           [
-            "選一種互動，按預覽，實際按一下。第 1 頁有目錄，另兩種互動在第 4 頁。",
-            "作品能播放後，來練習應付追問。",
+            "這頁 3 分鐘。點名稱就選好了，按預覽實際按一下。第 1 頁有目錄，另兩種互動在第 4 頁。再請大家按 HTML ↓，打開下載的檔案翻到最後一頁。",
+            "下一頁的口試練習留到回家做，直接翻到第 37 頁上台。",
             "PDF 為什麼不能點開互動？",
             "PDF 保留可閱讀的文字。需要現場操作請開 HTML。",
           ],
           [
-            "先從三種角度挑一題試答。複製陪練需求到慣用的 AI，等它追問後自己回答。不得貼入真實病歷。",
+            "這頁是回家練習，用十秒介紹就好。回家先挑一題試答，再按「複製陪練指令」貼到平常用的 AI，等它追問後自己回答。病人資料不能貼。",
             "接下來讓同學當聽眾，完整試講一次。",
             "我怕被問到沒做的分析，怎麼回答？",
             "說清楚已知的事、目前不知道的事，以及能如何確認。",
           ],
           [
-            "兩人一組。試講者按播放並啟動三分鐘計時。聽者最後說出記得的一句話，再一起核對五項檢查。",
+            "這頁 11 分鐘。兩人一組，每人講三分鐘，聽的人用一分鐘說出記得的一句話，再交換。最後三分鐘一起核對五項檢查。",
             "回到第一頁，如果要再報告一次，你會怎麼選？",
             "我的作品還沒準備好，從哪裡修？",
-            "到第 34 頁看五欄是否都有內容，35 頁預覽，試講後再完成五項檢查。",
+            "到第 34 頁看五格是不是都有內容，第 35 頁預覽，試講後再勾完五項檢查。",
           ],
           [
-            "比對開場和結尾的選擇。改或不改都請學生說明理由。未完成的步驟可直接點選補做。",
+            "最後 3 分鐘。比對開場和結尾的選擇，改或不改都請學生說說理由。三項沒做完的人，按旁邊的按鈕會帶到還沒做的那一頁。用學校電腦的人，先到第 34 頁下載備份檔再離開。",
             "收尾時，請同學用一句話說出這個工具能幫聽眾理解什麼，下載自己的作品。",
             "為什麼還不能驗收？",
-            "檢查第 22、33 頁的測驗，第 34 頁的五欄和第 37 頁的五個勾選。",
+            "檢查第 22、33 頁的測驗，第 34 頁的五格和第 37 頁的五個勾選。",
           ],
         ];
 
         const teachingEN = [
           [
-            "Ask for a show of hands. Hear two choices, then click one. The selection stays on this device.",
+            "Ask everyone to open their computer and type the address, or scan the code with a phone. Check that everyone can see this page, knows where Downloads is and has tried the “Help” button. Then ask for a show of hands. Hear two choices and click one.",
             "Would two people choose PPT for the same reason?",
             "Can I combine formats?",
             "Think of the live talk and what you want to leave behind.",
@@ -3660,13 +3782,13 @@
             "Check participants, numbers, design and limitations against the paper.",
           ],
           [
-            "Introduce the fictional case in one sentence. It enrolled 100 people, and 75 completed follow-up at three months. Invite three volunteers to represent the advisor, examiner and head nurse. Ask how the question changes for families or managers.",
+            "Introduce the fictional case in one sentence. It enrolled 100 people, and 75 completed follow-up at three months, meaning they could be reached and gave data. Invite three volunteers to represent the advisor, examiner and head nurse. Ask how the question changes for families or managers.",
             "What one message should this listener keep?",
             "Why change my wording if the facts stay the same?",
             "Keep the facts. Prioritize the listener’s question.",
           ],
           [
-            "Give everyone thirty seconds to write. Have a partner restate the message.",
+            "Give everyone thirty seconds to write. Use your own topic, or the education case if you have none. No patient information, and ask about the rules for unpublished research. Have a partner restate the message.",
             "Which steps help your audience reach that point?",
             "Which of my three points comes first?",
             "Choose the one that informs your listener’s next decision.",
@@ -3738,13 +3860,13 @@
             "Say where to click and what should happen next.",
           ],
           [
-            "Find the Downloads folder and browser. Students without AI access can use the example.",
+            "Find the Downloads folder and browser. Students without AI access can use the example on slide 24.",
             "Meet the three layers of a page.",
             "Can I use my phone?",
             "Try the demo. If a file viewer blocks interaction, open it in a browser or on a computer.",
           ],
           [
-            "Add layers in order. Try Reveal on the third layer and answer Check 1.",
+            "Add layers in order. Try Reveal on the third layer and answer Check 1. Nobody needs to memorize the names. The final review needs the right answer here, and students can try again.",
             "How can we explain the desired behavior to AI?",
             "Why is the button visible but inactive?",
             "Switch to the third layer, then test Reveal and Hide.",
@@ -3756,13 +3878,13 @@
             "Specify the audience, slide count, verified numbers and interactions. Verify the output.",
           ],
           [
-            "Change the title. Preview, save first.html and open it in a browser. Test the table on slide 2. The example works without AI.",
-            "Explore nine ways to present evidence.",
-            "What if the browser shows code?",
-            "Check the .html extension and remove any surrounding prose or code fences.",
+            "Explain that there are two routes and nobody hands these four slides in. Slowly show the AI route once. Copy from slide 23, paste into AI, paste the code into Notepad, save as first.html with the type set to All files, then double-click it. Without AI, change the title, preview and download practice-4pages.html. Read the “I clicked the button and nothing happened” sentence aloud and have people use it to ask AI for a fix.",
+            "Put the four slides aside. Next come nine techniques. Just look and note the pages you like.",
+            "What if I only see a long block of text?",
+            "It was probably saved as .html.txt. Save it again in Notepad with the type set to All files.",
           ],
           [
-            "These fictional groups have different denominators. Compare counts and rates before discussing the difference.",
+            "The nine techniques take 10 minutes, about a minute each. Today is for looking. These fictional groups have different denominators. Compare counts and rates before discussing the difference.",
             "Where does a single number come from?",
             "Why is A’s rate lower?",
             "40/60 is about 66.7%. 35/40 is 87.5%.",
@@ -3810,40 +3932,40 @@
             "Read the captions aloud and scrub to replay the scenes.",
           ],
           [
-            "Invite a spoken response before selecting an answer. Assessing causality would also require an appropriate study design.",
-            "Take one useful interaction into your project.",
+            "Invite a spoken response before selecting an answer. The final review needs the right answer, and students can try again. Assessing causality would also require an appropriate study design.",
+            "You have seen all nine. Now make your own five slides.",
             "Does follow-up mean improvement?",
             "You have participation counts, without measures of change.",
           ],
           [
-            "Enter a topic and four more sections. Fill only blank fields with the example if needed. Use fictional data and back up the draft.",
+            "This part takes 25 minutes, with 8 on this slide. Put the four practice slides aside. These five boxes become today’s talk. Write box 1, the question, and box 4, the findings, then press Fill the rest. The sample text is about the class case, so it may not match your topic. Say so in the rehearsal and replace it at home. No data yet? Write what you expect. No topic? Use the class case. No patient names, chart numbers or real study data.",
             "Which interaction will make this easier to understand?",
             "How do I continue at home?",
-            "Save a backup and restore it here. The playable HTML is a separate file.",
+            "Press Download backup. At home, press Open backup on this slide. The playable HTML is a separate file.",
           ],
           [
-            "Preview your selection. The menu appears on slide 1. The other two modes use slide 4.",
-            "Now rehearse the questions.",
+            "Three minutes. Click a name to choose it, then preview. The menu appears on slide 1 and the other two on slide 4. Then have everyone press HTML ↓, open the file and go to its last slide.",
+            "Leave the next slide for home. Go straight to 37 and present.",
             "Why can’t I click the PDF?",
             "Use PDF for the text and HTML for interaction.",
           ],
           [
-            "Try an offline question first. Copy the request into an AI tool if desired. Never include real patient records.",
+            "This one is for home, so spend ten seconds on it. Try one question first, then copy the practice prompt into your AI tool. Never include patient information.",
             "Let a classmate listen to your complete talk.",
             "What if I am asked about an analysis I never ran?",
             "State the known facts, what is uncertain and how to check it.",
           ],
           [
-            "Play the talk in pairs. Start the three-minute timer. Ask the listener to repeat the point, then review all five items.",
+            "Eleven minutes. In pairs, each person talks for three minutes and the listener takes one minute to repeat the point. Swap. Use the last three minutes for the five checks.",
             "Would you present the same way next time?",
             "Where should I fix a missing step?",
-            "Check five fields on 34, preview on 35 and check off the rehearsal on 37.",
+            "Check the five boxes on 34, preview on 35, then tick the five items on 37.",
           ],
           [
-            "Compare the initial and final choices. Ask for a reason even when the choice is unchanged.",
+            "Last three minutes. Compare the first and final choices and ask for a reason, even when nothing changed. The button takes people to any unfinished step. On a school computer, download the backup on slide 34 before leaving.",
             "Name one thing your audience can now understand. Save your work.",
             "Why can’t I complete the review?",
-            "Check quizzes on 22 and 33, fields on 34 and five checks on 37.",
+            "Check the quizzes on 22 and 33, the boxes on 34 and the five checks on 37.",
           ],
         ];
         const notes = () => T(teaching, teachingEN)[n];
@@ -3851,15 +3973,15 @@
         const checks = () =>
           T(
             [
-              "五頁都回答了研究題目",
-              "資料與引用回到原文核對過",
+              "五頁都回答了研究題目。用範例補的那幾格，記得回家再改",
+              "資料與引用回到原文核對過。今天用虛構資料的人，確認五頁的數字前後一致就能勾",
               "有分清楚觀察結果、預期和限制",
               "按鈕、翻頁和離線檔都試過",
               "不含個資或可辨識的病人資料",
             ],
             [
-              "All five slides address my question",
-              "I verified data and citations",
+              "All five slides address my question (fix sample text at home)",
+              "I checked data and citations against the source. With fictional data, check that the numbers match across all five slides",
               "Results, expectations and limits are distinct",
               "I tested buttons, navigation and the offline file",
               "No personal or identifiable patient information",
@@ -3867,10 +3989,10 @@
           );
         function defenseRequest() {
           return T(
-            "請扮演護理研究所的口試委員。等我貼上只含虛構資料的研究簡報摘要後，請先問我「" +
+            "請扮演護理研究所的口試委員。等我貼上研究簡報的摘要後（裡面沒有病人資料），請先問我「" +
               examiners()[role][0] +
               "」。根據我的回答一次追問一件事，等我回答再往下問。最後指出哪一句話清楚，哪一句話缺少證據。請勿替我回答或補造事實。",
-            "Act as a nursing thesis examiner. Wait for a summary containing fictional data only. Start by asking, “" +
+            "Act as a nursing thesis examiner. Wait for me to paste a summary of my slides. It contains no patient information. Start by asking, “" +
               examiners()[role][0] +
               "” Follow up on one point at a time and wait for my answer. Finally, identify one clear statement and one claim needing evidence. Do not invent facts or answer for me.",
           );
@@ -3946,6 +4068,8 @@
                 "Check the items you have. No programming software is needed.",
               );
         }
+        // Boxes 1 and 4 are written in class, so Next goes there first.
+        const writeOrder = [0, 3, 1, 2, 4];
         function practicePage(draft) {
           const filled = draft.pages.filter((s) => s.trim()).length;
           const countChecks = draft.checks.filter(Boolean).length;
@@ -3956,58 +4080,61 @@
                   "你的研究希望回答哪一個問題？",
                   "你在臨床上發現什麼困難？",
                   "你準備怎麼收集資料？",
-                  "分清楚已知和預期，說明限制。",
+                  "你發現了什麼？還沒有資料，就寫「預期會看到……」。",
                   "對臨床照護有什麼意義？",
                 ],
                 [
                   "What question will you answer?",
                   "What problem did you notice in practice?",
                   "How will you collect data?",
-                  "Separate observations from expectations. State the limits.",
+                  "What did you find? No data yet? Write “I expect to see…”",
                   "What might this mean for care?",
                 ],
               );
+              const wroteBoth = filled < 5 && draft.pages[0].trim() && draft.pages[3].trim();
+              const nextButton = button("nextField", field === writeOrder.at(-1) ? T("選互動", "Interaction") : T("寫下一格", "Next box"), wroteBoth ? "outline" : "primary");
+              const fillButton = button("fill", T("用範例補空白", "Fill the rest"), wroteBoth ? "primary" : "outline");
               return `<section class="workshop editor"><div>${key(T("研究小專案　／　作品夾", "YOUR PROJECT　 /　 WORKSPACE"))}<h2>${T("五頁，說清楚<br><mark>你的研究。</mark>", "Your study<br><mark>in five slides.</mark>")}</h2>
- ${passage("案例練習到這裡，接下來換成你自己的研究。一次寫一欄，從題目一路寫到臨床意義。還沒有資料，就先寫預期結果。", "Now turn from the practice case to your own study. Fill in one field at a time. No data yet? Write what you expect to find.")}
- <div class="skillsList">${dims.names.map((s, i) => button("field" + i, numberLabel(i, "<span>" + s + "</span>") + '<i id="tick' + i + '">' + (draft.pages[i].trim() ? "✓" : "") + "</i>", "", sel(field === i))).join("")}</div>
- ${cardFooter(langNote())}</div>
+ ${passage("剛才的四頁先放一邊。把字填進這五格，網頁會自動排成五頁簡報，這份才是今天要上台的。今天自己寫第 1 格和第 4 格就好，其他按「用範例補空白」，回家再換成自己的。", "Put the practice slides aside. Fill in these five boxes and the page turns them into the five slides you’ll present today. Write 1 and 4 yourself, press Fill the rest, and replace the sample text at home.")}
+ <div class="skillsList">${dims.names.map((s, i) => button("field" + i, numberLabel(i, "<span>" + s + (i === 0 || i === 3 ? '<em class="must">' + T("今天寫", "Write today") + "</em>" : "") + "</span>") + '<i id="tick' + i + '">' + (draft.pages[i].trim() ? "✓" : "") + "</i>", "", sel(field === i))).join("")}</div></div>
  <div><div class="row between">${key(T("已填寫", "Written"))}<strong id="filled">${filled} / 5</strong></div>
  ${inputBox("workText", hints[field], draft.pages[field], dims.example[field], field === 0 ? 90 : 220, 4)}
- ${cardFooter(savedNote() + T("　·　編輯後請重新檢查", "　·　Recheck after edits"))}
- ${cta(button("nextField", field < 4 ? T("下一欄", "Next field") : T("選互動", "Interaction"), "primary"), button("fill", T("用範例補空白", "Fill blanks"), "outline"))}
- ${cta(button("preview", icon("play") + T("預覽", "Preview"), "textBtn"), button("exportDraft", T("備份", "Backup"), "textBtn"), button("importDraft", T("還原", "Restore"), "textBtn"), button("deleteDraft", T("清除", "Clear"), "textBtn"))}
+ ${cardFooter((app.available ? T("內容只存在這台電腦的這個瀏覽器。", "Your text is saved only in this browser on this computer.") : savedNote()) + T("改過內容，第 37 頁的五項要重新打勾。", " After an edit, tick the five items on slide 37 again."))}
+ ${cta(...(wroteBoth ? [fillButton, nextButton] : [nextButton, fillButton]))}
+ ${cta(button("preview", icon("play") + T("預覽", "Preview"), "textBtn"), button("exportDraft", T("下載備份檔", "Download backup"), "textBtn"), button("importDraft", T("打開備份檔", "Open backup"), "textBtn"), button("deleteDraft", T("全部刪掉", "Delete all"), "textBtn"))}
+ <p class="feedback canWrite">${T("<b>可以寫</b>你的題目、動機、打算怎麼做。沒有題目，就用課堂案例。<br><b>不能寫</b>病人姓名、病歷號、真的收案資料。還沒公開的研究先問過規定。", "<b>You can write</b> your topic, reasons and plan. No topic? Use the class case.<br><b>Never write</b> patient names, chart numbers or real study data. Ask about the rules before using unpublished research.")}</p>
  </div></section>`;
             }
             case 34: {
               const help = T(
                 [
-                  "第 1 頁會放四個入口，老師想先聽哪一段，就從那裡開始。每一頁都可以回到目錄，不怕找不到路。",
+                  "第 1 頁會放四個按鈕，通往第 2 到第 5 頁。老師想先聽哪一段，就從那裡開始。每一頁都可以回到目錄。",
                   "到第 4 頁先請大家預測，再點一下揭曉你寫的研究結果。",
                   "在第 4 頁插圖上加一則補充。按圖就能看到限制或提醒。",
                 ],
                 [
-                  "Slide 1 gets four links. Your advisor can start with any part, and every slide links back to the menu.",
+                  "Slide 1 gets four buttons that lead to slides 2 to 5. Your advisor can start with any part, and every slide links back to the menu.",
                   "Ask a question on slide 4. Select Reveal to see your findings.",
                   "Attach a note to the illustration on slide 4. Tap to read a limitation or reminder.",
                 ],
               );
               return `<section class="workshop addFeature"><div>${key(T("研究小專案　／　設計互動", "YOUR PROJECT　 /　 INTERACTION"))}<h2>${T("只選一個<br><mark>用得上的互動。</mark>", "Choose <mark>one useful interaction.</mark>")}</h2>
- ${passage("五頁的內容有了，再回想剛才看過的展示。這裡準備了三種可以直接加進作品，選一種最能幫聽眾看懂的就好。", "Your five slides have content. Think back to the demos. Three of them are ready to add here. Pick the one that best helps people follow your study.")}
+ ${passage("這三種可以直接加進作品，點名稱就選好了，按「預覽」看效果。先問再揭曉像第 26 頁，點圖看註記像第 31 頁。其他做法要另外請 AI 做。", "These three can go straight into your slides. Click a name to choose it, then press Preview. Ask then reveal is like slide 26, and image notes are like slide 31. For the others, ask AI to make a separate slide.")}
  ${picks("mode", dims.modes, draft.mode)}
  ${cta(button("edit", T("回去編輯", "Edit slides"), "textBtn"))}</div>
  <div>${draft.mode === 0 ? art("rehearse") : ""}
  <h3>${dims.modes[draft.mode]}</h3><p>${help[draft.mode]}</p>
  ${draft.mode === 0 ? "" : inputBox("workNote", draft.mode === 1 ? T("預測問題", "Question") : T("圖片註記", "Note"), draft.mode === 1 ? draft.note : draft.annotation, draft.mode === 1 ? dims.question : dims.note, 105, 2)}
- ${saveButtons()}${cardFooter(T("HTML 可互動，PDF 保留完整文字。", "HTML is interactive. PDF includes the text."))}</div></section>`;
+ ${saveButtons()}${`<p class="feedback">${T("按 HTML ↓，打開下載的檔案，翻到最後一頁。這樣第 37 頁的「離線檔」就能打勾。", "Press HTML ↓, open the downloaded file and go to the last slide. Then you can tick the offline file on slide 37.")}</p>`}</div></section>`;
             }
             case 35:
               return `<section class="defense"><figure>${art("talk")}${hand(T("先自己回答，再看建議。", "Answer before opening the hint."))}</figure>
- <div>${key(T("研究小專案　／　模擬口試", "YOUR PROJECT　 /　 MOCK DEFENSE"))}
- <h2>${T("請 AI <mark>陪你練口試。</mark>", "Rehearse <mark>with AI.</mark>")}</h2>${passage("簡報做好了，接著練習被追問。這三題是口試常見的方向，先挑一題回答看看。", "Your slides are ready, so practice taking questions. Examiners often ask about these three areas. Pick one and try an answer.")}
+ <div>${key(T("回家練習　／　模擬口試", "TRY AT HOME　 /　 MOCK DEFENSE"))}
+ <h2>${T("請 AI <mark>陪你練口試。</mark>", "Rehearse <mark>with AI.</mark>")}</h2>${passage("這一頁留著回家練。這三題是口試常見的方向，先挑一題回答看看。", "Save this page for home. Examiners often ask about these three areas. Pick one and try an answer.")}
  ${tabs("exam", T(["研究動機", "證據", "臨床應用"], ["Motivation", "Evidence", "Practice"]), role)}
  <h3>${examiners()[role][0]}</h3>
- <p>${defense ? examiners()[role][1] : T("先不要看提示，試著把答案說出口。想多練幾輪，可以複製下方的需求，貼到你使用的 AI，請它一次問你一件事。", "Say your answer aloud before you open the hint. For more rounds, copy the request below into your AI tool and have it ask one thing at a time.")}</p>
- ${cta(button("defense", defense ? T("再答一次", "Retry") : T("看提示", "Hint"), "outline"), button("prompt", icon("copy") + T("複製陪練需求", "Practice request")))}
+ <p>${defense ? examiners()[role][1] : T("先不要看提示，試著把答案說出口。想多練幾輪，可以複製下方的指令，貼到你使用的 AI，請它一次問你一件事。", "Say your answer aloud before you open the hint. For more rounds, copy the prompt below into your AI tool and have it ask one thing at a time.")}</p>
+ ${cta(button("defense", defense ? T("再答一次", "Retry") : T("看提示", "Hint"), "outline"), button("prompt", icon("copy") + T("複製陪練指令", "Practice prompt")))}
  ${cardFooter(langNote())}</div></section>`;
             case 36:
               return `<section class="practice rehearsal"><figure>${art("rehearse")}${timerPanel()}${cta(button("preview", T("播放我的五頁", "Play my slides"), "textBtn"))}</figure>
@@ -4020,7 +4147,7 @@
        `<label class="tick"><input type="checkbox" data-check="${i}" ${draft.checks[i] ? "checked" : ""}>${s}</label>`,
    )
    .join("")}
- ${cardFooter(filled === 5 ? savedNote() : T("還有未填欄位，請回第 34 頁。", "Some fields are blank. Return to slide 34."))}
+ ${cardFooter(filled === 5 ? savedNote() : T("還有空格沒填，請回第 34 頁。", "Some boxes are blank. Return to slide 34."))}
  </div></section>`;
             case 37: {
               const labels = tools();
@@ -4038,9 +4165,9 @@
  ${labelsForClosing()}
  <p class="feedback">${closing < 0 ? T("再選一次，跟同學說說你的理由。和一開始一樣也沒關係。", "Choose again and tell a classmate why. The same answer is fine.") : T("你現在選了", "Now you chose ") + [...labels, "HTML"][closing] + T("。這個選擇能幫聽眾看懂什麼？", ". What can your audience understand more easily?")}</p></div>
  <div>${art("screen")}<h3>${T("我的研究簡報", "My research slides")}</h3>
- <p>${T("完成", "Written ") + filled + T(" / 5 頁　·　通過 ", " / 5　·　Quizzes ") + draft.passed.filter(Boolean).length + "/2　·　" + T("檢查 ", "Checks ") + countChecks + "/5"}</p>
+ <p>${T("五頁寫好 ", "Slides written ") + filled + T("/5、兩題小測驗 ", "/5, quizzes ") + draft.passed.filter(Boolean).length + T("/2（第 22、33 頁）、上台前檢查 ", "/2 (slides 22 and 33), preflight checks ") + countChecks + T("/5（第 37 頁）。", "/5 (slide 37).") + (draft.finished ? "" : T("三項都完成，按鈕就會亮。", " Finish all three and the button lights up."))}</p>
  ${cta(nextStep, button("graduate", draft.finished ? T("已完成驗收 ✓", "Review passed ✓") : T("完成作品驗收", "Complete review"), "primary", todo.length || draft.finished ? "disabled" : ""))}
- ${saveButtons()}</div></section>`;
+ ${saveButtons()}${cardFooter(T("回家想請 AI 做，就用第 23、24 頁的方法。用學校電腦的人，先到第 34 頁下載備份檔再走。", "Want AI to build it at home? Use slides 23 and 24. On a school computer, download your backup on slide 34 before you leave."))}</div></section>`;
             }
           }
         }
@@ -4100,8 +4227,8 @@
             if (
               !confirm(
                 T(
-                  "還原會取代這份作品和課堂練習。確定要還原嗎？",
-                  "Restore will replace the current project and practice. Continue?",
+                  "打開備份檔，會蓋掉現在這份作品和課堂練習。確定要打開嗎？",
+                  "Opening the backup will replace your current project and practice. Continue?",
                 ),
               )
             )
@@ -4119,7 +4246,7 @@
             field = 0;
             render();
           } catch {
-            alert(T("請選擇本課第 34 頁備份的 research-draft.json。", "Choose research-draft.json from slide 34."));
+            alert(T("請選第 34 頁下載的備份檔，檔名是 research-draft.json。", "Choose the backup you downloaded on slide 34, named research-draft.json."));
           }
         }
 
@@ -4304,7 +4431,7 @@
               [
                 "比較圖表",
                 "哪一組完成得比較好？",
-                "草稿有了，接下來看九種展示，邊看邊想，哪一種最能幫聽眾看懂你的研究。先從比較圖表開始。假設參加的人分成兩組，甲組招募 60 人、完成 40 人，乙組招募 40 人、完成 35 人。先看人數，再切到比例，你的答案會變嗎？",
+                "接下來有九種展示，看過就好，今天不用做。喜歡的記下頁碼，回家再把「給 AI 的指令」貼給 AI，它會另外做出一張投影片。先從比較圖表開始。假設參加的人分成兩組，甲組招募 60 人、完成 40 人，乙組招募 40 人、完成 35 人。先看人數，再切到比例，你的答案會變嗎？",
                 "把兩組追蹤資料做成橫條圖。甲組完成 40/60、乙組 35/40。可切換人數與各組完成率。比例從 0 到 100%，標明各組分母，不推論因果。",
               ],
               [
@@ -4353,14 +4480,14 @@
                 "即時問答",
                 "「所以有 75% 的人改善了？」",
                 "最後一種是即時問答，用來確認大家有沒有讀對數字。這一路我們都在看 75%，假設口試委員聽完之後這樣問你，你會怎麼回應？",
-                "用虛構的三個月追蹤案例設計一道可重試的選擇題。100 人中 75 人完成追蹤。針對每個選項給回饋，區分追蹤率和衛教成效。",
+                "用虛構的三個月追蹤案例設計一道可重試的選擇題。100 人中 75 人完成追蹤。針對每個選項給回饋，區分追蹤完成率和衛教成效。",
               ],
             ],
             [
               [
                 "Compare groups",
                 "Which group did better?",
-                "You have a draft. Here come nine ways to show your work. As you go, ask which would best help people follow your study. We start with comparing groups. Suppose participants were in two groups. In A, 40 of 60 completed follow-up. In B, 35 of 40 did. Look at counts, then rates. Does your answer change?",
+                "Here come nine ways to show your work. Just look today. Note the page numbers you like, and at home paste the AI prompt below into your AI tool. It makes a separate slide. We start with comparing groups. Suppose participants were in two groups. In A, 40 of 60 completed follow-up. In B, 35 of 40 did. Look at counts, then rates. Does your answer change?",
                 "Build a horizontal bar chart for 40/60 in A and 35/40 in B. Toggle counts and rates. Show denominators and a 0–100% rate scale. Avoid causal claims.",
               ],
               [
@@ -4420,7 +4547,7 @@
               return bars(true);
             case 1:
               return `<div class="revealNumber"><div class="row">${art("search")}</div><b class="big">${["100", "75", "75%"][ratio]}</b><h3>${T(["一開始招募的人數", "三個月後完成的人數", "75 ÷ 100 ＝ 75%"], ["Participants enrolled", "Three-month completions", "75 ÷ 100 = 75%"])[ratio]}</h3>
- ${button("moreRatio", icon(ratio === 2 ? "reset" : "next") + T(["看完成人數", "看完成率", "重來一次"], ["Show completions", "Show rate", "Replay"])[ratio])}</div>`;
+ ${button("moreRatio", icon(ratio === 2 ? "reset" : "next") + T(["看完成人數", "看追蹤完成率", "重來一次"], ["Show completions", "Show rate", "Replay"])[ratio])}</div>`;
             case 2:
               return timeline();
             case 3:
@@ -4482,7 +4609,7 @@
                 ),
                 app.research().passed[1]
                   ? T("已通過第二關。歡迎再練一次。", "Check 2 passed. Try again anytime.")
-                  : T("選一句試答，看看還需要什麼證據。", "Try a response and check the evidence."),
+                  : T("選一句試答。答對才能完成最後的驗收，答錯可以重選。", "Try a response. You need the right answer for the final review, and you can try again."),
               );
           }
         }
@@ -4574,14 +4701,22 @@
                 ) +
                 "</h1><p>" +
                 T(
-                  "今天這 100 分鐘，我們要把一份研究，從想講的一句話，做成五頁可以上台的簡報。<br>動手之前，先聊聊你平常的習慣：如果老師沒有限定格式，你會選哪一種？",
+                  "今天這 100 分鐘，我們要把一份研究，從想講的一句話，做成五頁可以上台的簡報。<br>先聊聊你平常的習慣：如果老師沒有限定格式，你會選哪一種？",
                   "In the next 100 minutes, you’ll take a study from one key sentence to five slides you can present.<br>Let’s start with your habits. If your instructor left the format up to you, what would you choose?",
                 ) +
-                '</p><div class="formats">' +
+                '</p><div class="openRow"><div class="formats">' +
                 tools()
                   .map((s, i) => button("pick" + i, sketch(i) + "<span>" + s + "</span>", "", sel(i === pick)))
                   .join("") +
-                '</div><div class="footnote" role="status">' +
+                '</div><aside class="joinCard"><b>' +
+                T("現在用你的電腦<br>打開這一頁", "Open this page <br>on your computer") +
+                "</b>" +
+                qrCode() +
+                '</aside></div><p class="joinLine"><strong>' +
+                "<span>" + address.replace("/", "</span><wbr><span>/") + "</span>" +
+                "</strong><span>" +
+                T("跟不上就按上面的「我跟不上」。", "Lost? Press “Help” at the top.") +
+                '</span></p><div class="footnote" role="status">' +
                 (feedback[pick] || T("點一個你最常用的方式，想想為什麼。", "Choose the one you use most. Why?")) +
                 "</div></section>";
               break;
@@ -4861,7 +4996,7 @@
               );
               html = `<section class="audience"><div class="top">${key(T("研究簡報表達力　／　認識聽眾", "KNOW YOUR AUDIENCE"))}${hand(T("換誰來聽？", "Pick a listener!"))}</div>
  <h2>${T("同一份研究，<mark>你要說給誰聽？</mark>", "Same study. <mark>Who’s listening?</mark>")}</h2>
- ${passage("AI 不知道今天台下坐的是誰，但你知道。我們用一個虛構案例來試：一項衛教研究招募了 100 人，三個月後有 75 人完成追蹤。同一份結果，這三個人會問你不一樣的問題。", "AI doesn’t know who is in the room, but you do. Try it with a fictional case. A patient education study enrolled 100 people, and 75 completed follow-up at three months. Each listener will ask something different.")}
+ ${passage("AI 不知道今天台下坐的是誰，但你知道。我們用一個虛構案例來試：一項衛教研究招募了 100 人，三個月後有 75 人完成追蹤。完成追蹤，是指三個月後還聯絡得到、有收到資料。同一份結果，這三個人會問你不一樣的問題。", "AI doesn’t know who is in the room, but you do. Try it with a fictional case. A patient education study enrolled 100 people, and 75 completed follow-up at three months, meaning we could still reach them and received their data. Each listener will ask something different.")}
  <div class="actors">${T(["指導教授", "口試委員", "護理長"], ["Advisor", "Examiner", "Head nurse"])
    .map((s, i) => button("role" + i, avatar(i) + "<span>" + s + "</span>", "", sel(aud === i)))
    .join("")}</div>
@@ -4873,8 +5008,8 @@
               html = `<section class="dialogue sentence"><figure>${art("think")}${hand(T("先想好一句話。", "Start with one sentence."))}</figure>
  <div>${key(T("研究簡報表達力　／　核心訊息", "ONE TAKEAWAY"))}
  <h2>${T("只記得一句話，<br><mark>你希望是哪一句？</mark>", "If they remember <mark>one thing,</mark> what should it be?")}</h2>
- <p>${T("聽眾關心的事不同，但每一場報告，都要有一句最想留下的話。想像明天，聽過你報告的人要轉述給同學聽，他會怎麼說？把你希望他說的那一句寫下來。", "Your listeners care about different things, but every talk needs one sentence to leave behind. Tomorrow, someone who heard you retells it to a classmate. Write down what you hope they’ll say.")}</p>
- ${inputBox("sentence", T("我想讓聽眾記得……", "I want my audience to remember…"), draft.sentence, T("例如，研究追蹤了多久，會影響我們能回答的問題。", "For example, follow-up length affects what we can conclude."), 150, 3)}
+ <p>${T("聽眾關心的事不同，但每一場報告，都要有一句最想留下的話。想像明天，聽過你報告的人要轉述給同學聽，他會怎麼說？把你希望他說的那一句寫下來。有題目寫自己的，沒有就用剛才的衛教案例。", "Your listeners care about different things, but every talk needs one sentence to leave behind. Tomorrow, someone who heard you retells it to a classmate. Write what you hope they’ll say. Use your own topic, or the patient education case if you don’t have one.")}</p>
+ ${inputBox("sentence", T("我想讓聽眾記得……", "I want my audience to remember…"), draft.sentence, T("例如，研究追蹤了多久，會影響我們能回答的問題。", "For example, follow-up length affects what we can conclude."), 150, T(3, 2))}
  ${cardFooter(langNote())}${doneBox(0)}</div></section>`;
               break;
 
@@ -5213,17 +5348,17 @@
             }
 
             case 19:
-              html = `<section class="hero purpose"><div>${key(T("AI 實作　／　從需求開始", "BUILDING WITH AI"))}
+              html = `<section class="hero purpose"><div>${key(T("AI 實作　／　開口請 AI 幫忙", "BUILDING WITH AI"))}
  <h2>${T("我不會寫程式，<br><mark>也做得到嗎？</mark>", "Can I do this<br><mark>without coding?</mark>")}</h2>
  ${tabs("approach", T(["自己寫", "請 AI 協助"], ["Write it yourself", "Work with AI"]), desk)}
- <p>${desk ? T("你也可以把想要的畫面和按鈕說清楚，請 AI 先寫出網頁檔。打開來試試，哪裡不對，就告訴它要改什麼。你不用會寫程式，但要說得出需求，也要檢查結果。", "You can also describe the page and the button, and ask AI to write the file. Open it, try it and say what needs fixing. You don’t have to code, but you do have to explain what you need and check the result.") : T("想用 HTML，又沒學過程式，會擔心很正常。自己從頭寫，要安排網頁的結構、調整外觀，還要寫下按鈕的動作。這些指示合起來，就是程式碼。", "It’s normal to worry if you want HTML but have never coded. Doing it all yourself means building the page structure, styling it and defining what the button does. Those instructions together are the code.")}</p>
+ <p>${desk ? T("你也可以把想要的畫面和按鈕說清楚，請 AI 先寫出網頁檔。打開來試試，哪裡不對，就告訴它要改什麼，第 24 頁有一句可以照抄。你不用會寫程式，但要說得出你要什麼，也要檢查結果。", "You can also describe the page and the button, and ask AI to write the file. Open it, try it and say what needs fixing. Slide 24 has a sentence you can copy. You don’t have to code, but you do have to explain what you need and check the result.") : T("想用 HTML，又沒學過程式，會擔心很正常。自己從頭寫，要安排網頁的結構、調整外觀，還要寫下按鈕的動作。這些指示合起來，就是程式碼。", "It’s normal to worry if you want HTML but have never coded. Doing it all yourself means building the page structure, styling it and defining what the button does. Those instructions together are the code.")}</p>
  </div><figure>${art(desk ? "bot" : "laptop")}${doodle}${hand(T("你負責決定和檢查。", "You decide and verify."))}</figure></section>`;
               break;
 
             case 20:
               html = `<section class="meeting supplies"><figure>${art("tools")}${hand(T("課堂有離線範例。", "An offline example is included."))}</figure>
  <div>${key(T("AI 實作　／　課前準備", "WHAT YOU NEED"))}<h2>${T("先確認手邊的<br><mark>三樣工具。</mark>", "Check these <mark>three tools.</mark>")}</h2>
- ${passage("接下來要自己動手做了。先花一點時間，確認手邊有這三樣東西。沒有 AI 帳號也沒關係，可以用課內的範例跟著做。", "It’s your turn to build something. First, check that you have these three things. No AI account? You can follow along with the built-in example.")}
+ ${passage("接下來要自己動手做了。先花一點時間，確認手邊有這三樣東西。沒有 AI 帳號的人也能做，範例在第 24 頁。", "It’s your turn to build something. First, check that you have these three things. No AI account? The built-in example is on slide 24.")}
  ${T(
    ["電腦，找得到「下載」資料夾。", "瀏覽器，能打開 .html 網頁檔。", "常用的 AI 工具，或課內範例。"],
    ["A computer and the Downloads folder.", "A browser to open an .html file.", "An AI tool or the built-in example."],
@@ -5250,12 +5385,12 @@
                 ],
               );
               html = `<section class="layers"><div>${key(T("第一關　／　網頁的三層", "CHECK 1　 /　 THREE LAYERS"))}<h2>${T("讓一個按鈕<br><mark>真的動起來。</mark>", "Make a button<br><mark>do something.</mark>")}</h2>
- ${passage("請 AI 幫忙之前，先認識網頁的三層，這樣你才知道要請它改哪裡。從左到右切換，看看按鈕到哪一步才會動。", "Meet the three layers of a web page first, so you know what to ask AI to change. When does the button start working?")}
- ${tabs("layer", ["HTML", "＋ CSS", "＋ JavaScript"], layer)}
+ ${passage("一張網頁有三層，從左到右切換，看看按鈕到哪一步才會動。英文不用背，會跟 AI 說「字錯了」「顏色不好看」「按了沒反應」就夠了。", "A web page has three layers. When does the button start working? No need to memorize the names. You can tell AI “the text is wrong” or “the button does nothing.”")}
+ ${tabs("layer", T(["HTML（內容）", "＋CSS（外觀）", "＋JavaScript（動作）"], ["HTML (content)", "+ CSS (look)", "+ JavaScript (action)"]), layer)}
  <p>${explain[layer]}</p>
- <div class="window">${browserBar("follow-up.html")}<div class="layerExample ${layer ? "styled" : ""}"><b>${T("誰是追蹤率的分母？", "Who is in the denominator?")}</b>${button("reveal", revealed ? T("收起", "Hide") : T("揭曉", "Reveal"), layer ? "primary" : "", layer < 2 ? "disabled" : "")}<span>${revealed ? T("全部 100 位參與者", "All 100 participants") : ""}</span></div></div></div>
+ <div class="window">${browserBar("follow-up.html")}<div class="layerExample ${layer ? "styled" : ""}"><b>${T("追蹤完成率的分母是誰？", "Who is in the denominator?")}</b>${button("reveal", revealed ? T("收起", "Hide") : T("揭曉", "Reveal"), layer ? "primary" : "", layer < 2 ? "disabled" : "")}<span>${revealed ? T("全部 100 位參與者", "All 100 participants") : ""}</span></div></div></div>
  <div>${art("slides")}<h3>${T("要讓答案出現，該加哪一層？", "Which layer reveals the answer?")}</h3>
- ${choices(["CSS", "JavaScript", "HTML"], layerAnswer, T(["CSS 讓按鈕變色。再找找負責回應點擊的那一層。", "答對了！JavaScript 接到點擊，再把答案顯示出來。", "HTML 放上按鈕。再想一下，誰控制按下後的動作？"], ["CSS changes the look. Which layer responds to a click?", "Correct! JavaScript handles the click and shows the answer.", "HTML adds the button. Which layer handles a click?"]), draft.passed[0] ? T("已通過，可以再試一次。", "Passed. Try again anytime.") : T("先切換左邊三層，再挑一個答案。", "Try the three layers, then choose."))}</div></section>`;
+ ${choices(["CSS", "JavaScript", "HTML"], layerAnswer, T(["CSS 讓按鈕變色。再找找負責回應點擊的那一層。", "答對了！JavaScript 接到點擊，再把答案顯示出來。", "HTML 放上按鈕。再想一下，誰控制按下後的動作？"], ["CSS changes the look. Which layer responds to a click?", "Correct! JavaScript handles the click and shows the answer.", "HTML adds the button. Which layer handles a click?"]), draft.passed[0] ? T("已通過，可以再試一次。", "Passed. Try again anytime.") : T("先切換三層，再挑一個答案。答對才能完成最後的驗收，答錯可以重選。", "Try the three layers, then choose. You need the right answer for the final review, and you can try again."))}</div></section>`;
               break;
             }
 
@@ -5268,13 +5403,13 @@
                 key(T("AI 實作　／　虛構資料", "PRACTICE　 /　 FICTIONAL DATA")) +
                 "<h2>" +
                 T(
-                  "想做出剛才那張圖，<br><mark>你會怎麼請 AI 幫忙？</mark>",
-                  "Want a chart like that?<br><mark>What would you ask AI?</mark>",
+                  "想做出第 11 頁的百人圖，<br><mark>你會怎麼請 AI 幫忙？</mark>",
+                  "Want the chart on slide 11?<br><mark>What would you ask AI?</mark>",
                 ) +
                 "</h2>" +
-                passage(expanded ? "把聽眾、頁數、數字，還有不能推測的事都交代清楚，AI 就有依據可以照著做，你檢查的時候也知道要核對什麼。" : "認識三層以後，就可以開口請 AI 幫忙了。很多人一開始會這樣說，AI 也會做給你，只是它不知道你要說給誰聽、手上有哪些數字，只好自己猜。", expanded ? "Spell out the audience, slides, data and what not to assume. AI has a basis to work from, and you know what to check." : "You know the three layers, so you can ask AI for help. Many people start like this. AI will make something, but it has to guess your audience and your numbers.") +
+                passage(expanded ? "交代清楚，AI 才有依據，你也知道要核對什麼。" : "打給 AI 的那段話，就叫指令。很多人一開始會這樣說，AI 也會做給你，只是它不知道你要說給誰聽、手上有哪些數字，只好自己猜。", expanded ? "With clear details, AI guesses less and you know what to check." : "The message you type to AI is called a prompt. Many people start like this. AI will make something, but it has to guess your audience and your numbers.") +
                 '<div class="paper"><h3>' +
-                T(expanded ? "把需求說清楚" : "先試著說一句", expanded ? "A specific request" : "A first attempt") +
+                T(expanded ? "把指令說清楚" : "先試著說一句", expanded ? "A specific prompt" : "A first attempt") +
                 "</h3><p>" +
                 (expanded
                   ? task()
@@ -5285,18 +5420,55 @@
                   expanded ? T("看簡短版", "Short version") : T("補上聽眾和資料", "Add details"),
                   "outline",
                 ) +
-                button("prompt", icon("copy") + T("查看並複製", "Full request")) +
+                button("prompt", icon("copy") + T("查看並複製", "View and copy")) +
                 "</div></div></section>";
               break;
 
             case 23:
-              html = `<section class="draft"><div>${key(T("AI 實作　／　第一份草稿", "YOUR FIRST DRAFT"))}<h2>${T("先做出<mark>四頁草稿。</mark>", "Try <mark>four slides.</mark>")}</h2>
- <p>${T("把剛才那段需求貼給你的 AI，請它做成一個 HTML 檔。手邊沒有 AI，就用這份課內範例，換上你想的標題，再按「試播」。第一版不用完美，先讓它能打開。", "Paste that request into your AI tool and ask for one HTML file. No AI? Use this built-in example, add your own title and press play. A first version only needs to open.")}</p>
- ${inputBox("first", T("替這份虛構研究換個標題", "Retitle this fictional study"), draft.first, dims.example[0], 76, 2)}
- ${cta(button("firstPlay", icon("play") + T("試播", "Preview")), button("firstSave", "first.html ↓", "outline"))}
- ${doneBox(2)}</div>
- <div>${art("tools")}${paper(T("下載後，打開來試試。", "Open the saved file."), T("用瀏覽器開啟 first.html，到第 2 頁切換表格。若只看到文字，檢查檔名末尾是否多了 .txt。", "Open first.html in a browser. Toggle the table on slide 2. If you see plain text, check for an extra .txt."))}${cta(button("saveGuide", T("AI 只給我一串文字，怎麼存？", "How do I save code from AI?"), "textBtn"))}</div></section>`;
+{
+              const way = route ?? (draft.first.trim() ? 1 : 0);
+              const steps = (list) => `<ol class="steps">${list.map((v) => "<li>" + v + "</li>").join("")}</ol>`;
+              const routeSteps = way
+                ? steps([
+                    inputBox("first", T("替這份虛構研究換個標題", "Give this fictional study a new title"), draft.first, dims.example[0], 76, 2),
+                    T("按「試播」，看看四頁長什麼樣子。", "Press Preview to see all four slides."),
+                    T("按下載，再到「下載」資料夾點兩下打開。", "Download it, then double-click the file."),
+                  ]) + cta(button("firstPlay", icon("play") + T("試播", "Preview")), button("firstSave", "practice-4pages.html ↓", "outline"))
+                : steps([
+                    T("回第 23 頁，按「查看並複製」，再按「複製文字」。", "On slide 23: View and copy → Copy text."),
+                    T("貼進你的 AI，送出。", "Paste it into your AI tool and send."),
+                    T("AI 給你檔案，就下載，點兩下打開。", "Got a file? Download and open it."),
+                    T("AI 給你一長串文字，就照「怎麼存？」做。", "Got a block of text? Save it as shown."),
+                  ]) + cta(button("go22", T("回第 23 頁複製", "Back to slide 23"), "outline"));
+              const guide = way
+                ? `${art("tools")}${paper(T("下載後，打開來試試。", "Open the file you saved."), T("用瀏覽器打開 practice-4pages.html，翻到第 2 頁，按一下表格的按鈕。這個範例沒有網路也能播。", "Open practice-4pages.html in a browser. Go to slide 2 and press the table button. It works without the internet."))}`
+                : `<div class="row between"><h3>${T("AI 給我一長串文字，怎麼存？", "How do I save the text from AI?")}</h3><div class="row osPick">${["Windows", "Mac"].map((name, i) => button("os" + i, name, "", sel(os === i))).join("")}</div></div>
+ ${steps(
+   T(
+     [
+       "把 AI 給的程式碼整段複製，從 &lt;!DOCTYPE html&gt; 到 &lt;/html&gt;。",
+       os ? "打開「文字編輯」，按「格式」→「製作純文字格式」，貼上。" : "打開「記事本」，貼上。",
+       os ? "按「檔案」→「儲存」，A 檔名打 first.html，B 按「使用 .html」。" : "按「檔案」→「另存新檔」，照圖填 A、B、C，再按「存檔」。",
+       "到你存檔的資料夾，在 first.html 上點兩下。",
+     ],
+     [
+       "Copy the whole block, from &lt;!DOCTYPE html&gt; to &lt;/html&gt;.",
+       os ? "Open TextEdit. Choose Format → Make Plain Text, then paste." : "Open Notepad and paste.",
+       os ? "Choose File → Save. A: name it first.html. B: press Use .html." : "Choose File → Save as. Fill in A, B and C, then press Save.",
+       "Find first.html where you saved it and double-click it.",
+     ],
+   ),
+ )}
+ ${saveSketch()}
+ <div class="row between sketchNote">${cardFooter(T("示意圖，和你電腦上的畫面會有點不同。", "A drawing. Your screen will look a little different."))}${button("saveGuide", T("打開還是一串文字？", "Still seeing plain text?"), "textBtn")}</div>`;
+              html = `<section class="draft makeFour"><div>${key(T("AI 實作　／　四頁練習", "FOUR PRACTICE SLIDES"))}<h2>${T("先做出<mark>四頁練習。</mark>", "Try <mark>four slides.</mark>")}</h2>
+ <p>${T("這四頁是練習，不用交。能打開、能翻頁就好，每個人做出來都不一樣。選一條走就好。", "Just for practice. If it opens and the slides turn, you’re done. Pick one route.")}</p>
+ ${tabs("route", T(["我有 AI", "我沒有 AI，用範例"], ["I have an AI tool", "No AI, use the example"]), way)}
+ ${routeSteps}</div>
+ <div class="guide">${guide}</div>
+ <div class="broken"><div><b>${T("按鈕壞了，就這樣跟 AI 說：", "Broken button? Tell AI: ")}</b><q>${T("我按下按鈕，畫面沒有反應，我預期會出現答案。", "I clicked the button and nothing happened. I expected the answer to appear.")}</q><small>${T("三件事：我做了什麼、看到什麼、原本想看到什麼。", "Three parts: what I did, what I saw, what I expected.")}</small></div>${button("broken", icon("copy") + T("複製這句", "Copy this"), "outline")}${doneBox(2)}</div></section>`;
               break;
+            }
 
             default:
               html = n >= 24 && n < 33 ? gallery(n - 24) : practicePage(draft);
@@ -5350,9 +5522,9 @@
         }
         function readRequest(text) {
           dialogue(
-            T("複製給 AI 的需求", "Request for your AI tool"),
-            `<textarea id="script" readonly aria-label="${T("完整需求", "Full request")}">${esc(text)}</textarea>
- <p id="copyNotice" role="status">${T("複製後貼到你慣用的 AI 工具。只用虛構資料，請核對產生的內容。", "Paste into your AI tool. Use only fictional data and verify the output.")}</p>${cta(button("copy", icon("copy") + T("複製文字", "Copy text")))}`,
+            T("給 AI 的指令", "Prompt for your AI tool"),
+            `<textarea id="script" readonly aria-label="${T("完整指令", "Full prompt")}">${esc(text)}</textarea>
+ <p id="copyNotice" role="status">${T("複製後貼到你平常用的 AI。病人資料不能放，AI 做出來的內容要自己核對。", "Paste into your AI tool. Never include patient information, and check what it makes.")}</p>${cta(button("copy", icon("copy") + T("複製文字", "Copy text")))}`,
           );
         }
         async function copyRequest() {
@@ -5474,9 +5646,9 @@
           const draft = app.research();
           const rehearsal = n === 36;
           const reminder =
-            !first && draft.pages.some((s) => !s.trim()) ? T("　／　尚有空白欄位", "　/　Incomplete draft") : "";
+            !first && draft.pages.some((s) => !s.trim()) ? T("　／　還有空格沒填", "　/　Some boxes are blank") : "";
           dialogue(
-            T(first ? "四頁草稿" : "五頁作品", first ? "Draft" : "My slides") + reminder,
+            T(first ? "四頁練習" : "五頁作品", first ? "Four practice slides" : "My slides") + reminder,
             (rehearsal
               ? `<div class="row"><strong id="stageTime">${clockText()}</strong>${button("stageTimer", timerText())}</div>`
               : "") +
@@ -5489,18 +5661,20 @@
         }
         function showSaveGuide() {
           dialogue(
-            T("AI 給我的是文字", "If AI returns text"),
+            T("打開還是一串文字？", "Still seeing plain text?"),
             `<ol>
  ${T(
    [
-     "複製從 &lt;!DOCTYPE html&gt; 到 &lt;/html&gt; 的內容。前後的說明和三個反引號都不要複製。",
-     "用 Windows 記事本，或在 Mac「文字編輯」切到純文字模式。貼上內容，以 UTF-8 儲存為 first.html。",
-     "確認實際檔名沒有多出 .txt。只開啟自己信任的檔案，檢查資料和外部連結，再用瀏覽器測試。",
+     "多半是檔名變成 first.html.txt 了。回記事本重存一次，存檔類型要選「所有檔案」。Mac 要先按「製作純文字格式」再貼上。",
+     "看不到檔名後面的 .txt？Windows 11 打開檔案總管，按「檢視」→「顯示」→「檔案副檔名」。Windows 10 按「檢視」，勾選「副檔名」。",
+     "檔案的開頭要是 &lt;!DOCTYPE html&gt;，結尾要是 &lt;/html&gt;。前後如果有說明文字，或三個反引號 ```，把它們刪掉。",
+     "只打開自己做的檔案，或你信任的人給的檔案。",
    ],
    [
-     "Copy from &lt;!DOCTYPE html&gt; to &lt;/html&gt;. Leave out the explanation and code fences.",
-     "Use Notepad or plain text mode in TextEdit. Paste and save as first.html in UTF-8.",
-     "Check that .txt was not added. Only open files you trust. Check the data and external links, then test in a browser.",
+     "The file is probably named first.html.txt. Go back to Notepad and save it again with the type set to All files. On a Mac, choose Make Plain Text before you paste.",
+     "Can’t see .txt at the end of the name? In Windows 11, open File Explorer and choose View → Show → File name extensions. In Windows 10, choose View and tick File name extensions.",
+     "The file must start with &lt;!DOCTYPE html&gt; and end with &lt;/html&gt;. Delete any explanation or triple backticks ``` before or after.",
+     "Only open files you made yourself or got from someone you trust.",
    ],
  )
    .map((s) => "<li>" + s + "</li>")
@@ -5695,10 +5869,18 @@
             case "expand":
               expanded = !expanded;
               break;
+            case "route":
+              route = i;
+              break;
+            case "os":
+              os = i;
+              break;
+            case "broken":
+              return readRequest(brokenLine());
             case "firstPlay":
               return preview(true);
             case "firstSave":
-              return saveFile("first.html", app.researchProject(app.research(), true).html, "text/html;charset=utf-8");
+              return saveFile("practice-4pages.html", app.researchProject(app.research(), true).html, "text/html;charset=utf-8");
             case "saveGuide":
               return showSaveGuide();
             case "compare":
@@ -5731,13 +5913,13 @@
               field = i;
               break;
             case "nextField":
-              if (field === 4) return go(34);
-              field++;
+              if (field === writeOrder.at(-1)) return go(34);
+              field = writeOrder[writeOrder.indexOf(field) + 1];
               break;
             case "fill":
               if (app.research().pages.every((s) => s.trim()))
                 return dialogue(
-                  T("五欄已填滿", "All fields filled"),
+                  T("五格都填滿了", "All five boxes are filled"),
                   "<p>" + T("已保留你的內容。", "Your text is unchanged.") + "</p>",
                 );
               updateWork((d) => (d.pages = d.pages.map((s, i) => (s.trim() ? s : dims.example[i]))));
@@ -5750,8 +5932,8 @@
               if (
                 !confirm(
                   T(
-                    "清除這份研究簡報、練習、測驗和驗收紀錄？無法復原，請先備份。",
-                    "Clear this project, practice text, quizzes and review? Back up first. This cannot be undone.",
+                    "要把這份研究簡報、練習、測驗和驗收紀錄全部刪掉嗎？刪掉就找不回來，請先下載備份檔。",
+                    "Delete this project, practice text, quizzes and review? This cannot be undone, so download a backup first.",
                   ),
                 )
               )
@@ -5775,7 +5957,7 @@
                   T("先寫下研究題目", "Start with your research topic"),
                   "<p>" +
                     T(
-                      "在第 34 頁寫下第一句，或用虛構範例補上空白，就可以下載草稿。",
+                      "在第 34 頁寫下第一句，或按「用範例補空白」，就可以下載。",
                       "Write your first line on slide 34 or use the fictional example to fill the blanks. Then download your draft.",
                     ) +
                     "</p>" +

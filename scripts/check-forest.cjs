@@ -47,27 +47,22 @@ async function measure(withAllStates) {
     }
     checks++;
   };
-  for(let n=1;n<=48;n++) {
+  for(let n=1;n<=pages.length;n++) {
     go(n);
     await check("base");
     if(!withAllStates) continue;
-    const selectors = ".spread [data-select],.spread [data-act=flip],.spread [data-act=pick],.spread [data-act=prompt],.spread [data-act=shot],.spread [data-act=second],.spread [data-act=sync],.spread [data-act=turn],.spread [data-act=location]";
+    const selectors = ".spread [data-select],.spread [data-act=flip],.spread [data-act=prompt],.spread [data-act=turn],.spread [data-act=location]";
     const buttons = Array.from(document.querySelectorAll(selectors),t=>[t.dataset.act||"pick",t.dataset.select??t.dataset.v]);
     for(const [key,value] of buttons) {
       apply(key,value);
       await check(key+value);
     }
-    if(n===33)for(const choice of [1,0,1,2]){apply("job",choice);await check("job"+choice)}
-    if(n===34)for(let step=0;step<4;step++){apply("travel");await check("step"+step)}
+    if(byNum(n).id==="jobs")for(const choice of [1,0,1,2]){apply("job",choice);await check("job"+choice)}
   }
   if(withAllStates){
     state.question = (lang ? "What about shift workers who are home on weekends? " : "輪班的人若只有週末才有空，可以怎麼安排課程？").repeat(3).slice(0,60);
-    state.todo = (lang ? "Check attendance in the supplementary tables. " : "回去確認原文的出席率和課程時間。").repeat(5).slice(0,70);
-    for(const n of [24,25,27,28,32,44,47,48]){
-      go(n);await check("long answer");
-      if([25,27,32].includes(n)){state.flips[n]=!state.flips[n];display();await check("long answer flipped")}
-      if(n===44){state.extra=!state.extra;display();await check("long answer synced")}
-    }
+    for(const id of ["question","mine","kept","end"]){go(pageOf(id));await check("long answer")}
+    state.question="";
   }
   return {checks,bad:[...bad]};
 }
@@ -82,24 +77,43 @@ async function getFile(page, selector) {
 }
 
 async function exercises(page,en) {
-  const to = n => page.evaluate(n=>go(n),n);
-  const check = async n => assert.equal(await page.evaluate(()=>current),n);
+  await page.reload({waitUntil:"load"});
+  const at = await page.evaluate(()=>Object.fromEntries(pages.map(p=>[p.id,p.n])));
+  const count = Object.keys(at).length;
+  const to = id => page.evaluate(n=>go(n),at[id]);
+  const check = async id => assert.equal(await page.evaluate(()=>byNum(current).id),id);
   const click = async name => page.locator(act(name)).first().click();
   const one = async selector => page.locator(selector).first().click();
-  await page.reload({waitUntil:"load"});
-  await to(1);
+  await to("cover");
   assert.equal(await page.evaluate(()=>initialLanguage),en);
   assert.equal(await page.evaluate(()=>pages.reduce((a,p)=>a+p.duration,0)),3600);
-  await page.keyboard.press("ArrowRight");
-  await check(2);
+  assert.match((await page.locator(".address").innerText()).replace(/\s/g,""),/tcu-ai-camp\.pages\.dev\/nursing-lab\/tcu\/slides\//);
+  await one(".openScan button");
+  assert.equal(await page.locator("#inside img").getAttribute("data-img"),"open");
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("ArrowRight"); await check("desk");
   await click("turn");
   assert.match(await page.locator("h2").innerText(), /瑜伽|yoga/i);
-  await click("turn"); await check(3);
+  await click("turn"); await check("find");
+  // Every slide keeps its promise about whether it touches the computer.
+  for (const p of await page.evaluate(()=>pages.map(p=>({id:p.id,kind:p.kind,shot:p.shot,where:p.lang[lang].where})))) {
+    await to(p.id);
+    const badge = page.locator(".where");
+    assert.equal(await badge.count(),p.kind==="story"?0:1,p.id);
+    if (p.kind==="play") assert.match(await badge.innerText(),/練習|Practice/,p.id);
+    if (p.kind!=="do") continue;
+    assert.ok((await badge.innerText()).includes(p.where),p.id);
+    assert.ok(p.shot,p.id+" has no picture");
+    assert.equal(await page.locator("figure img, figure .mock").count(),1,p.id);
+    assert.ok(await page.locator("figure img, figure .mock").first().evaluate(t=>(t.alt||t.getAttribute("aria-label")||"").length>4),p.id);
+    assert.equal(await page.locator(".see span").count()+await page.locator(".stuck span").count(),2,p.id);
+  }
   await page.keyboard.press("m");
-  assert.equal(await page.locator("#inside .jump").count(),48);
+  assert.equal(await page.locator("#inside .jump").count(),count);
   await one("#inside "+act("map"));
   assert.equal(await page.locator("#inside .station").count(),7);
-  await one("#inside "+val("go",15)); await check(15);
+  await one("#inside "+val("go",at.prep)); await check("prep");
+  for(const input of await page.locator(".activity input").all()) await input.check();
   const pop = page.waitForEvent("popup");
   await page.keyboard.press("p");
   const sp = await pop;
@@ -109,75 +123,66 @@ async function exercises(page,en) {
   await sp.locator("#timer").click();
   await sp.locator("#clear").click();
   assert.match(await sp.locator("#elapsed").textContent(),/00:00.*60:00/);
-  await sp.locator("#advance").click(); await check(16);
-  assert.match(await sp.locator("#notes").innerText(),/16 \/ 48/);
+  await sp.locator("#advance").click(); await check("zotero");
+  assert.ok((await sp.locator("#notes").innerText()).includes(at.zotero+" / "+count));
   await click("lang");
   assert.equal(await sp.locator("#notes h3").innerText(),await page.evaluate(()=>headline(current)));
   await click("lang"); await sp.close();
-  await to(14); await one("[data-select='1']");
+  await to("result"); await click("flip");
+  assert.equal(await page.locator(".by").count(),3);
+  await to("source"); await one("[data-select='1']");
   assert.equal(await page.locator(".term.hit").innerText(),"yoga");
   await click("photo"); await click("zoom");
   assert.equal(await page.locator(".closer img").count(),1);
   await page.keyboard.press("Escape");
-  await to(19); await one(val("location",1));
-  await to(21); await page.locator(".preview input").check();
-  await to(24); const q = en?"What about the night shift?":"夜班護理師下班後能去上瑜伽課嗎？";
-  await page.fill("#question",q); await page.press("#question","ArrowRight"); await check(24);
-  await click("keep"); await click("lang"); await check(24);
-  assert.equal(await page.inputValue("#question"),q);
-  await click("lang"); await to(26);
-  await page.fill('[data-minutes="0"]',"0");
-  assert.match(await page.locator("#total").innerText(),/25.*2/);
-  await click("logbook");
-  if(shots) await page.screenshot({path:path.join(shots,"reading-"+en+".jpg")});
-  await page.fill("#logDate","2026-12-25"); await page.fill("#minutes","7");
-  await page.locator("#entryForm button[type=submit]").click();
-  assert.match(await page.locator(act("logbook")).innerText(),/2026-12-25/);
-  await to(28);
-  assert.equal(await page.inputValue("#question"),q);
-  await to(35); await click("filetest"); await one(val("filepick",1));
-  assert.match(await page.locator("#fileReply").innerText(),/正確|答對|Correct/i);
+  await to("jobs"); for(const k of [1,0,1,2]) await one(val("job",k));
+  assert.equal(await page.locator(".lineRow").count(),3);
+  await to("xpi"); await click("filetest"); await one(val("filepick",1));
+  assert.match(await page.locator("#fileReply").innerText(),/答對|Correct/);
   await page.keyboard.press("Escape");
-  await to(36);
-  for(let i=0;i<4;i++){
-    await one(val("shot",i));
-    assert.equal(await page.evaluate(()=>document.querySelector("figure img").dataset.img),await page.evaluate(i=>byNum(36).shots[i],i));
-  }
-  await to(39);
-  assert.match(await page.locator(".activity .em").innerText(),/Desktop|桌面/);
-  await to(41); for(const input of await page.locator("input").all()) await input.check();
-  await to(42); await click("sync"); await one(".activity "+val("go",43)); await check(43);
-  await click("help"); await page.keyboard.press("Escape");
-  await to(44); assert.equal(await page.inputValue("#question"),q);
-  await click("second"); assert.equal(await page.inputValue("#question"),q);
-  await to(45); await one(val("prompt",2));
-  assert.match(await page.locator(".aiPanel .response").innerText(),/neither|未提供/);
+  await to("path"); await one(val("location",1)); await one("[data-select='1']");
+  assert.match(await page.locator(".choice[aria-pressed=true]").innerText(),/Desktop|桌面/);
+  await to("pause");
+  assert.equal(await page.locator(".jumpTo").count(),5);
+  await one(".jumpTo "+"span"); await check("file");
+  await click("help");
+  assert.ok((await page.locator(".tcu-modal").innerText()).includes(await page.evaluate(()=>words(current).help)));
+  await page.keyboard.press("Escape");
+  await to("question");
+  const q = en?"What about the night shift?":"夜班護理師下班後能去上瑜伽課嗎？";
+  await page.fill("#question",q); await page.press("#question","ArrowRight"); await check("question");
+  await click("lang"); await check("question");
+  assert.equal(await page.inputValue("#question"),q);
+  await click("lang");
+  // The mock note repeats the learner's words, or the sample while nothing is typed.
+  await to("ai");
+  assert.equal(await page.locator('.tabs [aria-pressed=true]').getAttribute("data-v"),"2");
+  assert.match(await page.locator(".aiPanel .response").innerText(),/neither|沒有寫/);
+  await one(val("prompt",0));
+  assert.match(await page.locator(".aiPanel .response").innerText(),/Mindfulness|正念減壓/);
   await click("manual"); assert.equal(await page.locator("#inside li").count(),4);
-  await page.keyboard.press("Escape"); await to(46);
-  await page.fill("#query",q); assert.equal(await page.locator(".result").count(),1);
-  await one(val("result",1)); assert.ok((await page.locator("#inside").innerText()).includes(q));
-  await one("#inside "+val("go",47)); await check(47);
-  const task = en?"Check participation on weekends.":"查週末的出席率。";
-  await page.fill("#todo",task); await click("addTask"); await check(48);
+  await page.keyboard.press("Escape");
+  await to("end"); assert.ok((await page.locator(".activity .hand").innerText()).includes(q));
   await one(".scan button");
   assert.match(await page.locator("#inside a").getAttribute("href"),/personal-website/);
   await page.keyboard.press("Escape");
   const text = (await getFile(page,".activity "+act("download"))).toString();
-  for(const s of [q,task,"2026-12-25",en?"7 min":"7 分鐘","10.1155/2024/8544725","- [ ]","PMC11918503","yoga for physical activities"])assert.ok(text.includes(s),s);
+  for(const s of [q,en?"#yoga":"#瑜伽","10.1155/2024/8544725","PMC11918503","yoga for physical activities"])assert.ok(text.includes(s),s);
   await one("header "+act("kit"));
   const zip = await getFile(page,"#inside "+act("pack")); assert.ok(zip.equals(read("TCU-demo.zip")));
   const md = (await getFile(page,"#inside "+act("script"))).toString();
   assert.equal(md,read(en?"TCU-Script-en.md":"TCU-Script.md").toString());
-  assert.equal(md.match(/^## /gm).length,48); assert.ok(md.includes("60:00"));
+  assert.equal(md.match(/^## /gm).length,count); assert.ok(md.includes("60:00"));
   await page.keyboard.press("Escape");
-  await page.keyboard.press("Home"); await check(1);
-  await page.keyboard.press("End"); await check(48);
-  await page.keyboard.press("ArrowRight"); await check(1);
+  await page.keyboard.press("Home"); await check("cover");
+  await page.keyboard.press("End"); await check("end");
+  await page.keyboard.press("ArrowRight"); await check("connector");
+  await to("ai"); await page.keyboard.press("ArrowRight"); await check("cover");
   await page.evaluate(()=>{staticPages(true)});
-  assert.equal(await page.locator("article").count(),48);
+  assert.equal(await page.locator("article").count(),count);
   await page.evaluate(()=>{window.dispatchEvent(new Event("afterprint"))});
   assert.equal(await page.locator("article").count(),1);
-  await to(24); assert.equal(await page.inputValue("#question"),q);
+  await to("question"); assert.equal(await page.inputValue("#question"),q);
 }
 
 async function main() {
@@ -233,7 +238,7 @@ async function main() {
         const {checks,bad}=await page.evaluate(measure,[1280,1920,390,320].includes(width));
         if(shots&&[1280,390].includes(width)) {
           await page.reload();
-          for(const i of [1,8,10,17,20,24,26,31,33,34,45,48]){
+          for(const i of [1,4,5,11,20,22,29,31,37,40,43,46,49,53]){
             await page.evaluate(async i=>{go(i);await Promise.all(Array.from(document.images,t=>t.decode()));await document.fonts.ready},i);
             await page.screenshot({path:path.join(shots,"latest-"+edition+width+"-"+i+".jpg"),fullPage:true,quality:86});
           }

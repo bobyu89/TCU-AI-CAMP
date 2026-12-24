@@ -16,14 +16,14 @@
     ],
     explain: [
       ["先辨認分母和分子，再挑選適合聽眾的圖。","Identify the denominator and numerator before choosing a chart."],
-      ["怎麼讓聽眾看懂追蹤率和衛教成效的差別？","How can I distinguish follow-up from intervention outcomes?"]
+      ["怎麼讓聽眾看懂追蹤完成率和衛教成效的差別？","How can I distinguish follow-up from intervention outcomes?"]
     ],
     research: [
       ["第 34 頁寫五個段落，第 35 頁加互動，第 37 頁試講並打勾。","Write five parts on slide 34. Add interaction on 35 and rehearse on 37."],
       ["我的五頁有沒有回答研究問題？上台前還缺哪個檢查？","Do my slides answer the question? Which preflight check am I missing?"]
     ],
     file: [
-      ["先用純文字存成 first.html，確認檔名最後沒有多一個 .txt，再用瀏覽器開啟。","Save plain text as first.html. Verify there is no .txt at the end, then open the file in your browser."],
+      ["存檔類型選「所有檔案」，確認檔名最後是 .html，沒有多一個 .txt。再點兩下，用瀏覽器打開。","Set the file type to All files. Check that the name ends in .html with no .txt after it. Then double-click to open it in your browser."],
       ["我看到的是程式碼。可以示範怎麼檢查副檔名，再用瀏覽器開一次嗎？","I see code on screen. Could you show me how to check the extension and reopen the file?"]
     ],
     layers: [
@@ -118,9 +118,9 @@
   const ranges = {
     slides: [[12,"message"],[19,"choose"],[22,"layers"],[24,"file"],[33,"explain"],[38,"research"]],
     studio: [[6,"file"],[11,"layers"],[22,"gallery"],[25,"story"],[29,"review"]],
-    talk: [[5,"retrieve"],[12,"manager"],[14,"paper"],[19,"vault"],[24,"markdown"],[29,"retrieve"],[30,"verify"],[31,"plugin"],[34,"sync"],[37,"plugin"],[39,"vault"],[40,"key"],[41,"paper"],[44,"sync"],[45,"verify"],[48,"retrieve"]],
+    talk: [[4,"retrieve"],[6,"verify"],[9,"vault"],[18,"plugin"],[25,"paper"],[29,"vault"],[31,"plugin"],[35,"vault"],[36,"key"],[41,"sync"],[42,"retrieve"],[43,"verify"],[47,"sync"],[49,"retrieve"],[51,"manager"],[52,"markdown"],[53,"verify"]],
     tools: [[1,"paper"]],
-    robot: [[6,"scope"],[7,"attach"],[16,"scope"],[17,"search"],[18,"attach"],[23,"verify"],[26,"report"],[28,"attach"]],
+    robot: [[5,"agents"],[6,"scope"],[7,"privacy"],[9,"scope"],[11,"attach"],[12,"scope"],[15,"attach"],[17,"search"],[18,"attach"],[19,"verify"],[24,"report"],[25,"attach"],[27,"privacy"],[28,"verify"]],
     handout: [[1,"attach"]],
     online: [[15,"vault"],[24,"markdown"],[33,"manager"],[35,"sync"],[36,"key"],[38,"vault"]],
     workshop: [[4,"vault"],[6,"paper"],[11,"plugin"],[18,"key"],[20,"sync"],[21,"key"],[24,"sync"],[27,"key"],[29,"sync"],[31,"verify"],[47,"backup"],[48,"key"]],
@@ -226,7 +226,9 @@
     const key = active?.unit || (app.material ? unit : last?.unit || course.missions[0].unit);
     const page = active?.page || (app.material ? app.page : last?.page || 1);
     const pageHelp = key === unit && page === app.page && !selected && window.TcuClass?.help;
-    const [check, ask] = pageHelp || hints[ranges[key]?.find(([end]) => page <= end)?.[1] || "verify"];
+    const [hint, ask] = pageHelp || hints[ranges[key]?.find(([end]) => page <= end)?.[1] || "verify"];
+    // The literature deck carries its own “what to check” line for every slide.
+    const check = key === unit && page === app.page && !selected && window.TcuSlideHelp?.(page) || hint;
     const name = active ? word(active.title) : titleHere(key,page);
     const context = [word(units[key].label), app.locationText(key,page), name].filter(Boolean).join(" · ");
     const body = dialog(t("我跟不上","Help me catch up"));

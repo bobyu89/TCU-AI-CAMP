@@ -121,9 +121,9 @@ export const wsSteps: WsStep[] = [
   },
   {
     part: 1,
-    title: "下載 Zotero 10",
+    title: "下載 Zotero",
     why: "Zotero 是書櫃，幫你收文獻、記好作者年份。",
-    do: ["打開 zotero.org/download", "下載 Zotero 10，安裝", "右邊的 Connector 也裝"],
+    do: ["打開 zotero.org/download", "下載 Zotero，安裝（現在是 11，10 也可以用）", "右邊的 Connector 也裝"],
     img: "zm-01-zotero-win",
     from: "zm",
     mac: "網站會自動給 Mac 版（.dmg），打開後拖進「應用程式」。",

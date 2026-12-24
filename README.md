@@ -32,9 +32,9 @@ Obsidian 線上課以 90 分鐘為主，`/workshop/obsidian/#short-agenda` 保�
 | 1–4 | 10 | 從 PPT、PDF、Word、論文與口頭報告，談簡報對報告者與聽眾的幫助。 |
 | 5–12 | 20 | 換位思考，寫一句重點。把同一組數字換成文字、表格和百人圖，試講 30 秒。 |
 | 13–19 | 15 | 認識瀏覽器和 HTML，用滑桿試算後，比較不同報告場合適合的工具。 |
-| 20–24 | 20 | 示範內容、外觀與互動，說明要請 AI 做什麼。用課內範例完成四頁的 `first.html`。 |
-| 25–33 | 20 | 操作九種展示。練習分辨「75% 完成追蹤」和「衛教有效」所需的證據。 |
-| 34–38 | 15 | 寫五頁簡報，選一種互動，模擬口試和三分鐘試講，驗收並下載。 |
+| 20–24 | 20 | 示範內容、外觀與互動，說明要請 AI 做什麼。用課內範例完成四頁練習 `practice-4pages.html`，再教把 AI 給的程式碼存成網頁。 |
+| 25–33 | 10 | 操作九種展示。練習分辨「75% 完成追蹤」和「衛教有效」所需的證據。 |
+| 34–38 | 25 | 寫五頁簡報，選一種互動，模擬口試和三分鐘試講，驗收並下載。 |
 
 - 投影可用方向鍵、左右滑動或下方頁名跳頁。上方有「講者提示」和含下一頁預告的「講者視窗」。手機可從「更多」開啟。每頁「我跟不上」都附一個可以問老師的問題。
 - 上課可開 `/class/slides.html?page=15`。帶到沒有網路的教室，請用建置後的 `dist/downloads/slides.html`，兩種語言都在同一檔。PDF 和 PPTX 採用固定示範畫面，PPTX 另有對應語言的逐頁講者備註。需要實際操作時請用 HTML。
@@ -51,7 +51,7 @@ Obsidian 線上課以 90 分鐘為主，`/workshop/obsidian/#short-agenda` 保�
 
 ## 一篇文章，三個工具
 
-60 分鐘，48 頁。從一篇護理研究出發，在 Zotero 畫線、在 Obsidian 寫下問題，再用 ZotMax 同步。最後用自己的關鍵字回到原文，下載第一份 Markdown 文獻筆記。
+60 分鐘，上課 49 頁，另有課後延伸 4 頁。先看做好的筆記，再一次裝好 Zotero、Obsidian、ZotMax，收一篇護理研究、畫一句，同步到 Obsidian，寫下自己的問題，最後用「瑜伽」找回來。標「真的操作」的頁面一頁一個動作，標「練習」的頁面不會動到電腦。
 
 | 語言 | 互動投影 | 簡報下載 | 逐頁講稿 |
 | --- | --- | --- | --- |
@@ -60,9 +60,9 @@ Obsidian 線上課以 90 分鐘為主，`/workshop/obsidian/#short-agenda` 保�
 
 在 GitHub 檔案頁選 **Download raw file**。把 HTML 存到電腦後用瀏覽器開啟，按 **P** 另開講者視窗，按 **M** 選頁，按 **G** 看森林地圖，按 **F** 全螢幕。PowerPoint 的備忘稿也有每頁的時間、講稿、示範和備案。PDF 和 PowerPoint 會顯示練習解答，帶互動時請先開 HTML。
 
-課前先看[講師準備與時間表](public/nursing-lab/tcu/00-Start-here.txt)，下載[雙語練習包](public/nursing-lab/tcu/TCU-demo.zip)及 [Hsu 等人（2024）的公開文章](https://pmc.ncbi.nlm.nih.gov/articles/PMC11918503/)。練習包內含 RIS 書目和示例筆記。簡報裡的同步和搜尋是課堂模擬，不會讀寫本機文獻庫。第 48 頁可以下載自己寫的筆記，請在重新整理或關閉前儲存。
+課前先看[講師準備與時間表](public/nursing-lab/tcu/00-Start-here.txt)，下載[雙語練習包](public/nursing-lab/tcu/TCU-demo.zip)及 [Hsu 等人（2024）的公開文章](https://pmc.ncbi.nlm.nih.gov/articles/PMC11918503/)。練習包內含 RIS 書目和示例筆記。簡報裡標「練習」的頁面不會讀寫本機文獻庫。標「真的操作」的頁面，請換到自己的 Zotero 和 Obsidian 做。第 49 頁可以下載自己寫的筆記，請在重新整理或關閉前儲存。
 
-**English** · See the [facilitator checklist and running order](public/nursing-lab/tcu/00-Start-here.txt). Download the raw HTML and open it in a browser. Press **P** for the timed script, **M** for contents, **G** for the chapter map, or **F** for full screen. The [practice kit](public/nursing-lab/tcu/TCU-demo.zip) includes a reference and sample notes. The simulations work offline. Save your own note on slide 48 before closing the file.
+**English** · See the [facilitator checklist and running order](public/nursing-lab/tcu/00-Start-here.txt). Download the raw HTML and open it in a browser. Press **P** for the timed script, **M** for contents, **G** for the chapter map, or **F** for full screen. The [practice kit](public/nursing-lab/tcu/TCU-demo.zip) includes a reference and sample notes. Slides marked Practice work offline and never touch your library. Slides marked Do it for real are done in your own Zotero and Obsidian. Save your own note on slide 49 before closing the file.
 
 ## 有哪些內容
 
@@ -104,16 +104,18 @@ Obsidian 線上課以 90 分鐘為主，`/workshop/obsidian/#short-agenda` 保�
 
 | 時間 | 頁碼 | 實作 |
 | --- | --- | --- |
-| 00–05 | 01–03 | 認識 AI Agent，和聊天機器人比較，辨認搜尋逾時 |
-| 05–15 | 04–07 | 比較四款助理，切換評測，測試三篇筆記 |
-| 15–25 | 08–12 | 開啟 dot、檢查記憶與權限、設定評讀 Skill |
-| 25–35 | 13–15 | 晨報、模擬信箱、研討會差旅計算 |
-| 35–55 | 16–24 | 設定研究者檔案，從選題、匯入、研究設計到論文查核和週報 |
-| 55–60 | 25–28 | 資料界線與失敗紀錄，驗收五項成果，下載個人化指令 |
+| 00–05 | 01–03 | 週五見老師要答的兩題，聊天機器人和 AI Agent 的差別 |
+| 05–12 | 04–06 | dot 和 ChatGPT 專案並排比較，一頁榜單，選題目 |
+| 12–33 | 07–15 | 六步設定：打開、填研究檔案、放檔案、放三篇筆記、貼規則、試跑，再對答案 |
+| 33–45 | 16–19 | 用同一個題目找文獻、留搜尋紀錄、讀三篇、核對三句 |
+| 45–56 | 20–25 | 週報試跑、設定每週自動查、最後驗收 |
+| 56–60 | 26–28 | 加練：信件、差旅、研究方法和寫作 |
+
+dot 和 ChatGPT 專案的真實截圖放在 `public/class/pixel/shots/`，檔名是 `g1.webp` 到 `g12.webp`，英文版加 `-en`。放進去再執行 `npm run build` 就會出現，沒有檔案的頁面維持插圖。每一張要拍什麼，寫在 `public/class/pixel/views.js` 的 `shotInfo`。
 
 六種裝備顯示章節，實作紀錄仍由課堂五項檢查及原本的學習背包管理。沿用 `bob-forest-dot-class1` 的格式。90 頁自學版已經停用，`/class/dot-lab.html` 不論有沒有 `?class=1` 都會打開這堂課，舊連結不會失效。改版前的課堂畫面，可在課堂網址加上 `&classic=1` 查看。轉換版本時以頁碼保留筆記，兩堂課同頁碼的主題可能不同。
 
-產品、方案與 PersonalAgentEval 取自[2026 年 12 月 11 日課程存檔](public/files/obsidian-course/ai-agents/index.html)。授課前請複核官網及帳號用量。公開搜尋會開啟外部服務，其他課堂操作使用本機示範，不會連接信箱、寄信、付款或建立排程。請勿輸入個資或機密。
+dot、ChatGPT 專案、排程與 PersonalAgentEval 在 2026 年 12 月 24 日查過，其他產品的方案取自[2026 年 12 月 11 日課程存檔](public/files/obsidian-course/ai-agents/index.html)。授課前請複核官網及帳號用量。公開搜尋會開啟外部服務，其他課堂操作使用本機示範，不會連接信箱、寄信、付款或建立排程。請勿輸入個資或機密。
 
 課程內容與講稿共用 `public/class/pixel/lesson.js`，`prompts.js` 提供可帶走的工作指令。更新兩個版本後依序執行下面的指令。PPTX 每頁是一張靜態投影片，講稿在備忘稿，課堂互動請使用 HTML。
 
@@ -165,9 +167,9 @@ npm run check:learning
 - 學習流程檢查涵蓋答錯重試、語言切換與閱讀位置、課堂紀錄、續課、以前的自學版紀錄、勾選、專案、徽章、下載檔名、手機工具列、匯出和離線檔。離線測試只讓瀏覽器載入指定的 HTML 檔並封鎖其他請求。
 - `dist/downloads/` 有 7 套、共 14 份 HTML。建置時會把每份教材的檔案大小寫進 `dist/learn/sizes.json`，下載連結旁的大小從這裡來。簡報的樣式、翻頁、操作圖和內嵌練習跟著存進檔案。外部網站、第三方服務與進階連線示範仍需網路。個人學習地圖和背包請從網站開啟，下載的檔案不會和網站同步進度。
 
-### 單獨更新 48 頁文獻筆記課
+### 單獨更新文獻筆記課
 
-`src/data/forest-workshop/course.txt` 每頁依序是頁碼、中文五行與英文五行。五行分別為標題、投影片說明、講稿、示範動作和備案。`build.mjs` 管理插圖、頁面秒數、操作圖和引用。`npm run build` 會重建兩個單檔 HTML、Markdown 講稿和練習包。請保留原來的操作截圖和正式網站 QR code。
+`src/data/forest-workshop/course.txt` 每頁有代號、章、秒數、版面、插圖、截圖代號和來源，接著是中文與英文的內容，欄位說明寫在檔案開頭。頁碼自動計算，增減頁後要一起改 `campus.ts` 的頁數與任務頁碼、`core.js` 的書籤對照和 `coach.js` 的範圍。操作圖放在 `shots/`，檔名是代號，做法見 [shots/README.txt](src/data/forest-workshop/shots/README.txt)。還沒有截圖的步驟會先用舊圖或示意圖。`npm run build` 會重建兩個單檔 HTML、Markdown 講稿和練習包。請保留原來的操作截圖和正式網站 QR code。
 
 需要 Node.js 24、Chromium、LibreOffice、Noto Sans/Serif CJK TC，以及 Python 的 `python-docx`、`Pillow` 和 `PyMuPDF`。下列指令只更新這堂課的投影及講稿。`--compact` 用於剛從 Chromium 匯出的投影 PDF。
 

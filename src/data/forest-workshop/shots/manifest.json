@@ -1,0 +1,1236 @@
+[
+ {
+  "id": "a1",
+  "width": 1266,
+  "height": 793,
+  "alt_zh": "Zotero 下載頁，Zotero 11 for Windows 的下載按鈕",
+  "alt_en": "Zotero download page with the Zotero 11 for Windows button",
+  "marks": [
+   {
+    "zh": "2 按這裡下載",
+    "en": "2 Click to download"
+   }
+  ]
+ },
+ {
+  "id": "a2",
+  "width": 1266,
+  "height": 793,
+  "alt_zh": "Zotero 下載頁右邊的瀏覽器 Connector 按鈕",
+  "alt_en": "The browser Connector button on the Zotero download page",
+  "marks": [
+   {
+    "zh": "1 再裝瀏覽器 Connector",
+    "en": "1 Then add the Connector"
+   }
+  ]
+ },
+ {
+  "id": "a3",
+  "width": 1266,
+  "height": 793,
+  "alt_zh": "Obsidian 下載頁的 Download for Windows 按鈕",
+  "alt_en": "Obsidian download page with the Download for Windows button",
+  "marks": [
+   {
+    "zh": "2 按這裡下載",
+    "en": "2 Click to download"
+   }
+  ]
+ },
+ {
+  "id": "a4",
+  "width": 1266,
+  "height": 793,
+  "alt_zh": "ZotMax 1.1.0 發布頁，Assets 裡的 xpi 檔",
+  "alt_en": "ZotMax 1.1.0 release page with the xpi file under Assets",
+  "marks": [
+   {
+    "zh": "2 找到 Assets",
+    "en": "2 Find Assets"
+   },
+   {
+    "zh": "3 下載這個 .xpi",
+    "en": "3 Download this .xpi"
+   }
+  ]
+ },
+ {
+  "id": "a5",
+  "width": 1266,
+  "height": 793,
+  "alt_zh": "第一次打開的 Zotero 主視窗，文獻庫還是空的",
+  "alt_en": "The Zotero main window on first start, with an empty library",
+  "marks": [
+   {
+    "zh": "1 文獻庫",
+    "en": "1 Your library"
+   },
+   {
+    "zh": "2 文獻會列在這裡",
+    "en": "2 Papers are listed here"
+   },
+   {
+    "zh": "3 書目資料",
+    "en": "3 Details"
+   }
+  ]
+ },
+ {
+  "id": "a6",
+  "width": 863,
+  "height": 500,
+  "alt_zh": "Zotero 工具選單裡的附加元件",
+  "alt_en": "Plugins in the Zotero Tools menu",
+  "marks": [
+   {
+    "zh": "2 工具",
+    "en": "2 Tools"
+   },
+   {
+    "zh": "3 附加元件",
+    "en": "3 Plugins"
+   }
+  ]
+ },
+ {
+  "id": "a7",
+  "width": 769,
+  "height": 440,
+  "alt_zh": "外掛視窗的齒輪選單，選 Install Plugin From File",
+  "alt_en": "The gear menu in the plugins window with Install Plugin From File",
+  "marks": [
+   {
+    "zh": "1 齒輪",
+    "en": "1 Gear"
+   },
+   {
+    "zh": "2 從檔案安裝",
+    "en": "2 Install from file"
+   }
+  ]
+ },
+ {
+  "id": "a8",
+  "width": 946,
+  "height": 533,
+  "alt_zh": "選擇外掛檔案的視窗，已選取 zotero-bridge-1.1.0.xpi",
+  "alt_en": "File picker with zotero-bridge-1.1.0.xpi selected (the Windows dialog is in Chinese)",
+  "marks": [
+   {
+    "zh": "2 選剛下載的 .xpi",
+    "en": "2 Pick the .xpi"
+   },
+   {
+    "zh": "3 按「開啟」",
+    "en": "3 Open"
+   }
+  ]
+ },
+ {
+  "id": "a9",
+  "width": 1202,
+  "height": 520,
+  "alt_zh": "ZotMax 出現在外掛清單，開關是藍色",
+  "alt_en": "ZotMax in the plugin list with its switch blue",
+  "marks": [
+   {
+    "zh": "1 清單裡有 ZotMax",
+    "en": "1 ZotMax is listed"
+   },
+   {
+    "zh": "2 開關是藍色",
+    "en": "2 Switch is blue"
+   }
+  ]
+ },
+ {
+  "id": "b1",
+  "width": 863,
+  "height": 500,
+  "alt_zh": "Zotero 工具列的魔術棒按鈕",
+  "alt_en": "The magic wand button on the Zotero toolbar",
+  "marks": [
+   {
+    "zh": "2 按魔術棒",
+    "en": "2 Click the wand"
+   }
+  ]
+ },
+ {
+  "id": "b2",
+  "width": 943,
+  "height": 460,
+  "alt_zh": "魔術棒的輸入框已貼上 DOI",
+  "alt_en": "The DOI pasted into the wand's box",
+  "marks": [
+   {
+    "zh": "2 貼上 DOI，按 Enter",
+    "en": "2 Paste the DOI, press Enter"
+   }
+  ]
+ },
+ {
+  "id": "b3",
+  "width": 1023,
+  "height": 610,
+  "alt_zh": "Hsu 2024 已加入文獻庫，右邊是書目資料",
+  "alt_en": "Hsu 2024 is in the library, with its details on the right",
+  "marks": [
+   {
+    "zh": "1 這一篇進來了",
+    "en": "1 The paper is here"
+   },
+   {
+    "zh": "2 核對作者",
+    "en": "2 Check the author"
+   },
+   {
+    "zh": "3 核對日期",
+    "en": "3 Check the date"
+   }
+  ]
+ },
+ {
+  "id": "b4",
+  "width": 943,
+  "height": 470,
+  "alt_zh": "文獻下面的全文 PDF 附件",
+  "alt_en": "The Full Text PDF attached under the paper",
+  "marks": [
+   {
+    "zh": "1 PDF 在這裡，按兩下打開",
+    "en": "1 The PDF: double-click to open"
+   }
+  ]
+ },
+ {
+  "id": "b5",
+  "width": 1103,
+  "height": 550,
+  "alt_zh": "在 PDF 裡搜尋 yoga，找到摘要裡的一處",
+  "alt_en": "Searching the PDF for yoga finds it in the abstract",
+  "marks": [
+   {
+    "zh": "2 放大鏡",
+    "en": "2 Search"
+   },
+   {
+    "zh": "3 輸入 yoga",
+    "en": "3 Type yoga"
+   },
+   {
+    "zh": "4 找到了",
+    "en": "4 Found it"
+   }
+  ]
+ },
+ {
+  "id": "b6",
+  "width": 1040,
+  "height": 410,
+  "alt_zh": "選取一句話之後跳出的顏色列，選黃色",
+  "alt_en": "The colour bar that appears after selecting a sentence; choose yellow",
+  "marks": [
+   {
+    "zh": "1 按住滑鼠選這一句",
+    "en": "1 Drag to select the sentence"
+   },
+   {
+    "zh": "2 按黃色",
+    "en": "2 Click yellow"
+   }
+  ]
+ },
+ {
+  "id": "b7",
+  "width": 1040,
+  "height": 430,
+  "alt_zh": "在黃色劃線的註解框裡輸入瑜伽",
+  "alt_en": "The word yoga typed in the comment box of the yellow highlight",
+  "marks": [
+   {
+    "zh": "2 輸入「瑜伽」",
+    "en": "2 Type yoga"
+   }
+  ]
+ },
+ {
+  "id": "b8",
+  "width": 592,
+  "height": 330,
+  "alt_zh": "文獻清單裡選到 Hsu 2024 這一筆",
+  "alt_en": "Hsu 2024 selected in the list",
+  "marks": [
+   {
+    "zh": "3 點 Hsu 這一筆",
+    "en": "3 Select Hsu"
+   }
+  ]
+ },
+ {
+  "id": "b9",
+  "width": 1040,
+  "height": 410,
+  "alt_zh": "選取一句話之後跳出的顏色列，選黃色",
+  "alt_en": "The colour bar that appears after selecting a sentence; choose yellow",
+  "marks": [
+   {
+    "zh": "2 按住滑鼠選這一句",
+    "en": "2 Drag to select the sentence"
+   },
+   {
+    "zh": "3 按黃色",
+    "en": "3 Click yellow"
+   }
+  ]
+ },
+ {
+  "id": "c1",
+  "width": 800,
+  "height": 680,
+  "alt_zh": "Obsidian 第一個畫面，按建立新的儲存庫旁邊的建立",
+  "alt_en": "First screen of Obsidian; click Create beside Create new vault",
+  "marks": [
+   {
+    "zh": "2 建立新的儲存庫",
+    "en": "2 New vault"
+   },
+   {
+    "zh": "3 按「建立」",
+    "en": "3 Create"
+   }
+  ]
+ },
+ {
+  "id": "c2",
+  "width": 800,
+  "height": 470,
+  "alt_zh": "替儲存庫取名研究筆記並選擇存放位置（帳號名稱已遮住）",
+  "alt_en": "Naming the vault Research Notes and choosing its location (part of the path is masked)",
+  "marks": [
+   {
+    "zh": "1 取名",
+    "en": "1 Name it"
+   },
+   {
+    "zh": "2 選「文件」",
+    "en": "2 Pick Documents"
+   },
+   {
+    "zh": "3 按「建立」",
+    "en": "3 Create"
+   }
+  ]
+ },
+ {
+  "id": "c3",
+  "width": 963,
+  "height": 793,
+  "alt_zh": "研究筆記儲存庫打開了，左下角是它的名字",
+  "alt_en": "The new vault is open, with its name at the bottom left",
+  "marks": [
+   {
+    "zh": "1 儲存庫的名字",
+    "en": "1 Vault name"
+   }
+  ]
+ },
+ {
+  "id": "c4",
+  "width": 863,
+  "height": 440,
+  "alt_zh": "按新增筆記之後出現一篇未命名的筆記",
+  "alt_en": "After New note, an Untitled note appears",
+  "marks": [
+   {
+    "zh": "1 新增筆記",
+    "en": "1 New note"
+   },
+   {
+    "zh": "2 在這裡打標題",
+    "en": "2 Type the title"
+   }
+  ]
+ },
+ {
+  "id": "d1",
+  "width": 770,
+  "height": 716,
+  "alt_zh": "ZotMax 設定精靈第一步，選研究生論文",
+  "alt_en": "Step 1 of the ZotMax setup wizard with Thesis (graduate student) chosen",
+  "marks": [
+   {
+    "zh": "1 選「研究生論文」",
+    "en": "1 Choose Thesis"
+   },
+   {
+    "zh": "2 按比較長的這個",
+    "en": "2 Click the longer one"
+   }
+  ]
+ },
+ {
+  "id": "d2",
+  "width": 963,
+  "height": 941,
+  "alt_zh": "從 ZotMax 按鈕的選單最下面打開設定精靈",
+  "alt_en": "Opening Setup Wizard at the bottom of the ZotMax button's menu",
+  "marks": [
+   {
+    "zh": "1 ZotMax 按鈕",
+    "en": "1 ZotMax button"
+   },
+   {
+    "zh": "2 拉到最下面",
+    "en": "2 At the bottom"
+   }
+  ]
+ },
+ {
+  "id": "d3",
+  "width": 756,
+  "height": 773,
+  "alt_zh": "設定精靈第二步，筆記放 Obsidian，按選擇資料夾",
+  "alt_en": "Step 2 of the wizard: notes go to Obsidian, then Choose Folder",
+  "marks": [
+   {
+    "zh": "1 選 Obsidian",
+    "en": "1 Choose Obsidian"
+   },
+   {
+    "zh": "2 選擇資料夾",
+    "en": "2 Choose the folder"
+   }
+  ]
+ },
+ {
+  "id": "d4",
+  "width": 946,
+  "height": 533,
+  "alt_zh": "選擇資料夾視窗，選取研究筆記",
+  "alt_en": "Folder picker with Research Notes selected (the Windows dialog is in Chinese)",
+  "marks": [
+   {
+    "zh": "2 點一下「研究筆記」",
+    "en": "2 Click the vault folder"
+   },
+   {
+    "zh": "3 選擇資料夾",
+    "en": "3 Select Folder"
+   }
+  ]
+ },
+ {
+  "id": "d5",
+  "width": 756,
+  "height": 773,
+  "alt_zh": "精靈顯示是 Obsidian vault，表示資料夾選對了（帳號名稱已遮住）",
+  "alt_en": "The wizard says this is an Obsidian vault, so the folder is right (part of the path is masked)",
+  "marks": [
+   {
+    "zh": "1 這行出現就對了",
+    "en": "1 This line means it's right"
+   },
+   {
+    "zh": "2 下一步",
+    "en": "2 Next"
+   }
+  ]
+ },
+ {
+  "id": "d6",
+  "width": 756,
+  "height": 592,
+  "alt_zh": "設定精靈第三步，按先不用 AI",
+  "alt_en": "Step 3 of the wizard: click No AI for now",
+  "marks": [
+   {
+    "zh": "2 先不用 AI",
+    "en": "2 No AI for now"
+   }
+  ]
+ },
+ {
+  "id": "d7",
+  "width": 756,
+  "height": 460,
+  "alt_zh": "設定精靈第四步，選取的是 Hsu 這一篇，按同步這一篇",
+  "alt_en": "Step 4 of the wizard: the Hsu paper is selected; click Sync This Paper",
+  "marks": [
+   {
+    "zh": "1 確認是這一篇",
+    "en": "1 Check the title"
+   },
+   {
+    "zh": "2 同步這一篇",
+    "en": "2 Sync it"
+   }
+  ]
+ },
+ {
+  "id": "d8",
+  "width": 756,
+  "height": 532,
+  "alt_zh": "同步完成，精靈顯示已寫入 Obsidian",
+  "alt_en": "The sync is done and the wizard says Written to Obsidian",
+  "marks": [
+   {
+    "zh": "1 看到這行就成功了",
+    "en": "1 This line means it worked"
+   },
+   {
+    "zh": "2 下一步",
+    "en": "2 Next"
+   }
+  ]
+ },
+ {
+  "id": "d9",
+  "width": 756,
+  "height": 673,
+  "alt_zh": "設定精靈最後一步，按完成",
+  "alt_en": "The last step of the wizard: click Finish",
+  "marks": [
+   {
+    "zh": "2 按「完成」",
+    "en": "2 Finish"
+   }
+  ]
+ },
+ {
+  "id": "e1",
+  "width": 1266,
+  "height": 870,
+  "alt_zh": "ZotMax 選單，AI 筆記底下的同步但不呼叫 AI",
+  "alt_en": "The ZotMax menu: Sync Without AI under AI notes",
+  "marks": [
+   {
+    "zh": "2 ZotMax 按鈕",
+    "en": "2 ZotMax button"
+   },
+   {
+    "zh": "3 AI 筆記",
+    "en": "3 AI notes"
+   },
+   {
+    "zh": "4 不呼叫 AI",
+    "en": "4 Without AI"
+   }
+  ]
+ },
+ {
+  "id": "e2",
+  "width": 1103,
+  "height": 793,
+  "alt_zh": "Obsidian 裡的 Zotero 資料夾和 Hsu 2024 筆記",
+  "alt_en": "The Zotero folder and the Hsu 2024 note in Obsidian",
+  "marks": [
+   {
+    "zh": "2 多了 Zotero 資料夾",
+    "en": "2 New Zotero folder"
+   },
+   {
+    "zh": "3 Hsu 這一篇的筆記",
+    "en": "3 The Hsu note"
+   }
+  ]
+ },
+ {
+  "id": "e3",
+  "width": 1103,
+  "height": 540,
+  "alt_zh": "筆記裡的我的劃線，有原句、頁碼連結和瑜伽註解",
+  "alt_en": "The highlights section of the note: the sentence, the page link and the comment (section names stay in Chinese)",
+  "marks": [
+   {
+    "zh": "1 點開「我的劃線」",
+    "en": "1 Open your highlights"
+   },
+   {
+    "zh": "2 你的註解",
+    "en": "2 Your comment"
+   },
+   {
+    "zh": "3 回到 PDF 的連結",
+    "en": "3 Link to the PDF"
+   }
+  ]
+ },
+ {
+  "id": "e4",
+  "width": 1103,
+  "height": 450,
+  "alt_zh": "在我的筆記底下寫自己的問題和標籤",
+  "alt_en": "Your own question and tags typed under the notes heading",
+  "marks": [
+   {
+    "zh": "1 最下面的「我的筆記」",
+    "en": "1 My notes, at the bottom"
+   },
+   {
+    "zh": "2 自己的話寫這裡",
+    "en": "2 Write your own words"
+   }
+  ]
+ },
+ {
+  "id": "e5",
+  "width": 1103,
+  "height": 933,
+  "alt_zh": "再同步之後多了第二條劃線，自己寫的字還在",
+  "alt_en": "After the second sync there are two highlights and your own text is still there",
+  "marks": [
+   {
+    "zh": "1 變成 2 條",
+    "en": "1 Now two"
+   },
+   {
+    "zh": "2 新的劃線",
+    "en": "2 New highlight"
+   },
+   {
+    "zh": "3 自己寫的還在",
+    "en": "3 Your text is kept"
+   }
+  ]
+ },
+ {
+  "id": "e6",
+  "width": 963,
+  "height": 540,
+  "alt_zh": "在 Obsidian 搜尋瑜伽，找到 Hsu 這一篇筆記",
+  "alt_en": "Searching yoga in Obsidian finds the Hsu note",
+  "marks": [
+   {
+    "zh": "1 放大鏡",
+    "en": "1 Search"
+   },
+   {
+    "zh": "2 輸入「瑜伽」",
+    "en": "2 Type yoga"
+   },
+   {
+    "zh": "3 找到這一篇",
+    "en": "3 The note is found"
+   }
+  ]
+ },
+ {
+  "id": "a1-en",
+  "width": 1266,
+  "height": 793,
+  "alt_zh": "Zotero 下載頁，Zotero 11 for Windows 的下載按鈕",
+  "alt_en": "Zotero download page with the Zotero 11 for Windows button",
+  "marks": [
+   {
+    "zh": "2 按這裡下載",
+    "en": "2 Click to download"
+   }
+  ]
+ },
+ {
+  "id": "a2-en",
+  "width": 1266,
+  "height": 793,
+  "alt_zh": "Zotero 下載頁右邊的瀏覽器 Connector 按鈕",
+  "alt_en": "The browser Connector button on the Zotero download page",
+  "marks": [
+   {
+    "zh": "1 再裝瀏覽器 Connector",
+    "en": "1 Then add the Connector"
+   }
+  ]
+ },
+ {
+  "id": "a3-en",
+  "width": 1266,
+  "height": 793,
+  "alt_zh": "Obsidian 下載頁的 Download for Windows 按鈕",
+  "alt_en": "Obsidian download page with the Download for Windows button",
+  "marks": [
+   {
+    "zh": "2 按這裡下載",
+    "en": "2 Click to download"
+   }
+  ]
+ },
+ {
+  "id": "a4-en",
+  "width": 1266,
+  "height": 793,
+  "alt_zh": "ZotMax 1.1.0 發布頁，Assets 裡的 xpi 檔",
+  "alt_en": "ZotMax 1.1.0 release page with the xpi file under Assets",
+  "marks": [
+   {
+    "zh": "2 找到 Assets",
+    "en": "2 Find Assets"
+   },
+   {
+    "zh": "3 下載這個 .xpi",
+    "en": "3 Download this .xpi"
+   }
+  ]
+ },
+ {
+  "id": "a5-en",
+  "width": 1266,
+  "height": 793,
+  "alt_zh": "第一次打開的 Zotero 主視窗，文獻庫還是空的",
+  "alt_en": "The Zotero main window on first start, with an empty library",
+  "marks": [
+   {
+    "zh": "1 文獻庫",
+    "en": "1 Your library"
+   },
+   {
+    "zh": "2 文獻會列在這裡",
+    "en": "2 Papers are listed here"
+   },
+   {
+    "zh": "3 書目資料",
+    "en": "3 Details"
+   }
+  ]
+ },
+ {
+  "id": "a6-en",
+  "width": 863,
+  "height": 500,
+  "alt_zh": "Zotero 工具選單裡的附加元件",
+  "alt_en": "Plugins in the Zotero Tools menu",
+  "marks": [
+   {
+    "zh": "2 工具",
+    "en": "2 Tools"
+   },
+   {
+    "zh": "3 附加元件",
+    "en": "3 Plugins"
+   }
+  ]
+ },
+ {
+  "id": "a7-en",
+  "width": 769,
+  "height": 440,
+  "alt_zh": "外掛視窗的齒輪選單，選 Install Plugin From File",
+  "alt_en": "The gear menu in the plugins window with Install Plugin From File",
+  "marks": [
+   {
+    "zh": "1 齒輪",
+    "en": "1 Gear"
+   },
+   {
+    "zh": "2 從檔案安裝",
+    "en": "2 Install from file"
+   }
+  ]
+ },
+ {
+  "id": "a8-en",
+  "width": 946,
+  "height": 533,
+  "alt_zh": "選擇外掛檔案的視窗，已選取 zotero-bridge-1.1.0.xpi",
+  "alt_en": "File picker with zotero-bridge-1.1.0.xpi selected (the Windows dialog is in Chinese)",
+  "marks": [
+   {
+    "zh": "2 選剛下載的 .xpi",
+    "en": "2 Pick the .xpi"
+   },
+   {
+    "zh": "3 按「開啟」",
+    "en": "3 Open"
+   }
+  ]
+ },
+ {
+  "id": "a9-en",
+  "width": 1202,
+  "height": 520,
+  "alt_zh": "ZotMax 出現在外掛清單，開關是藍色",
+  "alt_en": "ZotMax in the plugin list with its switch blue",
+  "marks": [
+   {
+    "zh": "1 清單裡有 ZotMax",
+    "en": "1 ZotMax is listed"
+   },
+   {
+    "zh": "2 開關是藍色",
+    "en": "2 Switch is blue"
+   }
+  ]
+ },
+ {
+  "id": "b1-en",
+  "width": 863,
+  "height": 500,
+  "alt_zh": "Zotero 工具列的魔術棒按鈕",
+  "alt_en": "The magic wand button on the Zotero toolbar",
+  "marks": [
+   {
+    "zh": "2 按魔術棒",
+    "en": "2 Click the wand"
+   }
+  ]
+ },
+ {
+  "id": "b2-en",
+  "width": 943,
+  "height": 460,
+  "alt_zh": "魔術棒的輸入框已貼上 DOI",
+  "alt_en": "The DOI pasted into the wand's box",
+  "marks": [
+   {
+    "zh": "2 貼上 DOI，按 Enter",
+    "en": "2 Paste the DOI, press Enter"
+   }
+  ]
+ },
+ {
+  "id": "b3-en",
+  "width": 1023,
+  "height": 610,
+  "alt_zh": "Hsu 2024 已加入文獻庫，右邊是書目資料",
+  "alt_en": "Hsu 2024 is in the library, with its details on the right",
+  "marks": [
+   {
+    "zh": "1 這一篇進來了",
+    "en": "1 The paper is here"
+   },
+   {
+    "zh": "2 核對作者",
+    "en": "2 Check the author"
+   },
+   {
+    "zh": "3 核對日期",
+    "en": "3 Check the date"
+   }
+  ]
+ },
+ {
+  "id": "b4-en",
+  "width": 943,
+  "height": 470,
+  "alt_zh": "文獻下面的全文 PDF 附件",
+  "alt_en": "The Full Text PDF attached under the paper",
+  "marks": [
+   {
+    "zh": "1 PDF 在這裡，按兩下打開",
+    "en": "1 The PDF: double-click to open"
+   }
+  ]
+ },
+ {
+  "id": "b5-en",
+  "width": 1103,
+  "height": 550,
+  "alt_zh": "在 PDF 裡搜尋 yoga，找到摘要裡的一處",
+  "alt_en": "Searching the PDF for yoga finds it in the abstract",
+  "marks": [
+   {
+    "zh": "2 放大鏡",
+    "en": "2 Search"
+   },
+   {
+    "zh": "3 輸入 yoga",
+    "en": "3 Type yoga"
+   },
+   {
+    "zh": "4 找到了",
+    "en": "4 Found it"
+   }
+  ]
+ },
+ {
+  "id": "b6-en",
+  "width": 1040,
+  "height": 410,
+  "alt_zh": "選取一句話之後跳出的顏色列，選黃色",
+  "alt_en": "The colour bar that appears after selecting a sentence; choose yellow",
+  "marks": [
+   {
+    "zh": "1 按住滑鼠選這一句",
+    "en": "1 Drag to select the sentence"
+   },
+   {
+    "zh": "2 按黃色",
+    "en": "2 Click yellow"
+   }
+  ]
+ },
+ {
+  "id": "b7-en",
+  "width": 1040,
+  "height": 430,
+  "alt_zh": "在黃色劃線的註解框裡輸入瑜伽",
+  "alt_en": "The word yoga typed in the comment box of the yellow highlight",
+  "marks": [
+   {
+    "zh": "2 輸入「瑜伽」",
+    "en": "2 Type yoga"
+   }
+  ]
+ },
+ {
+  "id": "b8-en",
+  "width": 592,
+  "height": 330,
+  "alt_zh": "文獻清單裡選到 Hsu 2024 這一筆",
+  "alt_en": "Hsu 2024 selected in the list",
+  "marks": [
+   {
+    "zh": "3 點 Hsu 這一筆",
+    "en": "3 Select Hsu"
+   }
+  ]
+ },
+ {
+  "id": "b9-en",
+  "width": 1040,
+  "height": 410,
+  "alt_zh": "選取一句話之後跳出的顏色列，選黃色",
+  "alt_en": "The colour bar that appears after selecting a sentence; choose yellow",
+  "marks": [
+   {
+    "zh": "2 按住滑鼠選這一句",
+    "en": "2 Drag to select the sentence"
+   },
+   {
+    "zh": "3 按黃色",
+    "en": "3 Click yellow"
+   }
+  ]
+ },
+ {
+  "id": "c1-en",
+  "width": 800,
+  "height": 680,
+  "alt_zh": "Obsidian 第一個畫面，按建立新的儲存庫旁邊的建立",
+  "alt_en": "First screen of Obsidian; click Create beside Create new vault",
+  "marks": [
+   {
+    "zh": "2 建立新的儲存庫",
+    "en": "2 New vault"
+   },
+   {
+    "zh": "3 按「建立」",
+    "en": "3 Create"
+   }
+  ]
+ },
+ {
+  "id": "c2-en",
+  "width": 800,
+  "height": 470,
+  "alt_zh": "替儲存庫取名研究筆記並選擇存放位置（帳號名稱已遮住）",
+  "alt_en": "Naming the vault Research Notes and choosing its location (part of the path is masked)",
+  "marks": [
+   {
+    "zh": "1 取名",
+    "en": "1 Name it"
+   },
+   {
+    "zh": "2 選「文件」",
+    "en": "2 Pick Documents"
+   },
+   {
+    "zh": "3 按「建立」",
+    "en": "3 Create"
+   }
+  ]
+ },
+ {
+  "id": "c3-en",
+  "width": 963,
+  "height": 793,
+  "alt_zh": "研究筆記儲存庫打開了，左下角是它的名字",
+  "alt_en": "The new vault is open, with its name at the bottom left",
+  "marks": [
+   {
+    "zh": "1 儲存庫的名字",
+    "en": "1 Vault name"
+   }
+  ]
+ },
+ {
+  "id": "c4-en",
+  "width": 863,
+  "height": 440,
+  "alt_zh": "按新增筆記之後出現一篇未命名的筆記",
+  "alt_en": "After New note, an Untitled note appears",
+  "marks": [
+   {
+    "zh": "1 新增筆記",
+    "en": "1 New note"
+   },
+   {
+    "zh": "2 在這裡打標題",
+    "en": "2 Type the title"
+   }
+  ]
+ },
+ {
+  "id": "d1-en",
+  "width": 770,
+  "height": 777,
+  "alt_zh": "ZotMax 設定精靈第一步，選研究生論文",
+  "alt_en": "Step 1 of the ZotMax setup wizard with Thesis (graduate student) chosen",
+  "marks": [
+   {
+    "zh": "1 選「研究生論文」",
+    "en": "1 Choose Thesis"
+   },
+   {
+    "zh": "2 按比較長的這個",
+    "en": "2 Click the longer one"
+   }
+  ]
+ },
+ {
+  "id": "d2-en",
+  "width": 1063,
+  "height": 941,
+  "alt_zh": "從 ZotMax 按鈕的選單最下面打開設定精靈",
+  "alt_en": "Opening Setup Wizard at the bottom of the ZotMax button's menu",
+  "marks": [
+   {
+    "zh": "1 ZotMax 按鈕",
+    "en": "1 ZotMax button"
+   },
+   {
+    "zh": "2 拉到最下面",
+    "en": "2 At the bottom"
+   }
+  ]
+ },
+ {
+  "id": "d3-en",
+  "width": 756,
+  "height": 773,
+  "alt_zh": "設定精靈第二步，筆記放 Obsidian，按選擇資料夾",
+  "alt_en": "Step 2 of the wizard: notes go to Obsidian, then Choose Folder",
+  "marks": [
+   {
+    "zh": "1 選 Obsidian",
+    "en": "1 Choose Obsidian"
+   },
+   {
+    "zh": "2 選擇資料夾",
+    "en": "2 Choose the folder"
+   }
+  ]
+ },
+ {
+  "id": "d4-en",
+  "width": 946,
+  "height": 533,
+  "alt_zh": "選擇資料夾視窗，選取研究筆記",
+  "alt_en": "Folder picker with Research Notes selected (the Windows dialog is in Chinese)",
+  "marks": [
+   {
+    "zh": "2 點一下「研究筆記」",
+    "en": "2 Click the vault folder"
+   },
+   {
+    "zh": "3 選擇資料夾",
+    "en": "3 Select Folder"
+   }
+  ]
+ },
+ {
+  "id": "d5-en",
+  "width": 756,
+  "height": 773,
+  "alt_zh": "精靈顯示是 Obsidian vault，表示資料夾選對了（帳號名稱已遮住）",
+  "alt_en": "The wizard says this is an Obsidian vault, so the folder is right (part of the path is masked)",
+  "marks": [
+   {
+    "zh": "1 這行出現就對了",
+    "en": "1 This line means it's right"
+   },
+   {
+    "zh": "2 下一步",
+    "en": "2 Next"
+   }
+  ]
+ },
+ {
+  "id": "d6-en",
+  "width": 756,
+  "height": 632,
+  "alt_zh": "設定精靈第三步，按先不用 AI",
+  "alt_en": "Step 3 of the wizard: click No AI for now",
+  "marks": [
+   {
+    "zh": "2 先不用 AI",
+    "en": "2 No AI for now"
+   }
+  ]
+ },
+ {
+  "id": "d7-en",
+  "width": 756,
+  "height": 460,
+  "alt_zh": "設定精靈第四步，選取的是 Hsu 這一篇，按同步這一篇",
+  "alt_en": "Step 4 of the wizard: the Hsu paper is selected; click Sync This Paper",
+  "marks": [
+   {
+    "zh": "1 確認是這一篇",
+    "en": "1 Check the title"
+   },
+   {
+    "zh": "2 同步這一篇",
+    "en": "2 Sync it"
+   }
+  ]
+ },
+ {
+  "id": "d8-en",
+  "width": 756,
+  "height": 575,
+  "alt_zh": "同步完成，精靈顯示已寫入 Obsidian",
+  "alt_en": "The sync is done and the wizard says Written to Obsidian",
+  "marks": [
+   {
+    "zh": "1 看到這行就成功了",
+    "en": "1 This line means it worked"
+   },
+   {
+    "zh": "2 下一步",
+    "en": "2 Next"
+   }
+  ]
+ },
+ {
+  "id": "d9-en",
+  "width": 756,
+  "height": 714,
+  "alt_zh": "設定精靈最後一步，按完成",
+  "alt_en": "The last step of the wizard: click Finish",
+  "marks": [
+   {
+    "zh": "2 按「完成」",
+    "en": "2 Finish"
+   }
+  ]
+ },
+ {
+  "id": "e1-en",
+  "width": 1266,
+  "height": 870,
+  "alt_zh": "ZotMax 選單，AI 筆記底下的同步但不呼叫 AI",
+  "alt_en": "The ZotMax menu: Sync Without AI under AI notes",
+  "marks": [
+   {
+    "zh": "2 ZotMax 按鈕",
+    "en": "2 ZotMax button"
+   },
+   {
+    "zh": "3 AI 筆記",
+    "en": "3 AI notes"
+   },
+   {
+    "zh": "4 不呼叫 AI",
+    "en": "4 Without AI"
+   }
+  ]
+ },
+ {
+  "id": "e2-en",
+  "width": 1103,
+  "height": 793,
+  "alt_zh": "Obsidian 裡的 Zotero 資料夾和 Hsu 2024 筆記",
+  "alt_en": "The Zotero folder and the Hsu 2024 note in Obsidian",
+  "marks": [
+   {
+    "zh": "2 多了 Zotero 資料夾",
+    "en": "2 New Zotero folder"
+   },
+   {
+    "zh": "3 Hsu 這一篇的筆記",
+    "en": "3 The Hsu note"
+   }
+  ]
+ },
+ {
+  "id": "e3-en",
+  "width": 1103,
+  "height": 630,
+  "alt_zh": "筆記裡的我的劃線，有原句、頁碼連結和瑜伽註解",
+  "alt_en": "The highlights section of the note: the sentence, the page link and the comment (section names stay in Chinese)",
+  "marks": [
+   {
+    "zh": "1 點開「我的劃線」",
+    "en": "1 Open your highlights"
+   },
+   {
+    "zh": "2 你的註解",
+    "en": "2 Your comment"
+   },
+   {
+    "zh": "3 回到 PDF 的連結",
+    "en": "3 Link to the PDF"
+   }
+  ]
+ },
+ {
+  "id": "e4-en",
+  "width": 1103,
+  "height": 450,
+  "alt_zh": "在我的筆記底下寫自己的問題和標籤",
+  "alt_en": "Your own question and tags typed under the notes heading",
+  "marks": [
+   {
+    "zh": "1 最下面的「我的筆記」",
+    "en": "1 My notes, at the bottom"
+   },
+   {
+    "zh": "2 自己的話寫這裡",
+    "en": "2 Write your own words"
+   }
+  ]
+ },
+ {
+  "id": "e5-en",
+  "width": 1103,
+  "height": 933,
+  "alt_zh": "再同步之後多了第二條劃線，自己寫的字還在",
+  "alt_en": "After the second sync there are two highlights and your own text is still there",
+  "marks": [
+   {
+    "zh": "1 變成 2 條",
+    "en": "1 Now two"
+   },
+   {
+    "zh": "2 新的劃線",
+    "en": "2 New highlight"
+   },
+   {
+    "zh": "3 自己寫的還在",
+    "en": "3 Your text is kept"
+   }
+  ]
+ },
+ {
+  "id": "e6-en",
+  "width": 963,
+  "height": 540,
+  "alt_zh": "在 Obsidian 搜尋瑜伽，找到 Hsu 這一篇筆記",
+  "alt_en": "Searching yoga in Obsidian finds the Hsu note",
+  "marks": [
+   {
+    "zh": "1 放大鏡",
+    "en": "1 Search"
+   },
+   {
+    "zh": "2 輸入「瑜伽」",
+    "en": "2 Type yoga"
+   },
+   {
+    "zh": "3 找到這一篇",
+    "en": "3 The note is found"
+   }
+  ]
+ }
+]

@@ -149,6 +149,7 @@ body.night{--page:#231d46;--pine:#382e65;--ink:#fffdf8;--line:#65589c;--tea:#d5c
 <div class="tools"><span id="level"></span><button data-do="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 5 6-3 8 3 6-3v17l-6 3-8-3-6 3zM8 2v17m8-14v17"/></svg>地圖</button><button data-do="note">筆記</button><button class="bag" data-do="bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v4H9zM9 5H5v16h14V5h-4M8.5 14l2.5 2.5 4.5-5"/></svg>課堂成果</button></div></header>
 <main id="view"></main><footer><button id="prev" data-do="prev" class="outline">← 上一頁</button><div class="progress"></div><span id="counter" aria-live="polite"></span><button id="next" class="strong" data-do="next">下一頁 →</button></footer></div>
 <dialog id="modal" aria-labelledby="dlgTitle"><div class="bar"><h2 id="dlgTitle"></h2><button class="outline" data-do="close">關閉 ×</button></div><div id="body"></div></dialog><div id="notice" role="status"></div><input id="file" type="file" accept=".json" style="display:none">
+<script src="pixel/shots/shots.js"></script>
 <script src="pixel/lesson.js"></script>
 <script src="pixel/prompts.js"></script>
 <script src="pixel/robot.js"></script>
@@ -180,7 +181,7 @@ const sources=[
 ]
 const data=[
  ['name','助理暱稱','小芽'],['topic','研究主題','護理師使用 AI 的倫理意識'],['aim','本次想釐清的問題','有哪些量表可以測量護理師使用 AI 的倫理意識？'],
- ['role','你目前的角色','正在準備論文計畫的護理研究生'],['scope','先納入哪些研究？','研究對象為在臨床工作的護理師'],['avoid','先排除哪些研究？','只研究護理系學生或其他職類，無法分開看護理師結果的研究'],
+ ['role','你目前的角色','正在準備論文計畫的護理研究生'],['scope','要收哪些研究？','研究對象為在臨床工作的護理師'],['avoid','不收哪些研究？','只研究護理系學生或其他職類，無法分開看護理師結果的研究'],
  ['terms','在 PubMed 使用的英文檢索式','"nurse*"[tiab] AND ("ethical awareness"[tiab] OR "artificial intelligence literacy"[tiab])'],
  ['question','讀完範例後，我想再查什麼？','有沒有在台灣做的繁體中文版驗證研究？'],['period','建議執行時間與時區','每週五上午九點，台北時間'],['limit','每期精讀篇數上限','3'],
  ['agenda','下次想請老師判斷的事','先確認工具適用性，還是先調整研究對象？'],['step','會後第一件事','查找相關量表的使用條件，記錄來源與日期。']
@@ -215,7 +216,7 @@ const pages=[[
  [4,3,form('留下可以重跑的檢索式','改成你的英文關鍵字，按下面的按鈕到 PubMed 測試，看看有沒有你預期的文章。',[6],'下面的按鈕會把檢索式送到 PubMed。請只用公開的研究詞彙。'),'query'],
  [2,3,lesson('認出這篇原始研究','El-Sayed 等四位作者開發了一份量表，測量護理師使用 AI 的倫理意識。每篇文章都有編號，用編號找最準。PMID 是 PubMed 給的數字編號，DOI 是文章的永久編號。','試試看｜PMID 40414799\nDOI 10.1111/nhs.70140\n到 PubMed、期刊和 Crossref 對照題名與作者。',[4,9,6])]
 ],[
- [7,3,lesson('收進 Zotero，畫一句','打開 Zotero，按上方的魔術棒圖示（依辨識符號加入項目），貼上三個 PMID，用空格隔開，按 Enter：42433428 40414799 42661199。核對作者和卷期。先讀題名是 Chinese version 開頭的那篇：從下面的 PMC 連結下載免費的 PDF，拖到 Zotero 的那一篇上，打開後把一句重要的結果畫起來。另外兩篇先用摘要。','提醒｜還沒裝 ZotMax：下載 .xpi 檔，從 Zotero 的「工具 → 附加元件 → 齒輪」安裝。設定精靈跳出來，按「套用，再接上筆記工具和 AI」，選你的 Obsidian 資料夾。Zotero 要第 10 版（說明 → 關於 Zotero）。',[5,14],'read','tools')],
+ [7,3,lesson('收進 Zotero，畫一句','打開 Zotero，按上方的魔術棒圖示（依辨識符號加入項目），貼上三個 PMID，用空格隔開，按 Enter：42433428 40414799 42661199。核對作者和卷期。先讀題名是 Chinese version 開頭的那篇：從下面的 PMC 連結下載免費的 PDF，拖到 Zotero 的那一篇上，打開後把一句重要的結果畫起來。另外兩篇先用摘要。','提醒｜還沒裝 ZotMax：下載 .xpi 檔，從 Zotero 的「工具 → 附加元件 → 齒輪」安裝。設定精靈跳出來，按「套用，再接上筆記工具和 AI」，選你的 Obsidian 資料夾。Zotero 要第 10 或 11 版（說明 → 關於 Zotero）。',[5,14],'read','tools')],
  [6,3,lesson('按 ZotMax 同步，在 Obsidian 找到它','ZotMax 是 Zotero 的外掛，會把書目、畫線和註解寫成筆記檔。在 Zotero 按住 Ctrl（Mac 是 ⌘）選這三篇，按清單上方的 ZotMax 按鈕（橋的圖示），在「5 閱讀與評讀」這一組選「AI 筆記 → 同步但不呼叫 AI」。打開 Obsidian，搜尋作者名字，就會看到筆記。','舉例｜在「✍️ 我的筆記」寫「想和 [[病人隱私]] 的研究放在一起比較」。雙括號會把概念連起來。找不到選單，就在文章上按右鍵，選「ZotMax → 同步但不呼叫 AI」。',[14,8],'read','map3d')],
  [3,3,lab('myline','在 Obsidian 寫一句自己的話','打開剛剛同步的筆記，捲到最下面的「✍️ 我的筆記」，寫一句你的想法。這一句是 AI 寫不出來的。')],
  [5,3,lab('hand','把三篇筆記交給助理','用你自己同步的三篇。還沒裝好的人，按下面的按鈕下載三份示範筆記。')],
@@ -237,9 +238,9 @@ const demoNotes=[
  ['El-Sayed 2025 AI 倫理意識量表開發.md','# Development and Validation of a Scale for Nurses\' Ethical Awareness in The Use of Artificial Intelligence\nEl-Sayed 等人（2025）· Nursing & Health Sciences · PMID 40414799 · https://doi.org/10.1111/nhs.70140\n讀到哪裡：摘要\n研究設計：量表開發，探索性與驗證性因素分析\n樣本：便利取樣 650 位護理師，分析 646 份\n結果：從 36 題留下 21 題，六個面向：資料隱私與保密、同意與自主、透明與責任、偏誤與公平、安全與專業誠信、教育與永續。內部一致性信度 0.90\n限制：摘要沒有寫限制，要看全文'],
  ['Zhang 2026 AI 倫理意識量表中文版.md','# Chinese version of the Nurses\' AI Ethical Awareness Scale\nZhang 等人（2026）· BMC Nursing · PMID 42661199 · https://doi.org/10.1186/s12912-026-05036-6\n讀到哪裡：全文\n研究設計：翻譯與跨文化調適，再做探索性與驗證性因素分析\n樣本：深圳一家醫院的 455 位護理師，95.6% 是女性\n結果：El-Sayed 的量表從 21 題刪成 15 題，六個面向變成三個，內部一致性信度 0.97。刪掉的六題有四題在問病人隱私與資料保護\n限制：只在一家醫院便利取樣，沒有做再測信度，區別效度只有部分成立，適配指標 RMSEA 0.097 偏高，作者說還要多中心驗證']
 ]
-const fivePrompt=()=>'只根據下面三篇筆記回答，不要用你自己的知識補充。\n問題 1：有哪一份量表可以測量護理師使用 AI 的倫理意識？中文版最後剩幾題？\n問題 2：台灣的繁體中文版驗證過了嗎？\n每一句後面寫筆記檔名。筆記裡找不到的，直接說「筆記裡沒有」。\n\n'+demoNotes.map(([n,t])=>'【'+n+'】\n'+t).join('\n\n')
+const fivePrompt=()=>'先列出下面三篇筆記的檔名，再回答問題。\n只根據這三篇筆記回答，不要上網，也不要用你自己的知識補充。\n問題 1：有哪一份量表可以測量護理師使用 AI 的倫理意識？中文版最後剩幾題？\n問題 2：台灣的繁體中文版驗證過了嗎？\n每一句後面寫筆記檔名。筆記裡找不到的，直接說「筆記裡沒有」。\n\n'+demoNotes.map(([n,t])=>'【'+n+'】\n'+t).join('\n\n')
 const noteBox=()=>panel('<b>筆記長這樣</b>'+output('Zhang 2026 AI 倫理意識量表中文版\n├ 重點（ZotMax 寫的）\n├ 我的劃線與筆記，附頁碼（點開來看）\n├ 摘要與書目（點開來看）\n└ ✍️ 我的筆記（你寫的）')+tip(val('myline','（還沒寫）'),'✍️ 我的筆記').replace('class="note"','class="note" id="mineNote"')+explain('再按一次同步，上面三塊會更新，你寫的不會被蓋掉。你的檔名可能是英文代號，例如 zhang2026。'))
-const spotText=['對得上','意思不太一樣','找不到']
+const spotText=['和原文一樣','原文有寫，但寫的不一樣','原文沒有寫']
 const classItems=()=>[
  ['agent0','助理說得出我的研究範圍',val('agent0')==='yes',pageAt('profile')],
  ['agent1','它列得出我給的三篇筆記',val('agent1')==='yes',labIndex('askNotes')],
@@ -300,7 +301,7 @@ function workshop(k){
  case 'final':
  [l,r]=classFinal();break
  case 'flow':
-  l=tip('問：這份量表的中文版剩幾題？台灣的繁體中文版驗證過了嗎？\n答：中文版 15 題（Zhang 2026 AI 倫理意識量表中文版）。台灣的繁體中文版：筆記裡沒有。','今天的成品長這樣')+explain('上課前先裝好 Zotero 10、ZotMax 和 Obsidian。ZotMax 要到它的 GitHub 頁面下載 .xpi 檔，再從 Zotero 的「工具 → 附加元件 → 齒輪」安裝。來不及裝也可以上課：第一節用不到，第二節可以下載示範筆記。')+links([14,16])
+  l=tip('問：這份量表的中文版剩幾題？台灣的繁體中文版驗證過了嗎？\n答：中文版 15 題（Zhang 2026 AI 倫理意識量表中文版）。台灣的繁體中文版：筆記裡沒有。','今天的成品長這樣')+explain('上課前先裝好 Zotero、ZotMax 和 Obsidian。ZotMax 要到它的 GitHub 頁面下載 .xpi 檔，再從 Zotero 的「工具 → 附加元件 → 齒輪」安裝。來不及裝也可以上課：第一節用不到，第二節可以下載示範筆記。')+links([14,16])
   r=panel(steps([['Zotero','收三篇文章，其中一篇附上 PDF，畫一句。'],['ZotMax','按一次同步，每篇變成一個筆記檔。'],['Obsidian','寫一句自己的想法。'],['助理','只讀這三篇，每句話附出處。'],['你','抽查三句，點回原文。']]));break
  case 'five':
   l=line(tool('five','複製整段','strong'))+steps([['貼上，送出','文字直接貼進對話，不用附檔。'],['看第 1 題','有沒有寫出是哪一篇筆記？'],['看第 2 題','它應該說「筆記裡沒有」。']])
@@ -613,7 +614,7 @@ function parseRecords(raw){
 const pmLink=id=>'https://pubmed.ncbi.nlm.nih.gov/'+id+'/'
 
 const pixel=!new URLSearchParams(location.search).has('classic') && window.createDotStudio?.()
-window.TcuClass={pixel,get page(){return d.at+1},get title(){return pages[d.at].title},go:n=>go(n-1),switchLanguage:switchLang};
+window.TcuClass={pixel,get page(){return d.at+1},get title(){return pages[d.at].title},get help(){return pixel?.help},go:n=>go(n-1),switchLanguage:switchLang};
 const lessonURL=new URL(location.href),lessonPage=Number(lessonURL.searchParams.get('page'));
 if(Number.isInteger(lessonPage)&&pages[lessonPage-1]){
  d.at=lessonPage-1;lessonURL.searchParams.delete('page');

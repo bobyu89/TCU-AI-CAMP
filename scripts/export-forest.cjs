@@ -25,7 +25,7 @@ function measureSlide() {
   const lines = [], links = [];
   const title = headline(p.n);
   const range = document.createRange();
-  const selector = ".chapterhead>h2,.copy>h2,.copy>.explain,.wide .spread>.explain,.covercopy>h1,.covercopy>.sub";
+  const selector = ".chapterhead>h2,.copy>h2,.copy>.explain,.wide .spread>.explain,.steps span,.see span,.stuck span,.covercopy>h1,.covercopy>.sub";
   for (const el of document.querySelectorAll(selector)) {
     const heading = /^H/.test(el.tagName);
     const cover = el.matches("h1");
@@ -62,7 +62,7 @@ function measureSlide() {
   const action = lang ? "Show the class" : "現場操作";
   const support = lang ? "If someone gets stuck" : "跟不上時";
   const notes = [
-    pad(p.n)+" / 48   "+stamp(p.start)+" – "+stamp(p.start+p.duration)+"   "+title,
+    pad(p.n)+" / "+pages.length+"   "+clock(p)+"   "+title,
     "",t.script,"",action,t.action,"",support,t.help,"",
     ...p.links.map(k => lesson.refs[k][lang]+"   "+lesson.refs[k][2]),
   ].join("\n").trim();
@@ -73,7 +73,7 @@ module.exports = async function exportForest(page,deck) {
   const {count,en,minutes} = await page.evaluate(()=>({
     count:pages.length,en:!!lang,minutes:pages.reduce((s,p)=>s+p.duration,0)/60
   }));
-  if (count !== 48 || minutes !== 60 || en !== deck.out.endsWith("-en")) throw Error("Edition or length mismatch");
+  if (count < 1 || minutes !== 60 || en !== deck.out.endsWith("-en")) throw Error("Edition or length mismatch");
   const pptx = new PptxGenJS();
   pptx.layout = "LAYOUT_WIDE";
   pptx.title = deck.title;
