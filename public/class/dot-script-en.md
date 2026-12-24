@@ -86,7 +86,7 @@ The answer is B, as long as you may share it. A manuscript under review stays co
 
 ## 08　13:00–16:00　Setup 1  Open dot or a project
 
-Hands on from here. Every setup slide answers four things: where to click, what to paste, what you should see and what to do if you do not. With dot, open chatgpt.com/dots in a desktop browser and follow the prompts. You can name it yourself. On a phone, use the ChatGPT app, because dot does not open in a phone browser. If it is not there, check that you are in the same Plus account and in your personal workspace. If it is still missing, it has not reached your account yet, so take the project path and do not stay stuck here. For the project path, open chatgpt.com, hover over Projects in the sidebar, select the plus sign, type a name and select Create project. Raise your hand when you are done and wait for your neighbor.
+Hands on from here. Every setup slide answers four things: where to click, what to paste, what you should see and what to do if you do not. With dot, open chatgpt.com/dots in a desktop browser and follow the prompts. You can name it yourself. On a phone, use the ChatGPT app, because dot does not open in a phone browser. If it is not there, check that you are in the same Plus account and in your personal workspace. If it is still missing, it has not reached your account yet, so take the project path and do not stay stuck here. For the project path, open chatgpt.com, hover over Projects in the sidebar, select the plus sign, type a name and select Create project. Leave the source folder in the middle empty. Raise your hand when you are done and wait for your neighbor.
 
 **Cue**　Demonstrate both paths once and allow two minutes. Sign in on personal devices only.
 
@@ -122,7 +122,7 @@ If it states a different question, go back one slide, make the box clearer and a
 
 ## 11　21:00–23:00　Setup 4  Add three notes
 
-Step four. Add something to read. I prepared notes on three public papers, by Li, El-Sayed and Zhang, all on our question. Select Download three notes and you get one file with all three inside, so a free account uses only one upload. Add it the same way. With dot, use the plus sign. In a project, put it in Sources. Then paste this sentence and ask for the three note names first. Why first? When it misses one, it usually does not tell you. Go on only when all three match. Later, use Zotero, ZotMax and Obsidian from the previous class to add your own notes.
+Step four. Add something to read. I prepared notes on three public papers, by Li, El-Sayed and Zhang, all on our question. Select Download three notes and you get one file with all three inside, so a free account uses only one upload. Add it the same way. With dot, use the plus sign. In a project, put it in Sources. Then paste this sentence and ask for the three note names first. Why first? When it misses one, it usually does not tell you. Go on only when all three match. In a real trial, a project said it could not find a file that was already in Sources. If that happens, select the plus sign in the chat and attach the same file. Later, use Zotero, ZotMax and Obsidian from the previous class to add your own notes.
 
 **Cue**　Read out the three names while everyone checks their screen. The file works even without the previous class.
 
@@ -142,7 +142,7 @@ If one is missing, add the file again or paste that note. The materials are in, 
 
 ## 12　23:00–26:00　Setup 5  Paste your rules
 
-Step five. Paste the rules. I wrote a set for you. Say where every number comes from, say “not in the notes” when the notes do not cover it, and ask me before choosing papers or sending anything. Add one rule you always want in the box. Do not add something like only scales this time. That belongs to one task. As a standing rule it could hide every interview study next week. Select Copy rules. With dot, paste them into the conversation, send, and ask it to keep them. In a project, select the three dots at the top right, choose Project settings and paste into Instructions. Then test it. With dot, type Restate scope in the same conversation. In a project, start a new chat there and type it. When it can say who to include and who to leave out, the setup worked.
+Step five. Paste the rules. I wrote a set for you. Say where every number comes from, say “not in the notes” when the notes do not cover it, and ask me before choosing papers or sending anything. Add one rule you always want in the box. Do not add something like only scales this time. That belongs to one task. As a standing rule it could hide every interview study next week. Select Copy rules. With dot, paste them into the conversation, send, and ask it to keep them. In a project, select the three dots at the top right, choose Project settings, open Instructions, paste and select Save. Then test it. With dot, type Restate scope in the same conversation. In a project, start a new chat there and type it. When it can say who to include and who to leave out, the setup worked.
 
 **Cue**　Show where to paste on both paths. Everyone sends “Restate scope” and ticks the box only after reading the reply.
 

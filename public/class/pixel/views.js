@@ -22,13 +22,13 @@ window.dotViews = function ({L, course, state, command, task, pick, link, sprite
   // scripts/dot-shots.mjs keeps the list, docs for each picture are in shotInfo.
   const shotInfo={
     g1:L("chatgpt.com/dots 的設定畫面","The setup screen at chatgpt.com/dots"),
-    g2:L("側邊欄的「專案」和「建立專案」","Projects in the sidebar, and Create project"),
+    g2:L("在側邊欄的「專案」按加號，貼上名稱，再按「建立專案」","Select the plus sign beside Projects, paste the name, then Create project (Chinese interface)"),
     g3:L("dot 對話裡的加號和附上的研究檔案","The plus sign in the dot conversation with the profile attached"),
-    g4:L("專案的「來源」和研究檔案","Sources in the project with the profile added"),
+    g4:L("專案的「來源」裡多了研究檔案","The profile now appears in Sources (Chinese interface)"),
     g5:L("dot 列出三篇筆記的檔名","dot lists the three note names"),
-    g6:L("專案的「來源」裡有研究檔案和三篇筆記","Sources with the profile and the three notes"),
+    g6:L("專案的「來源」裡有研究檔案和三篇筆記","Sources with the profile and the three notes (Chinese interface)"),
     g7:L("貼上規則後，dot 回答「重述範圍」","dot answers “Restate scope” after the rules are pasted"),
-    g8:L("專案設定的「指令」欄","The Instructions field in Project settings"),
+    g8:L("打開專案設定，把規則貼進「指示」欄，再按「儲存」","Open Project settings, paste the rules into Instructions, then Save (Chinese interface)"),
     g9:L("dot 先列檔名，再回答兩題","dot lists the names, then answers two questions"),
     g10:L("專案的新對話回答兩題","A new project chat answers two questions"),
     g11:L("從頭像打開「活動」，看到每週任務","Activity, opened from the avatar, with the weekly task"),
@@ -102,7 +102,7 @@ window.dotViews = function ({L, course, state, command, task, pick, link, sprite
     [L("誰可以用","Who can use it"),L("Plus、Pro，滿 18 歲，在支援的地區。Plus 分批開放，可能還沒輪到。學校帳號要問學校。","Plus and Pro, 18 or over, in supported regions. Plus is opening in stages. On a school account, ask your school."),L("登入 ChatGPT 就有，免費帳號也可以。","Anyone signed in to ChatGPT, free accounts included.")],
     [L("從哪裡打開","Where to open"),L("電腦瀏覽器開 chatgpt.com/dots，手機用 ChatGPT App。","chatgpt.com/dots in a desktop browser, or the ChatGPT app on a phone."),L("chatgpt.com 左側欄的「專案」。","Projects in the sidebar at chatgpt.com.")],
     [L("放檔案","Files"),L("在對話按「+」附上。","Attach with “+” in the conversation."),L("放進專案的「來源」。免費帳號一天傳 3 個。","Add to Sources in the project. Free accounts upload 3 a day.")],
-    [L("放規則","Rules"),L("在對話裡告訴它，請它長期記住。","Tell it in the conversation and ask it to keep them."),L("貼進專案設定的「指令」欄。","Paste into Instructions in Project settings.")],
+    [L("放規則","Rules"),L("在對話裡告訴它，請它長期記住。","Tell it in the conversation and ask it to keep them."),L("貼進專案設定的「指示」欄。","Paste into Instructions in Project settings.")],
     [L("每週自動查","Weekly search"),L("請它排程，它會自己在背景做，再回報。","Ask it to schedule. It works in the background and reports."),L("用左側欄的「排程」，或每週自己貼一次。","Use Scheduled in the sidebar, or paste it yourself each week.")]
   ];
   const stops=[
@@ -166,9 +166,9 @@ window.dotViews = function ({L, course, state, command, task, pick, link, sprite
         L("進到 dot 的對話。名字可以自己取，頭像也能換。","The dot conversation. You can choose its name and avatar."),
         L("確認是有 Plus 或 Pro 的帳號，並切到個人工作區。還是沒有，就是還沒開放給你，改用專案那條路。","Check that this account has Plus or Pro and that you are in your personal workspace. Still missing? It has not reached you yet, so take the project path.")],
       project:[link("https://chatgpt.com/",L("打開 chatgpt.com","Open chatgpt.com"))+L("，滑鼠移到左側欄的「專案」，按旁邊的「+」。",", hover over Projects in the sidebar and select “+”."),
-        L("把專案名稱貼進去，按「建立專案」。","Paste the project name and select Create project.")+quick("project",L("複製專案名稱","Copy project name")),
+        L("把專案名稱貼進去，按「建立專案」。「來源資料夾」不用填。","Paste the project name and select Create project. Leave the source folder empty.")+quick("project",L("複製專案名稱","Copy project name")),
         L("進到新的專案，左側欄也多了這個名字。","The new project opens and its name appears in the sidebar."),
-        L("左側欄收起來了，先把它展開。手機 App 先找到「專案」，再按「+」。","If the sidebar is hidden, open it first. In the phone app, find Projects, then select “+”.")]
+        L("左側欄收起來了，先把它展開。電腦版 App、網頁版和手機的字可能不太一樣。","If the sidebar is hidden, open it first. The desktop app, website and phone app may use slightly different words.")]
     },{dot:"g1",project:"g2"}),
     ()=>`<div class="profileForm"><div class="cols">${["name","role","topic","aim","scope","avoid"].map(fieldInput).join('')}</div>
       ${row(command("downloadProfile",L("下載研究檔案","Download profile"),"strong"),task("profile",L("複製研究檔案","Copy profile"),"outline"))}
@@ -179,7 +179,7 @@ window.dotViews = function ({L, course, state, command, task, pick, link, sprite
         L("傳不上去，就把文字直接貼進對話。","If the upload fails, paste the text into the conversation.")+quick("profile",L("複製研究檔案","Copy profile"))],
       project:[upload(profileFile)[1],L("在專案裡開新對話，貼上這句話，再送出。","Start a new chat in the project, paste this sentence and send.")+quick("readProfile",L("複製這句話","Copy sentence")),
         L("「來源」多了這個檔名，它也說得出你的問題。","The file appears in Sources, and it can state your question."),
-        L("找不到按鈕，或今天三次上傳用完了，就把文字貼進對話。","No button, or today’s three uploads are used? Paste the text into the chat.")+quick("profile",L("複製研究檔案","Copy profile"))]
+        L("它說找不到檔案，或今天三次上傳用完了，就把文字貼進對話。","It cannot find the file, or today’s three uploads are used? Paste the text into the chat.")+quick("profile",L("複製研究檔案","Copy profile"))]
     },{dot:"g3",project:"g4"}),
     ()=>setup(4,{
       dot:[command("saveNotes",L("下載三篇筆記","Download three notes"),"strong")+L("，按「+」附上「"+notesFile+"」。",", then attach “"+notesFile+"” with “+”."),
@@ -187,13 +187,13 @@ window.dotViews = function ({L, course, state, command, task, pick, link, sprite
         names3(),L("少一篇，就再附一次。還是少也沒關係，設定 6 的指令裡已經有三篇全文。","If one is missing, attach the file again. Still missing? Go on. The prompt in Setup 6 already contains all three notes.")],
       project:[command("saveNotes",L("下載三篇筆記","Download three notes"),"strong")+L("，上傳到專案的「來源」。",", then upload it to Sources in the project."),
         L("在專案的新對話貼上，再送出。","Paste into a new chat in the project and send.")+quick("readNotes",L("複製這句話","Copy sentence")),
-        names3(),L("傳不上去沒關係，設定 6 的指令裡已經有三篇全文。","If the upload fails, go on. The prompt in Setup 6 already contains all three notes.")]
+        names3(),L("它說找不到檔案，就在對話按「+」附上同一個檔。還是不行就往下做，設定 6 的指令裡已經有三篇全文。","If it cannot find the file, attach the same file with “+” in the chat. Still stuck? Go on. The prompt in Setup 6 already contains all three notes.")]
     },{dot:"g5",project:"g6"}),
     ()=>setup(9,{
       dot:[L("回到 dot 的對話，不用開別的設定。","Go back to the dot conversation. No other settings needed."),
         L("貼上規則，再送出，請它長期記住。","Paste the rules and send. They ask it to keep them.")+quick("rules",L("複製規則","Copy rules")),...restated(false)],
       project:[L("在專案右上角按「•••」，選「專案設定」。","In the project, select “•••” at the top right, then Project settings."),
-        L("把規則貼進「指令」欄。","Paste the rules into the Instructions field.")+quick("rules",L("複製規則","Copy rules")),...restated(true)]
+        L("點開「指示」，貼上規則，按「儲存」。","Open Instructions, paste the rules and select Save.")+quick("rules",L("複製規則","Copy rules")),...restated(true)]
     },{dot:"g7",project:"g8"},`<div class="ownRule">${formField("standing",L("我想多加的一條（每次都要的才寫）","One rule of my own (only if it applies every time)"),L("使用繁體中文，每個數字附來源。","Cite a source for every number."))}</div>`+row(tickBtn(agentItems[0]))),
     ()=>setup(0,{
       dot:[L("回到 dot 的對話。","Go back to the dot conversation."),...test],

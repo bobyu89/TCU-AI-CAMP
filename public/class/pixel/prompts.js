@@ -75,7 +75,7 @@ Stop if the material includes personal data, health records, confidential materi
     rules:[L("長期規則","Standing rules"),rules],
     project:[L("專案名稱","Project name"),v.topic],
     readProfile:[L("確認它讀到研究檔案","Check the profile"),L("這是我的研究檔案，請先讀完。用兩句話說出我要回答什麼問題、要收哪些研究，先不要查資料。","This is my research profile. Please read it first. In two sentences, say which question I want to answer and which studies to include. Do not search yet.")],
-    readNotes:[L("確認它讀到三篇筆記","Check the three notes"),L("我放了一個檔，裡面有三篇筆記。請先列出三篇筆記的檔名，先不要整理內容。少一篇就告訴我。","I added one file with three notes inside. List the three note names first. Do not summarize yet. Tell me if one is missing.")],
+    readNotes:[L("確認它讀到三篇筆記","Check the three notes"),L("我放了一個檔「三篇筆記.md」，在這個對話的附件或專案的來源裡，裡面有三篇筆記。請先打開它，列出三篇筆記的檔名，先不要整理內容。少一篇就告訴我。","I added one file, three-notes.md, attached to this chat or in the project sources. It has three notes inside. Open it and list the three note names first. Do not summarize yet. Tell me if one is missing.")],
     restate:[L("重述範圍","Restate scope"),L("重述範圍","Restate scope")],
     paper:[L("收不收的考題","In or out test"),L(`照我的研究檔案判斷，這篇收不收？請寫出符合或不符合哪一條，不要只看標題。
 

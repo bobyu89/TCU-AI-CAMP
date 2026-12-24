@@ -207,7 +207,7 @@ mean(replace(months, is.na(months), 0))  # 2.4`;
   const pasteTip=k=>k==="project"?L("已複製。貼進專案名稱，再按「建立專案」。","Copied. Paste it as the project name, then select Create project."):
     k==="code"?L("已複製。貼到 R 或 RStudio 裡執行。","Copied. Paste into R or RStudio and run it."):
     k==="weekTask"?L("已複製。貼進「新增任務」，再選時間。","Copied. Paste into New task, then choose a time."):
-    k==="rules"&&state.route==="project"?L("已複製。貼進專案設定的「指令」欄。","Copied. Paste into Instructions in Project settings."):
+    k==="rules"&&state.route==="project"?L("已複製。貼進專案設定的「指示」欄，再按「儲存」。","Copied. Paste into Instructions in Project settings, then Save."):
     L("已複製。貼到 dot 或 ChatGPT，再送出。","Copied. Paste into dot or ChatGPT and send.");
   async function copyText(text){
     try{await navigator.clipboard.writeText(text);return true}
@@ -405,8 +405,8 @@ mean(replace(months, is.na(months), 0))  # 2.4`;
     8:[L("先選一條路。有 dot 就打開 chatgpt.com/dots，看不到就改走 ChatGPT 專案，在左側欄「專案」旁邊按「+」。","Pick one path. With dot, open chatgpt.com/dots. If it is missing, use a ChatGPT project and select “+” beside Projects in the sidebar."),L("我的畫面上找不到 dot，也找不到「專案」。可以幫我看是帳號不對，還是側邊欄收起來了嗎？","I can find neither dot nor Projects. Is it the wrong account, or is my sidebar hidden?")],
     9:[L("六格先用示範內容也可以。按「下載研究檔案」，到瀏覽器的下載資料夾找那個 .md 檔。","You can keep the sample text in the six boxes. Select Download profile, then look for the .md file in your downloads folder."),L("我填的「要收哪些研究」和「不收哪些研究」，你看得懂嗎？哪裡不清楚？","Can you follow my include and leave-out rules? What is unclear?")],
     10:[L("檔案傳不上去，就按「複製研究檔案」，把文字直接貼進對話再送出。","If the upload fails, select Copy profile, paste the text into the chat and send."),L("它說出來的研究問題跟我寫的不一樣，我要改哪一格？","It states a different question from mine. Which box should I change?")],
-    11:[L("按「下載三篇筆記」只會拿到一個檔，三篇都在裡面。附上以後，請它列出三個檔名。","Download three notes gives you one file with all three inside. Attach it, then ask for the three names."),L("它只列出一篇或兩篇，可以幫我看檔案有沒有附上嗎？","It lists only one or two. Can we check whether the file is attached?")],
-    12:[L("有 dot 的人把規則貼進對話。用專案的人，按右上角「•••」、「專案設定」，貼進「指令」欄。","With dot, paste the rules into the conversation. In a project, open “•••”, Project settings, then paste into Instructions."),L("我說「重述範圍」，它沒有照規則回答。規則有存進去嗎？","I said “Restate scope” and it ignored the rules. Were they saved?")],
+    11:[L("按「下載三篇筆記」只會拿到一個檔，三篇都在裡面。它說找不到，就在對話按「+」再附一次。","Download three notes gives you one file with all three inside. If it cannot find the file, attach it again with “+” in the chat."),L("它只列出一篇或兩篇，可以幫我看檔案有沒有附上嗎？","It lists only one or two. Can we check whether the file is attached?")],
+    12:[L("有 dot 的人把規則貼進對話。用專案的人，按右上角「•••」、「專案設定」，點開「指示」貼進去，再按「儲存」。","With dot, paste the rules into the conversation. In a project, open “•••”, Project settings, then Instructions. Paste and save."),L("我說「重述範圍」，它沒有照規則回答。規則有存進去嗎？","I said “Restate scope” and it ignored the rules. Were they saved?")],
     13:[L("按「複製測試指令」，貼上送出就好。三篇筆記已經在指令裡面，不用再附檔。","Select Copy test, paste and send. The three notes are already inside, so no attachment is needed."),L("它回答的內容，筆記裡有寫嗎？可以跟我一起找出處嗎？","Is its answer in the notes? Can we look for the source together?")],
     16:[L("照 1、2、3 做就好。關鍵字先用畫面上的，按 2 到 PubMed，再回來按 3。","Just follow 1, 2, 3. Keep the sample keywords, open PubMed with 2, then come back and select 3."),L("PubMed 沒有結果，是我的關鍵字有問題嗎？","PubMed shows nothing. Is there a problem with my keywords?")],
     17:[L("日期、資料庫、筆數三格都要填，筆數只填數字。沒有網路就填 161 和 2026-12-24，註明是示範數字。","Fill in the date, the database and the count, digits only. Offline, use 161 and 2026-12-24 and note that they are sample values."),L("我看到的筆數跟老師差很多，要先查哪裡？","My count is far from the one on screen. What do I check first?")],
