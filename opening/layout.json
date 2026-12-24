@@ -5,8 +5,8 @@
     "https://github.com/lechmazur/confabulations/blob/734d5fab13a1f41fa68291afb41a3f9fe81f0b35/README.md",
     "https://github.com/BerriAI/litellm/blob/5804292f88bb005d7abc4b83bb31a7ae1518862f/model_prices_and_context_window.json",
     "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/_data/polyglot_leaderboard.yml",
-    "https://pubmed.ncbi.nlm.nih.gov/33625161/",
-    "https://pubmed.ncbi.nlm.nih.gov/36385269/",
+    "https://pubmed.ncbi.nlm.nih.gov/40414799/",
+    "https://pubmed.ncbi.nlm.nih.gov/42661199/",
     "https://github.com/Future-House/paper-qa",
     "https://github.com/anthropics/claude-code",
     "https://github.com/google-gemini/cookbook",
@@ -17,7 +17,9 @@
     "https://github.com/mistralai/cookbook",
     "https://bobyu89.github.io/personal-website/class/slides/",
     "https://bobyu89.github.io/personal-website/nursing-lab/tcu/",
-    "https://bobyu89.github.io/personal-website/class/agent/"
+    "https://bobyu89.github.io/personal-website/class/agent/",
+    "https://aistudio.google.com/docs/pricing",
+    "https://api-docs.deepseek.com/quick_start/pricing"
   ],
   "rn": [
     "Extended Connections ・ 940 題語詞推理",
@@ -25,8 +27,8 @@
     "Confabulations ・ 文件問答",
     "LiteLLM ・ API 計價表",
     "Aider Polyglot ・ 程式修正",
-    "NNPRT 開發研究 ・ PMID 33625161",
-    "NNPRT 驗證研究 ・ PMID 36385269",
+    "AI 倫理意識量表原版 ・ PMID 40414799",
+    "AI 倫理意識量表中文版 ・ PMID 42661199",
     "PaperQA2",
     "Claude Code",
     "Gemini Cookbook",
@@ -35,9 +37,11 @@
     "DeepSeek V3",
     "Qwen-Agent",
     "Mistral Cookbook",
-    "第一堂 ・ HTML 簡報",
-    "第二堂 ・ 一篇文獻，三個工具",
-    "第三堂 ・ 研究機器人"
+    "第一堂 ・ AI 時代的研究簡報表達力",
+    "第二堂 ・ 一篇文章，三個工具",
+    "第三堂 ・ 用 dot 打造你的研究 AI Agent",
+    "Google ・ Gemini API 官方價格",
+    "DeepSeek ・ 官方價格"
   ],
   "slides": [
     {
@@ -164,12 +168,13 @@
     {
       "id": "11",
       "cls": "night model",
-      "html": "<header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><div class=\"price\"><span>固定用量估算　USD</span><b>$0.008 – $0.08</b></div><div class=\"linechart\"><p>語詞推理分數　／　滿分 100</p><svg viewBox=\"0 0 880 467\" role=\"img\" aria-label=\"3.5 Flash-Lite 60.4，3.8 Flash 97.4，4 Argon 98.6，4 Neon 99.1，4 Carbon 99.3\"><path d=\"M60 348 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"356\" fill=\"#a9bfdc\" font-size=\"21\">0</text><path d=\"M60 275 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"283\" fill=\"#a9bfdc\" font-size=\"21\">25</text><path d=\"M60 202 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"210\" fill=\"#a9bfdc\" font-size=\"21\">50</text><path d=\"M60 129 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"137\" fill=\"#a9bfdc\" font-size=\"21\">75</text><path d=\"M60 56 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"64\" fill=\"#a9bfdc\" font-size=\"21\">100</text><polyline points=\"85,171.632 262.5,63.591999999999985 440,60.08800000000002 617.5,58.62800000000004 795,58.04400000000004\" fill=\"none\" stroke=\"#ffbd62\" stroke-width=\"5\" stroke-linejoin=\"round\"></polyline><circle cx=\"85\" cy=\"171.632\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"85\" y=\"150.632\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">60.4</text><text x=\"85\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">3.5 Flash-Lite</text><circle cx=\"262.5\" cy=\"63.591999999999985\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"262.5\" y=\"42.591999999999985\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">97.4</text><text x=\"262.5\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">3.8 Flash</text><circle cx=\"440\" cy=\"60.08800000000002\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"440\" y=\"39.08800000000002\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">98.6</text><text x=\"440\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">4 Argon</text><circle cx=\"617.5\" cy=\"58.62800000000004\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"617.5\" y=\"37.62800000000004\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">99.1</text><text x=\"617.5\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">4 Neon</text><circle cx=\"795\" cy=\"58.04400000000004\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"795\" y=\"37.04400000000004\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">99.3</text><text x=\"795\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">4 Carbon</text></svg></div><aside><h2><span data-text=\"重點\"></span></h2><p><span data-text=\"觀察\"></span></p><div class=\"project\"><a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/google-gemini/cookbook\">公開專案 ↗</a><p><span data-text=\"專案應用\"></span></p></div></aside><div class=\"source\">Extended Connections　940 題　 ·　 LiteLLM　輸入 1 萬、輸出 2 千 tokens　 ·　 2026.12.24</div>",
+      "html": "<header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><div class=\"price\"><span>固定用量估算　USD</span><b>$0.008 – $0.08</b></div><div class=\"linechart\"><p>語詞推理分數　／　滿分 100</p><svg viewBox=\"0 0 880 467\" role=\"img\" aria-label=\"3.5 Flash-Lite 60.4，3.8 Flash 97.4，4 Neon 99.1，4 Carbon 99.3，Helium 還沒有分數\"><path d=\"M60 348 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"356\" fill=\"#a9bfdc\" font-size=\"21\">0</text><path d=\"M60 275 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"283\" fill=\"#a9bfdc\" font-size=\"21\">25</text><path d=\"M60 202 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"210\" fill=\"#a9bfdc\" font-size=\"21\">50</text><path d=\"M60 129 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"137\" fill=\"#a9bfdc\" font-size=\"21\">75</text><path d=\"M60 56 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"64\" fill=\"#a9bfdc\" font-size=\"21\">100</text><polyline points=\"85,171.632 262.5,63.592 440,58.628 617.5,58.044\" fill=\"none\" stroke=\"#ffbd62\" stroke-width=\"5\" stroke-linejoin=\"round\"></polyline><circle cx=\"85\" cy=\"171.632\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"85\" y=\"150.632\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">60.4</text><text x=\"85\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">3.5 Flash-Lite</text><circle cx=\"262.5\" cy=\"63.592\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"262.5\" y=\"42.592\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">97.4</text><text x=\"262.5\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">3.8 Flash</text><circle cx=\"440\" cy=\"58.628\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"440\" y=\"37.628\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">99.1</text><text x=\"440\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">4 Neon</text><circle cx=\"617.5\" cy=\"58.044\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"617.5\" y=\"37.044\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">99.3</text><text x=\"617.5\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">4 Carbon</text><path d=\"M795 56 V348\" stroke=\"#8aa9da\" stroke-opacity=\".6\" stroke-width=\"2\" stroke-dasharray=\"6 8\"></path><text x=\"795\" y=\"42\" font-size=\"23\" fill=\"#fff3d9\">還沒有分數</text><text x=\"795\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">Helium</text><text x=\"795\" y=\"430\" font-size=\"21\" fill=\"#a9bfdc\">US$0.03</text></svg></div><aside><h2><span data-text=\"重點\"></span></h2><p><span data-text=\"觀察\"></span></p><div class=\"project\"><a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/google-gemini/cookbook\">公開專案 ↗</a><p><span data-text=\"專案應用\"></span></p></div></aside><div class=\"source\">Extended Connections　940 題　 ·　 LiteLLM　輸入 1 萬、輸出 2 千 tokens　 ·　 2026.12.24</div>",
       "ids": [
         0,
         3,
         9,
-        1
+        1,
+        18
       ],
       "points": [
         {
@@ -181,11 +186,6 @@
           "name": "3.8 Flash",
           "score": "97.4",
           "price": "0.015"
-        },
-        {
-          "name": "4 Argon",
-          "score": "98.6",
-          "price": "0.08"
         },
         {
           "name": "4 Neon",
@@ -263,12 +263,13 @@
     {
       "id": "14",
       "cls": "night model",
-      "html": "<header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><div class=\"price\"><span>固定用量估算　USD</span><b>$0.02112（V4 Pro）</b></div><div class=\"linechart\"><p>語詞推理分數　／　滿分 100</p><svg viewBox=\"0 0 880 467\" role=\"img\" aria-label=\"V3.2 36.7，V4 Pro 91.3，V4.1 Flash 89.6，Flash 1214 92.3\"><path d=\"M60 348 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"356\" fill=\"#a9bfdc\" font-size=\"21\">0</text><path d=\"M60 275 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"283\" fill=\"#a9bfdc\" font-size=\"21\">25</text><path d=\"M60 202 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"210\" fill=\"#a9bfdc\" font-size=\"21\">50</text><path d=\"M60 129 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"137\" fill=\"#a9bfdc\" font-size=\"21\">75</text><path d=\"M60 56 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"64\" fill=\"#a9bfdc\" font-size=\"21\">100</text><polyline points=\"85,240.836 321.66666666666663,81.404 558.3333333333333,86.368 795,78.48400000000004\" fill=\"none\" stroke=\"#ffbd62\" stroke-width=\"5\" stroke-linejoin=\"round\"></polyline><circle cx=\"85\" cy=\"240.836\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"85\" y=\"219.836\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">36.7</text><text x=\"85\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">V3.2</text><circle cx=\"321.66666666666663\" cy=\"81.404\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"321.66666666666663\" y=\"60.403999999999996\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">91.3</text><text x=\"321.66666666666663\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">V4 Pro</text><circle cx=\"558.3333333333333\" cy=\"86.368\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"558.3333333333333\" y=\"65.368\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">89.6</text><text x=\"558.3333333333333\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">V4.1 Flash</text><circle cx=\"795\" cy=\"78.48400000000004\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"795\" y=\"57.48400000000004\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">92.3</text><text x=\"795\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">Flash 1214</text></svg></div><aside><h2><span data-text=\"重點\"></span></h2><p><span data-text=\"觀察\"></span></p><div class=\"project\"><a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/deepseek-ai/DeepSeek-V3\">公開專案 ↗</a><p><span data-text=\"專案應用\"></span></p></div></aside><div class=\"source\">Extended Connections　940 題　 ·　 LiteLLM　輸入 1 萬、輸出 2 千 tokens　 ·　 2026.12.24</div>",
+      "html": "<header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><div class=\"price\"><span>固定用量估算　USD</span><b>$0.0054 – $0.02112</b></div><div class=\"linechart\"><p>語詞推理分數　／　滿分 100</p><svg viewBox=\"0 0 880 467\" role=\"img\" aria-label=\"V3.2 36.7，V4 Pro 91.3，V4.1 Flash 89.6，Flash 1214 92.3\"><path d=\"M60 348 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"356\" fill=\"#a9bfdc\" font-size=\"21\">0</text><path d=\"M60 275 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"283\" fill=\"#a9bfdc\" font-size=\"21\">25</text><path d=\"M60 202 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"210\" fill=\"#a9bfdc\" font-size=\"21\">50</text><path d=\"M60 129 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"137\" fill=\"#a9bfdc\" font-size=\"21\">75</text><path d=\"M60 56 H832\" stroke=\"#8aa9da\" stroke-opacity=\".3\"></path><text x=\"37\" y=\"64\" fill=\"#a9bfdc\" font-size=\"21\">100</text><polyline points=\"85,240.836 321.66666666666663,81.404 558.3333333333333,86.368 795,78.48400000000004\" fill=\"none\" stroke=\"#ffbd62\" stroke-width=\"5\" stroke-linejoin=\"round\"></polyline><circle cx=\"85\" cy=\"240.836\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"85\" y=\"219.836\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">36.7</text><text x=\"85\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">V3.2</text><circle cx=\"321.66666666666663\" cy=\"81.404\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"321.66666666666663\" y=\"60.403999999999996\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">91.3</text><text x=\"321.66666666666663\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">V4 Pro</text><circle cx=\"558.3333333333333\" cy=\"86.368\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"558.3333333333333\" y=\"65.368\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">89.6</text><text x=\"558.3333333333333\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">V4.1 Flash</text><circle cx=\"795\" cy=\"78.48400000000004\" r=\"10\" stroke=\"#ffce85\" stroke-width=\"4\" fill=\"#112440\"></circle><text x=\"795\" y=\"57.48400000000004\" font-weight=\"bold\" font-size=\"29\" fill=\"#fff3d9\">92.3</text><text x=\"795\" y=\"398\" font-size=\"23\" fill=\"#e4edf9\">Flash 1214</text></svg></div><aside><h2><span data-text=\"重點\"></span></h2><p><span data-text=\"觀察\"></span></p><div class=\"project\"><a target=\"_blank\" rel=\"noopener\" href=\"https://github.com/deepseek-ai/DeepSeek-V3\">公開專案 ↗</a><p><span data-text=\"專案應用\"></span></p></div></aside><div class=\"source\">Extended Connections　940 題　 ·　 LiteLLM　輸入 1 萬、輸出 2 千 tokens　 ·　 2026.12.24</div>",
       "ids": [
         0,
         3,
         12,
-        1
+        1,
+        19
       ],
       "points": [
         {
@@ -289,7 +290,7 @@
         {
           "name": "Flash 1214",
           "score": "92.3",
-          "price": ""
+          "price": "0.0054"
         }
       ]
     },
@@ -445,7 +446,7 @@
     {
       "id": "28",
       "cls": "sea scene",
-      "html": "<div aria-hidden=\"true\" class=\"art a10 \"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"rows\"><div><b><span data-text=\"項目1\"></span></b><span><span data-text=\"說明1\"></span></span></div><div><b><span data-text=\"項目2\"></span></b><span><span data-text=\"說明2\"></span></span></div></div><div class=\"entry\"><a target=\"_blank\" rel=\"noopener\" href=\"https://bobyu89.github.io/personal-website/class/slides/\">第一堂 ・ HTML 簡報 ↗</a></div></article>",
+      "html": "<div aria-hidden=\"true\" class=\"art a10 \"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"rows\"><div><b><span data-text=\"項目1\"></span></b><span><span data-text=\"說明1\"></span></span></div><div><b><span data-text=\"項目2\"></span></b><span><span data-text=\"說明2\"></span></span></div></div><div class=\"entry\"><a target=\"_blank\" rel=\"noopener\" href=\"https://bobyu89.github.io/personal-website/class/slides/\">第一堂 ・ AI 時代的研究簡報表達力 ↗</a></div></article>",
       "ids": [
         15
       ]
@@ -453,7 +454,7 @@
     {
       "id": "29",
       "cls": "sea scene flip compact",
-      "html": "<div aria-hidden=\"true\" class=\"art a11 \"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"rows\"><div><b><span data-text=\"項目1\"></span></b><span><span data-text=\"說明1\"></span></span></div><div><b><span data-text=\"項目2\"></span></b><span><span data-text=\"說明2\"></span></span></div><div><b><span data-text=\"項目3\"></span></b><span><span data-text=\"說明3\"></span></span></div></div><div class=\"entry\"><a target=\"_blank\" rel=\"noopener\" href=\"https://bobyu89.github.io/personal-website/nursing-lab/tcu/\">第二堂 ・ 一篇文獻，三個工具 ↗</a></div></article>",
+      "html": "<div aria-hidden=\"true\" class=\"art a11 \"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"rows\"><div><b><span data-text=\"項目1\"></span></b><span><span data-text=\"說明1\"></span></span></div><div><b><span data-text=\"項目2\"></span></b><span><span data-text=\"說明2\"></span></span></div><div><b><span data-text=\"項目3\"></span></b><span><span data-text=\"說明3\"></span></span></div></div><div class=\"entry\"><a target=\"_blank\" rel=\"noopener\" href=\"https://bobyu89.github.io/personal-website/nursing-lab/tcu/\">第二堂 ・ 一篇文章，三個工具 ↗</a></div></article>",
       "ids": [
         16
       ]
@@ -461,7 +462,7 @@
     {
       "id": "30",
       "cls": "sea scene",
-      "html": "<div aria-hidden=\"true\" class=\"art a12 \"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"rows\"><div><b><span data-text=\"項目1\"></span></b><span><span data-text=\"說明1\"></span></span></div><div><b><span data-text=\"項目2\"></span></b><span><span data-text=\"說明2\"></span></span></div></div><div class=\"entry\"><a target=\"_blank\" rel=\"noopener\" href=\"https://bobyu89.github.io/personal-website/class/agent/\">第三堂 ・ 研究機器人 ↗</a></div></article>",
+      "html": "<div aria-hidden=\"true\" class=\"art a12 \"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"rows\"><div><b><span data-text=\"項目1\"></span></b><span><span data-text=\"說明1\"></span></span></div><div><b><span data-text=\"項目2\"></span></b><span><span data-text=\"說明2\"></span></span></div></div><div class=\"entry\"><a target=\"_blank\" rel=\"noopener\" href=\"https://bobyu89.github.io/personal-website/class/agent/\">第三堂 ・ 用 dot 打造你的研究 AI Agent ↗</a></div></article>",
       "ids": [
         17
       ]
@@ -469,7 +470,7 @@
     {
       "id": "31",
       "cls": "sea gate final",
-      "html": "<div class=\"hero\"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"entry\"><a target=\"_blank\" rel=\"noopener\" href=\"https://bobyu89.github.io/personal-website/class/slides/\">第一堂 ・ HTML 簡報 ↗</a></div></article>",
+      "html": "<div class=\"hero\"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"entry\"><a target=\"_blank\" rel=\"noopener\" href=\"https://bobyu89.github.io/personal-website/class/slides/\">第一堂 ・ AI 時代的研究簡報表達力 ↗</a></div></article>",
       "ids": [
         15
       ]
