@@ -842,13 +842,13 @@ H If you have version 10, you can stay on it for now. To upgrade, check for upda
 [compare] 7 0 wide story art=shelves1 links=buy,store,fusion
 T 跟 EndNote 的差別，~有變大嗎？
 B 日常功能沒有拉開多少。收文章、讀 PDF、在 Word 插入引用，兩邊都做得到。差在價錢和 AI。
-K 有人會問，Zotero 出到 11，是不是比 EndNote 強很多了？我會說，平常會用到的功能差不多。真正不一樣的是方向。EndNote 把 AI 做在裡面，打開就能摘要、問 PDF、翻譯，要付費，也不是自己挑 AI。Zotero 軟體免費，AI 靠外掛，要自己裝、自己選，好處是接得到 Obsidian。所以要看你在意什麼，不用因為出了 11 就急著換。
+K 有人會問，Zotero 出到 11，是不是比 EndNote 強很多了？我會說，平常會用到的功能差不多。真正不一樣的是方向。EndNote 把 AI 做在裡面，打開就能摘要、問 PDF、翻譯，要付費，官網沒寫能不能換別家的 AI。Zotero 軟體免費，AI 靠外掛，要自己裝、自己選，好處是接得到 Obsidian。所以要看你在意什麼，不用因為出了 11 就急著換。
 A 課後看。先問大家現在用哪一套，再看表格裡自己在意的那一列。
 H 價錢會變，買之前看一次官網。學校有沒有 EndNote 授權，請問圖書館。
 --
 T Has the gap with EndNote grown?
 B Not much. Both collect papers, open PDFs and cite in Word. Price and AI are where they differ.
-K People may ask whether version 11 puts Zotero far ahead of EndNote. For everyday work, I’d say they’re close. The direction is what differs. EndNote builds AI in, so you can summarize, question and translate a PDF right away. You pay for it, and you don’t pick the AI. Zotero is free and leaves AI to plugins. You install and choose them yourself, and it connects to Obsidian. Decide by what matters to you. Version 11 alone is no reason to rush.
+K People may ask whether version 11 puts Zotero far ahead of EndNote. For everyday work, I’d say they’re close. The direction is what differs. EndNote builds AI in, so you can summarize, question and translate a PDF right away. You pay for it, and the website doesn’t say whether you can switch to another AI. Zotero is free and leaves AI to plugins. You install and choose them yourself, and it connects to Obsidian. Decide by what matters to you. Version 11 alone is no reason to rush.
 A For after class. Ask which one people use now, then look at the row they care about.
 H Prices change, so check the website before buying. Ask the library whether your campus provides EndNote.
 
