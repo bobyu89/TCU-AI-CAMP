@@ -3,144 +3,197 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>一篇文獻，三個工具｜慈濟大學教師交流</title>
-<meta name="description" content="慈濟大學教師交流的簡報與示範資料：用 Zotero、ZotMax 和 Obsidian，從 PDF 畫線到 AI 文獻筆記。">
-<!-- 活動資料頁：不放在主選單，也不讓搜尋引擎收錄，用 QR code 或網址分享 -->
+<title>一篇文章，三個工具 ｜ One Paper, Three Tools</title>
+<meta name="description" content="游明勳 Bob 的研究筆記實作課。跟著小機器人讀一篇護理文獻，用 Zotero、Obsidian 與 ZotMax 做出自己的第一篇筆記。中英文投影、簡報、講稿和練習檔。">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#103e33">
 <link rel="icon" href="./Bob-Yu-C.png">
+<script>
+const root=document.documentElement
+const hosted=location.protocol!=='file:'&&location.pathname.includes('/nursing-lab/tcu/')
+const wanted=new URLSearchParams(location.search).get('lang')
+let preferred=wanted
+if(hosted&&!preferred)try{preferred=localStorage.getItem('bob-forest-lang')}catch{}
+if(preferred==='en')root.lang='en'
+if(hosted)root.classList.add('hosted')
+</script>
 <style>
 @font-face{font-family:Tai;src:url(./serif.woff);font-weight:700;font-display:swap}
-:root{--ink:#0a122c;--soft:#3c4663;--blue:#143de2;--paper:#fbf5ec;--line:#e3dccf;--serif:Georgia,Tai,"Noto Serif TC","Noto Serif CJK TC",serif;--sans:Arial,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif}
+:root{--ink:#103e33;--dim:#426355;--rust:#9a4425;--line:#bebda8;--paper:#fbf6e7;--serif:Georgia,Tai,"Songti TC","Noto Serif CJK TC",serif;--sans:Arial,"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 var(--sans);overflow-wrap:anywhere}
-a{color:var(--blue);text-underline-offset:3px}
-a:focus-visible{outline:3px solid #0696cf;outline-offset:3px}
-h1,h2,p,ol{margin:0}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-.top{padding:18px 0;border-bottom:1px solid var(--line)}
-.brand{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:.08em}
-.brand img{height:40px;width:auto}
-.nw{white-space:nowrap}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:center;padding:40px 0 44px}
-.meta{color:var(--soft);font-weight:700;font-size:16px}
-h1{font:700 clamp(34px,5vw,56px)/1.22 var(--serif);margin:12px 0 16px}
-.lead{color:var(--soft);max-width:35em}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border:1.5px solid var(--blue);border-radius:10px;font-weight:700;text-decoration:none}
-.btn.main{background:var(--blue);color:#fff}
-.hint{margin-top:14px;font-size:15px;color:var(--soft)}
-.qr{margin:0;text-align:center}
-.qr img{display:block;width:270px;height:270px;border-radius:14px}
-.qr figcaption{margin-top:10px;font-weight:700}
-section{padding:40px 0;border-top:1px solid var(--line)}
-h2{font:700 clamp(25px,3vw,32px)/1.35 var(--serif);margin-bottom:18px}
-.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.tools b{display:block;font-size:20px}
-.tools p{color:var(--soft)}
-ol{padding-left:1.4em}
-li{padding:6px 0 6px 4px}
-li::marker{font-weight:700;color:var(--blue)}
-li a,.ref a{display:inline-block;padding:8px 0}
-.ref{color:var(--soft)}
-.ref p+p{margin-top:12px}
-footer{padding:24px 0 44px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
-footer a{display:inline-flex;align-items:center;min-height:44px}
-@media(max-width:800px){
- .wrap{padding:0 16px}
- .hero{display:block;padding:28px 0 34px}
- .qr{display:none}
- .btn{width:100%}
- .tools{grid-template-columns:1fr;gap:16px}
- section{padding:32px 0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:20px}
+body{margin:0;background:radial-gradient(#a3825617 .65px,transparent .7px) 0 0/5px 5px,var(--paper);color:var(--ink);font:18px/1.72 var(--sans);overflow-wrap:anywhere}
+h1,h2,h3,p,figure{margin:0}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.3em}
+a:hover{color:var(--rust)}
+button,a{touch-action:manipulation}
+a:focus-visible,button:focus-visible{outline:3px solid #e78437;outline-offset:4px}
+button{color:inherit;background:none;border:none;font:inherit;cursor:pointer}
+.wrap{width:min(1110px,88%);margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;padding:24px 0}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font:700 20px var(--serif)}
+.brand svg{width:32px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round}
+.top a:hover{color:#ffda87}.top button{font-weight:bold;font-size:16px;padding:10px 14px;border:1px solid #fff7;border-radius:5px;background:#112d20d1}
+header{color:#fff8de;background:linear-gradient(90deg,#051b13c9,transparent 75%),linear-gradient(0deg,#031e16bc,transparent 22%),url(./forest.webp) 50% 53%/cover no-repeat,#0b3026}
+.hero{padding:clamp(28px,4.5vw,70px) 0 clamp(52px,6vw,90px);max-width:51%}
+.label{display:flex;align-items:center;gap:12px;color:var(--rust);font-weight:700;font-size:16px;letter-spacing:.09em}
+.label:before{content:"";display:block;width:32px;height:2px;background:currentColor}
+.hero .label{color:#ffda87;text-shadow:0 1px 10px #031e16}
+h1{font:700 clamp(58px,6.8vw,96px)/1.12 var(--serif);letter-spacing:.01em;margin:21px 0;text-shadow:0 3px 18px #0a241c}
+h1 em{font-style:normal;color:#ffda87}
+html[lang=en] .brand,html[lang=en] h1,html[lang=en] h2{font-family:Georgia,"Noto Serif","Liberation Serif",serif}
+h1:lang(en){font-size:clamp(62px,7vw,98px);letter-spacing:-.045em}
+.hero p{font-size:clamp(18px,1.63vw,22px);max-width:23em;text-shadow:0 1px 6px #00220d;line-height:1.6}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.action{display:inline-flex;align-items:center;justify-content:center;gap:22px;padding:12px 23px;background:#155640;color:#fff9e5;font-weight:bold;font-size:17px;text-decoration:none;border-radius:6px}
+.action:hover,.action:focus-visible{color:#fffbc6;background:#234735}
+.hero .action{color:#11382a;background:#ffdc8f}
+.hero .action:hover{background:#ffedbe}
+.hero .secondary{border:1px solid #fcf6dd;color:#fcf6dd;background:#052a20c7}
+.hero .secondary:hover{color:#11382a}
+section{padding:52px 0 55px;border-bottom:1px solid var(--line)}
+h2{margin:8px 0 16px;font:700 clamp(29px,3.3vw,45px)/1.34 var(--serif);letter-spacing:-.02em}
+h3{font:700 24px/1.4 var(--serif)}
+.row{display:grid;grid-template-columns:24% 41% 35%;align-items:center;border-top:1px solid var(--line);padding:18px 0}
+.row small{display:block;font-size:14px;color:var(--dim);letter-spacing:.04em}
+.row+.row{border-bottom:1px solid var(--line)}
+.row .files{display:flex;gap:0 23px;flex-wrap:wrap}
+.files a{color:#185c45;padding:7px 0;font-weight:bold;white-space:nowrap}
+.files a:hover{color:var(--rust)}
+.row b{color:var(--rust);font-size:15px;letter-spacing:.04em}
+.intro{max-width:54em;margin-bottom:26px}
+.hint{margin-top:18px;color:var(--dim);font-size:16px;max-width:58em}
+.setup{display:grid;grid-template-columns:1fr 220px;gap:6%;align-items:center}
+.qr{text-align:center}
+.qr img{display:block;width:100%;height:auto;background:white}
+.qr figcaption{font-weight:bold;font-size:16px;margin-top:8px}
+ol{padding-left:1.3em;margin:12px 0 26px}
+li{margin:11px 0;padding-left:6px}
+li::marker{color:var(--rust);font-family:var(--serif);font-weight:bold}
+li a,.reference a{font-weight:bold}
+.reference>p{color:var(--dim);font-size:17px}
+footer{padding:20px 0 38px;display:flex;align-items:center;flex-wrap:wrap;gap:18px;justify-content:space-between;font-size:16px}
+footer a{padding:10px 0}
+html[lang^=zh] .en,html[lang=en] .zh{display:none!important}
+html:not(.hosted) .campus{display:none}
+.campus{display:flex;gap:12px 26px;flex-wrap:wrap;margin:24px 0 0}
+.campus a{color:#185c45;font-weight:bold}
+@media(max-width:850px){
+ .hero{max-width:61%}
+ .row{grid-template-columns:24% 44% 32%;gap:0}
+ .row .files{gap:0 16px}
+ .setup{grid-template-columns:auto 155px}.qr figcaption{font-size:14px}
 }
-
-:root{--ink:#251c54;--soft:#484461;--blue:#4431bc;--paper:#fffdf8;--line:#d4cde8;--sans:system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;--serif:var(--sans)}
-body{background:radial-gradient(#42379219 .8px,transparent 1px) 0 0/18px 18px var(--paper)}
-.site{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
-.site a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;text-decoration:none}
-.site a:hover{color:var(--blue);background:linear-gradient(transparent 70%,#ffdf62 70% 85%,transparent 85%)}
-.hero{position:relative;background:#dcd3f7;grid-template-columns:55% 45%;gap:0;padding:36px 0 36px 32px}
-.hero .art{width:100%;height:auto;mask-image:linear-gradient(90deg,transparent,#000 10% 90%,transparent),linear-gradient(transparent,#000 5% 94%,transparent);mask-composite:intersect}
-h1 .nw:last-child,h2{width:fit-content;background:linear-gradient(transparent 76%,#ffdf62 76% 94%,transparent 94%)}
-h1 .nw:last-child{color:var(--blue)}
-.btn.main{box-shadow:0 3px 0 #27187f}
-.tools>div:before{content:"";display:block;width:96px;height:96px;background:center/contain no-repeat;mix-blend-mode:multiply}
-.tools>div:nth-child(1):before{background-image:url(../../img/studio/search.webp)}
-.tools>div:nth-child(2):before{background-image:url(../../img/studio/robot.webp)}
-.tools>div:nth-child(3):before{background-image:url(../../img/studio/notes.webp)}
-@media(min-width:801px){
- .hero{margin-bottom:8.2rem}
- .qr{display:flex;align-items:center;gap:14px;position:absolute;right:0;top:100%;padding-top:8px}
- .qr img{width:116px;height:116px;border-radius:0}
-}
-@media(max-width:800px){
- .hero{display:flex;flex-direction:column;padding:18px}
- .art{order:-1;max-width:270px}
- .tools>div:before{float:left;margin-right:1em;width:72px;height:72px}
+@media(max-width:680px){
+ .wrap{width:88%}body{font-size:17px}
+ header{background:linear-gradient(#082b21a3 0,transparent 24%,#07261bb8 44%,#082b21 62%),url(./forest.webp) 77% 0/auto 56% no-repeat,#082b21}
+ .top{padding:16px 0}.brand{font-size:16px;gap:6px}.top button{font-size:14px;padding:8px 10px}
+ .hero{padding:clamp(200px,61vw,320px) 0 36px;max-width:100%}
+ .hero .label{font-size:13px;letter-spacing:.045em}
+ h1,html[lang=en] .brand,html[lang=en] h1,html[lang=en] h2{font-family:Georgia,"Noto Serif","Liberation Serif",serif}
+h1:lang(en){font-size:clamp(48px,12.8vw,72px);margin:14px 0}
+ .hero p{font-size:17px}.hero .action{padding:11px 16px;gap:9px;flex:auto}
+ .actions{gap:9px;margin-top:19px}
+ section{padding:32px 0 36px}.label{font-size:13px}
+ .row{grid-template-columns:1fr;gap:10px}
+ .row h3{font-size:23px}.row b{font-size:14px}
+ .row .files{gap:0 18px}.files a{padding:5px 0 9px}
+ .setup{display:block}.qr{display:none}
+ .hint{font-size:15px}footer{font-size:15px;gap:6px}
 }
 </style>
-<script>
-// 英文版先藏住文字，translate.js 換好再顯示，才不會先閃過中文。最多等 4 秒。
-try{const root=document.documentElement;if((new URLSearchParams(location.search).get('lang')||root.dataset.offline||localStorage.getItem('bob-forest-lang'))==='en'){root.classList.add('tcu-wait');setTimeout(()=>root.classList.remove('tcu-wait'),4000)}}catch{}
-</script>
-<style>.tcu-wait body>*{visibility:hidden}</style>
 </head>
 <body>
-<div class="wrap">
-<header class="top"><a class="brand" href="https://bobyu89.github.io/personal-website/nursing-lab/"><img src="./Bob-Yu-C.png" alt="" width="530" height="404">Bob 的護理研究室</a><nav class="site" aria-label="主要"><a href="../../#courses">課程目錄</a><a href="../../backpack/" data-en="My backpack">學習背包</a></nav></header>
-<main>
-<div class="hero">
- <div>
-  <p class="meta">慈濟大學教師交流　2026.12.25</p>
-  <h1><span class="nw">一篇文獻，</span><span class="nw">三個工具</span></h1>
-  <p class="lead">上週讀到「瑜伽」的那句話在哪裡？用 Zotero 畫線、ZotMax 同步，再從 Obsidian 找回原文。</p>
-  <div class="actions">
-   <a class="btn main" href="./slides/">打開簡報</a>
-   <a class="btn" href="./TCU-demo.zip" download>下載示範包</a>
-   <a class="btn" href="./TCU-Tools.pdf">PDF 版簡報</a>
+<header>
+ <div class="wrap">
+  <nav class="top">
+   <a class="brand" href="https://bobyu89.github.io/personal-website/nursing-lab/"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 16Q15 2 30 4Q29 13 18 13Q17 6 6 6Q6 14 18 14"/><rect x="3" y="15" width="30" height="17" rx="8"/><path stroke-width="4" d="M13 23v2m10-2v2"/></svg><span class="zh">Bob 的護理研究室</span><span class="en" lang="en">Bob’s Nursing Lab</span></a>
+   <button id="language" data-tcu-lang><span class="zh" lang="en">English</span><span class="en" lang="zh-Hant">繁體中文</span></button>
+  </nav>
+  <div class="hero">
+   <div class="label"><span class="zh">慈濟大學教師交流　2026.12.25</span><span class="en">Tzu Chi University · 25 Dec 2026</span></div>
+   <h1 class="zh">一篇文章，<br><em>三個工具</em></h1>
+   <h1 class="en">One Paper,<br><em>Three Tools</em></h1>
+   <p class="zh">上個月讀過的那句話，還找得到嗎？<br>跟著小機器人讀一篇護理研究，用 60 分鐘做出第一則能回到原文的文獻筆記。</p>
+   <p class="en">Can you find the line you read last month? Follow our robot through one nursing paper and build your first research note in 60 minutes.</p>
+   <div class="actions">
+    <a class="action" href="./slides/index.html" lang="zh-Hant">中文簡報 <span>→</span></a>
+    <a class="action secondary" href="./slides/en.html" lang="en">English slides <span>→</span></a>
+   </div>
   </div>
-  <p class="hint">手機可以直接看簡報。示範包是 ZIP 檔，請用電腦下載。</p>
  </div>
- <img class="art" src="../../img/studio/search-3d.webp" width="768" height="512" alt="">
- <figure class="qr"><img src="./qr.svg" alt="這個頁面的 QR code" width="270" height="270"><figcaption>手機掃描，打開這一頁</figcaption></figure>
-</div>
-
-<section>
- <h2>三個工具各做一件事</h2>
- <div class="tools">
-  <div><b>Zotero</b><p>收文章和 PDF，在原句上畫線、寫註解。</p></div>
-  <div><b>ZotMax</b><p>把書目和畫線同步成一份筆記檔。</p></div>
-  <div><b>Obsidian</b><p>用自己的詞搜尋筆記，再點頁碼回到原文。</p></div>
- </div>
-</section>
-
-<section>
- <h2>回去自己試一次</h2>
- <ol>
-  <li>安裝 <a href="https://www.zotero.org/download/">Zotero</a>、<a href="https://obsidian.md/download">Obsidian</a>，再下載 <a href="https://github.com/bobyu89/ZotMax/releases/latest">ZotMax 外掛</a>。</li>
-  <li>解壓縮示範包，先讀「00-開始使用.txt」。</li>
-  <li>匯入書目，附上 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11918503/">公開全文 PDF</a>，畫一句、同步一次。</li>
-  <li>卡住時，看 <a href="https://github.com/bobyu89/ZotMax/blob/main/docs/guide/setup.md">設定指南</a> 或 <a href="https://github.com/bobyu89/ZotMax/blob/main/docs/guide/faq.md">常見問題</a>。</li>
- </ol>
-</section>
-
-<section class="ref">
- <h2>示範用的文獻</h2>
- <p>Hsu, H.-C., Lee, H.-F., Hung, H.-M., Chen, Y.-L., Yen, M., Chiang, H.-Y., Chow, L.-H., Fetzer, S. J., &amp; Mu, P.-F. (2024). Effectiveness of individual-based strategies to reduce nurse burnout: An umbrella review. <i>Journal of Nursing Management, 2024</i>, Article 8544725. <a href="https://doi.org/10.1155/2024/8544725">https://doi.org/10.1155/2024/8544725</a></p>
- <p>把文字貼給網頁 AI 之前，請先確認內容可以分享。病人資料、私人批註和未公開的稿件不要貼。</p>
-</section>
+</header>
+<main class="wrap">
+ <section id="downloads">
+  <div class="label"><span class="zh">01　教材下載</span><span class="en">01　Downloads</span></div>
+  <h2 class="zh">48 頁簡報和逐頁講稿</h2>
+  <h2 class="en">48 slides and a page-by-page script</h2>
+  <p class="intro zh">下載 HTML，用瀏覽器開啟，就能離線翻頁、練習畫線、寫下自己的問題。講課時按 P 開啟講者視窗。PowerPoint 的每一頁也有備忘稿，附時間、示範動作和卡關時的帶法。</p>
+  <p class="intro en">Download the HTML file and open it in a browser to practise highlighting and write a question offline. Press P for presenter view. Every PowerPoint slide has speaker notes with timings, actions and troubleshooting tips.</p>
+  <div class="row" lang="zh-Hant">
+   <h3>繁體中文</h3>
+   <div><b>簡報</b><div class="files"><a href="./slides/index.html" download="TCU-Tools.html">HTML ↓</a><a href="./TCU-Tools.pptx" download>PowerPoint ↓</a><a href="./TCU-Tools.pdf" download>PDF ↓</a></div></div>
+   <div><b>講稿</b><div class="files"><a href="./TCU-Script.docx" download>Word ↓</a><a href="./TCU-Script.pdf" download>PDF ↓</a><a href="./TCU-Script.md" download>Markdown ↓</a></div></div>
+  </div>
+  <div class="row" lang="en">
+   <h3>English</h3>
+   <div><b>Slides</b><div class="files"><a href="./slides/en.html" download="TCU-Tools-en.html">HTML ↓</a><a href="./TCU-Tools-en.pptx" download>PowerPoint ↓</a><a href="./TCU-Tools-en.pdf" download>PDF ↓</a></div></div>
+   <div><b>Speaker script</b><div class="files"><a href="./TCU-Script-en.docx" download>Word ↓</a><a href="./TCU-Script-en.pdf" download>PDF ↓</a><a href="./TCU-Script-en.md" download>Markdown ↓</a></div></div>
+  </div>
+  <p class="hint zh">互動練習只在這次開啟的網頁裡暫存。關閉或重新整理前，請到第 48 頁下載 .md 筆記。軟體安裝和查閱外部資源需要網路。</p>
+  <p class="hint en">Your practice entries last only for this session. Save your .md note on slide 48 before refreshing or closing the page. Software downloads and external links need an internet connection.</p>
+ </section>
+ <section class="setup" id="practice">
+  <div>
+   <div class="label"><span class="zh">02　跟著做一次</span><span class="en">02　Practice files</span></div>
+   <h2 class="zh">從一句畫線，寫到自己的問題</h2>
+   <h2 class="en">Turn one highlight into a question</h2>
+   <ol class="zh">
+    <li>在電腦安裝 <a href="https://www.zotero.org/download/">Zotero 10</a> 和 <a href="https://obsidian.md/download">Obsidian</a>。用 Zotero 收藏文章，打開 PDF，在摘要找到 yoga，畫線並加上註解。</li>
+    <li>在 Obsidian 建立「研究筆記」筆記庫，先寫一個問題，再記住資料夾的位置。</li>
+    <li>下載 <a href="https://github.com/bobyu89/ZotMax/releases/latest">ZotMax 外掛</a>，在 Zotero 安裝 .xpi，選剛建立的筆記庫。第一次同步先不用 AI。回 Obsidian 檢查原句和頁碼。</li>
+   </ol>
+   <ol class="en">
+    <li>Install <a href="https://www.zotero.org/download/">Zotero 10</a> and <a href="https://obsidian.md/download">Obsidian</a> on your computer. Save the paper in Zotero, open the PDF, highlight yoga in the abstract and add a comment.</li>
+    <li>Create a vault called Research Notes in Obsidian. Write a question and remember the folder location.</li>
+    <li>Download the <a href="https://github.com/bobyu89/ZotMax/releases/latest">ZotMax plugin</a>. Install its .xpi in Zotero and select the folder you just created. Leave AI off for the first sync. Check the words and the page link in Obsidian.</li>
+   </ol>
+   <a class="action" href="./TCU-demo.zip" download><span class="zh">下載雙語示範包</span><span class="en">Practice files</span> ZIP ↓</a>
+   <nav class="campus">
+    <a href="../../courses/literature/#map"><span class="zh">學習地圖</span><span class="en">Course map</span> ↗</a>
+    <a href="../../courses/literature/#project"><span class="zh">我的作品</span><span class="en">My project</span> ↗</a>
+    <a href="../../backpack/"><span class="zh">學習背包</span><span class="en">My backpack</span> ↗</a>
+   </nav>
+   <p class="hint zh">解壓縮後先讀「00-開始使用.txt」。若還沒裝好軟體，可用文字編輯器開啟 TCU-Demo 資料夾裡的 .md。另有 <a href="https://github.com/bobyu89/ZotMax/blob/main/docs/guide/setup.md">設定指南</a> 和 <a href="https://github.com/bobyu89/ZotMax/blob/main/docs/guide/faq.md">常見問題</a>。</p>
+   <p class="hint en">Extract the ZIP and read 00-Start-here.txt. Without the apps you can still open the .md files in TCU-Demo-EN with a text editor. See the <a href="https://github.com/bobyu89/ZotMax/blob/main/docs/guide/setup.md">setup guide</a> and <a href="https://github.com/bobyu89/ZotMax/blob/main/docs/guide/faq.md">FAQ</a> for help.</p>
+  </div>
+  <figure class="qr"><img src="./qr.svg" alt="課程入口 QR code · Course website" width="220" height="220"><figcaption><span class="zh">正式網站的課程入口</span><span class="en">Course website</span></figcaption></figure>
+ </section>
+ <section class="reference">
+  <div class="label"><span class="zh">03　回到原文</span><span class="en">03　Read the source</span></div>
+  <h2 class="zh">文獻說了什麼，哪一句是我的想法？</h2>
+  <h2 class="en">What did the authors say? What did I add?</h2>
+  <p lang="en">Hsu, H.-C., Lee, H.-F., Hung, H.-M., Chen, Y.-L., Yen, M., Chiang, H.-Y., Chow, L.-H., Fetzer, S. J., &amp; Mu, P.-F. (2024). Effectiveness of individual-based strategies to reduce nurse burnout: An umbrella review. <i>Journal of Nursing Management, 2024</i>, Article 8544725. <a href="https://doi.org/10.1155/2024/8544725">https://doi.org/10.1155/2024/8544725</a></p>
+  <p class="hint zh">示範包附書目與全文網址。請從 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11918503/">公開全文頁</a> 取得 PDF。只將允許分享的文字交給 AI。病人資料、私人註解和未公開的稿件請留在本機。</p>
+  <p class="hint en">The kit includes the record and links. Obtain the PDF from the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11918503/">open article</a>. Only share approved text with AI. Keep patient data, private notes and unpublished manuscripts on your own device.</p>
+ </section>
 </main>
-<footer><a href="https://bobyu89.github.io/personal-website/nursing-lab/teaching/">更多教學與工作坊 →</a></footer>
-</div>
-
-<link rel="stylesheet" href="../../learn/learning.css">
-<script src="../../learn/catalog.js"></script>
-<script src="../../learn/core.js" data-tcu="tools"></script>
-<script src="../../learn/english.js"></script>
-<script src="../../learn/translate.js"></script>
-<script src="../../learn/downloads.js"></script>
-<script src="../../learn/coach.js"></script>
-<script src="../../learn/learning.js"></script>
+<footer class="wrap"><span>游明勳 Bob Yu　·　2026</span><a href="https://bobyu89.github.io/personal-website/nursing-lab/teaching/"><span class="zh">更多教學與工作坊 →</span><span class="en">More workshops →</span></a></footer>
+<script>
+function switchLanguage(en,toggled=false){
+ root.lang=en?'en':'zh-Hant-TW'
+ document.title=en?'One Paper, Three Tools | Tzu Chi University':'一篇文章，三個工具 ｜ 慈濟大學教師交流'
+ if(hosted)try{
+  localStorage.setItem('bob-forest-lang',en?'en':'zh')
+  if(toggled){
+   const url=new URL(location.href)
+   url.searchParams.set('lang',en?'en':'zh')
+   history.replaceState(null,'',url)
+  }
+ }catch{}
+}
+switchLanguage(root.lang==='en')
+document.getElementById('language').onclick=()=>switchLanguage(root.lang!=='en',true)
+</script>
 </body>
 </html>

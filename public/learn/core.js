@@ -4,7 +4,7 @@
   const source = document.currentScript;
   const catalog = window.TcuCourses;
   const offline = document.documentElement.dataset.offline;
-  const base = new URL("../", source.src || location.href);
+  const base = new URL(source.dataset.campusBase || "../", source.src || location.href);
   const params = new URLSearchParams(location.search);
   const unit = source.dataset.tcu === "dot"
     ? (window.TcuClass?.classroom ? "robot" : "independent")
@@ -30,9 +30,9 @@
   }
 
   const requested = params.get("lang");
-  const lang = unit === "slides" && ["zh","en"].includes(requested) ? requested : (native ? (document.documentElement.lang.startsWith("en") ? "en" : "zh")
-    : (["zh","en"].includes(requested) ? requested : offline || (raw("bob-forest-lang") === "en" ? "en" : "zh")));
-  const en = lang === "en";
+  let lang = unit === "slides" && ["zh","en"].includes(requested) ? requested : (native ? (document.documentElement.lang.startsWith("en") ? "en" : "zh")
+    : (["zh","en"].includes(requested) ? requested : offline || source.dataset.language || (raw("bob-forest-lang") === "en" ? "en" : "zh")));
+  let en = lang === "en";
   if (!offline && (native || requested)) put("bob-forest-lang", lang);
   const t = (zh, english) => en ? english : zh;
   const word = pair => pair[+en];
@@ -109,6 +109,14 @@
       s.completed = saved.completed === true;
       s.badge = saved.badge === true;
       if (Object.hasOwn(catalog[key].units, saved.last?.unit) && Number.isInteger(saved.last.page)) s.last = saved.last;
+    }
+    // Translate the old 17-slide bookmark by topic, without losing checks,
+    // badge, review fields or the project. Reading the old state is non-mutating.
+    if (key === "literature" && !s.positions.talkPages && units.talk?.pages === 48) {
+      const destination = [0,1,2,13,14,42,44,46,23,40,45,45,45,46,47,12,38,43];
+      if (s.last?.unit === "talk") s.last.page = destination[s.last.page] || s.last.page;
+      if (s.positions.talk) s.positions.talk = destination[s.positions.talk] || s.positions.talk;
+      s.positions.talkPages = 48;
     }
     if (key === "html" && !saved && !offline) {
       const old = read(prefix + key);
@@ -306,7 +314,18 @@
     if (!available && document.querySelector("textarea") && !confirm(t("瀏覽器無法保存。請先下載內容。仍要切換語言嗎？","Storage is unavailable. Download your work first. Switch anyway?"))) return;
     location.assign(url);
   }
+  // The bilingual research workshop can switch without navigating away
+  // from a partially written exercise. Its UI, links and coach share a locale.
+  function setLessonLanguage(code) {
+    if (!["en", "zh"].includes(code)) return;
+    lang = code;
+    en = lang === "en";
+    Object.assign(window.TCU,{lang,en});
+    document.documentElement.lang = t("zh-Hant-TW","en");
+    if (!offline) put("bob-forest-lang",lang);
+  }
   window.TCU = {
+    setLessonLanguage,
     catalog, units, id, unit, course, material, offline, native, lang, en, t, word, read,
     site, openUnit, files, fileName, fileSize, missionAt, restorePlace, state, save, forget, forgetStudio, research, editResearch, clearResearch, suggestions, stats, keepBadge, resume, newest, bookmark, locationText, track, changeLanguage,
     get page(){ return page; }, get available(){ return available; }

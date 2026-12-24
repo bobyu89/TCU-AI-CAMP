@@ -64,6 +64,12 @@ function adjust(code,key,file,language) {
 }
 function pack(key,language) {
   const item = units[key];
+  // These two lesson files already contain their illustrations, fonts, data,
+  // facilitator script, coach and practice kit. Never download a learner's copy.
+  if (key === "talk") {
+    return read(resolve(dist,item.path,language === "en" ? "en.html" : "index.html"))
+      .replace("<html lang=", '<html data-offline="' + language + '" lang=');
+  }
   const path = (language === "en" && item.en || item.path).split("?")[0];
   const file = resolve(dist,path.endsWith("/") ? path+"index.html" : path);
   const doc = parse(read(file).replaceAll("url(../img/studio/book.svg)",()=> "url("+data(resolve(dist,"img/studio/book.svg"))+")"));
@@ -74,9 +80,6 @@ function pack(key,language) {
       const attrs = Object.fromEntries((node.attrs || []).map(a=>[a.name,a.value]));
       const set = (name,value) => node.attrs.find(a=>a.name===name).value=value;
       if (node.tagName === "html") node.attrs.push({name:"data-offline",value:language});
-      if (key === "talk" && attrs.id === "pack") {
-        node.attrs.push({name:"data-english",value:"data:application/zip;base64,"+readFileSync(sourceFile("../TCU-demo-en.zip",file)).toString("base64")});
-      }
       if (node.tagName === "link") {
         if (!attrs.href || /^https?:/.test(attrs.href)) return false;
         const local = sourceFile(attrs.href,file);

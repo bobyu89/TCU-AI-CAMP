@@ -189,24 +189,26 @@ async function practice(page,root) {
   }
   console.log("✓ Both agendas, Markdown practice, contextual help, 48 workshop and 13 follow-up steps");
 
-  await go("nursing-lab/tcu/slides/?lang=en#6");
-  await page.locator("#mine").fill(sample);
-  await click("#sync");
+  await go("nursing-lab/tcu/slides/?lang=en#44");
+  await page.locator("#question").fill(sample);
+  await click("[data-act=second]");
   await switchLanguage(page);
-  assert.equal(await page.locator("#mine").inputValue(),sample);
-  assert.ok(await page.locator("#received").evaluate(e=>e.classList.contains("on")));
+  assert.equal(await page.locator("#question").inputValue(),sample);
+  assert.equal(await page.locator(".slip .new").count(),1);
   await switchLanguage(page);
-  await page.evaluate(()=>go(12));
-  await page.locator("#term").fill("yoga");
-  await click("#find");
-  assert.match(await page.locator("#found").innerText(),/My annotation/);
-  assert.equal(await page.locator("#found mark").innerText(),"yoga");
-  await page.locator("#term").fill("abcxyz");
-  await click("#find");
+  await page.evaluate(()=>go(46));
+  await page.locator("#query").fill("yoga");
+  await click('[data-act=result][data-v="1"]');
+  assert.ok((await page.locator("#inside").innerText()).includes(sample));
+  assert.equal(await page.locator("#inside mark").innerText(),"yoga");
+  await page.keyboard.press("Escape");
+  await page.locator("#query").fill("abcxyz");
   assert.match(await page.locator("#found").innerText(),/No match/);
-  const pack = await page.locator("#pack").getAttribute("href");
-  assert.ok(pack.endsWith("TCU-demo-en.zip"));
-  console.log("✓ Teacher demo, sync, language, local search, English practice pack");
+  await click("header [data-act=kit]");
+  const pack = await download(page,"#inside [data-act=pack]");
+  assert.ok(pack.equals(fs.readFileSync("dist/nursing-lab/tcu/TCU-demo.zip")));
+  assert.ok(pack.includes("TCU-Demo-EN/Hsu 2024.md"));
+  console.log("✓ Teacher demo, sync, language, local search, bilingual practice pack");
 
   for (const key of ["assistant","literature","obsidian"]) {
     await go("courses/"+key+"/?lang=zh#project");
@@ -272,6 +274,31 @@ async function together(jobs,limit = 4) {
 async function continuity(browser,root) {
   const jobs = [];
   const visit = (options,run) => jobs.push(() => learner(browser,root,options,run));
+  // The old note exercise was page 6 of 17. Carry it forward by subject,
+  // preserve completed work and never save text typed in the new simulator.
+  visit({},async (page,go) => {
+    await go("courses/literature/?lang=zh");
+    await page.evaluate(() => localStorage.setItem("tcu.learning.v1.literature",JSON.stringify({
+      last:{unit:"talk",page:6,time:1},positions:{talk:6},checks:{1:true},fields:{0:"My own source"}
+    })));
+    await go("nursing-lab/tcu/slides/?lang=zh");
+    await page.locator("#tcu-note button").first().click();
+    assert.equal(await page.evaluate(()=>TCU.page),44);
+    await page.locator("#question").fill("My temporary question");
+    await switchLanguage(page);
+    await page.locator("[data-tcu-help]").click();
+    assert.match(await page.locator(".tcu-context").innerText(),/44 \/ 48.*sync/i);
+    await page.locator(".tcu-row button").first().click();
+    assert.equal(await page.evaluate(()=>TCU.page),43);
+    await page.reload();
+    const saved = await page.evaluate(()=>TCU.state("literature"));
+    assert.equal(saved.positions.talk,43);
+    assert.equal(saved.positions.talkPages,48);
+    assert.equal(saved.fields[0],"My own source");
+    assert.equal(saved.checks[1],true);
+    assert.equal(await page.evaluate(()=>TCU.lang),"en");
+    assert.ok(!await page.evaluate(()=>JSON.stringify(localStorage).includes("My temporary question")));
+  });
   // Opening a cover must offer the bookmark, not replace it.
   for (const viewport of [{width:390,height:844},{width:1366,height:768}]) {
     for (const [path,at,unit,course] of [
@@ -333,7 +360,12 @@ async function continuity(browser,root) {
       const loading = go(path + "?lang=en");
       loading.catch(() => {});  // The awaited copy below reports it.
       await page.waitForSelector("main",{state:"attached"});
-      assert.equal(await page.locator("main").first().isVisible(),false,path + " waits for English");
+      if (path.startsWith("nursing-lab/")) {
+        // These pages render English natively, with no translation request.
+        await page.locator("h1:visible").first().waitFor();
+        assert.equal(await page.locator("html").getAttribute("lang"),"en");
+        assert.match(await page.locator("h1:visible").first().innerText(),/One Paper/i);
+      } else assert.equal(await page.locator("main").first().isVisible(),false,path + " waits for English");
       release();
       await loading;
       assert.ok(await page.locator("main").first().isVisible(),path);
@@ -460,7 +492,11 @@ async function offlineTest(browser) {
       await page.keyboard.press("Escape");
       await switchLanguage(page);
       assert.equal(await page.evaluate(()=>TCU.page),2,name);
-      if (key === "talk") assert.match(await page.locator("#pack").getAttribute("href"),/^data:application\/zip/);
+      if (key === "talk") {
+        await page.locator("header [data-act=kit]").click();
+        const kit=await download(page,"#inside [data-act=pack]");
+        assert.ok(kit.includes("TCU-Demo/Hsu 2024.md") && kit.includes("TCU-Demo-EN/Hsu 2024.md"));
+      }
       if (key === "slides") {
         const questions = await page.evaluate(async () => {
           const asked = new Set();

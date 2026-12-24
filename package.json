@@ -6,13 +6,15 @@
   "scripts": {
     "dev": "astro dev",
     "prebuild": "node scripts/sync-slides.mjs",
-    "build": "astro build && node scripts/offline.mjs",
+    "build": "npm run build:forest && astro build && node scripts/offline.mjs",
     "preview": "astro preview",
     "export:decks": "node scripts/export-deck.cjs",
     "check:mobile": "node scripts/check-mobile.cjs",
     "check:decks": "node scripts/check-decks.cjs",
     "check:learning": "node scripts/check-learning.cjs",
-    "predev": "npm run build"
+    "predev": "npm run build",
+    "build:forest": "node src/data/forest-workshop/build.mjs",
+    "check:forest": "node scripts/check-forest.cjs"
   },
   "dependencies": {
     "@fontsource/iansui": "^5.3.1",
@@ -22,6 +24,7 @@
     "pdf-lib": "^1.17.1"
   },
   "devDependencies": {
+    "jszip": "^3.10.2",
     "playwright": "^1.62.1",
     "pptxgenjs": "^4.0.1"
   }
