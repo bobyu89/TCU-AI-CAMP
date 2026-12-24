@@ -5,7 +5,10 @@ function fit(){
   const root=document.documentElement
   root.style.setProperty('--s',Math.min(root.clientWidth/1600,root.clientHeight/900))
 }
-function renderNote(){let [t,n,links]=info[i];return '<h2>'+(i+1)+' ／ '+t+'</h2><p>'+n+'</p>'+(links.length?'<h3>延伸閱讀與來源</h3>'+links.map(j=>'<a target="_blank" rel="noopener" href="'+refs[j]+'">'+rn[j]+' ↗</a>').join(''):'')}
+function heading(){return '<h2>'+(i+1)+' ／ '+info[i][0]+'</h2>'}
+// The button on the page shows this to everyone. The script needs the N or P key.
+function renderSources(){let links=info[i][2];return links.length?'<h3>延伸閱讀與來源</h3>'+links.map(j=>'<a target="_blank" rel="noopener" href="'+refs[j]+'">'+rn[j]+' ↗</a>').join(''):''}
+function renderNote(){return heading()+'<p>'+info[i][1]+'</p>'+renderSources()}
 function update(){if(win&&!win.closed){win.document.querySelector('main').innerHTML=renderNote()+'<hr>下一頁　'+(info[i+1]?.[0]||'結束');win.scrollTo(0,0)}}
 function go(j){if(document.activeElement?.closest("section,nav")) document.activeElement.blur();i=Math.min(slides.length-1,Math.max(0,j||0));slides.forEach((s,k)=>s.classList.toggle('on',i===k));if(dialog.open)dialog.close();try{history.replaceState(null,'','#'+(i+1))}catch{}update()}
 function pop(content){ct.innerHTML=content;dialog.showModal();dialog.scrollTop=0}
@@ -18,8 +21,9 @@ function act(cmd){
  if(cmd==='prev')go(i-1)
  if(cmd==='next')go(i+1)
  if(cmd==='full'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
+ if(cmd==='sources')pop(heading()+(renderSources()||'<p>這一頁沒有外部來源。</p>'))
  if(cmd==='notes')pop(renderNote()+'<hr><button data-cmd="speaker">獨立講稿視窗 P</button>')
- if(cmd==="list")pop('<h2>課程目錄</h2><div class="tools"><button data-cmd="version">第 3 頁改為'+(aiOnly?'護理與 AI':'僅 AI')+'</button><button data-cmd="import">匯入文稿</button><button data-cmd="save">另存簡報</button></div><label>浮水印濃度　[ 減淡　] 加深　<input type="range" min="20" max="125" step="5" value="'+Math.round((+document.body.style.getPropertyValue("--density")||1)*100)+'" oninput="document.body.style.setProperty(\'--density\',this.value/100)"></label><p>← → 翻頁　F 全螢幕　N 講稿　P 講者視窗</p><ol>'+info.map(([s],j)=>'<li><a href="#'+(j+1)+'" data-page="'+(j+1)+'">'+s+'</a></li>').join('')+'</ol>')
+ if(cmd==="list")pop('<h2>課程目錄</h2><div class="tools"><button data-cmd="version">第 3 頁改為'+(aiOnly?'護理與 AI':'僅 AI')+'</button><button data-cmd="import">匯入文稿</button><button data-cmd="save">另存簡報</button></div><label>浮水印濃度　[ 減淡　] 加深　<input type="range" min="20" max="125" step="5" value="'+Math.round((+document.body.style.getPropertyValue("--density")||1)*100)+'" oninput="document.body.style.setProperty(\'--density\',this.value/100)"></label><p>← → 翻頁　F 全螢幕</p><ol>'+info.map(([s],j)=>'<li><a href="#'+(j+1)+'" data-page="'+(j+1)+'">'+s+'</a></li>').join('')+'</ol>')
  if(cmd==='speaker'){
   if(dialog.open)dialog.close()
   if(!win||win.closed){win=open('','_blank','width=650,height=740');if(!win){act('notes');return}win.document.write('<!doctype html><html lang="zh-Hant"><title>講者筆記</title><style>body{font:22px/1.75 sans-serif;padding:1rem;color:#153259}p{white-space:pre-line}a{display:block}button{font-size:21px}</style><button id="prev">← 上一頁</button>　<button id="next">下一頁 →</button><main></main>');win.document.close();win.document.getElementById('prev').onclick=()=>go(i-1);win.document.getElementById('next').onclick=()=>go(i+1);win.onkeydown=e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)}}

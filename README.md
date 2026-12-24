@@ -4,9 +4,9 @@ Bob 在慈濟大學的教材，從 [個人網站](https://bobyu89.github.io/pers
 
 ## 開場簡報｜用 AI 做研究，從哪裡開始？
 
-[31 頁互動簡報](opening/Opening.html)（[英文版](opening/Opening-en.html)） · [逐頁文案與講稿](opening/copy.json)（[英文](opening/copy-en.json)） · [編輯指引](opening/CLAUDE.md)
+[31 頁互動簡報](opening/Opening.html)（[英文版](opening/Opening-en.html)） · [逐頁文案](opening/copy.json)（[英文](opening/copy-en.json)） · [編輯指引](opening/CLAUDE.md)
 
-在 GitHub 檔案頁選 **Download raw file**，用瀏覽器開啟下載的 HTML。按 M 開目錄、N 看講稿、P 開講者視窗。簡報可離線播放，外部教材連結需網路。網站建置時會把 `Opening.html`、`Opening-en.html` 複製到 `/opening/slides.html`、`/opening/slides-en.html`，從「開場」頁打開。
+在 GitHub 檔案頁選 **Download raw file**，用瀏覽器開啟下載的 HTML。按 M 開目錄。講者按 N 看本頁講稿、P 開講者視窗。簡報可離線播放，外部教材連結需網路。網站建置時會把 `Opening.html`、`Opening-en.html` 複製到 `/opening/slides.html`、`/opening/slides-en.html`，從「開場」頁打開。
 
 更新文案時，同時修改 `opening/copy.json` 和 `opening/copy-en.json`，在根目錄執行 `node opening/build.cjs` 產生中英文兩個單檔，再執行 `node opening/check.cjs` 檢查投影、手機尺寸和互動。請將文案與重新產生的 HTML 一起提交。
 
@@ -36,14 +36,14 @@ Obsidian 線上課以 90 分鐘為主，`/workshop/obsidian/#short-agenda` 保�
 | 25–33 | 20 | 操作九種展示。練習分辨「75% 完成追蹤」和「衛教有效」所需的證據。 |
 | 34–38 | 15 | 寫五頁簡報，選一種互動，模擬口試和三分鐘試講，驗收並下載。 |
 
-- 投影可用方向鍵、左右滑動或下方頁名跳頁。上方有「講者提示」和含下一頁預告的「講者視窗」。手機可從「更多」開啟。每頁「我跟不上」都附一個可以問老師的問題。
-- 上課可開 `/class/slides.html?page=15`。帶到沒有網路的教室，請用建置後的 `dist/downloads/slides.html`，兩種語言都在同一檔。PDF 和 PPTX 採用固定示範畫面，PPTX 另有對應語言的逐頁講者備註。需要實際操作時請用 HTML。
+- 投影可用方向鍵、左右滑動或下方頁名跳頁。上方有「講者視窗」，附帶領提示和下一頁預告。手機可從「更多」開啟。每頁「我跟不上」都附一個可以問老師的問題。
+- 上課可開 `/class/slides.html?page=15`。帶到沒有網路的教室，請用建置後的 `dist/downloads/slides.html`，兩種語言都在同一檔。PDF 和 PPTX 採用固定示範畫面。需要實際操作時請用 HTML。
 - 練習採用虛構數字。第 24 頁的範例在瀏覽器產生，課內的複製功能不會自動把資料送給 AI。第 32 頁有字幕，裝置備有對應語言的本機語音時也能朗讀。
 - 第 34 頁可備份與還原 `research-draft.json`，包含草稿、練習、測驗與檢查。備份不含網站地圖。第 35、38 頁下載的 HTML 是播放版，PDF 是閱讀版。舊四頁作品夾保留在延伸教材，和新作業分開。
 
 ### 語言與紀錄
 
-- 頁首或投影工具列可切換 English／中文。共用頁面也可加 `?lang=en` 或 `?lang=zh`。原本有獨立英文檔的課程仍使用下表的網址。研究簡報課的講者提示可隨語言切換，dot 課堂版有中英文講稿。其餘教師講稿與講者備註保留原文，操作截圖、文獻引用和學員的輸入也保留原樣。
+- 頁首或投影工具列可切換 English／中文。共用頁面也可加 `?lang=en` 或 `?lang=zh`。原本有獨立英文檔的課程仍使用下表的網址。研究簡報課、文獻課和 dot 課堂版的講者視窗可隨語言切換。操作截圖、文獻引用和學員的輸入保留原樣。
 - 個人進度儲存在這台裝置的瀏覽器，沒有登入、雲端同步或全班即時進度。清除網站資料、換網域或換裝置都可能看不到原紀錄。使用共用電腦時請先下載個人作品，離開前分別處理背包和原課堂的資料。
 - 研究簡報課用 `tcu.learning.v2.html` 記錄地圖與書籤，`tcu.research.v1` 儲存五頁作業。離線作業使用 `tcu.research.offline.v1`，另存檔案或更換瀏覽器前請備份。原四頁作品夾維持 `bob-slide-lesson-v3`。
 - 其他課程的地圖以 `tcu.learning.v1.<course>` 保存準備清單、手動任務、書籤與小專案。背包的清除操作只處理該課新紀錄。自動任務會讀取原課堂的練習狀態。研究助理課的 90 頁自學版已經停用，學員以前在自學版完成、還留在瀏覽器裡的成果照樣算。原課堂的清除與 JSON 備份功能仍可使用，JSON 不含地圖頁另寫的小專案。
@@ -53,12 +53,12 @@ Obsidian 線上課以 90 分鐘為主，`/workshop/obsidian/#short-agenda` 保�
 
 60 分鐘，48 頁。從一篇護理研究出發，在 Zotero 畫線、在 Obsidian 寫下問題，再用 ZotMax 同步。最後用自己的關鍵字回到原文，下載第一份 Markdown 文獻筆記。
 
-| 語言 | 互動投影 | 簡報下載 | 逐頁講稿 |
-| --- | --- | --- | --- |
-| 繁體中文 | [HTML](public/nursing-lab/tcu/slides/index.html) | [PowerPoint](public/nursing-lab/tcu/TCU-Tools.pptx) · [PDF](public/nursing-lab/tcu/TCU-Tools.pdf) | [線上閱讀](public/nursing-lab/tcu/TCU-Script.md) · [Word](public/nursing-lab/tcu/TCU-Script.docx) · [PDF](public/nursing-lab/tcu/TCU-Script.pdf) |
-| English | [HTML](public/nursing-lab/tcu/slides/en.html) | [PowerPoint](public/nursing-lab/tcu/TCU-Tools-en.pptx) · [PDF](public/nursing-lab/tcu/TCU-Tools-en.pdf) | [Read online](public/nursing-lab/tcu/TCU-Script-en.md) · [Word](public/nursing-lab/tcu/TCU-Script-en.docx) · [PDF](public/nursing-lab/tcu/TCU-Script-en.pdf) |
+| 語言 | 互動投影 | 簡報下載 |
+| --- | --- | --- |
+| 繁體中文 | [HTML](public/nursing-lab/tcu/slides/index.html) | [PowerPoint](public/nursing-lab/tcu/TCU-Tools.pptx) · [PDF](public/nursing-lab/tcu/TCU-Tools.pdf) |
+| English | [HTML](public/nursing-lab/tcu/slides/en.html) | [PowerPoint](public/nursing-lab/tcu/TCU-Tools-en.pptx) · [PDF](public/nursing-lab/tcu/TCU-Tools-en.pdf) |
 
-在 GitHub 檔案頁選 **Download raw file**。把 HTML 存到電腦後用瀏覽器開啟，按 **P** 另開講者視窗，按 **M** 選頁，按 **G** 看森林地圖，按 **F** 全螢幕。PowerPoint 的備忘稿也有每頁的時間、講稿、示範和備案。PDF 和 PowerPoint 會顯示練習解答，帶互動時請先開 HTML。
+在 GitHub 檔案頁選 **Download raw file**。把 HTML 存到電腦後用瀏覽器開啟，按 **P** 另開講者視窗，按 **M** 選頁，按 **G** 看森林地圖，按 **F** 全螢幕。PDF 和 PowerPoint 會顯示練習解答，帶互動時請先開 HTML。
 
 課前先看[講師準備與時間表](public/nursing-lab/tcu/00-Start-here.txt)，下載[雙語練習包](public/nursing-lab/tcu/TCU-demo.zip)及 [Hsu 等人（2024）的公開文章](https://pmc.ncbi.nlm.nih.gov/articles/PMC11918503/)。練習包內含 RIS 書目和示例筆記。簡報裡的同步和搜尋是課堂模擬，不會讀寫本機文獻庫。第 48 頁可以下載自己寫的筆記，請在重新整理或關閉前儲存。
 
@@ -74,10 +74,8 @@ Obsidian 線上課以 90 分鐘為主，`/workshop/obsidian/#short-agenda` 保�
 | **Obsidian 研究筆記課** 首頁 | `/workshop/obsidian/` | `src/pages/workshop/obsidian/index.astro` |
 | 線上課投影 | `/workshop/obsidian/online/slides/` | `src/pages/workshop/obsidian/online/slides/index.astro` |
 | Markdown 練習頁 | `/workshop/obsidian/online/practice/` | 同上資料夾的 `practice/` |
-| 線上課講稿 | `/workshop/obsidian/online/script/` | `src/data/obsidian-course/online-script.md` |
 | 實體工作坊步驟 | `/workshop/obsidian/workshop/` | `src/data/obsidian-course/workshop.ts` |
 | 實體工作坊投影 | `/workshop/obsidian/workshop/slides/` | `src/pages/workshop/obsidian/workshop/slides/index.astro` |
-| 實體工作坊講稿 | `/workshop/obsidian/workshop/script/` | `src/data/obsidian-course/workshop-script.md` |
 | 課後進階 | `/workshop/obsidian/next/` | `src/data/obsidian-course/next.ts` |
 | 個人 AI 助理星系圖 | `/files/obsidian-course/ai-agents/` | `public/files/obsidian-course/ai-agents/index.html` |
 | **12/25 教師交流**：一篇文章，三個工具 | `/nursing-lab/tcu/` | `public/nursing-lab/tcu/` |
@@ -85,21 +83,20 @@ Obsidian 線上課以 90 分鐘為主，`/workshop/obsidian/#short-agenda` 保�
 | 原四頁作品夾與延伸教材 | `/class/slide-studio.html`，英文 `/class/slide-studio-en.html` | `public/class/slide-studio*.html` |
 | HTML 簡報課的附頁：立體教室、四種語言 | `/class/seats-3d.html`、`/class/four-languages.html` | `public/class/` 同名檔案 |
 | **用 dot 打造你的研究 AI Agent** | `/class/dot-lab.html?class=1`，英文 `/class/dot-lab-en.html?class=1` | `public/class/dot-lab.html`、`dot-lab-en.html` |
-| dot 逐頁講稿 | [中文](public/class/dot-script.pdf) · [English](public/class/dot-script-en.pdf) | `public/class/pixel/lesson.js` 產生 PDF 和 Markdown |
 | 研究機器人的附頁：三層地圖 | `/class/research-map.html` | `public/class/research-map.html` |
 | 研究機器人講義 | `/class/dot-handout.html`，英文 `/class/dot-handout-en.html` | `public/class/dot-handout*.html`、`dot-handout.css` |
 | 三堂課海報 | `/class/index.html` | `public/class/index.html` |
 
-- Obsidian 投影的 PDF 和 PPTX 在 `public/files/obsidian-course/`，教師交流的雙語投影、講稿和示範包在 `public/nursing-lab/tcu/`，其他投影 PDF 在 `public/files/course-decks/`。
+- Obsidian 投影的 PDF 和 PPTX 在 `public/files/obsidian-course/`，教師交流的雙語投影和示範包在 `public/nursing-lab/tcu/`，其他投影 PDF 在 `public/files/course-decks/`。
 - `public/class/` 使用個人網站的課程路徑，多數檔案是一個 HTML 就是一整堂課，樣式和程式都寫在裡面，有些檔案快 1 MB。dot 的像素課堂版另讀取同目錄下的 `pixel/`，離線檔會把資源全部內嵌。大部分課程的中英文版各自維護，改一邊記得改另一邊。研究簡報課的兩種語言均在 `slides.html`，英文入口由 `scripts/sync-slides.mjs` 於建置前同步產生。
 - 海報上的 QR code 和連結都指向個人網站。
 - 課後參考的 17 堂簡報沒有放進來，頁面上的連結連到[原本的網站](https://bobyu89.github.io/obsidian-research-notes/)。
 
 ## dot 像素研究室
 
-[下載雙語離線簡報與練習檔](public/files/course-decks/dot-student-kit.zip) · [中文講稿](public/class/dot-script.pdf) · [English script](public/class/dot-script-en.pdf) · [中文講義](public/class/dot-handout.pdf) · [English worksheet](public/class/dot-handout-en.pdf)
+[下載雙語離線簡報與練習檔](public/files/course-decks/dot-student-kit.zip) · [中文講義](public/class/dot-handout.pdf) · [English worksheet](public/class/dot-handout-en.pdf)
 
-解壓縮後，以瀏覽器開啟 `zh-Hant/START.html` 或 `en/START.html`。兩個單檔都能切換語言。講者按 S 開啟講稿和 60 分鐘計時器，按 M 選關、F 切換全螢幕。請只分享投影分頁。切換語言會重新載入，建議開始計時前先選語言。無法使用彈出視窗時，從「工具」讀本頁講稿或下載全份。
+解壓縮後，以瀏覽器開啟 `zh-Hant/START.html` 或 `en/START.html`。兩個單檔都能切換語言。講者按 S 開啟講者視窗和 60 分鐘計時器，按 M 選關、F 切換全螢幕。請只分享投影分頁。切換語言會重新載入，建議開始計時前先選語言。無法開啟講者視窗時，請在瀏覽器允許彈出視窗。
 
 | 時間 | 頁碼 | 實作 |
 | --- | --- | --- |
@@ -114,7 +111,7 @@ Obsidian 線上課以 90 分鐘為主，`/workshop/obsidian/#short-agenda` 保�
 
 產品、方案與 PersonalAgentEval 取自[2026 年 12 月 11 日課程存檔](public/files/obsidian-course/ai-agents/index.html)。授課前請複核官網及帳號用量。公開搜尋會開啟外部服務，其他課堂操作使用本機示範，不會連接信箱、寄信、付款或建立排程。請勿輸入個資或機密。
 
-課程內容與講稿共用 `public/class/pixel/lesson.js`，`prompts.js` 提供可帶走的工作指令。更新兩個版本後依序執行下面的指令。PPTX 每頁是一張靜態投影片，講稿在備忘稿，課堂互動請使用 HTML。
+課程內容與講者視窗共用 `public/class/pixel/lesson.js`，`prompts.js` 提供可帶走的工作指令。更新兩個版本後依序執行下面的指令。PPTX 每頁是一張靜態投影片，課堂互動請使用 HTML。
 
 ```bash
 npm run build
@@ -125,7 +122,7 @@ npm run check:dot
 npm run package:dot
 ```
 
-最後一行會在 `dist/downloads/dot-workshop-60.zip` 產生完整教師包。解壓縮後開啟 `index.html` 即可切換兩種語言、預覽六個等級並開啟講稿、投影片和講義。
+最後一行會在 `speaker-scripts/dot-workshop-60.zip` 產生完整教師包，裡面有講稿，只留給講者。解壓縮後開啟 `index.html` 即可切換兩種語言、預覽六個等級並開啟講稿、投影片和講義。
 
 ## 在自己電腦打開
 
@@ -154,7 +151,7 @@ npm run build
 npm run export:decks
 npm run build
 npm run check:mobile
-npm run check:campus  # 從首頁走到課程、教材和背包，確認進度保留；檢查每個子頁面的懸浮欄
+npm run check:campus  # 從首頁走到課程、教材和背包，確認進度保留；檢查每個子頁面的懸浮欄，也確認網站沒有放出講稿
 npm run check:decks
 npm run check:learning
 ```
@@ -166,7 +163,7 @@ npm run check:learning
 
 ### 單獨更新 48 頁文獻筆記課
 
-`src/data/forest-workshop/course.txt` 每頁依序是頁碼、中文五行與英文五行。五行分別為標題、投影片說明、講稿、示範動作和備案。`build.mjs` 管理插圖、頁面秒數、操作圖和引用。`npm run build` 會重建兩個單檔 HTML、Markdown 講稿和練習包。請保留原來的操作截圖和正式網站 QR code。
+`src/data/forest-workshop/course.txt` 每頁依序是頁碼、中文五行與英文五行。五行分別為標題、投影片說明、講稿、示範動作和備案。`build.mjs` 管理插圖、頁面秒數、操作圖和引用。`npm run build` 會重建兩個單檔 HTML 和練習包，Markdown 講稿放在 `speaker-scripts/`。請保留原來的操作截圖和正式網站 QR code。
 
 需要 Node.js 24、Chromium、LibreOffice、Noto Sans/Serif CJK TC，以及 Python 的 `python-docx`、`Pillow` 和 `PyMuPDF`。下列指令只更新這堂課的投影及講稿。`--compact` 用於剛從 Chromium 匯出的投影 PDF。
 
@@ -181,6 +178,12 @@ npm run check:decks -- talk
 npm run check:learning
 npm run check:mobile
 ```
+
+## 講稿
+
+講稿不放在網站，也不放進這個 repo。網站沒有講稿頁和下載按鈕，PowerPoint 的備忘稿是空白的。`npm run build`、`npm run export:decks -- robot` 和 `scripts/forest-handouts.py` 產生的講稿都放在 `speaker-scripts/`，這個資料夾不會進 git，也不會發佈。
+
+講課時照常開講者視窗：開場簡報按 N 或 P，文獻課按 P，dot 按 S，研究簡報課點「講者視窗」。講者視窗的文字和投影共用同一份課程資料，改課程文字時兩邊會一起更新。
 
 ## 還沒設定的
 

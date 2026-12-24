@@ -21,7 +21,6 @@ async function selectSlide(n) {
 // Executed in the page. Wrapping is measured before anything is hidden.
 function measureSlide() {
   const p = byNum(+document.querySelector("article").dataset.page);
-  const t = p.lang[lang];
   const lines = [], links = [];
   const title = headline(p.n);
   const range = document.createRange();
@@ -59,14 +58,7 @@ function measureSlide() {
     const r = link.getBoundingClientRect();
     if (r.width > 0 && r.height > 0) links.push({x:r.x,y:r.y,w:r.width,h:r.height,url:link.href,label:link.innerText});
   }
-  const action = lang ? "Show the class" : "現場操作";
-  const support = lang ? "If someone gets stuck" : "跟不上時";
-  const notes = [
-    pad(p.n)+" / 48   "+stamp(p.start)+" – "+stamp(p.start+p.duration)+"   "+title,
-    "",t.script,"",action,t.action,"",support,t.help,"",
-    ...p.links.map(k => lesson.refs[k][lang]+"   "+lesson.refs[k][2]),
-  ].join("\n").trim();
-  return {lines,links,title,notes};
+  return {lines,links,title};
 }
 
 module.exports = async function exportForest(page,deck) {
@@ -112,7 +104,6 @@ module.exports = async function exportForest(page,deck) {
       line:{transparency:100},fill:{color:"FFFFFF",transparency:100},
       hyperlink:{url:link.url,tooltip:link.label},objectName:link.label
     });
-    slide.addNotes(meta.notes);
   }
   fs.mkdirSync(path.dirname(deck.out),{recursive:true});
   await pptx.writeFile({fileName:deck.out+".pptx",compression:true});

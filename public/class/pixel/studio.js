@@ -181,10 +181,10 @@ mean(replace(months, is.na(months), 0))  # 2.4`;
   }
   function guide(){
     show(L("上課工具","Class tools"),
-      line(command("speaker",L("開講者視窗","Presenter"),"strong"),command("script",L("本頁講稿","Slide notes")),command("allNotes",L("下載逐頁講稿","Download script")),command("sound",audioLabel()))+
+      line(command("speaker",L("開講者視窗","Presenter"),"strong"),command("sound",audioLabel()))+
       line(btn("note",L("我的筆記","My notes")),btn("large",L("放大文字","Larger text")),btn("full",L("全螢幕","Fullscreen")),command("refsAll",L("所有來源","All sources")))+
       `<p>${L("← → 或簡報筆翻頁，M 地圖，S 講者視窗，F 全螢幕，Esc 關閉。手機可左右滑。音效預設關閉。","Use arrow keys or a clicker, M for map, S for presenter, F for fullscreen and Esc to close. Swipe on mobile. Sound starts off.")}</p>
-      <p>${L("只分享投影分頁。講者視窗有講稿、下頁標題與 60 分鐘計時器。若被擋，允許彈出視窗，或改用下載的講稿。","Share only the slide tab. Presenter includes the script, next title and 60-minute timer. Allow pop-ups or use the downloaded notes.")}</p>`+
+      <p>${L("只分享投影分頁。講者視窗有講稿、下頁標題與 60 分鐘計時器。若被擋，請允許彈出視窗。","Share only the slide tab. Presenter includes the script, next title and 60-minute timer. Allow pop-ups if it is blocked.")}</p>`+
       line(link(sources[16][1],L("A4 講義","A4 handout"))));
   }
   function writing(k=0){
@@ -255,10 +255,7 @@ mean(replace(months, is.na(months), 0))  # 2.4`;
     "PY  - "+r.year,"JO  - "+r.journal,"VL  - "+c.volume,...(c.issue?["IS  - "+c.issue]:[]),
     "SP  - "+c.article,"DO  - "+r.doi,"UR  - "+pmLink(r.id),"AN  - "+r.id,"ER  - ",""
   ].join("\r\n")).join("\r\n");
-  function slideNotes(i){
-    const s=slides[i];
-    return [pad(i+1)+" / 28    "+time(s)+"    "+s.title,L("操作","Cue")+" · "+s.cue,s.talk,s.debrief,...s.refs.map(([t,u])=>t+"  "+u)].join("\n\n");
-  }
+  // For the private exporter only. Nothing on the page links to it.
   function transcript(){
     return ["# "+course.title,L("60 分鐘，28 頁。每個時間是從課程開始累計。","60 minutes, 28 slides. Times run from the start of class."),
       ...slides.flatMap((s,i)=>["## "+num(i+1)+"　"+time(s)+"　"+s.title,s.talk,"**"+L("操作","Cue")+"**　"+s.cue,s.debrief,...s.refs.map(([t,u])=>"- ["+t+"]("+u+")")])
@@ -278,8 +275,6 @@ mean(replace(months, is.na(months), 0))  # 2.4`;
       demoNotes.map(([title],i)=>line(command("oneNote",esc(title),"outline",i))).join("")+
       line(command("saveNotes",L("合併為一份 .md","Combined .md"),"strong"),task("notes",L("查看兩題測試","Two-question test"),"outline"))),
     speaker:()=>{dialog.close();speaker.open()},
-    script:()=>show(current().title,`<b>${time(current())}</b><p>${current().talk}</p><p class="insight">${current().cue}</p><p>${current().debrief}</p>${line(command("allNotes",L("下載逐頁講稿","Download script")))}`),
-    allNotes:()=>download(L("dot-講稿.md","dot-script-en.md"),transcript()),
     sources:()=>show(L("本頁來源","Slide sources"),resourceLinks(current().refs)+command("refsAll",L("完整清單","All sources"))),
     refsAll:()=>show(L("資料來源","Sources"),`<p>${L("產品、方案和評比整理於 2026-12-11，不是即時榜單。使用前請到自己的帳號和原網站再看一次。","Services, plans and benchmarks were compiled on 11 Dec 2026. This is not a live ranking. Check your account and the original sites before use.")}</p>`+resourceLinks(Object.values(refs))+
       '<p>Fusion Pixel TC · TakWolf / Press Start 2P · CodeMan38 · SIL OFL 1.1</p>'),
@@ -364,5 +359,5 @@ mean(replace(months, is.na(months), 0))  # 2.4`;
     },{passive:true});
   }
   setup();
-  return {render,map,bag,manual,transcript,slideNotes,course,practice};
+  return {render,map,bag,manual,transcript,course,practice};
 };

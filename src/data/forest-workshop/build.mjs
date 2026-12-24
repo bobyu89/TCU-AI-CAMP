@@ -10,6 +10,9 @@ const root = path.join(here, '../../..')
 const out = path.join(root, 'public/nursing-lab/tcu')
 const read = f => fs.readFileSync(path.join(here,f),'utf8')
 const write = (f,data) => fs.writeFileSync(path.join(out,f),data)
+// Bob's own copies. The folder is in .gitignore and is never published.
+const scripts = path.join(root,'speaker-scripts')
+fs.mkdirSync(scripts,{recursive:true})
 const timing = [
   [55,80,75,80,70],
   [50,55,65,55,90,45,125,125,110],
@@ -118,7 +121,7 @@ for(const name of new Set([...art,...Object.values(shots).flat()])){
  assets[name]=asset(name==='hero'?path.join(out,'forest.webp'):location?path.join(root,'public/img',location,file):path.join(here,'art',file))
 }
 const shell=read('shell.html')
-const js=[speakerScript.toString(),read('activities.js'),read('player.js')].join('\n')
+const js=[read('activities.js'),read('player.js')].join('\n')
 const css=read('style.css').replace(/@@([\w.-]+)/g,(_,f)=>asset(path.join(here,'art',f)))
 const licenses=read('art/fonts.txt').replaceAll('--','—')
 // Keep help, page tracking and the language switch available in a single HTML.
@@ -132,7 +135,7 @@ if(location.protocol==='file:'||!location.pathname.includes('/nursing-lab/tcu/sl
 <script data-tcu="talk" data-campus-base="../../../" data-language="${code}">${shared('core.js')}</script>
 <script>${shared('coach.js')}</script>`
 for(const lang of [0,1]){
- write(lang?'TCU-Script-en.md':'TCU-Script.md',speakerScript(materials,lang))
+ fs.writeFileSync(path.join(scripts,lang?'TCU-Script-en.md':'TCU-Script.md'),speakerScript(materials,lang))
  const html=shell.replace('@@locale',lang?'en':'zh-Hant-TW').replace('@@title',lang?'One Paper, Three Tools':'一篇文章，三個工具')
   .replace('@@campus',()=>campus(lang?'en':'zh')).replace('@@style',()=>css).replace('@@script',()=>[
     'const initialLanguage='+lang,
