@@ -1,6 +1,6 @@
 # 慈濟大學 TCU AI CAMP 開場簡報｜游明勳
 
-先讀儲存庫根目錄的 README.md 和 AGENTS.md。這份簡報獨立於課程網站。講者要求潤飾本份開場簡報時，只改 opening/copy.json 的文案與講稿，並重新產生 opening/Opening.html。其他課程、插畫、版型、互動和資料都維持原樣。
+先讀儲存庫根目錄的 README.md 和 AGENTS.md。這份簡報單獨編輯，網站建置時會把 Opening.html 複製到 /opening/slides.html。講者要求潤飾本份開場簡報時，只改 opening/copy.json 的文案與講稿，並重新產生 opening/Opening.html。其他課程、插畫、版型、互動和資料都維持原樣。
 
 ## 給 Claude 的編輯任務
 

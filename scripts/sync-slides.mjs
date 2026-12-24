@@ -1,6 +1,6 @@
 // Keep both static entry points usable when copied together with public/learn.
 // Both languages, including every interaction, are authored in slides.html.
-import { readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 const src = readFileSync("public/class/slides.html", "utf8");
 const target = "public/class/slides-en.html";
 const en = src
@@ -17,3 +17,7 @@ try {
   if (err.code !== "ENOENT") throw err;
 }
 if (previous !== en) writeFileSync(target, en);
+
+// The opening talk is edited and built in opening/. The site only serves a copy.
+mkdirSync("public/opening", { recursive: true });
+copyFileSync("opening/Opening.html", "public/opening/slides.html");

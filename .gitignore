@@ -18,3 +18,6 @@ npm-debug.log*
 !.vscode/extensions.json
 .idea/
 .mobile-check/
+
+# 建置時從 opening/Opening.html 複製
+public/opening/

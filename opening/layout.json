@@ -15,9 +15,9 @@
     "https://github.com/deepseek-ai/DeepSeek-V3",
     "https://github.com/QwenLM/Qwen-Agent",
     "https://github.com/mistralai/cookbook",
-    "https://bobyu89.github.io/personal-website/class/slides/",
-    "https://bobyu89.github.io/personal-website/nursing-lab/tcu/",
-    "https://bobyu89.github.io/personal-website/class/agent/",
+    "https://tcu-ai-camp.pages.dev/class/slides/",
+    "https://tcu-ai-camp.pages.dev/nursing-lab/tcu/",
+    "https://tcu-ai-camp.pages.dev/class/agent/",
     "https://aistudio.google.com/docs/pricing",
     "https://api-docs.deepseek.com/quick_start/pricing"
   ],
@@ -446,7 +446,7 @@
     {
       "id": "28",
       "cls": "sea scene",
-      "html": "<div aria-hidden=\"true\" class=\"art a10 \"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"rows\"><div><b><span data-text=\"項目1\"></span></b><span><span data-text=\"說明1\"></span></span></div><div><b><span data-text=\"項目2\"></span></b><span><span data-text=\"說明2\"></span></span></div></div><div class=\"entry\"><a target=\"_blank\" rel=\"noopener\" href=\"https://bobyu89.github.io/personal-website/class/slides/\">第一堂 ・ AI 時代的研究簡報表達力 ↗</a></div></article>",
+      "html": "<div aria-hidden=\"true\" class=\"art a10 \"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"rows\"><div><b><span data-text=\"項目1\"></span></b><span><span data-text=\"說明1\"></span></span></div><div><b><span data-text=\"項目2\"></span></b><span><span data-text=\"說明2\"></span></span></div></div><div class=\"entry\"><a target=\"_blank\" rel=\"noopener\" href=\"https://tcu-ai-camp.pages.dev/class/slides/\">第一堂 ・ AI 時代的研究簡報表達力 ↗</a></div></article>",
       "ids": [
         15
       ]
@@ -454,7 +454,7 @@
     {
       "id": "29",
       "cls": "sea scene flip compact",
-      "html": "<div aria-hidden=\"true\" class=\"art a11 \"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"rows\"><div><b><span data-text=\"項目1\"></span></b><span><span data-text=\"說明1\"></span></span></div><div><b><span data-text=\"項目2\"></span></b><span><span data-text=\"說明2\"></span></span></div><div><b><span data-text=\"項目3\"></span></b><span><span data-text=\"說明3\"></span></span></div></div><div class=\"entry\"><a target=\"_blank\" rel=\"noopener\" href=\"https://bobyu89.github.io/personal-website/nursing-lab/tcu/\">第二堂 ・ 一篇文章，三個工具 ↗</a></div></article>",
+      "html": "<div aria-hidden=\"true\" class=\"art a11 \"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"rows\"><div><b><span data-text=\"項目1\"></span></b><span><span data-text=\"說明1\"></span></span></div><div><b><span data-text=\"項目2\"></span></b><span><span data-text=\"說明2\"></span></span></div><div><b><span data-text=\"項目3\"></span></b><span><span data-text=\"說明3\"></span></span></div></div><div class=\"entry\"><a target=\"_blank\" rel=\"noopener\" href=\"https://tcu-ai-camp.pages.dev/nursing-lab/tcu/\">第二堂 ・ 一篇文章，三個工具 ↗</a></div></article>",
       "ids": [
         16
       ]
@@ -462,7 +462,7 @@
     {
       "id": "30",
       "cls": "sea scene",
-      "html": "<div aria-hidden=\"true\" class=\"art a12 \"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"rows\"><div><b><span data-text=\"項目1\"></span></b><span><span data-text=\"說明1\"></span></span></div><div><b><span data-text=\"項目2\"></span></b><span><span data-text=\"說明2\"></span></span></div></div><div class=\"entry\"><a target=\"_blank\" rel=\"noopener\" href=\"https://bobyu89.github.io/personal-website/class/agent/\">第三堂 ・ 用 dot 打造你的研究 AI Agent ↗</a></div></article>",
+      "html": "<div aria-hidden=\"true\" class=\"art a12 \"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"rows\"><div><b><span data-text=\"項目1\"></span></b><span><span data-text=\"說明1\"></span></span></div><div><b><span data-text=\"項目2\"></span></b><span><span data-text=\"說明2\"></span></span></div></div><div class=\"entry\"><a target=\"_blank\" rel=\"noopener\" href=\"https://tcu-ai-camp.pages.dev/class/agent/\">第三堂 ・ 用 dot 打造你的研究 AI Agent ↗</a></div></article>",
       "ids": [
         17
       ]
@@ -470,7 +470,7 @@
     {
       "id": "31",
       "cls": "sea gate final",
-      "html": "<div class=\"hero\"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"entry\"><a target=\"_blank\" rel=\"noopener\" href=\"https://bobyu89.github.io/personal-website/class/slides/\">第一堂 ・ AI 時代的研究簡報表達力 ↗</a></div></article>",
+      "html": "<div class=\"hero\"></div><article><header><i></i><span data-text=\"章節\"></span></header><h1><span data-text=\"標題\"></span></h1><p class=\"lead\"><span data-text=\"引言\"></span></p><div class=\"entry\"><a target=\"_blank\" rel=\"noopener\" href=\"https://tcu-ai-camp.pages.dev/class/slides/\">第一堂 ・ AI 時代的研究簡報表達力 ↗</a></div></article>",
       "ids": [
         15
       ]
