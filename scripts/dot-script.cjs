@@ -49,7 +49,7 @@ module.exports = async function script(browser, projector, en) {
     `<h1>${l("授課前再查一次","Recheck before teaching")}</h1>
     <aside>${l("產品名稱、方案和評比取自 2026-12-11 教材存檔。請在授課當天查核入口、用量和榜單。若無法確認，維持歷史案例的說法。以下連結須連網。","The comparison uses the course archive dated 11 Dec 2026. Check access, plan limits and the leaderboard on the teaching date. Retain the historical framing if unconfirmed. The links below need internet access.")}</aside>
     ${group(l("產品與評比","Products and benchmark"),["dot","entry","plans","work","duet","grok","muse","eval"])}
-    ${group(l("公開研究與工具","Papers and tools"),["concept","efa","cfa","tw","pub","zol","max","methods"])}
+    ${group(l("公開研究與工具","Papers and tools"),["concept","origin","zh","tw","pub","zol","max","methods"])}
     ${group(l("撰寫與投稿","Reporting and submission"),["equator","ethics","journal"])}
     <h2>${l("下課前","Before leaving")}</h2>
     <p>${l("用「課堂成果」下載手冊和備份，再確認檔案能讀取。教室共用電腦請清除課堂紀錄和個人下載。學員不必登入，也能完成本機練習。","Download the manual and backup from Results. Check the files before clearing class records and personal downloads on a shared device. Local practice requires no login.")}</p>`,"references");

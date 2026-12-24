@@ -75,9 +75,9 @@ async function exercise(browser,root,en,offline){
   assert.equal(await page.locator(".barline strong").first().innerText(),"Grok Bot");
   await go(7);
   await click(px("reveal"));
-  assert.match(await page.locator("#view").innerText(),/37/);
+  assert.match(await page.locator("#view").innerText(),/15 (題|items)/);
   await task("notes");
-  assert.match(await getPrompt(),/36385269/);
+  assert.match(await getPrompt(),/42661199/);
   await key("Escape");
   await go(9);
   await fill("[data-lab=standing]","cite the original source");
@@ -118,10 +118,10 @@ async function exercise(browser,root,en,offline){
   await click(px("refs"));
   const bib=await download("#modal "+px("ris"));
   assert.equal(bib.match(/TY  - JOUR/g).length,3);
-  assert.ok(bib.includes("10.1002/nur.22277"));
+  assert.ok(bib.includes("10.1186/s12912-026-05036-6")&&bib.includes("AU  - El-Sayed, A. A. I."));
   for(const [name,txt] of [
-    ["sample.csv",'PMID,Title\n33625161,"Teaching, example"\n33625161,Duplicate'],
-    ["example.nbib","PMID- 36385269\nTI  - Validation\nPMID- 33625161\nTI  - Duplicate"]]){
+    ["sample.csv",'PMID,Title\n40414799,"Teaching, example"\n40414799,Duplicate'],
+    ["example.nbib","PMID- 42661199\nTI  - Validation\nPMID- 40414799\nTI  - Duplicate"]]){
     await page.locator("#importBib").setInputFiles({name,mimeType:"text/plain",buffer:Buffer.from(txt)});
     await page.locator("#importStatus button").waitFor();
     assert.match(await page.locator("#importStatus").innerText(),/1 \/ 1 \/ 0/);
@@ -132,7 +132,7 @@ async function exercise(browser,root,en,offline){
   await go(18);await click(px("selectNotes"));
   assert.equal(await page.locator("#modal [data-px=oneNote]").count(),3);
   const files=await download("#modal "+px("saveNotes"));
-  assert.ok(["24404898","33625161","36385269"].every(x=>files.includes(x)));
+  assert.ok(["42433428","40414799","42661199"].every(x=>files.includes(x)));
   await key("Escape");
   await go(19);await click(px("pick",2));
   assert.match(await download(px("diagram")),/樣|Survey/);
@@ -145,7 +145,7 @@ async function exercise(browser,root,en,offline){
   await go(22);
   await click("#view "+px("writing"));
   await modal("writing",3);
-  assert.match(await page.locator("#modal .writing").innerText(),/210/);
+  assert.match(await page.locator("#modal .writing").innerText(),/455/);
   await key("Escape");
   await go(24);
   await fill("[data-key=period]","Tuesday 12:00 UTC");
@@ -153,11 +153,11 @@ async function exercise(browser,root,en,offline){
   await task("schedule");assert.ok((await getPrompt()).includes("Tuesday 12:00 UTC"));
   await key("Escape");
   await click(px("briefEditor"));
-  await fill("[data-lab=loc]","36385269, abstract");
-  await fill("[data-lab=finding]","Verify 37 items");
+  await fill("[data-lab=loc]","42661199, abstract");
+  await fill("[data-lab=finding]","Verify 15 items");
   await modal("viewBrief");
   const brief=await download("#modal "+px("downloadBrief"));
-  assert.ok(brief.includes("Verify 37 items")&&brief.includes("Validation")&&!brief.includes("Teaching, example"));
+  assert.ok(brief.includes("Verify 15 items")&&brief.includes("Validation")&&!brief.includes("Teaching, example"));
   await key("Escape");
   await go(28);
   await task("agent");

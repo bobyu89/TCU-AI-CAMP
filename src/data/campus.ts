@@ -187,7 +187,7 @@ export const courses: Record<string, Course> = {
       fields: [
         { label: ["研究主題與資料夾", "Topic and folder"], hint: ["研究問題與筆記在庫內的相對位置", "Research question and relative path in your vault"] },
         { label: ["來源與摘記", "Source and note"], hint: ["作者、年份、頁碼及自己的摘要", "Author, year, page and a summary in your own words"] },
-        { label: ["概念連結", "Concept link"], hint: ["例如 [[角色轉銜]]，並寫下兩則筆記的關聯", "For example, [[Role transition]]. Explain how the two notes connect"] },
+        { label: ["概念連結", "Concept link"], hint: ["例如 [[倫理意識]]，並寫下兩則筆記的關聯", "For example, [[Ethical awareness]]. Explain how the two notes connect"] },
         { label: ["找回與備份", "Retrieval and backup"], hint: ["記下搜尋詞、如何回到 PDF、如何復原筆記", "Search term, path to the PDF and how to restore the note"] },
       ],
     },

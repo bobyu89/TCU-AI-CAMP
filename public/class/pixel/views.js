@@ -55,7 +55,7 @@ window.dotViews = function ({L, course, state, command, task, pick, link, sprite
   const views = [
     home,
     ()=>scene(0,tabs([L("聊天機器人","Chatbot"),L("AI Agent","AI agent")],[
-      sub(L("「角色轉銜的英文怎麼說？」","“How do I say 角色轉銜 in English?”"))+p(L("你會拿到 role transition 這個關鍵字。查資料庫、刪掉重複、選文章還是你來，下週再從頭做一次。","You get the keyword “role transition”. You still search the database, remove duplicates and choose papers, then start over next week.")),
+      sub(L("「倫理意識的英文怎麼說？」","“What is the search term for 倫理意識?”"))+p(L("你會拿到 ethical awareness 這個關鍵字。查資料庫、刪掉重複、選文章還是你來，下週再從頭做一次。","You get the keyword “ethical awareness”. You still search the database, remove duplicates and choose papers, then start over next week.")),
       sub(L("「每週找新增研究，等我選文。」","“Find new studies weekly. Wait for my decision.”"))+p(L("dot 會去查 PubMed，用 PMID（每篇文章的編號）刪掉重複，交給你一份附連結的清單。查詢失敗也會回報。","dot searches PubMed, removes duplicates by PMID (the number each paper gets) and hands you a linked list. It also reports a failed search."))
     ])+p(L("只問一句，聊天就夠了。步驟多、每週重做的事，才交給 Agent。","For one quick question, chat is enough. Give an agent the many-step jobs that come back every week."),"insight")),
     ()=>quiz(2,[L("回報「本週零篇」，下次從今天開始查","Report zero and search from today next time"),L("回報查詢失敗，保留上次成功的日期再重試","Report a failure, keep the last good date, retry"),L("拿上週的文章，湊成一份新週報","Turn last week’s papers into a new brief")],1,[
@@ -65,9 +65,9 @@ window.dotViews = function ({L, course, state, command, task, pick, link, sprite
     ()=>scene(1,tabs(["dot","Duet","Grok Bot","Muse"],products.map(r=>sub(r[0]+"　/　"+r[1])+p(r[3],"insight")+p(r[2])))+p(L("四位會做的事有很多重疊。今天用 dot 示範，沒有帳號也能練習。","They overlap a lot. We use dot today, and you can practice without an account."),"insight")+`<small>${dated}</small>`),
     prices,
     ()=>scoreboard(state.tabs[5]??0),
-    ()=>scene(4,list([L("測量角色轉銜的 NNPRT 量表，最後定稿幾題？","The NNPRT scale measures role transition. How many items are in the final version?"),L("只看這三篇，能說繁體中文版驗證過了嗎？","From these three papers alone, can we say the Traditional Chinese version is validated?")])+
+    ()=>scene(4,list([L("護理師 AI 倫理意識量表的中文版，最後剩幾題？","How many items are left in the Chinese version of the Nurses’ AI Ethical Awareness Scale?"),L("只看這三篇，能說台灣的繁體中文版驗證過了嗎？","From these three papers alone, can we say a Traditional Chinese version is validated in Taiwan?")])+
       row(command("reveal",state.shown[6]?L("收起答案","Hide answer"):L("揭曉答案","Reveal"),"strong"),task("notes",L("三篇筆記與指令","Notes and test")))+
-      (state.shown[6]?p(L("第一題是 37 題（Barnes 等，2023）。第二題要答「這三篇看不出來」，猜有或沒有都不算對。","First answer: 37 items (Barnes et al., 2023). Second answer: these three papers cannot tell us. Guessing yes or no does not count."),"insight"):p(L("考試規則：只能用這三篇筆記，不能上網查。","Test rule: use only these three notes. No web search."),"muted"))),
+      (state.shown[6]?p(L("第一題是 15 題（Zhang 等，2026）。第二題要答「這三篇看不出來」，猜有或沒有都不算對。","First answer: 15 items (Zhang et al., 2026). Second answer: these three papers cannot tell us. Guessing yes or no does not count."),"insight"):p(L("考試規則：只能用這三篇筆記，不能上網查。","Test rule: use only these three notes. No web search."),"muted"))),
     ()=>scene(2,tabs(["dot",L("專案 / 手動練習","Project / Manual")],[list(stepsForStart),list([
       L("在 ChatGPT 側欄選 Projects，建一個專案。","Choose Projects in the ChatGPT sidebar and create one."),
       L("每次都要遵守的規則，放進專案設定的 Instructions。","Put the rules for every task in Instructions, under Project settings."),
@@ -85,7 +85,7 @@ window.dotViews = function ({L, course, state, command, task, pick, link, sprite
     p(L("每個帳號看到的服務不一樣，學校帳號要看管理員的設定。","Services differ by account. School accounts depend on administrator settings."),"muted")),
     ()=>scene(9,tabs([L("評讀筆記","Appraisal"),L("製作架構圖","Diagram")],[
       sub(L("評讀任何一篇之前，先核對三件事","Before appraising any paper, check three things"))+p(L("檔名是什麼、讀的是摘要還是全文、找不找得回原文的位置。少一樣就停下來請我補。","The file name, whether it is the abstract or the full text, and where the passage is. If one is missing, stop and ask me."))+row(task("skill",L("查看 Skill 規格","Skill specification"))),
-      sub(L("畫圖也可以寫成固定做法","Drawing can follow a written procedure too"))+p(L("「導師支持」和「角色轉銜分數」中間只畫一條線，不加箭頭，也不填沒有的數字。","Draw one line between mentoring and role transition scores. No arrow, and no numbers we do not have."))+row(task("image",L("查看製圖指令","Figure prompt")),jump(18,L("看範例","Example")))
+      sub(L("畫圖也可以寫成固定做法","Drawing can follow a written procedure too"))+p(L("「AI 素養」和「倫理意識分數」中間只畫一條線，不加箭頭，也不填沒有的數字。","Draw one line between AI literacy and ethical awareness scores. No arrow, and no numbers we do not have."))+row(task("image",L("查看製圖指令","Figure prompt")),jump(18,L("看範例","Example")))
     ])+p(L("帳號裡有技能編輯器，就照它的格式建立。沒有的話，下載 .md，下次貼給它用。","If your account has a skill editor, follow its format. If not, download the .md and paste it next time."),"muted")),
     ()=>quiz(3,[L("每週整理好，直接寄給全系","Finish it weekly and send it to the whole department"),L("先把我的私人資料全部交給它","Give it all my private files first"),L("先用公開資料跑一次，草稿只給我看","Run once on public data and show the draft only to me")],2,[
       L("內容對不對、該寄給誰，都還沒有人看過。寄出去就收不回來了。","Nobody has checked the content or who should get it. Once it is sent, you cannot take it back."),
@@ -103,21 +103,21 @@ window.dotViews = function ({L, course, state, command, task, pick, link, sprite
     ()=>scene(7,`<div class="trip">${[[L("機票","Airfare"),21000],[L("報名費","Registration"),6000],[L("住宿每晚","Nightly rate"),3000],[L("晚數","Nights"),2],[L("交通","Transit"),1500],[L("經費上限","Budget"),36000]].map(([label,x],i)=>`<label>${label}<input aria-label="${label}" type="number" min="0" max="${i===3?365:9999999}" step="1" data-trip="${i}" value="${state.trip[i]??x}"></label>`).join("")}</div><output class="total" id="budget" aria-live="polite"></output>`+
       row(task("travel",L("規劃差旅","Trip prompt")),command("resetTrip",L("重設","Reset")))+p(L("模擬報價（新台幣），還沒算其他稅費。報名和付款，都由你自己來。","Fictional quotes in TWD, before other taxes. You do the registering and paying yourself."),"muted")),
     ()=>scene(8,tabs([L("經驗","Experience"),L("測量","Measure"),L("缺口","Gap")],[
-      p(L("轉任首年的專科護理師，如何描述第一次獨立決策的經驗？","How do first-year nurse practitioners describe their first independent decision?")),
-      p(L("有哪些量表可以描述新手專科護理師的角色轉銜？","Which instruments describe role transition in novice nurse practitioners?")),
+      p(L("護理師用 AI 時覺得不對勁，會怎麼描述那次經驗？","How do nurses describe a time when using AI felt wrong?")),
+      p(L("有哪些量表可以測量護理師使用 AI 的倫理意識？","Which instruments measure nurses’ ethical awareness of AI use?")),
       p(L("繁體中文版的量表有沒有人驗證過？先查過版本、作者和同義詞，再說「沒人做過」。","Has anyone validated the Traditional Chinese version of the scale? Check versions, authors and synonyms before saying nobody has."))
     ])+row(command("profile",L("編輯研究檔案","Edit profile"),"strong"),task("question",L("腦力激盪","Brainstorm"),"outline"))+row(tickBtn(agentItems[0]))+
     p(L("畫面上是範例。按「編輯研究檔案」換成自己的題目，後面的指令都會跟著改。","This is an example. Select “Edit profile” to enter your own topic, and the later prompts will change with it."),"muted")),
     ()=>`<div class="search-lab"><section>
-      <div class="cols">${formField("population",L("研究對象","Population"),"nurse practitioner*")}${formField("concept",L("主題，同義詞用逗號分隔","Concept, comma-separated"),"role transition, NNPRT")}</div>
+      <div class="cols">${formField("population",L("研究對象","Population"),"nurse*")}${formField("concept",L("主題，同義詞用逗號分隔","Concept, comma-separated"),"ethical awareness, artificial intelligence literacy")}</div>
       <div id="formula">${code(topicQuery())}</div>
       ${row('<a class="strong" id="search" rel="noopener noreferrer" target="_blank" href="https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(topicQuery())+'">PubMed ↗</a>',command("apply",L("存入週報","Use in brief")),command("refs",L("匯入書目","Import")))}
       ${p(L("換成自己的關鍵字以後，按「存入週報」，後面的指令才會用到。","After changing the keywords, select “Use in brief” so the later prompts pick them up."),"muted")}
       ${row(task("search",L("搜尋指令","Search prompt"),"outline"),command("log",L("搜尋紀錄","Search log")))}
     </section><div class="map3d"><div class="mapStart">${figure(4)}<button data-map3d class="strong">${L("開啟 3D 文獻地圖","Open 3D library map")}</button></div></div></div>`,
-    ()=>`<div class="evidence"><section>${tabs(["2015","2022","2023"],records.map((r,i)=>
-      sub([L("概念分析","Concept analysis"),L("開發量表","Development"),L("驗證量表","Validation")][i])+
-      p([L("整理 30 篇文章，歸納出角色轉銜的四個特徵，這時還沒有量表。（只讀摘要）","Reviewed 30 papers and described four attributes of role transition. There was no scale yet. (Abstract only)"),L("請 89 人填答，用探索性因素分析整理出 40 題。2021 年先在線上發表。（讀過全文）","Surveyed 89 people and used exploratory factor analysis to arrive at 40 items. Online in 2021. (Full text read)"),L("用 210 人的資料再驗證一次，做驗證性因素分析，刪題後定稿 37 題。（只讀摘要）","Tested it again with data from 210 people, using confirmatory factor analysis. Items were removed, leaving 37. (Abstract only)")][i])+row(item(r,i),command("noteDemo",L("閱讀筆記","Read note"),"outline",i))))}
+    ()=>`<div class="evidence"><section>${tabs([L("概念","Concept"),L("原版","Original"),L("中文版","Chinese version")],records.map((r,i)=>
+      sub([L("Li 2026　概念分析","Li 2026　Concept analysis"),L("El-Sayed 2025　開發量表","El-Sayed 2025　Development"),L("Zhang 2026　翻譯與驗證","Zhang 2026　Translation and validation")][i])+
+      p([L("整理 34 篇文獻，歸納出護理 AI 素養的五個屬性，倫理是其中之一。沒有做量表。（只讀摘要）","Drew five attributes of AI literacy in nursing from 34 studies. One is ethics. No scale yet. (Abstract only)"),L("分析 646 份護理師問卷，從 36 題留下 21 題，分成六個面向，第一個就是資料隱私。（只讀摘要）","Used data from 646 nurses and kept 21 of 36 items. The first dimension is data privacy. (Abstract only)"),L("請深圳一家醫院的 455 位護理師填答，21 題刪成 15 題。刪掉的六題，有四題在問病人隱私。（讀過全文）","Tested with 455 nurses at one Shenzhen hospital. 21 items became 15. Four of the six cut were on privacy. (Full text read)")][i])+row(item(r,i),command("noteDemo",L("閱讀筆記","Read note"),"outline",i))))}
       ${row(task("notes",L("測試助理","Test dot")),command("selectNotes",L("下載筆記","Get notes")))}
       </section><section>${sub(L("你讀出了什麼？","What did you notice?"))}
         ${field("myline",L("寫一句自己的解讀","One sentence in your words"),L("哪兩個數字不能混在一起？","Which counts must stay separate?"),"area")}
@@ -125,8 +125,8 @@ window.dotViews = function ({L, course, state, command, task, pick, link, sprite
         ${p(L("再交給 dot，看三篇列不列得齊、每句出自哪一篇。","Then give them to dot. Does it list all three and say which paper each claim comes from?"),"muted")}
       </section></div>`,
     ()=>`<div class="methods"><section>${tabs([L("質性","Qualitative"),L("量性","Quantitative"),L("混合","Mixed")],[
-      sub(L("如何經歷角色轉換？","How is transition experienced?"))+p(L("立意取樣，做半結構訪談，再用主題分析整理。也要記下你的立場怎麼影響詮釋。","Use purposive sampling and semi-structured interviews, then thematic analysis. Note how your own position shapes the reading.")),
-      sub(L("導師支持和轉銜分數有關嗎？","Is mentoring associated with transition scores?"))+p(L("做橫斷調查。先確認量表適不適用、兩份問卷有沒有問到同一件事，再評估混雜因素。","Run a cross-sectional survey. Check that the scales fit and the two questionnaires do not ask the same thing. Then assess confounders.")),
+      sub(L("護理師怎麼面對用 AI 的兩難？","How do nurses face AI dilemmas?"))+p(L("立意取樣，做半結構訪談，再用主題分析整理。也要記下你的立場怎麼影響詮釋。","Use purposive sampling and semi-structured interviews, then thematic analysis. Note how your own position shapes the reading.")),
+      sub(L("AI 素養和倫理意識有關嗎？","Is AI literacy associated with ethical awareness?"))+p(L("做橫斷調查。先確認量表適不適用、兩份問卷有沒有問到同一件事，再評估混雜因素。","Run a cross-sectional survey. Check that the scales fit and the two questionnaires do not ask the same thing. Then assess confounders.")),
       sub(L("什麼能解釋分數差異？","What explains the difference?"))+p(L("先發問卷，再依結果找人訪談。兩邊的結果放在一起讀，說明對不起來的地方。","Send the survey first, then choose interviewees from the results. Read both together and explain what does not match."))
     ],1)}
     ${row(task("design",L("方法諮詢","Methods prompt")),command("book",L("查方法書","Find a book")))}
@@ -134,7 +134,7 @@ window.dotViews = function ({L, course, state, command, task, pick, link, sprite
     ${row(command("diagram",L("下載架構圖","Save SVG")),task("image",L("製圖指令","Image prompt"),"outline"))}</section></div>`,
     ()=>scene(11,tabs([L("計畫書","Protocol"),L("資料字典","Dictionary"),L("過度收集","Excess data")],[
       list([L("寫清楚收哪些人、怎麼取得同意、中途怎麼退出。","State who you will recruit, how they consent and how they can withdraw."),L("倫理審查和機構要求都確認了，才開始收案。","Start recruiting only after ethics review and institutional requirements are confirmed.")]),
-      sub(L("轉任月數 months","Months in role"))+p(L("填整數，單位是月。未滿一個月填 0，沒有回答填 NA，另外記下原因。","Whole months. Enter 0 for less than one month and NA for no answer. Record the reason separately.")),
+      sub(L("到職月數 months","Months in the job"))+p(L("填整數，單位是月。未滿一個月填 0，沒有回答填 NA，另外記下原因。","Whole months. Enter 0 for less than one month and NA for no answer. Record the reason separately.")),
       sub(L("姓名、病房、精確到職日","Name, ward and exact hire date"))+p(L("這個研究問題用不到，就不要收。課堂上也不要上傳訪談稿或病歷。","This research question does not need it, so do not collect it. Keep transcripts and patient records out of class, too."))
     ])+row(task("protocol",L("核對空白計畫","Check a blank protocol")))+p(L("刪掉姓名還不夠。稀有職稱加上醫院和日期，一樣可能認出是誰。","Removing names is not enough. A rare job title plus a hospital and date may still identify someone."),"insight")),
     ()=>`<div class="evidence"><section>${tabs([L("保留缺值","Keep NA"),L("錯誤補零","Fill with zero")],[
@@ -142,10 +142,10 @@ window.dotViews = function ({L, course, state, command, task, pick, link, sprite
         sub(L("12 ÷ 5 ＝ 2.4 個月","12 ÷ 5 = 2.4 months"))+p(L("沒回答被當成零個月，分母多了一個人，平均就被拉低了。","The blank was counted as zero months. One more person in the denominator pulls the mean down."))
       ])}${row(task("code",L("查看 R 程式","Show R code")),command("csv",L("模擬 CSV","Sample CSV")))}${p(L("報平均的時候，有效幾筆、缺漏幾筆要一起寫。","When you report a mean, report how many answered and how many are missing."),"insight")}
       </section><div class="histogram" role="img" aria-label="${L("模擬月數","Simulated months")} 1, 2, 3, 6, ${state.tabs[20]?'0':'NA'}">${[1,2,3,6,state.tabs[20]?'0':'NA'].map(x=>`<div><b>${x}</b><i style="--height:${(Number(x)||0)*13}%"></i></div>`).join('')}</div></div>`,
-    ()=>`<section class="check"><div class="audit">${[L("開發研究報告 40 題。","Development yielded 40 items."),L("驗證研究最後保留 40 題。","Validation retained 40 items."),L("這三篇已證實繁體中文版適用台灣。","These three papers establish validity in Taiwan.")].map((text,i)=>
+    ()=>`<section class="check"><div class="audit">${[L("原版量表有 21 題。","The original scale has 21 items."),L("中文版最後保留 21 題。","The Chinese version kept 21 items."),L("這三篇已證實量表適用台灣護理師。","These three papers establish validity in Taiwan.")].map((text,i)=>
         `<div><strong>${text}</strong><div class="row">${spotText.map((t,j)=>`<button data-choose="chk${i}" data-ix="${j}" aria-pressed="${val('chk'+i)===String(j)}">${t}</button>`).join('')}</div></div>`).join('')}</div>
-      ${row(command("reveal",state.shown[21]?L("收起解析","Hide key"):L("看解析","Show key"),"strong"),link(course.refs.efa[1],L("開發全文","Development")),link(course.refs.cfa[1],L("驗證摘要","Validation")),command("writing",L("五章範例","Writing example"),"outline",0))}
-      ${p(state.shown[21]?L("第一句對得上。第二句應該是 37 題。第三句找不到證據，另一份名字很像的量表 NPRTS，也不能拿來代替 NNPRT。","Sentence 1 matches. Sentence 2 should say 37 items. Sentence 3 has no evidence. NPRTS, a scale with a similar name, cannot stand in for NNPRT."):L("先打開原文再選。找不到證據的句子，刪掉，或把話說小一點。","Open the paper before you choose. If you cannot find evidence, delete the sentence or claim less."),"insight")}</section>`,
+      ${row(command("reveal",state.shown[21]?L("收起解析","Hide key"):L("看解析","Show key"),"strong"),link(course.refs.origin[1],L("原版摘要","Original")),link(course.refs.zh[1],L("中文版全文","Chinese version")),command("writing",L("五章範例","Writing example"),"outline",0))}
+      ${p(state.shown[21]?L("第一句對得上。第二句應該是 15 題。第三句找不到證據。台灣護理師填過的 GenAILS 測的是生成式 AI 素養，不能拿來代替。","Sentence 1 matches. Sentence 2 should say 15 items. Sentence 3 has no evidence. GenAILS was tested in Taiwan, but it measures generative AI literacy and cannot stand in."):L("先打開原文再選。找不到證據的句子，刪掉，或把話說小一點。","Open the paper before you choose. If you cannot find evidence, delete the sentence or claim less."),"insight")}</section>`,
     ()=>scene(10,tabs([L("口試","Defense"),L("追問","Follow-up"),L("投稿","Submission")],[
       sub(L("為什麼使用這份量表？","Why use this instrument?"))+p(L("先說研究對象和目的，再說用哪個版本、有沒有授權、信效度的證據在哪裡。","Give the population and purpose first. Then say which version you use, whether you have permission and where the validity and reliability evidence is.")),
       sub(L("沒有在地驗證怎麼辦？","What if local evidence is missing?"))+p(L("直接承認證據還不夠，再說你打算怎麼做跨文化調適和驗證。","Say plainly that the evidence is not enough yet. Then explain how you plan to adapt and validate it.")),

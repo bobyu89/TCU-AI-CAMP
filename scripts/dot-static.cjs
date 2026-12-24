@@ -99,13 +99,13 @@ module.exports=function staticSlide(n) {
   if(n===18){
     const rows=tabs().map(([year,text])=>[year,text]);
     find(".play").innerHTML='<div class="evidence"><section>'+list(rows)+'</section><section>'+
-      heading(l("我的解讀","Interpretation"))+l("開發和驗證回答不同問題，題數要跟著研究階段報告。","Development and validation answer different questions. Report each count with its phase.")+
-      p(l("概念分析、開發與驗證　PMID 24404898、33625161、36385269","Concept, development and validation　PMIDs 24404898, 33625161, 36385269"))+'</section></div>';
+      heading(l("我的解讀","Interpretation"))+l("原版和中文版的題數不同，報告時要跟著版本寫，也要交代刪了哪些題。","Report each count with its version and say which items were removed.")+
+      p(l("概念、原版與中文版　PMID 42433428、40414799、42661199","PMIDs 42433428, 40414799, 42661199"))+'</section></div>';
   }
   if(n===19){
     const rows=tabs().map(([name,,question])=>[name,question]);
     choose("pick",1);
-    find(".methods section").innerHTML=list(rows)+p(l("右圖以導師支持為例。橫斷研究只能估計關聯。","The diagram shows mentoring as an example. A cross-sectional design can estimate an association."));
+    find(".methods section").innerHTML=list(rows)+p(l("右圖以 AI 素養為例。橫斷研究只能估計關聯。","The diagram shows AI literacy as an example. A cross-sectional design can estimate an association."));
   }
   if(n===20){
     const choices=tabs();

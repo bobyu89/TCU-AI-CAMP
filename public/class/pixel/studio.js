@@ -37,8 +37,8 @@ mean(replace(months, is.na(months), 0))  # 2.4`;
   const resourceLinks=rows=>'<div class="sources">'+rows.map(([name,url])=>link(url,name)).join('')+'</div>';
   const questions=i=>{
     const [a,b,c]=[
-      L(["轉任首年","訪談主題","經驗描述"],["First year","Interview themes","Experience"]),
-      L(["導師支持","待檢驗的關聯","轉銜分數"],["Mentoring","Proposed association","Transition score"]),
+      L(["用 AI 的護理師","訪談主題","經驗描述"],["Nurses using AI","Interview themes","Experience"]),
+      L(["AI 素養","待檢驗的關聯","倫理意識分數"],["AI literacy","Proposed association","Ethics score"]),
       L(["問卷結果","依結果取樣","後續訪談"],["Survey","Sample by result","Interviews"])
     ][i];
     const end=L(["陳述經驗，不推算盛行率","橫斷設計，不能推論因果","整合兩階段結果"],["Experience, not prevalence","Cross-sectional design. No causal inference.","Integrate both phases."])[i];
@@ -200,7 +200,7 @@ mean(replace(months, is.na(months), 0))  # 2.4`;
     let [name,text]=tasks(d.at===16?topicQuery():values().terms)[k];
     if(d.at===18 && k==="image"){
       const mode=state.tabs[18]??1;
-      if(mode!==1)text=[L("繪製質性訪談示意圖。「轉任首年」指向「經驗描述」，箭頭標示「訪談主題」。註明這是經驗描述，不能估計盛行率。","Draw a qualitative interview diagram. Connect First year to Experience, label the arrow Interview themes and state that prevalence cannot be estimated."),"",L("繪製解釋型序列混合方法流程圖。從問卷結果出發，依結果取樣，再做後續訪談。說明如何整合兩階段結果。","Draw an explanatory sequential mixed methods diagram. Survey results inform sampling for follow-up interviews. Show how the two phases will be integrated.")][mode]+L(" 不補數據，提供替代文字。"," Supply alt text without inventing data.");
+      if(mode!==1)text=[L("繪製質性訪談示意圖。「用 AI 的護理師」指向「經驗描述」，箭頭標示「訪談主題」。註明這是經驗描述，不能估計盛行率。","Draw a qualitative interview diagram. Connect Nurses using AI to Experience, label the arrow Interview themes and state that prevalence cannot be estimated."),"",L("繪製解釋型序列混合方法流程圖。從問卷結果出發，依結果取樣，再做後續訪談。說明如何整合兩階段結果。","Draw an explanatory sequential mixed methods diagram. Survey results inform sampling for follow-up interviews. Show how the two phases will be integrated.")][mode]+L(" 不補數據，提供替代文字。"," Supply alt text without inventing data.");
     }
     const tip=k==="agent"?"<p>"+L("第 16 頁存入主題，第 17 頁另存檢索式，第 24 頁設時間與上限。先核對三者，再複製到新任務或專案指示。","Review the topic from slide 16, the saved query from 17 and the schedule and limit from 24. Copy the result into a new task or project instructions.")+"</p>":"";
     show(name,tip+`<textarea id="taskText" rows="10" aria-label="${esc(name)}" spellcheck="false">${esc(text)}</textarea>
@@ -245,10 +245,15 @@ mean(replace(months, is.na(months), 0))  # 2.4`;
       }catch(err){box.textContent=err.message}
     };
   }
-  const ris=()=>records.map((r,i)=>[
-    "TY  - JOUR","TI  - "+r.title,"AU  - Barnes, H.",...(i?["AU  - Faraz Covelli, A.","AU  - Rubright, J. D."]:[]),
-    "PY  - "+[2015,2022,2023][i],"JO  - "+r.journal,"VL  - "+[50,34,46][i],"IS  - "+[3,1,1][i],
-    "SP  - "+[137,79,127][i],"EP  - "+[146,88,135][i],"DO  - "+r.doi,"UR  - "+pmLink(r.id),"AN  - "+r.id,"ER  - ",""
+  const cite=[
+    {authors:["Li, X.","Hu, X.","Xu, H.","Ju, H.","Yu, P."],volume:14,article:"1874659"},
+    {authors:["El-Sayed, A. A. I.","Alsenany, S. A.","Badoman, T. E. A.","Asal, M. G. R."],volume:27,issue:2,article:"e70140"},
+    {authors:["Zhang, M.","Wei, Y.","Feng, F.","Tian, H.","Yang, Y.","Yan, L.","Cai, Y.","Wang, D.","Zhu, C.","Yu, C."],volume:25,issue:1,article:"764"}
+  ];
+  const ris=()=>records.map((r,i)=>[r,cite[i]]).map(([r,c])=>[
+    "TY  - JOUR","TI  - "+r.title,...c.authors.map(a=>"AU  - "+a),
+    "PY  - "+r.year,"JO  - "+r.journal,"VL  - "+c.volume,...(c.issue?["IS  - "+c.issue]:[]),
+    "SP  - "+c.article,"DO  - "+r.doi,"UR  - "+pmLink(r.id),"AN  - "+r.id,"ER  - ",""
   ].join("\r\n")).join("\r\n");
   function slideNotes(i){
     const s=slides[i];
@@ -269,7 +274,7 @@ mean(replace(months, is.na(months), 0))  # 2.4`;
     viewBrief:()=>show(L("週報預覽","Brief preview"),output(researchBrief())+line(command("downloadBrief",L("下載週報","Save brief"),"strong"),command("briefEditor",L("繼續編輯","Edit")))),
     chapterNotes:()=>download("dot-writing.md",["# "+L("指定文獻比較練習","Comparing assigned papers"),...chapterNotes(),...records.map(r=>r.title+"  https://doi.org/"+r.doi)].join("\n\n")),
     selectNotes:()=>show(L("三篇示範筆記","Three sample notes"),
-      "<p>"+L("每個檔案保留來源和閱讀範圍。開發文獻於 2021 年線上發表，正式卷期為 2022 年。","Each file records the source and reading depth. The 2021 online paper appeared in the 2022 issue.")+"</p>"+
+      "<p>"+L("每個檔案保留來源和閱讀範圍。中文版那篇讀過全文，另外兩篇只讀摘要。","Each file records the source and reading depth. We read the Chinese version paper in full and the other two as abstracts.")+"</p>"+
       demoNotes.map(([title],i)=>line(command("oneNote",esc(title),"outline",i))).join("")+
       line(command("saveNotes",L("合併為一份 .md","Combined .md"),"strong"),task("notes",L("查看兩題測試","Two-question test"),"outline"))),
     speaker:()=>{dialog.close();speaker.open()},
@@ -295,7 +300,7 @@ mean(replace(months, is.na(months), 0))  # 2.4`;
     },
     downloadTask:k=>download("dot-"+k+(k==="code"?".R":".md"),$("#taskText").value,k==="code"?"text/plain":"text/markdown"),
     pmids:()=>{const s=records.map(r=>r.id).join(" ");const box=$("#importStatus");box.textContent=s;withCopy(s,box)},
-    ris:()=>download("Barnes-NNPRT.ris",ris(),"application/x-research-info-systems"),
+    ris:()=>download("nurse-ai-ethics.ris",ris(),"application/x-research-info-systems"),
     apply:()=>{if(applyQuery())toast(L("已存入本機週報草稿","Saved to the weekly draft"))},
     log:()=>{if(applyQuery())show(L("搜尋紀錄","Search log"),output(values().terms)+field("when",L("搜尋日期","Date"),"","date")+field("criteria",L("資料庫與篩選器","Database and filters"),"PubMed")+field("hits",L("命中數","Hits"))+line(command("saveLog",L("記入手冊","Save to manual"),"strong")))},
     saveLog:()=>{if(!val("when")||!val("criteria")||!/^\d+$/.test(val("hits"))){$("#body").querySelector("input").focus();if(!$("#logError"))$("#body").insertAdjacentHTML("beforeend",'<p id="logError" role="alert">'+L("填妥日期、資料庫和整數命中數。","Enter a date, database and whole hit count.")+'</p>');return}
