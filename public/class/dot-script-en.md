@@ -34,7 +34,7 @@ It is “Wait for my decision”. With that line, the assistant stops at screeni
 
 ## 04　05:00–08:00　With dot, or without dot?
 
-dot is a personal assistant inside ChatGPT. Plus and Pro include it for users 18 and over. Plus is opening in stages, so a paid account may still be waiting. On a school Edu account it depends on your administrator. Without dot, use a project. A free account has them as soon as you sign in. A project is a folder. Your standing rules and files stay inside and every chat there can use them. What is the difference? dot keeps working in the background and can report to you first. A project moves only when you open a chat. Files, rules and the weekly search work in both, with different buttons. Check your own account now and choose a path below. The setup slides remember your choice.
+dot is a personal assistant inside ChatGPT. Plus and Pro include it for users 18 and over in supported regions. Plus is opening in stages, so a paid account may still be waiting. On a school Edu account it depends on your administrator. Without dot, use a project. A free account has them as soon as you sign in. A project is a folder. Your standing rules and files stay inside and every chat there can use them. What is the difference? dot keeps working in the background and can report to you first. A project moves only when you open a chat. Files, rules and the weekly search work in both, with different buttons. Check your own account now and select I have dot or I use a ChatGPT project. The setup slides remember your choice.
 
 **Cue**　Compare row by row, then ask everyone to choose a path. Allow 40 seconds to sign in. Keep accounts off the projector.
 
@@ -48,7 +48,7 @@ If you are not sure you have dot, choose the project. You can change it any time
 
 ## 05　08:00–10:00　Do these assistants finish the job?
 
-This is the PersonalAgentEval board of 13 December. The number is the share of tasks finished in full. The site calls it PII, and here that does not mean personal data. On the overall board dot has 55.9 percent, so close to one job in two is not finished completely. The longer the line, the less certain the number. The lines for dot and Duet almost overlap, so we cannot say which is better. Now guess who moves up on long tasks that run over several conversations. Click, and Grok Bot goes ahead of dot. Change the task and the order changes. The board never tested nursing papers either, so we will write our own test.
+This is the PersonalAgentEval board of 13 December. The number is the share of tasks finished in full. The site calls it PII, and here that does not mean personal data. On the overall board dot has 55.9 percent, so about four jobs in ten are not finished completely. The longer the line, the less certain the number. The lines for dot and Duet almost overlap, so we cannot say which is better. Now guess who moves up on long tasks that run over several conversations. Click, and Grok Bot goes ahead of dot. Change the task and the order changes. The board has seven kinds of task, such as travel, shopping, health and work. Nursing papers are not one of them, so we will write our own test.
 
 **Cue**　Ask for a guess before switching to long tasks. The fourth tab lists plans and usage.
 
@@ -86,7 +86,7 @@ The answer is B, as long as you may share it. A manuscript under review stays co
 
 ## 08　13:00–16:00　Setup 1  Open dot or a project
 
-Hands on from here. Every setup slide answers four things: where to click, what to paste, what you should see and what to do if you do not. With dot, open chatgpt.com/dots in a desktop browser and follow the prompts. You can name it yourself. If it is not there, check that you are in the same Plus account and in your personal workspace. If it is still missing, it has not reached your account yet, so take the project path and do not stay stuck here. For the project path, open chatgpt.com, hover over Projects in the sidebar, select the plus sign, type a name and select Create project. Raise your hand when you are done and wait for your neighbor.
+Hands on from here. Every setup slide answers four things: where to click, what to paste, what you should see and what to do if you do not. With dot, open chatgpt.com/dots in a desktop browser and follow the prompts. You can name it yourself. On a phone, use the ChatGPT app, because dot does not open in a phone browser. If it is not there, check that you are in the same Plus account and in your personal workspace. If it is still missing, it has not reached your account yet, so take the project path and do not stay stuck here. For the project path, open chatgpt.com, hover over Projects in the sidebar, select the plus sign, type a name and select Create project. Raise your hand when you are done and wait for your neighbor.
 
 **Cue**　Demonstrate both paths once and allow two minutes. Sign in on personal devices only.
 
@@ -142,7 +142,7 @@ If one is missing, add the file again or paste that note. The materials are in, 
 
 ## 12　23:00–26:00　Setup 5  Paste your rules
 
-Step five. Paste the rules. I wrote a set for you. Say where every number comes from, say “not in the notes” when the notes do not cover it, and ask me before choosing papers or sending anything. Add one rule you always want in the box. Do not add something like only scales this time. That belongs to one task. As a standing rule it could hide every interview study next week. Select Copy rules. With dot, paste them into the conversation, send, and ask it to keep them. In a project, select the three dots at the top right, choose Project settings and paste into Instructions. Then start a new chat and type Restate scope. When it can say who to include and who to leave out, the setup worked.
+Step five. Paste the rules. I wrote a set for you. Say where every number comes from, say “not in the notes” when the notes do not cover it, and ask me before choosing papers or sending anything. Add one rule you always want in the box. Do not add something like only scales this time. That belongs to one task. As a standing rule it could hide every interview study next week. Select Copy rules. With dot, paste them into the conversation, send, and ask it to keep them. In a project, select the three dots at the top right, choose Project settings and paste into Instructions. Then test it. With dot, type Restate scope in the same conversation. In a project, start a new chat there and type it. When it can say who to include and who to leave out, the setup worked.
 
 **Cue**　Show where to paste on both paths. Everyone sends “Restate scope” and ticks the box only after reading the reply.
 
@@ -204,7 +204,7 @@ If the known paper is missing, look up PMID 42661199, see which words its title 
 
 ## 17　37:00–39:00　Keep a search log your supervisor can check
 
-Go back to PubMed and fill in three things. The date, the database with any filters, and the number of records. The query comes in by itself, so you do not copy it. Then select Save to manual. This log is your answer to the second question on Friday. Your supervisor can read it, run the same search and see about the same results. Keep the count as well. Soon the assistant runs the same query and we compare its count with yours. If they are far apart, do not use its results yet.
+Go back to PubMed and fill in three things. The date, the database with any filters, and the number of records. The query comes in by itself, so you do not copy it. Then select Save to manual. This log is your answer to the second question on Friday. Your supervisor can read it, run the same search and see about the same results. Keep the count as well. In the weekly trial, the assistant first runs the same query with no date limit, and we compare its total with yours. If they are far apart, do not use its results yet.
 
 **Cue**　Allow one minute for the boxes. Offline, use the sample values 161 and 2026-12-24 and note that they are the sample values from the slide.
 
@@ -252,7 +252,7 @@ Keep the last successful date so the next search knows where to start. With that
 
 ## 21　47:00–50:00　Run the weekly brief once
 
-Now connect the pieces. You have the question, the saved query and the rule for failures. Ask for one weekly brief, with no schedule yet. Choose how many papers to read each week. I suggest starting with three. Select Copy trial, paste and send. The first time it asks which day to start from. Give the same day last month. After that, each search starts one day before the last successful one. The one-day overlap is on purpose, so nothing is missed, and duplicates are removed by PMID. What do you check when it arrives? Three things. The links open. Each paper has a reason. The count makes sense next to your own search. When all three pass, go to the next slide.
+Now connect the pieces. You have the question, the saved query and the rule for failures. Ask for one weekly brief, with no schedule yet. Choose how many papers to read each week. I suggest starting with three. Select Copy trial, paste and send. The first time it asks which day to start from. Give the same day last month. After that, each search starts one day before the last successful one. The one-day overlap is on purpose, so nothing is missed, and duplicates are removed by PMID. What do you check when it arrives? Three things. The links open. Each paper has a reason. And the total. The prompt asks it to search once with no date limit, and that number should be close to the one you logged on slide 17. When all three pass, go to the next slide. If it says it cannot search, use the button on slide 16 and search by hand for now.
 
 **Cue**　Change the limit to two and open the text. If it says two, the setting worked. Explain the PubMed creation date [crdt] only if someone asks.
 

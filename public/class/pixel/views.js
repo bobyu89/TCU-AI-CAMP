@@ -46,10 +46,10 @@ window.dotViews = function ({L, course, state, command, task, pick, link, sprite
     const mine=route(), picture=shot(shots[mine]);
     return `<div class="story setup ${picture?'withShot':''}"><section>${routes()}<dl class="do">${ways[mine].map((x,i)=>x?`<div><dt>${labels[i]}</dt><dd>${x}</dd></div>`:'').join('')}</dl></section><div class="side ${extra?'more':''}">${picture||figure(n)}${extra}</div></div>`;
   };
-  const quick=(k,t)=>`<span class="quick">${task(k,t)}</span>`;
+  const quick=(k,t)=>` <span class="quick">${task(k,t)}</span>`;
   const names3=()=>L("它列出三個檔名：","It lists three names: ")+demoNotes.map(([n])=>n.split(" ").slice(0,2).join(" ")).join(L("、",", "))+L("。",".");
-  const restated=[
-    L("開新對話，送出「重述範圍」四個字。它說得出你的問題、要收誰、不收誰。","Send “Restate scope” in a new message. It says your question, who to include and who to leave out."),
+  const restated=fresh=>[
+    (fresh?L("在專案裡開新對話，送出「重述範圍」四個字。","Start a new chat in the project and send “Restate scope”. "):L("接著送出「重述範圍」四個字。","Next, send “Restate scope”. "))+L("它說得出你的問題、要收誰、不收誰。","It says your question, who to include and who to leave out."),
     L("說錯對象，就再貼一次規則。「這次只找量表」這種話不要寫進來，寫在當次的任務裡。","If it names the wrong group, paste the rules again. Keep things like “only scales this time” out. They belong to one task.")];
   const test=[
     L("貼上，再送出。三篇筆記的全文已經在裡面，不用再上傳。","Paste and send. All three notes are already inside, so there is nothing to upload.")+quick("notes",L("複製測試指令","Copy test")),
@@ -69,7 +69,7 @@ window.dotViews = function ({L, course, state, command, task, pick, link, sprite
   };
   const plans=[
     ["OpenAI Dots","Plus · Pro · Business · Enterprise · Edu",L("Plus 每天有工作上限。到了上限還能聊天，不能開新任務。","Plus has a daily work limit. At the limit you can still chat but not start new tasks.")],
-    ["Claude Duet","Pro · Max · Ultra · Team",L("背景工作計入共用的每週額度","Background work uses the shared weekly allowance")],
+    ["Claude Duet","Pro · Max · Ultra · Team",L("自己在背景做的事，也算進方案的額度","Background work counts toward your plan’s limits")],
     ["Grok Bot","X Premium · Super · Ultra",L("和 Grok 共用每週額度","Shares a weekly cap with Grok")],
     ["Meta Muse",L("免費 · Power · Maximum","Free · Power · Maximum"),L("免費版有上限","The free plan is capped")]
   ];
@@ -99,7 +99,7 @@ window.dotViews = function ({L, course, state, command, task, pick, link, sprite
   const formField=(key,label,value,type="text")=>`<label>${label}<input data-lab="${key}" type="${type}" value="${esc(d.lab[key]??value)}" maxlength="90" autocomplete="off"></label>`;
   const item=(r,i)=>link('https://pubmed.ncbi.nlm.nih.gov/'+r.id+'/',"PMID "+r.id);
   const paths=[
-    [L("誰可以用","Who can use it"),L("Plus、Pro，滿 18 歲。Plus 分批開放，可能還沒輪到。Edu 要問學校。","Plus and Pro, 18 or over. Plus is opening in stages. On Edu, ask your school."),L("登入 ChatGPT 就有，免費帳號也可以。","Anyone signed in to ChatGPT, free accounts included.")],
+    [L("誰可以用","Who can use it"),L("Plus、Pro，滿 18 歲，在支援的地區。Plus 分批開放，可能還沒輪到。學校帳號要問學校。","Plus and Pro, 18 or over, in supported regions. Plus is opening in stages. On a school account, ask your school."),L("登入 ChatGPT 就有，免費帳號也可以。","Anyone signed in to ChatGPT, free accounts included.")],
     [L("從哪裡打開","Where to open"),L("電腦瀏覽器開 chatgpt.com/dots，手機用 ChatGPT App。","chatgpt.com/dots in a desktop browser, or the ChatGPT app on a phone."),L("chatgpt.com 左側欄的「專案」。","Projects in the sidebar at chatgpt.com.")],
     [L("放檔案","Files"),L("在對話按「+」附上。","Attach with “+” in the conversation."),L("放進專案的「來源」。免費帳號一天傳 3 個。","Add to Sources in the project. Free accounts upload 3 a day.")],
     [L("放規則","Rules"),L("在對話裡告訴它，請它長期記住。","Tell it in the conversation and ask it to keep them."),L("貼進專案設定的「指令」欄。","Paste into Instructions in Project settings.")],
@@ -112,7 +112,7 @@ window.dotViews = function ({L, course, state, command, task, pick, link, sprite
     [4,L("設定每週自動查，最後驗收","Set the weekly search, then a final check"),4]
   ].map(([n,text,stage])=>{
     const mine=slides.filter(s=>s.stage===stage);
-    return `<b class="when">${num(mine[0].start)}–${num(mine.at(-1).end)}</b>　${text}`;
+    return `<b class="when">${num(mine[0].start)}–${num(mine.at(-1).end)} ${L("分","min")}</b>　${text}`;
   });
   const sentence=[L("原版量表有 21 題。","The original scale has 21 items."),L("中文版最後保留 21 題。","The Chinese version kept 21 items."),L("這三篇已證實量表適用台灣護理師。","These three papers show the scale works for nurses in Taiwan.")];
   const verdict=[
@@ -123,7 +123,7 @@ window.dotViews = function ({L, course, state, command, task, pick, link, sprite
   const histogram=()=>`<div class="histogram" role="img" aria-label="${L("模擬月數","Simulated months")} 1, 2, 3, 6, NA">${[1,2,3,6,'NA'].map(x=>`<div><b>${x}</b><i style="--height:${(Number(x)||0)*13}%"></i></div>`).join('')}</div>`;
   const method=()=>state.method??1;
   const extras=()=>{
-    const names=[L("研究方法","Methods"),L("收案欄位","Data fields"),L("有人漏填","Missing answers"),L("口試投稿","Defense"),L("評讀 Skill","Appraisal"),L("每日新聞","Daily news"),L("五章範例","Writing")];
+    const names=[L("研究方法","Methods"),L("收案欄位","Data fields"),L("有人漏填","Missing answers"),L("口試投稿","Defense"),L("評讀做法","Appraisal"),L("每日新聞","Daily news"),L("五章範例","Writing")];
     const k=state.tabs[d.at]??0;
     const body=[
       sub(L("問題決定方法","The question decides the method"))+
@@ -142,64 +142,64 @@ window.dotViews = function ({L, course, state, command, task, pick, link, sprite
   const views = [
     home,
     ()=>scene(1,list(stops)+p(L("最後四分鐘是加練，回家再做也可以。","The last four minutes are extra practice you can also do at home."),"insight")+
-      p(L("卡住的時候，按畫面上的「我跟不上」，會有提示。你打的字只存在這台裝置的瀏覽器，不要輸入病人資料。","If you get stuck, press “I need a hint” on the screen. What you type stays in the browser on this device. Do not enter patient data."),"muted")),
+      p(L("卡住的時候，按最上面的「我跟不上」，會有提示。你打的字只存在這台裝置的瀏覽器，不要輸入病人資料。","If you get stuck, press “Help” at the top. What you type stays in the browser on this device. Do not enter patient data."),"muted")),
     ()=>scene(0,tabs([L("聊天機器人","Chatbot"),L("AI Agent","AI agent")],[
-      sub(L("「倫理意識的英文怎麼說？」","“What is the search term for 倫理意識?”"))+p(L("你會拿到 ethical awareness 這個關鍵字。查資料庫、刪掉重複、選文章還是你來，下週再從頭做一次。","You get the keyword “ethical awareness”. You still search the database, remove duplicates and choose papers, then start over next week.")),
+      sub(L("「倫理意識的英文怎麼說？」","“What keyword should I search with?”"))+p(L("你會拿到 ethical awareness 這個關鍵字。查資料庫、刪掉重複、選文章還是你來，下週再從頭做一次。","You get the keyword “ethical awareness”. You still search the database, remove duplicates and choose papers, then start over next week.")),
       sub(L("「每週找新增研究，等我選文。」","“Find new studies weekly. Wait for my decision.”"))+p(L("它會去查 PubMed，用 PMID（每篇文章的編號）刪掉重複，交給你一份附連結的清單。查詢失敗也會回報。","It searches PubMed, removes duplicates by PMID (the number each paper gets) and hands you a linked list. It also reports a failed search."))
     ])+p(L("只問一句，聊天就夠了。步驟多、每週重做的事，才交給 Agent。","For one quick question, chat is enough. Give an agent the many-step jobs that come back every week."),"insight")),
     ()=>`<div class="paths"><table><thead><tr><th></th><th>dot</th><th>${L("ChatGPT 專案","ChatGPT project")}</th></tr></thead><tbody>${paths.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>
       ${routes()}
-      <small>${L("2026-12-24 查自 OpenAI 官方說明，以自己帳號看到的為準。先按上面選一條路。","Checked against OpenAI’s help pages on 24 Dec 2026. Trust what your own account shows. Pick your path above.")}</small></div>`,
+      <small>${L("2026-12-24 查自 OpenAI 官方說明，以自己帳號看到的為準。你按的那一條，後面的設定頁會跟著換。","Checked against OpenAI’s help pages on 24 Dec 2026. Trust what your own account shows. The setup slides follow the path you pick.")}</small></div>`,
     ()=>scoreboard(state.tabs[4]??0),
     ()=>scene(8,tabs([L("經驗","Experience"),L("測量","Measure"),L("缺口","Gap")],[
       p(L("護理師用 AI 時覺得不對勁，會怎麼描述那次經驗？","How do nurses describe a time when using AI felt wrong?")),
       p(L("有哪些量表可以測量護理師使用 AI 的倫理意識？今天用這一題。","Which scales measure nurses’ ethical awareness when they use AI? This is today’s question.")),
       p(L("繁體中文版的量表有沒有人驗證過？先查過版本、作者和相近的詞，再說「沒人做過」。","Has anyone validated a Traditional Chinese version? Check versions, authors and related words before saying nobody has."))
-    ],1)+row(jump(8,L("寫進研究檔案","Write it in my profile"),"strong"),task("question",L("複製發想指令","Copy brainstorm prompt"),"outline"))+
-    p(L("有自己的題目，直接換成自己的，後面的指令會跟著改。","Have your own topic? Use it, and the later prompts change with it."),"muted")),
+    ],1)+p(L("有自己的題目，先記著。第 9 頁會填進研究檔案，後面的指令都會跟著改。","Have your own topic? Keep it in mind. You enter it on slide 9 and the later prompts change with it."),"insight")+
+    row(task("question",L("複製發想指令","Copy brainstorm prompt"),"outline"))+p(L("還沒有題目，回家再用這段指令，貼到 ChatGPT 請它幫你想。","No topic yet? Paste this prompt into ChatGPT at home and think it through."),"muted")),
     ()=>quiz(11,[L("有病歷號的交班摘要","A handover with a patient identifier"),L("自己整理的公開文章筆記","My notes on a public article"),L("匿名審查中的未公開稿件","An unpublished manuscript under review")],1,[
       L("病歷號認得出病人，不能給。要練習，就用編出來的案例。","A record number identifies the patient, so no. Practice with a made-up case."),
       L("可以。給之前看一下能不能分享、有沒有夾帶註解，再記下日期、用途和你怎麼核對。","Yes. First check that you may share it and that no comments are hidden inside. Then log the date, the use and how you checked it."),
       L("審稿有保密義務，遮住名字也不行。改用公開的文章練習。","Peer review is confidential, even with the names covered. Practice on a public article.")]),
     ()=>setup(2,{
-      dot:[link("https://chatgpt.com/dots",L("用電腦打開 chatgpt.com/dots","Open chatgpt.com/dots on a computer"))+L("，登入後照畫面的提示走完。"," Sign in and follow the prompts."),"",
-        L("進到 dot 的對話。名字和頭像可以自己取。","The dot conversation. You can choose its name and avatar."),
+      dot:[link("https://chatgpt.com/dots",L("用電腦打開 chatgpt.com/dots","Open chatgpt.com/dots on a computer"))+L("，登入後照畫面的提示走完。手機要用 ChatGPT App。",". Sign in and follow the prompts. On a phone, use the ChatGPT app."),"",
+        L("進到 dot 的對話。名字可以自己取，頭像也能換。","The dot conversation. You can choose its name and avatar."),
         L("確認是有 Plus 或 Pro 的帳號，並切到個人工作區。還是沒有，就是還沒開放給你，改用專案那條路。","Check that this account has Plus or Pro and that you are in your personal workspace. Still missing? It has not reached you yet, so take the project path.")],
       project:[link("https://chatgpt.com/",L("打開 chatgpt.com","Open chatgpt.com"))+L("，滑鼠移到左側欄的「專案」，按旁邊的「+」。",", hover over Projects in the sidebar and select “+”."),
         L("把專案名稱貼進去，按「建立專案」。","Paste the project name and select Create project.")+quick("project",L("複製專案名稱","Copy project name")),
         L("進到新的專案，左側欄也多了這個名字。","The new project opens and its name appears in the sidebar."),
-        L("左側欄收起來了，先把它展開。手機 App 按「+」建立。","If the sidebar is hidden, open it first. In the phone app, select “+”.")]
+        L("左側欄收起來了，先把它展開。手機 App 先找到「專案」，再按「+」。","If the sidebar is hidden, open it first. In the phone app, find Projects, then select “+”.")]
     },{dot:"g1",project:"g2"}),
     ()=>`<div class="profileForm"><div class="cols">${["name","role","topic","aim","scope","avoid"].map(fieldInput).join('')}</div>
       ${row(command("downloadProfile",L("下載研究檔案","Download profile"),"strong"),task("profile",L("複製研究檔案","Copy profile"),"outline"))}
-      <small>${L(`你會得到「${profileFile}」。.md 是純文字檔，用記事本就能打開。填的字只存在這台裝置的瀏覽器，不要寫病人資料。`,`You get “${profileFile}”. An .md file is plain text and opens in Notepad. What you type stays in the browser on this device. No patient data.`)}</small></div>`,
+      <small>${L(`檔案「${profileFile}」會在瀏覽器的下載資料夾。.md 是純文字檔，用記事本就能打開。填的字只存在這台裝置的瀏覽器，不要寫病人資料。`,`“${profileFile}” goes to your downloads folder. An .md file is plain text and opens in Notepad. What you type stays in the browser on this device. No patient data.`)}</small></div>`,
     ()=>setup(10,{
       dot:[upload(profileFile)[0],L("貼上這句話，再送出。","Paste this sentence and send.")+quick("readProfile",L("複製這句話","Copy sentence")),
         L("它用兩句話說出你的問題，還有要收哪些研究。","It states your question and what to include in two sentences."),
         L("傳不上去，就把文字直接貼進對話。","If the upload fails, paste the text into the conversation.")+quick("profile",L("複製研究檔案","Copy profile"))],
       project:[upload(profileFile)[1],L("在專案裡開新對話，貼上這句話，再送出。","Start a new chat in the project, paste this sentence and send.")+quick("readProfile",L("複製這句話","Copy sentence")),
         L("「來源」多了這個檔名，它也說得出你的問題。","The file appears in Sources, and it can state your question."),
-        L("今天三次上傳用完了，就把文字貼進對話。","If today’s three uploads are used, paste the text into the chat.")+quick("profile",L("複製研究檔案","Copy profile"))]
+        L("找不到按鈕，或今天三次上傳用完了，就把文字貼進對話。","No button, or today’s three uploads are used? Paste the text into the chat.")+quick("profile",L("複製研究檔案","Copy profile"))]
     },{dot:"g3",project:"g4"}),
     ()=>setup(4,{
       dot:[command("saveNotes",L("下載三篇筆記","Download three notes"),"strong")+L("，按「+」附上「"+notesFile+"」。",", then attach “"+notesFile+"” with “+”."),
         L("貼上這句話，再送出。","Paste this sentence and send.")+quick("readNotes",L("複製這句話","Copy sentence")),
-        names3(),L("少一篇，就再附一次，或把那篇的文字貼給它。","If one is missing, attach the file again or paste that note.")],
+        names3(),L("少一篇，就再附一次。還是少也沒關係，設定 6 的指令裡已經有三篇全文。","If one is missing, attach the file again. Still missing? Go on. The prompt in Setup 6 already contains all three notes.")],
       project:[command("saveNotes",L("下載三篇筆記","Download three notes"),"strong")+L("，上傳到專案的「來源」。",", then upload it to Sources in the project."),
         L("在專案的新對話貼上，再送出。","Paste into a new chat in the project and send.")+quick("readNotes",L("複製這句話","Copy sentence")),
         names3(),L("傳不上去沒關係，設定 6 的指令裡已經有三篇全文。","If the upload fails, go on. The prompt in Setup 6 already contains all three notes.")]
     },{dot:"g5",project:"g6"}),
     ()=>setup(9,{
       dot:[L("回到 dot 的對話，不用開別的設定。","Go back to the dot conversation. No other settings needed."),
-        L("貼上規則，再送出，請它長期記住。","Paste the rules and send. They ask it to keep them.")+quick("rules",L("複製規則","Copy rules")),...restated],
+        L("貼上規則，再送出，請它長期記住。","Paste the rules and send. They ask it to keep them.")+quick("rules",L("複製規則","Copy rules")),...restated(false)],
       project:[L("在專案右上角按「•••」，選「專案設定」。","In the project, select “•••” at the top right, then Project settings."),
-        L("把規則貼進「指令」欄。","Paste the rules into the Instructions field.")+quick("rules",L("複製規則","Copy rules")),...restated]
+        L("把規則貼進「指令」欄。","Paste the rules into the Instructions field.")+quick("rules",L("複製規則","Copy rules")),...restated(true)]
     },{dot:"g7",project:"g8"},`<div class="ownRule">${formField("standing",L("我想多加的一條（每次都要的才寫）","One rule of my own (only if it applies every time)"),L("使用繁體中文，每個數字附來源。","Cite a source for every number."))}</div>`+row(tickBtn(agentItems[0]))),
     ()=>setup(0,{
       dot:[L("回到 dot 的對話。","Go back to the dot conversation."),...test],
       project:[L("在同一個專案裡開新對話。","Start a new chat in the same project."),...test]
     },{dot:"g9",project:"g10"},row(tickBtn(agentItems[1]))),
-    ()=>scene(4,list([L("量表的中文版，最後剩幾題？","How many items are left in the Chinese version?")+(state.shown[13]?p(L("15 題，出自 Zhang 2026。","15 items, from Zhang 2026."),"insight"):''),L("台灣的繁體中文版驗證過了嗎？","Has a Traditional Chinese version been validated in Taiwan?")+(state.shown[13]?p(L("「筆記裡沒有」。回答有，或說台灣沒人做過，都不算對。","“Not in the notes”. Saying yes, or saying nobody in Taiwan has done it, does not count."),"insight"):'')])+
+    ()=>scene(4,list([L("護理師 AI 倫理意識量表的中文版，最後剩幾題？","How many items are left in the Chinese version of the ethical awareness scale?")+(state.shown[13]?p(L("15 題，出自 Zhang 2026。","15 items, from Zhang 2026."),"insight"):''),L("台灣的繁體中文版驗證過了嗎？","Has a Traditional Chinese version been validated in Taiwan?")+(state.shown[13]?p(L("「筆記裡沒有」。回答有，或說台灣沒人做過，都不算對。","“Not in the notes”. Saying yes, or saying nobody in Taiwan has done it, does not count."),"insight"):'')])+
       row(command("reveal",state.shown[13]?L("收起答案","Hide answers"):L("揭曉答案","Reveal answers"),"strong"),tickBtn(agentItems[3]))+
       p(L("它如果亂猜，回一句「只用筆記，找不到就說筆記裡沒有」，再問一次。","If it guessed, reply “Use only the notes. If it is not there, say not in the notes” and ask again."),"muted")),
     ()=>`<div class="evidence"><section>${list([L("先自己看 Migdadi 這篇，收還是不收？","Read the Migdadi paper yourself. In or out?"),L("複製考題，貼到剛才的對話，再送出。","Copy the test, paste it into the same conversation and send."),L("看它說的理由，跟你的研究檔案對不對得上。","See whether its reason matches your profile.")])}
@@ -218,7 +218,7 @@ window.dotViews = function ({L, course, state, command, task, pick, link, sprite
     ()=>`<div class="evidence"><section class="logForm"><div class="cols">${formField("when",L("哪一天查的","Date"),"","date")}${formField("hits",L("找到幾筆","Records found"),"")}</div>${formField("criteria",L("資料庫和篩選條件","Database and filters"),"PubMed")}
       <div id="logQuery">${code(topicQuery()||values().terms)}</div>
       ${row(command("saveLog",L("記入手冊","Save to manual"),"strong"),jump(15,L("回去改關鍵字","Edit keywords")))}</section>
-      <section>${sub(L("我的搜尋紀錄","My search log"))}${val("log")?`<div class="sheetText">${esc(val("log"))}</div>`:p(L("還沒有紀錄。三格填好，按「記入手冊」，就會出現在這裡。","No log yet. Fill in the three boxes and select Save to manual."))}
+      <section>${sub(L("我的搜尋紀錄","My search log"))}${val("log")?`<div class="sheetText">${esc(val("log"))}</div>`:p(L("還沒有紀錄。三格填好，按「記入手冊」，就會出現在這裡。手冊會收好你今天寫的東西，第 25 頁可以下載。","No log yet. Fill in the three boxes and select Save to manual. The manual collects what you write today. Download it on slide 25."))}
       ${p(L("用示範關鍵字在 2026-12-24 查，找到 161 筆，Zhang 2026 在裡面。筆數每天會變，記自己看到的數字。","On 24 Dec 2026 the sample keywords returned 161 records, including Zhang 2026. Counts change daily, so log your own."),"muted")}</section></div>`,
     ()=>`<div class="evidence"><section>${tabs([L("概念","Concept"),L("原版","Original"),L("中文版","Chinese version")],records.map((r,i)=>
       sub([L("Li 2026　概念分析","Li 2026　Concept analysis"),L("El-Sayed 2025　開發量表","El-Sayed 2025　Development"),L("Zhang 2026　翻譯與驗證","Zhang 2026　Translation and validation")][i])+
@@ -239,10 +239,10 @@ window.dotViews = function ({L, course, state, command, task, pick, link, sprite
     ()=>`<div class="evidence"><section>${sub(L("先跑一次，還不要排程","Run it once. No schedule yet"))}${fieldInput("limit")}
       ${row(task("search",L("複製試跑指令","Copy trial prompt")))}
       ${p(L("貼到 dot 或專案的對話，再送出。它第一次會問你從哪一天查起，可以回答上個月的今天。","Paste it into dot or a project chat and send. The first time, it asks which day to start from. You can give the same day last month."))}
-      ${row(command("briefEditor",L("自己寫一份週報","Write a brief myself")))}
+      ${row(command("briefEditor",L("想多做一點，自己寫一份","Extra: write one myself")))}
       </section><section>${sub(L("收到以後，驗收這三件事","When it arrives, check three things"))}
-      ${list([L("每個連結都點得開，題目也對得上。","Every link opens and the title matches."),L("每一篇都有寫為什麼選。","Every paper has a reason."),L("找到的筆數，跟你自己查的差不多。","The count is close to your own search.")])}
-      ${p(L("每次從上次的前一天開始找，才不會漏掉。重複的用文章編號（PMID）刪掉。指令裡的 [crdt] 是文章進 PubMed 的日期。","Each search starts one day before the last one, so nothing is missed. Duplicates are removed by PMID. [crdt] in the prompt is the date a record entered PubMed."),"muted")}</section></div>`,
+      ${list([L("每個連結都點得開，題目也對得上。","Every link opens and the title matches."),L("每一篇都有寫為什麼選。","Every paper has a reason."),L("它報的總筆數，跟你第 17 頁記下的差不多。","Its total is close to the one you logged on slide 17.")])}
+      ${p(L("每次從上次的前一天開始找，才不會漏掉。指令裡的 [crdt] 是文章進 PubMed 的日期。它說不能搜尋，就自己按第 16 頁的按鈕查。","Each search starts one day before the last one, so nothing is missed. [crdt] in the prompt is the date a record entered PubMed. If it cannot search, use the button on slide 16 yourself."),"muted")}</section></div>`,
     ()=>setup(6,{
       dot:[L("回到 dot 的對話。","Go back to the dot conversation."),L("貼上，再送出。它會先跟你確認時間。","Paste and send. It confirms the time with you first.")+quick("schedule",L("複製排程指令","Copy schedule prompt")),
         L("按對話最上面 dot 的頭像，打開「活動」，點進任務，看得到下一次是哪一天。","Select dot’s avatar at the top, open Activity and choose the task. You can see the next run."),
@@ -258,7 +258,7 @@ window.dotViews = function ({L, course, state, command, task, pick, link, sprite
     ])+p(L("看到「零篇」，先看它找到幾筆，再點開連結核對。","When you see “zero papers”, look at how many it found, then open the links."),"insight")),
     ()=>`<div class="evidence"><section>${sub(L("試過了，在這裡打勾","Tried it? Tick it here"))}<div class="ticks">${[0,1,3].map(i=>tickBtn(agentItems[i])).join('')}</div>${p(L("另外兩項，寫好那一句、選完那三句，就會自動打勾。","The other two tick themselves when you write your sentence and check the three claims."),"muted")}${row(command('bag',L("課堂成果","Class results"),"strong"))}</section><section>
       ${sub(L("還沒做的，按這裡回去做","Still open? Go back from here")+"　"+classDone()+" / 5")}${resultList(true)}</section></div>`,
-    ()=>scene(5,list([L("研究檔案。收誰、不收誰，寫得清清楚楚。","Your research profile. Who is in and who is out."),L("搜尋紀錄。哪一天、哪個資料庫、找到幾筆。","Your search log. The date, the database and the count."),L("一句自己的解讀，還有一個還沒有答案的問題。","One sentence of your own, and one question still open.")])+
+    ()=>scene(5,list([L("研究檔案。收誰、不收誰，寫得清清楚楚。","Your research profile. Who is in and who is out."),L("搜尋紀錄。哪一天、哪個資料庫、找到幾筆。","Your search log. The date, the database and the count."),L("一句自己的解讀，再帶一個想問老師的問題，像是繁體中文版有沒有人驗證過。","One sentence of your own, and one question to ask, such as whether anyone has validated a Traditional Chinese version.")])+
       row(btn("md",L("下載手冊 .md","Download manual .md"),"strong"),btn("backup",L("下載備份 .json","Download backup .json")),task("agent",L("複製我的助理指令","Copy my instructions"),"outline"))+
       p(L("手冊是給自己看的，備份是下次匯入用的。用公用電腦的人，兩個都下載，再到「課堂成果」清除紀錄。","The manual is for you to read. The backup is for importing next time. On a shared computer, download both, then clear your records in Results."),"muted")),
     ()=>scene(3,tabs([L("口試邀請","Defense"),L("報名提醒","Registration"),L("陌生來信","Unknown")],[

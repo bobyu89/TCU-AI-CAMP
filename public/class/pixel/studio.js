@@ -5,6 +5,9 @@ window.createDotStudio = function () {
   const course=window.pixelLesson(EN), {slides,levels,refs}=course;
   const sprite=window.dotSprite;
   const state={tabs:{},answers:{},shown:{},trip:[],reply:null,route:"dot",method:1,back:false};
+  // The path outlives a reload or a language switch, in this tab only. It is not part of the saved class record.
+  try{if(sessionStorage.getItem("dot-route")==="project")state.route="project"}catch{}
+  const setRoute=k=>{state.route=k;try{sessionStorage.setItem("dot-route",k)}catch{}};
   // Slide numbers used by the practice tools. The array starts at 0.
   const at={profile:8,rules:11,trial:12,reveal:13,search:15,log:16,read:17,check:18,brief:20,review:23,mail:25,trip:26};
   const pad=n=>String(n).padStart(2,"0");
@@ -303,7 +306,7 @@ mean(replace(months, is.na(months), 0))  # 2.4`;
     answer:n=>{state.answers[d.at]=+n;refresh("answer",n);chime(!!$(".answers .hit"))},
     reveal:()=>{state.shown[d.at]=!state.shown[d.at];refresh("reveal","")},
     resetTrip:()=>{state.trip=[];refresh("resetTrip","")},
-    route:k=>{state.route=k;refresh("route",k)},
+    route:k=>{setRoute(k);refresh("route",k)},
     method:n=>{state.method=+n;refresh("method",n)},
     back:()=>go(at.review),
     shot:id=>{const b=$(`#view .shot[data-id="${id}"] img`);if(b)show(b.alt,`<img class="shotLarge" src="${b.src}" alt="${esc(b.alt)}">`)},
@@ -368,7 +371,7 @@ mean(replace(months, is.na(months), 0))  # 2.4`;
     $("body").insertAdjacentHTML('beforeend','<div id="levelup" role="status" hidden></div>');
     try{setLarge(!!localStorage.getItem("bob-forest-dot-large"))}catch{}
     const originalWipe=actions.wipe;
-    actions.wipe=()=>{const old=d;originalWipe();if(d!==old){state.trip=[];state.tabs={};state.answers={};state.shown={};state.reply=null;state.route="dot";state.method=1;state.back=false}};
+    actions.wipe=()=>{const old=d;originalWipe();if(d!==old){state.trip=[];state.tabs={};state.answers={};state.shown={};state.reply=null;setRoute("dot");state.method=1;state.back=false}};
     // Leaving the checklist for an unfinished item keeps a way back. Capture runs before the host turns the page.
     document.addEventListener("click",e=>{if(e.target.closest(".results [data-go]"))state.back=true},true);
     document.addEventListener("click",e=>{
