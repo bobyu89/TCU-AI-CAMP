@@ -1,6 +1,10 @@
 const slides=[...document.querySelectorAll('section')],dialog=document.querySelector('dialog'),ct=document.querySelector('#content'),nav=document.querySelector('nav')
 let i=0,win,tm
-function fit(){document.documentElement.style.setProperty('--s',Math.min(innerWidth/1600,innerHeight/900))}
+function fit(){
+  // On first mobile load innerWidth can include the unscaled 1600px canvas.
+  const root=document.documentElement
+  root.style.setProperty('--s',Math.min(root.clientWidth/1600,root.clientHeight/900))
+}
 function renderNote(){let [t,n,links]=info[i];return '<h2>'+(i+1)+' ／ '+t+'</h2><p>'+n+'</p>'+(links.length?'<h3>延伸閱讀與來源</h3>'+links.map(j=>'<a target="_blank" rel="noopener" href="'+refs[j]+'">'+rn[j]+' ↗</a>').join(''):'')}
 function update(){if(win&&!win.closed){win.document.querySelector('main').innerHTML=renderNote()+'<hr>下一頁　'+(info[i+1]?.[0]||'結束');win.scrollTo(0,0)}}
 function go(j){if(document.activeElement?.closest("section,nav")) document.activeElement.blur();i=Math.min(slides.length-1,Math.max(0,j||0));slides.forEach((s,k)=>s.classList.toggle('on',i===k));if(dialog.open)dialog.close();try{history.replaceState(null,'','#'+(i+1))}catch{}update()}

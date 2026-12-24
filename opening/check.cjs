@@ -14,9 +14,10 @@ async function check() {
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
     const url = 'http://opening.test/'
-    await page.route('**/*', route => route.request().url() === url
+    const offline = route => route.request().url() === url
       ? route.fulfill({ path: join(__dirname, 'Opening.html'), contentType: 'text/html' })
-      : route.abort())
+      : route.abort()
+    await page.route('**/*', offline)
     await page.goto(url)
     assert.deepEqual(await page.evaluate(() => copy), require('./copy.json'), 'Rebuild Opening.html')
     assert.equal(await page.locator('section').count(), 31)
@@ -41,6 +42,23 @@ async function check() {
       assert.deepEqual(issues, [], 'Check slide layout at '+width+'×'+height)
       console.log(width+'×'+height+' OK')
     }
+    // Start on a phone without resizing first. A resize can mask initial overflow.
+    const phone = await browser.newPage({
+      viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce'
+    })
+    phone.on('pageerror', error => errors.push(error.message))
+    await phone.route('**/*', offline)
+    await phone.goto(url)
+    for (const [width, height] of [[390,844], [844,390]]) {
+      if (width > height) await phone.setViewportSize({ width, height })
+      await phone.waitForFunction(([w,h]) => {
+        const box = document.querySelector('main').getBoundingClientRect()
+        return box.width > 0 && box.left >= -1 && box.top >= -1 &&
+          box.right <= w+1 && box.bottom <= h+1 && document.documentElement.scrollWidth <= w
+      }, [width,height], {timeout: 5000})
+      console.log('Touch '+width+'×'+height+' OK')
+    }
+    await phone.close()
     await page.keyboard.press('Home')
     await page.keyboard.press('ArrowRight')
     await page.keyboard.press('ArrowRight')
