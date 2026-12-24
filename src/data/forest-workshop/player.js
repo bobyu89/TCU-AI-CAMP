@@ -100,7 +100,7 @@ function renderPage(n){
  ${paper?`<span class="sectionName">${onCover?T('研究筆記實作','Research notes workshop'):chapterTitle(p.chapter)}</span>`:
  `<div class="group" id="tcu-tools"><button data-act="lang" data-tcu-lang class="language">${T('EN','中文')}</button>
  <button data-act="help" data-tcu-help title="${T('我跟不上','Help me catch up')}" aria-label="${T('我跟不上','Help me catch up')}">?</button>
- ${tool('kit',T('下載簡報與教材','Downloads'),'save')}${tool('notes',T('本頁講稿','Speaker script'),'talk')}${tool('full',T('全螢幕 (F)','Full screen (F)'),'expand')}</div>`}</header>`
+ ${tool('kit',T('下載簡報與教材','Downloads'),'save')}${tool('full',T('全螢幕 (F)','Full screen (F)'),'expand')}</div>`}</header>`
  const dots=chapterStart.map((k,j)=>`<button data-act="go" data-v="${k}" title="${chapterTitle(j)}" aria-label="${chapterTitle(j)}" ${j===p.chapter?'aria-current="step"':''}></button>`).join('')
  const author=`<span class="credit">${T('慈濟大學　／　游明勳 Bob','Tzu Chi University　/　Bob Yu')}</span>`
  const smallLinks=p.links.map(k=>source(k)).join('')
@@ -227,7 +227,7 @@ function show(title,html,cls=''){
  modal.scrollTop=0
 }
 function openNotes(){
- show(T('逐頁講稿','Speaker script'),inline(btn('presenter',T('另開講者視窗','Open presenter view')),btn('script',T('下載完整講稿','Save script'),'under'))+noteHTML(current))
+ show(T('逐頁講稿','Speaker script'),inline(btn('presenter',T('另開講者視窗','Open presenter view')))+noteHTML(current))
 }
 function contents(){
  const groups=lesson.chapters.map((ch,j)=>{
@@ -259,18 +259,16 @@ async function copyText(text){
   $('copyarea').value=text;$('copyarea').select()
  }
 }
-function scriptText(){return speakerScript(lesson,lang)}
 function downloads(){
  const local=TCU.offline&&!/\/slides\/(?:index|en)\.html$/i.test(location.pathname)
- const names=lang?['TCU-Tools-en','TCU-Script-en']:['TCU-Tools','TCU-Script']
+ const name=lang?'TCU-Tools-en':'TCU-Tools'
  const lessonPath='https://github.com/bobyu89/TCU-AI-CAMP/blob/main/public/nursing-lab/tcu/'
  const file=(f,t)=>`<a class="under" ${local?'target="_blank" rel="noopener"':'download'} href="${local?lessonPath:'../'}${f}">${t} ↗</a>`
  const title=T('下載簡報與教材','Download materials')
  show(title,bold(T('手邊就能帶走','Save from this file'))+
- inline(btn('pack',T('示範包 ZIP','Practice ZIP')),btn('script',T('講稿 Markdown','Speaker script (MD)'),'outline'),btn('download',T('我的筆記','My note'),'outline'))+
+ inline(btn('pack',T('示範包 ZIP','Practice ZIP')),btn('download',T('我的筆記','My note'),'outline'))+
  helper(T('題目與筆記都只暫存在記憶體，關閉或重新整理前請先下載。','Practice entries stay in this session. Save before closing or refreshing.'))+
- bold(T('簡報','Presentation'))+inline(file('slides/'+(lang?'en':'index')+'.html','HTML'),file(names[0]+'.pptx','PowerPoint'),file(names[0]+'.pdf','PDF'))+
- bold(T('逐頁講稿','Speaker script'))+inline(file(names[1]+'.docx','Word'),file(names[1]+'.pdf','PDF'))+
+ bold(T('簡報','Presentation'))+inline(file('slides/'+(lang?'en':'index')+'.html','HTML'),file(name+'.pptx','PowerPoint'),file(name+'.pdf','PDF'))+
  helper(local?T('其他格式會開啟 GitHub 檔案頁，需要連線與存取權限。','Other formats open on GitHub and need an internet connection and access.'):T('想下載另一個語言版本，請先用右上角的語言按鈕切換。','Use the language switch in the header for the other edition.'))+
  bold(T('安裝與閱讀','Software and reading'))+inline(source('zot'),source('obs'),source('max'),source('paper'))+campusLinks())
 }
@@ -316,7 +314,6 @@ function apply(name,v,target){
  case 'toc':contents();return
  case 'kit':downloads();return
  case 'map':map();return
- case 'notes':openNotes();return
  case 'presenter':modal.close();presenter();return
  case 'photo':photo(v);return
  case 'zoom':target.classList.toggle('closer');return
@@ -327,7 +324,6 @@ function apply(name,v,target){
  case 'copy':copyText({doi,full:markdown(),short:markdown(false),template:templateText(),prompt:promptSets()[state.prompt][1]+'\n\n'+quote}[v]);return
  case 'pack':download(images.pack,'TCU-demo.zip');return
  case 'download':download(markdown(),T('Hsu-2024-護理師倦怠.md','Hsu-2024-Nurse-Burnout.md'),'text/markdown;charset=utf-8');notifyUser(T('請到下載項目找 .md 檔。','Look in Downloads for your .md file.'));return
- case 'script':download(scriptText(),T('TCU-Script.md','TCU-Script-en.md'),'text/markdown;charset=utf-8');return
  case 'shot':state.shots[n]=a;break
  case 'pick':state.picks[n]=a;break
  case 'flip':state.flips[n]=!state.flips[n];break

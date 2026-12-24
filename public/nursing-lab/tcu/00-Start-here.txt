@@ -4,14 +4,13 @@
 【先從這裡開始】
 先解壓縮整個 Forest-Workshop 資料夾，再用瀏覽器開啟 index.html。選中文或英文即可開始。
 若只需要一個離線檔，請帶走 slides/index.html（中文）或 slides/en.html（英文）。
-兩份 HTML 都內含插圖、軟體操作圖、練習包及中英文講稿。練習可離線進行，外部網站、軟體下載和公開文章需要網路。
+兩份 HTML 都內含插圖、軟體操作圖和練習包。練習可離線進行，外部網站、軟體下載和公開文章需要網路。
 
 【上台前】
-1. 電腦接上投影機，選「延伸顯示」。用瀏覽器開啟簡報，按 P 另開講者視窗。把主畫面移到投影幕，講者視窗留在自己電腦。若快顯視窗受阻，可以用 Word 或 PDF 講稿。
+1. 電腦接上投影機，選「延伸顯示」。用瀏覽器開啟簡報，按 P 另開講者視窗。把主畫面移到投影幕，講者視窗留在自己電腦。若快顯視窗受阻，請在瀏覽器允許彈出視窗。
 2. 按 F 全螢幕、M 選頁、G 看森林地圖。用左右鍵翻頁。講者視窗可以開始或暫停計時。問號按鈕提供這一頁的協助。
 3. 課前準備 Zotero 10、Obsidian、ZotMax 的 .xpi、公開文章的 PDF 和練習包。網路不穩時先用 HTML 模擬，再回桌面軟體實作。
-4. TCU-Script.docx 可以編輯。TCU-Script.pdf 每頁對應一張投影片。TCU-Script.md 開頭有時間表。PowerPoint 的備忘稿也有相同的講稿。-en 是英文版。
-5. 若用 PowerPoint 或 PDF，課堂練習會顯示完成的範例。請先讓學員在 HTML 或自己的筆記思考，再展示範例。
+4. 若用 PowerPoint 或 PDF，課堂練習會顯示完成的範例。請先讓學員在 HTML 或自己的筆記思考，再展示範例。
 
 【上課時看時間】
 00–06 分鐘　01–05　想得起瑜伽，卻忘了文章在哪裡。
@@ -32,14 +31,13 @@ QR code 沿用正式網站。若要直接給學員這一版，請分享本資料
 
 START HERE
 Extract the entire Forest-Workshop folder. Open index.html in your browser and select a language.
-For one portable file, keep slides/en.html or slides/index.html. Both include the illustrated exercises, practice kit and scripts. External websites and software downloads need an internet connection.
+For one portable file, keep slides/en.html or slides/index.html. Both include the illustrated exercises and practice kit. External websites and software downloads need an internet connection.
 
 BEFORE CLASS
-1. Set your displays to Extend. Open the slides and press P. Put the main window on the projector, keeping the presenter view on your computer. Use the Word or PDF script if pop-ups are blocked.
+1. Set your displays to Extend. Open the slides and press P. Put the main window on the projector, keeping the presenter view on your computer. Allow pop-ups in the browser if the window is blocked.
 2. F toggles full screen. M opens the contents. G shows the chapter map. Use the arrow keys to move. Start the timer in presenter view. The question mark offers help for the current slide.
 3. Have Zotero 10, Obsidian, the ZotMax .xpi, the public paper and the practice kit ready. If installation takes longer than planned, demonstrate in HTML and let learners finish setup later.
-4. TCU-Script-en.docx is editable. TCU-Script-en.pdf pairs each slide with a full script and a backup plan. TCU-Script-en.md starts with the running order. The PowerPoint notes contain the same script. File names without -en are in Chinese.
-5. The PDF and PowerPoint show worked examples. Give the class time to try an exercise before showing its answer.
+4. The PDF and PowerPoint show worked examples. Give the class time to try an exercise before showing its answer.
 
 RUNNING ORDER
 00–06 min    01–05    Find the sentence you remember reading last month.

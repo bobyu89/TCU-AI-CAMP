@@ -166,9 +166,8 @@ async function exercises(page,en) {
   for(const s of [q,task,"2026-12-25",en?"7 min":"7 分鐘","10.1155/2024/8544725","- [ ]","PMC11918503","yoga for physical activities"])assert.ok(text.includes(s),s);
   await one("header "+act("kit"));
   const zip = await getFile(page,"#inside "+act("pack")); assert.ok(zip.equals(read("TCU-demo.zip")));
-  const md = (await getFile(page,"#inside "+act("script"))).toString();
-  assert.equal(md,read(en?"TCU-Script-en.md":"TCU-Script.md").toString());
-  assert.equal(md.match(/^## /gm).length,48); assert.ok(md.includes("60:00"));
+  assert.equal(await page.locator("#inside "+act("script")).count(),0);
+  assert.ok(!/講稿|script/i.test(await page.locator("#inside").innerText()));
   await page.keyboard.press("Escape");
   await page.keyboard.press("Home"); await check(1);
   await page.keyboard.press("End"); await check(48);
@@ -209,8 +208,7 @@ async function main() {
     const files=await page.locator("a[download]").evaluateAll(links=>links.map(a=>a.getAttribute("href")));
     const editions=["","-en"].flatMap(suffix=>[
       "./slides/"+(suffix?"en":"index")+".html",
-      ...["pptx","pdf"].map(ext=>"./TCU-Tools"+suffix+"."+ext),
-      ...["docx","pdf","md"].map(ext=>"./TCU-Script"+suffix+"."+ext)
+      ...["pptx","pdf"].map(ext=>"./TCU-Tools"+suffix+"."+ext)
     ]);
     assert.deepEqual(files.sort(),editions.concat("./TCU-demo.zip").sort());
     for (const file of files) assert.ok(read(file).length>1500,file);

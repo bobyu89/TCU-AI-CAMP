@@ -19,5 +19,8 @@ npm-debug.log*
 .idea/
 .mobile-check/
 
+# 講稿只留在自己的電腦，不進 GitHub，也不上網站
+speaker-scripts/
+
 # 建置時從 opening/Opening.html 複製
 public/opening/
