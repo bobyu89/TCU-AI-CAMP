@@ -14,8 +14,6 @@ type Mission = {
   task: Text;
   unit: string;
   page: number;
-  // 同一個任務在自學版的位置。最近讀的是自學版時，學習地圖改用這一組。
-  self?: { page: number; task: Text };
   auto?: "layout" | "interaction" | "ready" | "graduate" | "markdown" | "workshop" | "advanced" | "agent0" | "agent1" | "myline" | "chk" | "agent3";
 };
 export type Course = {
@@ -126,17 +124,16 @@ export const courses: Record<string, Course> = {
     ],
     units: {
       robot: { label: ["dot 像素研究室", "dot pixel lab"], path: "class/dot-lab.html?class=1", en: "class/dot-lab-en.html?class=1", pages: 28, pdf: "files/course-decks/robot", ppt: "files/course-decks/robot.pptx" },
-      independent: { label: ["自學版", "Self-study"], path: "class/dot-lab.html", en: "class/dot-lab-en.html", pages: 90, pdf: "files/course-decks/independent" },
       handout: { label: ["A4 講義", "A4 handout"], path: "class/dot-handout.html", en: "class/dot-handout-en.html", pdf: "class/dot-handout" },
       map: { label: ["三層地圖", "Three-layer map"], path: "class/research-map.html" },
     },
     missions: [
-      { unit: "robot", page: 7, title: ["用三篇示範筆記測試", "Test three demo notes"], task: ["請助理回答兩個問題，確認它會說「筆記裡沒有」。", "Ask both questions. Check that it says when an answer is missing."], self: { page: 53, task: ["下載三份示範筆記交給助理，問兩個問題，確認它會說「筆記裡沒有」。", "Give the three demo notes to your assistant and ask two questions. Check that it says when an answer is missing."] } },
-      { unit: "robot", page: 16, auto: "agent0", title: ["定義研究範圍", "Set a research scope"], task: ["設定研究者檔案，請助理重述範圍，在課堂版驗收。", "Build a profile, ask the assistant to restate its scope and check it in class."], self: { page: 19, task: ["寫好研究範圍，請助理重述一次，再到第 88 頁打勾。", "Write your research scope and ask the assistant to restate it. Then tick it on page 88."] } },
-      { unit: "robot", page: 18, auto: "myline", title: ["把文章變成自己的筆記", "Make the notes your own"], task: ["閱讀範例筆記或同步自己的畫線，在第 18 頁親自寫一句解讀。", "Read a sample note or sync your highlights. Add your own interpretation on slide 18."], self: { page: 51, task: ["在第 51、52 頁畫線、同步，再到第 53 頁寫一句自己的解讀。", "Highlight and sync on pages 51 and 52, then write your own interpretation on page 53."] } },
-      { unit: "robot", page: 18, auto: "agent1", title: ["讓助理列出來源", "Ask for a source list"], task: ["附上三篇筆記，確認助理列得出三個檔名。", "Attach three notes. Check that the assistant can name all three files."], self: { page: 53, task: ["附上三篇筆記，確認助理列得出三個檔名，再到第 88 頁打勾。", "Attach three notes and check that the assistant names all three files. Then tick it on page 88."] } },
-      { unit: "robot", page: 22, auto: "chk", title: ["逐句查核", "Check three claims"], task: ["抽查三句，每句選擇原文與回答的吻合程度。", "Choose three claims and record how each compares with the source."], self: { page: 88, task: ["從回答挑三句，點回原文對過，再打勾。", "Choose three claims, check each against the source, then tick the box."] } },
-      { unit: "robot", page: 27, auto: "agent3", title: ["驗收研究助理", "Review your assistant"], task: ["測試筆記沒有提到的問題，確認它願意說不知道，整理週報。", "Test an unsupported question, check that it acknowledges the gap, then prepare your brief."], self: { page: 88, task: ["問一件筆記裡沒有的事，確認它說不知道，再打勾，整理週報。", "Ask about something not in your notes and check that it says so. Tick the box, then prepare your brief."] } },
+      { unit: "robot", page: 7, title: ["用三篇示範筆記測試", "Test three demo notes"], task: ["請助理回答兩個問題，確認它會說「筆記裡沒有」。", "Ask both questions. Check that it says when an answer is missing."] },
+      { unit: "robot", page: 16, auto: "agent0", title: ["定義研究範圍", "Set a research scope"], task: ["設定研究者檔案，請助理重述範圍，在課堂版驗收。", "Build a profile, ask the assistant to restate its scope and check it in class."] },
+      { unit: "robot", page: 18, auto: "myline", title: ["把文章變成自己的筆記", "Make the notes your own"], task: ["閱讀範例筆記或同步自己的畫線，在第 18 頁親自寫一句解讀。", "Read a sample note or sync your highlights. Add your own interpretation on slide 18."] },
+      { unit: "robot", page: 18, auto: "agent1", title: ["讓助理列出來源", "Ask for a source list"], task: ["附上三篇筆記，確認助理列得出三個檔名。", "Attach three notes. Check that the assistant can name all three files."] },
+      { unit: "robot", page: 22, auto: "chk", title: ["逐句查核", "Check three claims"], task: ["抽查三句，每句選擇原文與回答的吻合程度。", "Choose three claims and record how each compares with the source."] },
+      { unit: "robot", page: 27, auto: "agent3", title: ["驗收研究助理", "Review your assistant"], task: ["測試筆記沒有提到的問題，確認它願意說不知道，整理週報。", "Test an unsupported question, check that it acknowledges the gap, then prepare your brief."] },
     ],
     badge: ["研究助理訓練師", "Research assistant coach"],
     project: { title: ["第一份文獻週報", "My first research brief"], brief: ["先完成課堂中的五項成果檢查，再把三篇筆記能支持的結論整理成週報。自行核對後再分享。", "Review the five class outcomes, then summarize what the three notes support. Verify the brief before sharing."],

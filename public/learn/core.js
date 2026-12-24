@@ -6,9 +6,7 @@
   const offline = document.documentElement.dataset.offline;
   const base = new URL("../", source.src || location.href);
   const params = new URLSearchParams(location.search);
-  const unit = source.dataset.tcu === "dot"
-    ? (window.TcuClass?.classroom ? "robot" : "independent")
-    : source.dataset.tcu;
+  const unit = source.dataset.tcu === "dot" ? "robot" : source.dataset.tcu;
   const units = Object.assign({}, ...Object.values(catalog).map(c => c.units));
   const owner = Object.keys(catalog).find(id => Object.hasOwn(catalog[id].units, unit));
   const id = owner || (unit === "guide" ? document.querySelector("[data-course]")?.dataset.course : null);
@@ -151,10 +149,8 @@
     const n = key === "html" && read("bob-slide-lesson-v3")?.ix;
     if (n > 0 && n <= 28) return {unit:"studio", page: n + 1, time: 0};
     if (key === "assistant") {
-      for (const [name, slot] of [["robot","class1"],["independent","d2"]]) {
-        const at = read("bob-forest-dot-" + slot)?.at;
-        if (at > 0 && at < units[name].pages) return {unit:name, page: at + 1, time: 0};
-      }
+      const at = read("bob-forest-dot-class1")?.at;
+      if (at > 0 && at < units.robot.pages) return {unit:"robot", page: at + 1, time: 0};
     }
     if (key === "obsidian") {
       for (const [name, count] of [["next",13],["workshop",48]]) {
@@ -174,17 +170,11 @@
     if (u.kind === "steps") return t("步驟 ", "Step ") + number;
     return "";
   }
-  // Learners in the 90-page self-study version get links to the same task in that version.
-  function missionAt(key, k) {
-    const m = catalog[key].missions[k];
-    return m.self && resume(key)?.unit === "independent" ? {...m, ...m.self, unit:"independent"} : m;
-  }
   const bookmark = last => [word(units[last.unit].label), locationText(last.unit, last.page)].filter(Boolean).join(" · ");
 
-  // The class and self-study versions save separately. The one read last comes first.
+  // d2 is a record left by the retired 90-page self-study version. Work already done there still counts.
   function assistantDrafts() {
-    const slots = resume("assistant")?.unit === "independent" ? ["d2","class1"] : ["class1","d2"];
-    return slots.map(slot => read("bob-forest-dot-" + slot)).filter(draft => draft && typeof draft === "object");
+    return ["class1","d2"].map(slot => read("bob-forest-dot-" + slot)).filter(draft => draft && typeof draft === "object");
   }
 
   // Read only the fields the learner explicitly chooses to reuse. Never import
@@ -230,7 +220,7 @@
       project = item.project.fields.map((_,i) => typeof s.fields[i] === "string" ? s.fields[i] : "");
       filled = project.filter(value => value.trim()).length;
       if (key === "assistant") {
-        // Either version counts. Self-study asks for the same evidence under two other names.
+        // The retired self-study version kept the same evidence under two other names, lens and agent2.
         const labs = assistantDrafts().map(draft => draft.lab || {});
         const written = text => typeof text === "string" && !!text.trim();
         for (const name of ["agent0","agent1","agent3"]) auto[name] = labs.some(lab => lab[name] === "yes");
@@ -308,7 +298,7 @@
   }
   window.TCU = {
     catalog, units, id, unit, course, material, offline, native, lang, en, t, word, read,
-    site, openUnit, files, fileName, fileSize, missionAt, restorePlace, state, save, forget, forgetStudio, research, editResearch, clearResearch, suggestions, stats, keepBadge, resume, newest, bookmark, locationText, track, changeLanguage,
+    site, openUnit, files, fileName, fileSize, restorePlace, state, save, forget, forgetStudio, research, editResearch, clearResearch, suggestions, stats, keepBadge, resume, newest, bookmark, locationText, track, changeLanguage,
     get page(){ return page; }, get available(){ return available; }
   };
 })();

@@ -41,11 +41,6 @@
     each(root, "[data-mission]", row => {
       const k = Number(row.dataset.mission);
       const {auto} = item.missions[k];
-      if (item.missions[k].self) {
-        const here = app.missionAt(key,k);
-        el(row,"[data-open]").href = openUnit(here.unit,here.page);
-        put(row,"[data-task-text] span",word(here.task));
-      }
       const met = checks[k];
       row.classList.toggle("is-met",met);
       row.classList.toggle("is-next",checks.indexOf(false) === k);
@@ -60,7 +55,6 @@
     each(root, "[data-answer]", field => {
       if (initial || document.activeElement !== field) field.value = project[field.dataset.answer];
     });
-    each(root, "[data-self-note]", node => node.hidden = last?.unit !== "independent");
     each(root, "[data-review]", box => box.checked = s.review[box.dataset.review] === true);
     each(root, "[data-reuse]", box => {
       const candidates = app.suggestions(key);
@@ -175,7 +169,6 @@
     slides:[["#notes"],["#font",t("放大文字 A＋","Larger text A+")],["#presenter"],["#full",t("全螢幕","Full screen")]],
     studio:[["#draftBtn"],["#font",t("放大文字 A＋","Larger text A+")]],
     robot:[["#shell header [data-do=note]"]],
-    independent:[["#shell header [data-do=note]"],["#shell header .openDesk"]],
   }[unit];
   function moreMenu() {
     const box = make("div","",{className:"tcu-more"});
@@ -264,7 +257,7 @@
       known = checks;
       app.keepBadge(id);
       if (k < 0) return;
-      const ahead = checks.indexOf(false,k+1), next = ahead < 0 ? checks.indexOf(false) : ahead, spot = next < 0 ? null : app.missionAt(id,next);
+      const ahead = checks.indexOf(false,k+1), next = ahead < 0 ? checks.indexOf(false) : ahead, spot = next < 0 ? null : course.missions[next];
       const link = spot ? make("a",t("下一步　","Next · ") + word(spot.title) + " →",{href:openUnit(spot.unit,spot.page)}) :
         live ? make("a",t("看我的徽章 →","See my badge →"),{href:site("backpack/")}) :
         make("a",completed ? t("回學習地圖 →","Back to my map →") : t("完成小專案 →","Finish my project →"),{href:guideURL(id,completed ? "#map" : "#project")});
@@ -279,7 +272,7 @@
   // Projectors differ in installed fonts. If a page is a little too tall for the screen,
   // scale that page down instead of letting the page controls drop off the bottom.
   function fitDeck() {
-    const view = unit === "robot" || unit === "independent" ? el(document,"#view") : null;
+    const view = unit === "robot" ? el(document,"#view") : null;
     if (!view) return;
     const over = () => document.documentElement.scrollHeight - innerHeight;
     const fit = () => {
@@ -328,7 +321,7 @@
       bar.append(p);
     }
     const place = {
-      slides:"#school .mast .right", studio:"#school .mast .right", robot:"#shell header .tools", independent:"#shell header .tools",
+      slides:"#school .mast .right", studio:"#school .mast .right", robot:"#shell header .tools",
       talk:"main nav", tools:"header.top", handout:".bar", overview:".top ul", practice:".top ul", workshop:".top ul", next:".top ul"
     }[unit];
     const destination = place && el(document,place);

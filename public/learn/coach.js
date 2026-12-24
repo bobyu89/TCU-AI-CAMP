@@ -121,7 +121,6 @@
     talk: [[4,"paper"],[6,"sync"],[8,"retrieve"],[12,"verify"],[14,"retrieve"],[17,"plugin"]],
     tools: [[1,"paper"]],
     robot: [[6,"scope"],[7,"attach"],[16,"scope"],[17,"search"],[18,"attach"],[23,"verify"],[26,"report"],[28,"attach"]],
-    independent: [[6,"scope"],[8,"privacy"],[23,"scope"],[26,"privacy"],[29,"scope"],[39,"search"],[47,"verify"],[50,"matrix"],[51,"paper"],[52,"sync"],[54,"attach"],[70,"report"],[82,"handover"],[84,"verify"],[90,"handover"]],
     handout: [[1,"attach"]],
     online: [[15,"vault"],[24,"markdown"],[33,"manager"],[35,"sync"],[36,"key"],[38,"vault"]],
     workshop: [[4,"vault"],[6,"paper"],[11,"plugin"],[18,"key"],[20,"sync"],[21,"key"],[24,"sync"],[27,"key"],[29,"sync"],[31,"verify"],[47,"backup"],[48,"key"]],
@@ -222,7 +221,7 @@
     }
     const {checks,n,total} = stats(id);
     const selected = index !== "" && index != null;
-    const active = selected ? app.missionAt(id,+index) : !app.material && checks.includes(false) ? app.missionAt(id,checks.indexOf(false)) : null;
+    const active = selected ? course.missions[+index] : !app.material && checks.includes(false) ? course.missions[checks.indexOf(false)] : null;
     const last = app.resume(id);
     const key = active?.unit || (app.material ? unit : last?.unit || course.missions[0].unit);
     const page = active?.page || (app.material ? app.page : last?.page || 1);

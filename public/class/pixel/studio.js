@@ -1,5 +1,5 @@
-// Adapter for the 28-page class. The self-study course, original validator, backup
-// format and host progress APIs remain responsible for student data.
+// Adapter for the 28-page class. The validator, backup format and host progress APIs
+// in dot-lab.html remain responsible for student data.
 window.createDotStudio = function () {
   const L=(zh,en)=>EN?en:zh;
   const course=window.pixelLesson(EN), {slides,levels,refs}=course;
@@ -185,7 +185,7 @@ mean(replace(months, is.na(months), 0))  # 2.4`;
       line(btn("note",L("我的筆記","My notes")),btn("large",L("放大文字","Larger text")),btn("full",L("全螢幕","Fullscreen")),command("refsAll",L("所有來源","All sources")))+
       `<p>${L("← → 或簡報筆翻頁，M 地圖，S 講者視窗，F 全螢幕，Esc 關閉。手機可左右滑。音效預設關閉。","Use arrow keys or a clicker, M for map, S for presenter, F for fullscreen and Esc to close. Swipe on mobile. Sound starts off.")}</p>
       <p>${L("只分享投影分頁。講者視窗有講稿、下頁標題與 60 分鐘計時器。若被擋，允許彈出視窗，或改用下載的講稿。","Share only the slide tab. Presenter includes the script, next title and 60-minute timer. Allow pop-ups or use the downloaded notes.")}</p>`+
-      line(link(sources[16][1],L("A4 講義","A4 handout")),link(selfURL,L("90 頁自學版","90-page self-study"))));
+      line(link(sources[16][1],L("A4 講義","A4 handout"))));
   }
   function writing(k=0){
     const n=Number(k);
