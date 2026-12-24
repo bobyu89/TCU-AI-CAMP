@@ -225,9 +225,7 @@
 #course-list[data-view=list] .links { margin: 0; border: none; padding: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .campus .poster img, .campus .explore svg { transition: transform .36s ease; }
-  .campus article:has(.poster:hover, h3 a:hover, h3 a:focus-visible) img { transform: scale(1.06); }
-  .campus .explore:hover svg { transform: translateY(3px); }
+  .campus article:has(h3 a:focus-visible) .course-image { scale: 1.045; }
 }
 @media (min-width: 96rem) {
   .campus .hero::before { background: linear-gradient(90deg, transparent, #fff3e4bb 37%, transparent 53%); }

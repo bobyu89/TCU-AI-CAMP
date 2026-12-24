@@ -426,9 +426,7 @@ body.campus:has(.guide) .foot { margin-top: 0; }
 @media (prefers-reduced-motion:no-preference) {
   .guide-index nav a::after { transition: transform .2s; }
   .guide .tcu-meter progress::-webkit-progress-value { transition: width .28s; }
-  .guide .is-met .step-no { animation: confirm .28s ease-out; }
-  @keyframes confirm { 50% { transform: scale(1.11); } }
-  .guide .btn, .next-course svg { transition: transform .2s ease; }
+  .next-course svg { transition: transform .2s ease; }
   .guide .btn:hover:not(:disabled) { transform: translateY(-2px); }
   .next-course:hover svg { transform: translateX(.25rem); }
 }

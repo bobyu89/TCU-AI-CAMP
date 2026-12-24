@@ -3,7 +3,36 @@ const assert = require("node:assert/strict");
 const { withSite } = require("./browser.cjs");
 const { courses } = require("./catalog.cjs");
 
+async function checkMotion(browser, root) {
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: "no-preference"
+  });
+  await page.addInitScript(() => {
+    window.started = [];
+    document.addEventListener("animationstart", event => window.started.push(event.animationName));
+  });
+  await page.goto(root + "courses/assistant/");
+  const task = page.locator("[data-checkoff]").first();
+  await task.tap();
+  await page.waitForFunction(() => window.started.includes("scatter"));
+  await page.locator("[data-pulse]").first().waitFor({state: "detached"});
+  assert.equal(await page.locator("progress").first().evaluate(el => el.value), 1);
+  await page.reload();
+  assert.ok(await task.isChecked());
+  assert.ok(!await page.evaluate(() => window.started.includes("scatter")));
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await task.press("Space");
+  await task.press("Space");
+  assert.ok(await task.isChecked());
+  assert.equal(await page.locator("[data-pulse]").count(), 0);
+  assert.deepEqual(await page.evaluate(() => document.getAnimations().map(a => a.animationName)), []);
+  await page.close();
+  console.log("Task feedback · touch · saved progress · keyboard · reduced motion");
+}
+
 withSite(async (browser, root) => {
+  await checkMotion(browser, root);
   for (const width of [390, 1366]) {
     const page = await browser.newPage({
       viewport: { width, height: 844 }, hasTouch: width < 500, reducedMotion: "reduce"
