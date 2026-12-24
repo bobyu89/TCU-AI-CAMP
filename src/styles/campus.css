@@ -1,0 +1,292 @@
+.campus .hero {
+  position: relative;
+  isolation: isolate;
+  background: #fff3e4;
+  overflow: hidden;
+}
+.campus .coast {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: 58% 50%;
+  z-index: -2;
+}
+.campus .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 45% 68% at 12% 50%, #fff3e400 28%, #fff3e4ab 52%, #fff3e400 82%);
+}
+.campus .hero .wrap {
+  display: flex;
+  align-items: center;
+  min-height: clamp(27rem, 38.5vw, 42rem);
+}
+.campus .intro { padding: 2rem 0 4% 1%; max-width: 42%; }
+.campus .intro p {
+  font: bold clamp(.86rem,1.17vw,1.2rem) Georgia, serif;
+  color: #874425;
+  letter-spacing: .23em;
+  display: flex;
+  align-items: center;
+  gap: 1.1em;
+  margin-bottom: 1.12em;
+}
+.campus .intro p::before {
+  content: "";
+  width: 2.8em;
+  height: .75em;
+  background: linear-gradient(var(--gold), var(--gold)) left center / 94% 1px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) right center / .65em .65em no-repeat;
+  clip-path: polygon(0 0,75% 0,75% 45%,87% 0,100% 50%,87% 100%,75% 55%,75% 100%,0 100%);
+}
+.campus h1 {
+  font: 700 clamp(3.55rem,5.68vw,6.45rem)/1.22 var(--title);
+  letter-spacing: .04em;
+  margin: 0 0 .48em;
+}
+.campus h1 > span { display: block; }
+.campus h1 em { font: italic 1.12em Georgia, "Times New Roman", "Liberation Serif", serif; letter-spacing: -.06em; color: var(--rust); }
+.campus:lang(en) h1 { font-size: clamp(2.1rem,3.55vw,4rem); letter-spacing: -.035em; }
+.campus .explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.7rem;
+  padding: .79rem 1.65rem;
+  border-radius: .32rem;
+  background: var(--ink);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+.campus .explore:hover { background: var(--rust); }
+.campus .start { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.6rem; }
+.campus .browse {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration-color: var(--gold);
+  text-underline-offset: .35em;
+}
+.campus .browse:hover { color: var(--rust); }
+.campus [data-tcu-continue]:not([hidden]) {
+  display: table;
+  margin-top: 1rem;
+  padding: .36rem .7rem;
+  background: #fffaf0ee;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+#courses { padding-block: clamp(1.5rem,3vw,3.4rem); scroll-margin-top: 4.6rem; }
+.campus .section-title, .campus .views:not([hidden]), .campus .views button {
+  display: flex;
+  align-items: center;
+}
+.campus .section-title { gap: clamp(.8rem,2vw,2rem); margin-bottom: 1.55rem; }
+.campus h2 { font: 700 clamp(1.65rem,2.45vw,2.55rem)/1.35 var(--title); margin: 0; letter-spacing: .08em; }
+.campus .rule { height: 1px; background: var(--line); flex: 1; }
+.campus .rule::before {
+  content: "";
+  display: block;
+  width: .42rem;
+  aspect-ratio: 1;
+  background: var(--gold);
+  transform: translateY(-42%) rotate(45deg);
+}
+.campus .views { gap: 1rem; }
+.campus .views button {
+  background: none;
+  color: #586471;
+  border: none;
+  font: 550 1rem var(--sans);
+  cursor: pointer;
+  padding: .35rem .2rem;
+  min-height: 44px;
+  gap: .48rem;
+}
+.campus .views button[aria-pressed=true], .campus .views button:hover {
+  color: var(--rust);
+  box-shadow: inset 0 -2px currentColor;
+}
+
+.campus .opening {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(7rem, 13vw, 11rem) 1fr auto;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.6rem);
+  margin-bottom: 2rem;
+  padding: .5rem clamp(1rem, 3vw, 2.4rem) .5rem clamp(2.6rem, 5vw, 4.5rem);
+  color: var(--ink);
+  background: linear-gradient(90deg, #fbe7bd, #fdf1da 45%, #e3efe9);
+  text-decoration: none;
+  --accent: var(--ink);
+}
+.campus .opening img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.campus .opening .number { left: clamp(.6rem, 1.2vw, 1rem); }
+.campus .opening .words > * { display: block; }
+.campus .opening strong { font: 700 clamp(1.5rem, 2.1vw, 2.1rem)/1.4 var(--title); letter-spacing: .06em; }
+.campus .opening .words span { color: #415263; }
+.campus .opening:hover strong { color: var(--rust); text-decoration: underline; }
+
+#course-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.4rem 2.25%;
+}
+/* Rows line up across a row of cards, so a wrapped link does not shift one card's divider. */
+.campus article { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+.campus .poster {
+  position: relative;
+  display: block;
+  aspect-ratio: 1.5;
+  overflow: hidden;
+  background: #faebd4;
+}
+.campus .number {
+  position: absolute;
+  top: 0;
+  left: 3.8%;
+  font: italic 1.36rem Georgia, serif;
+  padding: .4rem .44rem .86rem;
+  color: white;
+  background: var(--accent);
+  clip-path: polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);
+}
+.campus .info { padding-block: 1.05rem .8rem; }
+.campus .duration {
+  display: flex;
+  align-items: center;
+  gap: .45em;
+  font-size: .89rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+.campus h3 {
+  font: bold clamp(1.25rem,1.62vw,1.52rem)/1.45 var(--title);
+  margin: .42em 0;
+}
+.campus h3 a { text-decoration: none; }
+.campus h3 a:hover { color: var(--accent); text-decoration: underline; }
+.campus article p { font-size: 1rem; color: #415263; margin-bottom: .4rem; text-wrap: pretty; }
+.campus .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  align-content: start;
+  padding-top: .45rem;
+  border-top: 1px solid var(--line);
+}
+.campus .links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .38em;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: .97rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.campus .links a:hover { text-decoration: underline; text-underline-offset: .35em; }
+.campus .tcu-meter .tcu-label { color: var(--accent); }
+.campus .links a:first-child { font-weight: 750; }
+.campus .links a[data-open] { color: var(--ink); font-weight: 550; }
+.campus .links a[data-open] svg { width: 1.12em; color: var(--accent); flex: none; }
+.campus article:is(:hover,:focus-within) .links { border-color: var(--accent); }
+@media (prefers-reduced-motion:no-preference) {
+  .campus :is(.start a,.opening,.links a) svg { transition: transform .2s ease; }
+  .campus :is(.explore,.opening):hover svg { transform: translateX(.22em); }
+  .campus .browse:hover svg { transform: translateY(.18em); }
+  .campus article .links { transition: border-color .25s; }
+}
+.campus .tcu-meter progress::-webkit-progress-bar { background: #e6dece; }
+.campus .tcu-meter progress::-webkit-progress-value { background: var(--accent); }
+.campus .tcu-meter progress::-moz-progress-bar { background: var(--accent); }
+#course-list[data-view=list] { grid-template-columns: 1fr; gap: 0; }
+#course-list[data-view=list] article {
+  grid-row: auto;
+  grid-template-rows: none;
+  grid-template-columns: min(16%, 11rem) 1fr auto;
+  gap: 2.6%;
+  align-items: center;
+  padding-block: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+#course-list[data-view=list] .info { padding: 0; }
+#course-list[data-view=list] .info p { display: none; }
+#course-list[data-view=list] .links { margin: 0; border: none; padding: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .campus article:has(h3 a:focus-visible) .course-image { scale: 1.045; }
+}
+@media (min-width: 96rem) {
+  .campus .hero::before { background: linear-gradient(90deg, transparent, #fff3e4bb 37%, transparent 53%); }
+}
+/* Four columns leave no room for link icons. Without them the Chinese links fit on one row. */
+@media (min-width: 70.01rem) {
+  #course-list:not([data-view=list]) .links { column-gap: .75rem; }
+  #course-list:not([data-view=list]) .links a[data-open] svg { display: none; }
+}
+@media (max-width: 70rem) {
+  #course-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem 4%; }
+  .campus .hero::before { background: linear-gradient(90deg, #fff3e46b, #fff3e4d4 31%, transparent 53%); }
+  .campus .intro { max-width: 48%; padding-left: 0; }
+}
+@media (max-width: 53rem) {
+  .campus .wrap { width: 92%; }
+  .campus .coast { object-position: 76% center; }
+  .campus .hero::before { background: linear-gradient(90deg, #fff3e4 8%, #fff3e4da 34%, transparent 56%); }
+  #course-list[data-view=list] article { grid-template-columns: 24% 1fr; gap: 0 4%; }
+  #course-list[data-view=list] .poster { grid-row: 1 / 3; }
+  #course-list[data-view=list] .number { display: none; }
+  #course-list[data-view=list] .links { grid-column: 2; }
+}
+@media (max-width: 48rem) {
+  .campus .hero .wrap { min-height: 22rem; }
+  .campus h1 { font-size: 7.05vw; }
+  .campus:lang(en) h1 { font-size: 4.35vw; }
+  #courses { scroll-margin-top: 6.2rem; }
+}
+@media (max-width: 40rem) {
+  .campus .wrap { width: 90%; }
+  .campus .hero::before { display: none; }
+  .campus .hero .wrap { min-height: 0; padding: 1.75rem 0 61vw; }
+  .campus .intro { margin: auto; max-width: 100%; padding: 0; text-align: center; }
+  .campus .intro p { justify-content: center; margin-bottom: .65rem; }
+  .campus .intro p::before, .campus .intro p::after { content: ""; width: 2rem; height: 1px; background: var(--gold); }
+  .campus h1 { font-size: 8.9vw; }
+  .campus h1 > span { display: inline; }
+  .campus h1 em { margin-left: .15em; }
+  .campus:lang(en) h1 { font-size: 6.7vw; }
+  .campus:lang(en) h1 > span { display: block; }
+  .campus .explore { padding: .55rem 1.3rem; font-size: 1rem; gap: 1rem; }
+  .campus .start { justify-content: center; gap: .1rem 1.2rem; }
+  .campus .opening { gap: 1rem; padding: .3rem 1rem .3rem 2.2rem; margin-bottom: 1.6rem; grid-template-columns: min(30%, 7.5rem) 1fr; }
+  .campus .opening .number { font-size: 1.15rem; left: .4rem; }
+  .campus .opening svg { display: none; }
+  .campus .opening .words span { font-size: .97rem; line-height: 1.6; }
+  .campus [data-tcu-continue]:not([hidden]) { margin: .55rem auto 0; }
+  .campus .coast {
+    top: auto;
+    height: 69vw;
+    object-position: 93% center;
+    mask-image: linear-gradient(transparent, black 22%);
+  }
+  .campus .section-title { margin-bottom: 1rem; }
+  .campus .views { gap: .7rem; }
+  .campus .views button { font-size: .94rem; gap: .3rem; }
+  #course-list { grid-template-columns: minmax(0, 1fr); }
+  #course-list[data-view=list] article { grid-template-columns: 22% 1fr; padding-block: 1rem; }
+  #course-list[data-view=list] .poster { aspect-ratio: 1; }
+  #course-list[data-view=list] .links { gap: 0 .68rem; }
+  #course-list[data-view=list] .links a { font-size: .88rem; }
+  #course-list[data-view=list] h3 { font-size: 1.1rem; margin-bottom: 0; }
+}

@@ -1,4 +1,6 @@
 ---
+import NotesNav from "../../../components/NotesNav.astro";
+import "../../../styles/notes-site.css";
 import Base from "../../../layouts/Base.astro";
 import { course, trio, onlineAgenda, onlineHomeAgenda, beforeWorkshop } from "../../../data/obsidian-course";
 import { afterLessons } from "../../../data/obsidian-course/workshop";
@@ -17,6 +19,7 @@ const workshopFlow = [
 
 <Base title={`${course.title}｜Bob 的學習森林`} description={`${course.title}：${course.sub}。線上課 90 分鐘，加一場實體工作坊。`} current="research">
   <div class="wrap">
+    <NotesNav />
     <header class="head course-intro">
       <div>
         <p class="eyebrow">{course.school}　線上課＋實體工作坊</p>
@@ -32,7 +35,7 @@ const workshopFlow = [
         {
           trio.map((t, k) => (
             <li class="card">
-              <img src={`${base}img/studio/${["search", "robot", "notes"][k]}.webp`} width="98" height="98" alt="" />
+              <img src={`${base}img/studio/${["search", "robot", "notes"][k]}-3d.webp`} width="144" height="96" alt="" />
               <span class="n">{k + 1}</span>
               <b>{t.name}</b>
               <small>{t.role}</small>

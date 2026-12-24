@@ -1,0 +1,60 @@
+/* Shared by the syllabus and practice pages. Keep workshop screenshots intact. */
+body.notes-site {
+  --paper: #fff;
+  --kraft: #fbfaff;
+  --ink: #30234f;
+  --ink-soft: #524971;
+  --line: #d8cfea;
+  --rust: #60479a;
+  --rust-deep: #493483;
+  --moss: #5b3ba7;
+  --moss-deep: #3c2976;
+  --ginkgo: #eedfff;
+  --radius: .4rem;
+  background: var(--kraft);
+}
+.notes-site .foot .inner { background: #30234f; }
+.notes-site main > .wrap { max-width: 72rem; overflow-wrap: anywhere; }
+.notes-site main :is(.part,.step,#short-agenda) { scroll-margin-top: 9rem; }
+.notes-site main .course-intro.head {
+  margin-top: .7rem;
+  grid-template-columns: minmax(0,1fr) 40%;
+  background: linear-gradient(125deg,#ece7ff,#dcd2fa);
+  padding: clamp(1.4rem,4vw,3.6rem);
+}
+.notes-site .course-intro.head img {
+  mask-image: radial-gradient(ellipse 60% 62%, black 58%,transparent 87%);
+}
+.notes-site .course-intro h1 { letter-spacing: -.03em; line-height: 1.32; margin-top: .25em; }
+.notes-site main .head .sub { color: var(--ink-soft); font-size: 1.08rem; }
+.notes-site main .block h2, .notes-site main .tasks h2 { background: none; }
+.notes-site main .trio { gap: 1.5rem; }
+.notes-site main :is(.trio,.rules) .card {
+  background: transparent;
+  border: 0;
+  border-top: 2px solid #9f83e3;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 1.2rem 0 .5rem;
+}
+.notes-site main .trio img { mask-image: radial-gradient(ellipse 55% 60%,black 64%,transparent 93%); }
+.notes-site main :is(.part.card,.step.card,.tasks.card) { border-top: 1px solid var(--line); }
+.notes-site main .toc { border: 0; box-shadow: none; background: #ede8fc; padding: 1rem; }
+.notes-site main .pn, .notes-site main .trio .n { border-radius: .42rem; background: #dbceff; color: #392771; }
+.notes-site .step .done { color: var(--ink); }
+.notes-site main .step.is-done { background: #eaf5ec; }
+.notes-site #tcu-tools > :is(a,button) { min-height: 44px; }
+@media(max-width: 60rem) {
+  .notes-site .top .bar { justify-content: center; }
+  .notes-site .top .brand { display: none; }
+  .notes-site .top .bar nav { width: 100%; }
+  .notes-site .top .bar ul { justify-content: space-between; }
+}
+@media(max-width: 42rem) {
+  .notes-site main .course-intro.head { grid-template-columns: 1fr; gap: 1rem; padding: 1.2rem 1.1rem; }
+  .notes-site main .course-intro.head img { width: min(65%,14rem); }
+  .notes-site main .course-intro h1 { font-size: clamp(1.6rem,7vw,2.15rem); }
+  .notes-site main .head .sub { font-size: 1rem; }
+  .notes-site main .trio { gap: .4rem; }
+  .notes-site main .trio img { max-width: 28%; }
+}

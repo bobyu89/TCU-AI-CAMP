@@ -31,6 +31,13 @@ export type Course = {
   // review：按「完成專案」之前，學員自己確認的事。
   project: { title: Text; brief: Text; fields: { label: Text; hint: Text }[]; review?: Text[] };
 };
+// 開場導覽和首頁共用四堂課的順序與連結。
+// 開場沒有任務和徽章，所以不放進 courses。
+export const opening = {
+  path: "opening/",
+  title: ["開場", "Opening"] as Text,
+  summary: ["上課從這裡開始，先看看四堂課的順序。", "Start here and see how the four lessons fit together."] as Text,
+};
 const zotero = { title: ["安裝 Zotero 並匯入一篇公開文獻", "Install Zotero and import a public paper"] as Text, url: "https://www.zotero.org/download/" };
 const zotmax = { title: ["下載 ZotMax 外掛（.xpi）", "Download the ZotMax extension (.xpi)"] as Text, url: "https://github.com/bobyu89/ZotMax/releases/latest" };
 const obsidian = { title: ["安裝 Obsidian，建立本機筆記庫", "Install Obsidian and create a local vault"] as Text, url: "https://obsidian.md/download" };

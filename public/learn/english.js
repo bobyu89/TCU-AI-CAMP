@@ -1,5 +1,6 @@
 // English equivalents of the original lesson and interface text, including copyable prompts.
 window.TcuEnglish = {
+  "開場｜慈濟大學課程": "Opening | Tzu Chi University courses",
   "慈濟大學課程｜Bob 的學習森林": "Tzu Chi University courses | Bob’s Learning Forest",
   "跳到主要內容": "Skip to main content",
   "Bob 的學習森林，回首頁": "Bob’s Learning Forest, home",
@@ -18,7 +19,7 @@ window.TcuEnglish = {
   "打開課堂簡報": "Open slides",
   "一篇文章，三個工具": "One paper, three tools",
   "2026 年 12 月 25 日教師交流。用 Zotero 畫線、ZotMax 同步，再從 Obsidian 找回原文。": "Faculty session · 25 December 2026. Highlight in Zotero, sync with ZotMax and return to the source from Obsidian.",
-  "打開資料頁": "Open resources",
+  "資料頁": "Resources",
   "用 dot 打造你的": "Build your own",
   "研究 AI Agent": "research AI agent",
   "闖過六關，從選題、找文獻到論文查核。": "Six levels from a first question to a verified thesis draft.",
@@ -29,7 +30,7 @@ window.TcuEnglish = {
   "講義": "Handout",
   "Obsidian 研究筆記課": "Research notes with Obsidian",
   "用 Zotero、ZotMax、Obsidian，打造你自己的研究第二大腦。線上課、實體工作坊，加上課後自學。": "Build a research vault with Zotero, ZotMax and Obsidian in an online lesson, workshop and independent practice.",
-  "進入課程": "Open course",
+  "完整課綱": "Syllabus",
   "寫信給我": "Email me",
   "© 2026 Bob Yu・插畫與文字皆為原創・課程內容不能取代臨床判斷與所屬單位的規範": "© 2026 Bob Yu · Original illustrations and text. Follow your clinical judgment and institutional policies.",
   "三堂課，學會用 AI 做事｜課程海報": "Three practical AI classes | Course poster",
