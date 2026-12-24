@@ -10,7 +10,7 @@ const { current, studio } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 
-<header class:list={["top", { studio }]}>
+<header id="campus-start" class:list={["top", { studio }]}>
   <div class="wrap bar">
     <a class="brand" href={base} aria-label={`${site.name}，回首頁`}>
       {studio ? <img src={base + "img/campus/book.svg"} width="38" height="38" alt="" /> : <Leaf size="2rem" rotate={-18} />}

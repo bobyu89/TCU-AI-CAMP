@@ -45,17 +45,25 @@ withSite(async (browser, root) => {
       for (const section of ["prep", "map", "project", "resources"]) {
         await page.locator('.guide-index a[href="#' + section + '"]').click();
         await page.waitForURL("**/#" + section);
+        await page.locator('.guide-index [aria-current="location"][href="#' + section + '"]').waitFor();
         const visible = await page.locator("#" + section).evaluate(el => {
           const rect = el.getBoundingClientRect();
-          return rect.top < innerHeight && rect.bottom > document.querySelector("header.top").offsetHeight;
+          const bar = document.querySelector(".guide-index").getBoundingClientRect();
+          return Math.abs(bar.top) < 2 && rect.top >= bar.bottom - 1 && rect.top < innerHeight;
         });
-        assert.ok(visible, id + " " + section);
+        assert.ok(visible, id + " " + section + " heading hidden by navigation");
         if (section === "prep") await page.locator("[data-prep]").first().check();
         if (section === "map" && await page.locator("[data-checkoff]").count()) {
           await page.locator("[data-checkoff]").first().check();
           assert.ok(await page.locator(".is-met").count());
         }
       }
+      const next = Object.keys(courses)[Object.keys(courses).indexOf(id) + 1];
+      assert.equal(await page.locator(".next-course").evaluate(a => a.href),
+        next ? root + "courses/" + next + "/" : root + "#courses");
+      await page.locator(".top-jump").click();
+      await page.waitForURL("**/#campus-start");
+      assert.ok(await page.locator(".opening h1").evaluate(el => el.getBoundingClientRect().top > 0));
       await page.reload();
       assert.ok(await page.locator("[data-prep]").first().isChecked());
       await follow("[data-resume]", first);

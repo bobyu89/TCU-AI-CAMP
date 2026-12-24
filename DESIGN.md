@@ -9,6 +9,8 @@
 - 中文標題使用 Noto Serif CJK TC Bold 的字型子集，授權見 `src/assets/OFL.txt`。替換標題時可同步更新 `src/assets/campus.woff`。
 - `src/styles/campus-base.css` 管理網站共用色與字型。課程介紹和學習背包使用 `src/styles/course.css`。投影與講義維持原版。
 - 課程介紹從開場插畫、準備清單、學習地圖到專案與下載區都延續各課主題。研究簡報用手繪講者和暖色點陣紙，文獻課用森林研究室，dot 用深色像素實驗室，Obsidian 用紫色立體筆記本。
+- `GuideIndex.astro` 顯示準備、課綱、專案、下載及分段進度。導覽捲到頂端後固定，依實際高度預留跳轉空間。桌面並列準備與課綱時，依點選的章節標示位置。續課頁碼放在開場按鈕下，不影響導覽高度。
+- `SceneDetails.astro` 負責插畫上的紙飛機、螢火蟲、像素星光與軌跡。動態只在使用者允許時播放。共用圖示放在 `GuideIcon.astro`。課程順序、下一堂連結和進度段數從 `src/data/campus.ts` 取得。
 - Obsidian 的完整課綱、Markdown 練習、實體工作坊與課後進階共用 `NotesNav.astro` 和 `src/styles/notes-site.css`。
 
 ## 教材的立體文具與手繪筆記

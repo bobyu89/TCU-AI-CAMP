@@ -1,4 +1,5 @@
 ---
+import GuideIcon from "../components/GuideIcon.astro";
 import CoursePoster from "../components/CoursePoster.astro";
 import Base from "../layouts/Base.astro";
 import Words from "../components/Words.astro";
@@ -45,7 +46,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
               <button type="button" data-work="pdf">PDF ↓</button>
               <button type="button" data-work="html">HTML ↓</button>
             </div>
-            <button type="button" class="forget" data-forget hidden><Words text={["清除本課的地圖與專案紀錄","Clear map and project data"]}/></button>
+            <button type="button" class="forget" data-forget hidden><GuideIcon name="reset"/><Words text={["清除本課的地圖與專案紀錄","Clear map and project data"]}/></button>
           </div>
         </div>
         <Badge item={item}/>

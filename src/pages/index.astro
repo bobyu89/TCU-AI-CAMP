@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import GuideIcon from "../components/GuideIcon.astro";
 import Progress from "../components/Progress.astro";
 import { courses, opening } from "../data/campus";
 import CoursePoster from "../components/CoursePoster.astro";
@@ -92,8 +93,8 @@ const links: Record<string, [string, string][]> = {
           </div>
           <div class="links">
             <a href={base+"courses/"+id+"/"}><span data-en="Course guide">課程介紹</span> →</a>
-            {links[id].map(([label, unit]) => (
-              <a data-open={unit} href={base + item.units[unit].path}>{label}</a>
+            {links[id].map(([label, unit], i) => (
+              <a data-open={unit} href={base + item.units[unit].path}><GuideIcon name={i ? "map" : "slides"}/><span>{label}</span></a>
             ))}
           </div>
         </article>

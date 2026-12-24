@@ -22,7 +22,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     <h2 id="route"><Words text={["四堂課","Four lessons"]}/></h2>
     <ol>
       {Object.entries(courses).map(([id,course],index) => (
-        <li>
+        <li data-theme={id}>
           <a href={base+"courses/"+id+"/"}>
             <div class="thumbnail"><CoursePoster id={id}/></div>
             <div>
@@ -47,6 +47,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
   .begin:hover { background: var(--rust); }
   h2 { margin-block: 2.2rem 1.2rem; font: 700 2rem var(--title); }
   ol { display: grid; grid-template-columns: repeat(2,1fr); gap: 0 4%; padding: 0; list-style: none; }
+  li { --rust: var(--accent); }
+  li a:is(:hover,:focus-visible) h3 { color: var(--rust); text-decoration: underline; text-underline-offset: .2em; }
   li { border-top: 1px solid var(--line); }
   li a { display: grid; grid-template-columns: 30% 1fr; align-items: center; gap: 5%; text-decoration: none; padding-block: 1.35rem; }
   .thumbnail { position: relative; aspect-ratio: 1.5; overflow: hidden; background: #faebd4; }

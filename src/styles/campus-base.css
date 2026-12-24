@@ -18,3 +18,19 @@ body.campus {
   background: var(--paper);
 }
 .campus .wrap { width: min(89%, 80rem); }
+
+/* Reuse the catalog ribbon colours in the opening and progress views. */
+.campus :is([data-course=html],[data-theme=html]) { --accent: #a14122; }
+.campus :is([data-course=literature],[data-theme=literature]) { --accent: #20604d; }
+.campus :is([data-course=assistant],[data-theme=assistant]) { --accent: #34438e; }
+.campus :is([data-course=obsidian],[data-theme=obsidian]) { --accent: #63459c; }
+
+.campus .tcu-meter progress {
+  mask-image: linear-gradient(90deg,black calc(100% - 3px),transparent 0);
+  mask-size: calc(100% / var(--missions)) 100%;
+}
+
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .campus :is(.poster,.pack-cover,.thumbnail,.miniature) img { transition: scale .35s ease; }
+  .campus :is(.poster,.pack-cover,.next-course,li>a):hover .course-image { scale: 1.045; }
+}

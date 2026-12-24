@@ -143,10 +143,7 @@
   gap: 2.4rem 2.25%;
 }
 /* Rows line up across a row of cards, so a wrapped link does not shift one card's divider. */
-.campus article { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; --accent: #a14122; }
-.campus [data-course=literature] { --accent: #20604d; }
-.campus [data-course=assistant] { --accent: #34438e; }
-.campus [data-course=obsidian] { --accent: #63459c; }
+.campus article { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
 .campus .poster {
   position: relative;
   display: block;
@@ -200,6 +197,16 @@
 }
 .campus .links a:hover { text-decoration: underline; text-underline-offset: .35em; }
 .campus .tcu-meter .tcu-label { color: var(--accent); }
+.campus .links a:first-child { font-weight: 750; }
+.campus .links a[data-open] { color: var(--ink); font-weight: 550; }
+.campus .links a[data-open] svg { width: 1.12em; color: var(--accent); flex: none; }
+.campus article:is(:hover,:focus-within) .links { border-color: var(--accent); }
+@media (prefers-reduced-motion:no-preference) {
+  .campus :is(.start a,.opening,.links a) svg { transition: transform .2s ease; }
+  .campus :is(.explore,.opening):hover svg { transform: translateX(.22em); }
+  .campus .browse:hover svg { transform: translateY(.18em); }
+  .campus article .links { transition: border-color .25s; }
+}
 .campus .tcu-meter progress::-webkit-progress-bar { background: #e6dece; }
 .campus .tcu-meter progress::-webkit-progress-value { background: var(--accent); }
 .campus .tcu-meter progress::-moz-progress-bar { background: var(--accent); }
