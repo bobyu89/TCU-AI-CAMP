@@ -158,21 +158,21 @@ H Look in Downloads for the file. If it needs an administrator password, share a
 [first] 3 45 sheet do art=shelves0 shot=a5 links=start
 T 打開 Zotero，認識三塊地方
 W Zotero
-B 點兩下 Zotero 的圖示，把它打開。|看左邊、中間、右邊三塊。
-S 左邊是「我的文獻庫」，中間是文章清單，右邊是點到的那一篇的資料。現在中間是空的，很正常。
+B 點兩下 Zotero 的圖示打開它，左邊是「我的文獻庫」。|中間列出收進來的文章。|右邊是點到的那一篇的資料。
+S 三塊都看得到就可以了。中間現在是空的，很正常。
 N 畫面是英文也沒關係，位置都一樣。我的文獻庫叫 My Library。
 K 第一次打開，中間什麼都沒有，這是對的。只要記得左邊選地方、中間選文章、右邊看資料。等一下加進文章，就會出現在中間。
 A 用滑鼠把三塊各圈一次。
-H 跳出歡迎頁或要你登入，先關掉。今天不用帳號。
+H 跳出歡迎頁、升級到 11 的說明，或要你登入，都先關掉。今天不用帳號。
 --
 T Open Zotero and find the three areas
 W Zotero
-B Double-click the Zotero icon to open it.|Look at the left, the middle and the right.
-S My Library is on the left, the list of papers is in the middle and details of the selected paper are on the right. An empty middle is normal.
+B Double-click the Zotero icon. My Library is on the left.|The middle lists the papers you save.|The right shows details of the selected paper.
+S You can see all three areas. The middle is empty for now, and that’s normal.
 N If your window is in another language, the three areas are in the same places.
 K The first time you open it, the middle is empty, and that’s right. Choose a place on the left, a paper in the middle and read the details on the right. The paper we add later will show up in the middle.
 A Circle each of the three areas with the mouse.
-H Close any welcome page or sign-in prompt. You don’t need an account today.
+H Close any welcome page, “upgraded to Zotero 11” message or sign-in prompt. You don’t need an account today.
 
 [obsidian] 3 75 sheet do art=writing0 shot=a3 links=obs
 T 下載 Obsidian，裝起來
@@ -235,7 +235,7 @@ W Zotero 的外掛視窗
 B 按右上角的齒輪。|選 Install Plugin From File…
 S 跳出選檔案的視窗。
 N 沒看到齒輪，把視窗拉大一點，它在搜尋欄旁邊。
-K 這個視窗的字目前是英文。右上角有一個小齒輪，按下去，選 Install Plugin From File，意思是「從檔案安裝外掛」。
+K 這個視窗的字是英文，介面選中文也一樣。右上角有一個小齒輪，按下去，選 Install Plugin From File，意思是「從檔案安裝外掛」。
 A 指齒輪的位置，念一次英文選項。
 --
 T Use the gear to install from a file
@@ -260,7 +260,7 @@ W The file window
 B Choose Downloads on the left.|Choose the .xpi file starting with zotero-bridge.|Choose Open.
 S The window closes and you’re back at the plugin list. If it asks, agree to install.
 N Not in the folder? Go back to slide {xpi} and download it again.
-K The file is most likely in Downloads. Select it and choose Open. If Zotero asks whether to install it, agree.
+K The file is most likely in Downloads. Select it and choose Open. The window in this picture is from a Chinese version of Windows. Yours will be in your own language, with the buttons in the same places. If Zotero asks whether to install it, agree.
 A Choose the file once on screen. Help anyone who can’t find it look in Downloads.
 
 [ready] 3 90 sheet do art=lab1 shot=a9 links=setup,faq
@@ -302,7 +302,7 @@ A Do it once and wait until everyone sees the box.
 [doi] 4 60 sheet do art=shelves3 shot=b2 links=doi
 T 貼上這篇文章的 DOI
 W Zotero 的小框
-B 按下面的「複製 DOI」。|回到 Zotero，貼進小框。|按 Enter。
+B 按下面的「複製 DOI」。|回到 Zotero，貼進小框，按 Enter。
 S 等幾秒，中間的清單多了一筆。篇名是 Effectiveness 開頭，作者是 Hsu。
 N 沒反應就看看有沒有多貼到空白。沒有網路，用示範包裡的 Hsu-2024.ris，從「檔案」匯入。
 K DOI 就像文章的身分證號碼，每篇不一樣。按簡報上的「複製 DOI」，回到 Zotero 貼進小框，按 Enter。Zotero 會自己把篇名、作者、年份抓回來。篇名很長，後面我都叫它 Hsu，就是第一位作者的姓。貼一次就好，貼兩次會有兩筆。
@@ -310,7 +310,7 @@ A 示範複製、貼上、按 Enter。請大家等清單出現 Hsu。
 --
 T Paste the paper’s DOI
 W The small box in Zotero
-B Choose “Copy DOI” below.|Go back to Zotero and paste it in the box.|Press Enter.
+B Choose “Copy DOI” below.|Go back to Zotero, paste it in the box and press Enter.
 S After a few seconds, a paper by Hsu appears. Its title starts with Effectiveness.
 N If nothing happens, check for extra spaces. With no internet, use File to import Hsu-2024.ris from the practice files.
 K A DOI is like an ID number for a paper. Copy it from the slide, paste it into the box in Zotero and press Enter. Zotero fetches the title, the authors and the year. The title is long, so from now on I just call it Hsu, after the first author. Paste it once. Twice gives you two records.
@@ -319,55 +319,55 @@ A Copy, paste and press Enter. Wait until everyone sees Hsu.
 [check] 4 45 sheet do art=shelves0 shot=b3 links=paper
 T 點 Hsu，核對是不是這一篇
 W Zotero
-B 點中間清單裡的 Hsu。|看右邊的資料。
-S 作者第一位是 Hsu，日期是 2024，篇名裡有 Nurse Burnout。
+B 點中間清單裡的 Hsu。|看右邊，作者第一位是 Hsu。|再往下看，日期是 2024 開頭。
+S 三個都對，就是這一篇。篇名最上面也看得到 Nurse Burnout。
 N 是別篇就刪掉，回第 {doi} 頁再貼一次。上面跳出黃色一條，要你設定 Zotero 同步，按右邊的 × 關掉。
 K 點一下 Hsu 這一筆，右邊會換成它的資料。對三個地方，作者 Hsu、年份 2024、篇名裡有 Nurse Burnout。這篇是回顧研究，作者把別人已經做好的回顧再整理一次。有人上面會跳出黃色一條，說要用 Zotero 同步備份。那是 Zotero 自己的雲端備份，跟我們等一下說的同步不一樣，今天先關掉。
 A 一項一項念，請大家跟著看自己的畫面。
 --
 T Select Hsu and check the record
 W Zotero
-B Select Hsu in the middle list.|Look at the details on the right.
-S The first author is Hsu, the date is 2024 and the title includes Nurse Burnout.
+B Select Hsu in the middle list.|On the right, the first author is Hsu.|Further down, the date starts with 2024.
+S If all three match, you have the right paper. Nurse Burnout is in the title at the top.
 N If it is another paper, delete it and paste the DOI again on slide {doi}. If a yellow bar asks you to set up Zotero syncing, close it with the × on the right.
 K Select Hsu, and the right side shows its details. Check three things. The author is Hsu, the year is 2024 and the title says Nurse Burnout. This is a review that brings together other reviews. You may see a yellow bar about backing up with Zotero syncing. That is Zotero’s own online backup, not the sync we do later, so close it for today.
 A Read the three items aloud while everyone checks their own screen.
 
 [pdf] 4 105 sheet do art=field1 shot=b4 links=paper
-T 把 PDF 放在 Hsu 下面
+T 看看 PDF 有沒有跟著進來
 W Zotero
-B 點 Hsu 左邊的小箭頭，看下面有沒有 PDF。|沒有的話，在 Hsu 上按右鍵，選「搜尋全文」。|還是沒有，按下面的「取得全文」，在網頁上按 PDF 下載，再把檔案拖到 Hsu 這一筆上放開。
-S Hsu 下面多了一行，前面是 PDF 的小圖示。
+B 點 Hsu 左邊的小箭頭，下面有「全文」就是 PDF，這一頁做完了。|沒有的話，在 Hsu 上按右鍵，選「搜尋全文」。|還是沒有，按下面的「取得全文」，在網頁下載 PDF，再把檔案拖到 Hsu 上放開。
+S Hsu 下面多了一行「全文」，前面是紅色的 PDF 小圖示。
 N 拖完變成另外一筆，就再把它拖到 Hsu 上面。
-K 有的電腦貼完 DOI，PDF 就自己下載好了，有的只有書目。先點開小箭頭看看。沒有的話，請 Zotero 幫你找一次。再沒有，這篇是公開的，直接到網頁下載，用滑鼠把檔案拖到 Hsu 這一筆上面再放開。畫線要畫在這份 PDF 上，所以這一步要等大家。
+K 多數人貼完 DOI，等個十秒，PDF 就自己下載好了。點開小箭頭，看到「全文」就可以休息一下。沒有的人，請 Zotero 幫你找一次。再沒有，這篇是公開的，直接到網頁下載，用滑鼠把檔案拖到 Hsu 這一筆上面再放開。畫線要畫在這份 PDF 上，所以這一步要等大家。
 A 三種做法各示範一次。等多數人看到 PDF 再往下。
 H 沒有 PDF 的人先看旁邊的人，或用下一頁的圖。下載太慢，先到公開全文的網頁看同一句。
 --
-T Put the PDF under Hsu
+T Check that the PDF came with it
 W Zotero
-B Open the small arrow beside Hsu. Is there a PDF?|If not, right-click Hsu and choose Find Full Text.|Still none? Choose “Get the PDF,” download it from that page and drop it on Hsu.
-S A PDF icon on the line under Hsu.
+B Open the small arrow beside Hsu. “Full Text” is the PDF. If it’s there, you’re done.|If not, right-click Hsu and choose Find Full Text.|Still none? Choose “Get the PDF,” download it from that page and drop it on Hsu.
+S A line called Full Text under Hsu, with a red PDF icon.
 N If it lands as a separate record, drag it onto Hsu.
-K On some computers the PDF arrives with the DOI. On others you only get the reference. Open the arrow and look. If it’s missing, ask Zotero to find it. If that fails, the paper is open access, so download it from the web page and drop the file on Hsu. We highlight in this PDF, so we wait for everyone here.
+K For most of you, the PDF arrives about ten seconds after the DOI. Open the arrow. If you see Full Text, take a short break. If it’s missing, ask Zotero to find it. If that fails, the paper is open access, so download it from the web page and drop the file on Hsu. We highlight in this PDF, so we wait for everyone here.
 A Show all three ways. Move on when most people can see the PDF.
 H Without a PDF, share a screen or follow the picture. If the download is slow, read the same sentence on the open web page.
 
 [yoga] 4 60 sheet do art=field1 shot=b5 links=pdf
 T 打開 PDF，搜尋 yoga
 W Zotero 的 PDF
-B 在 Hsu 下面的 PDF 點兩下，它會在 Zotero 裡打開。|按 Ctrl 和 F（Mac 按 ⌘ 和 F）。|輸入 yoga，按 Enter。
-S 停在第 1 頁摘要，yoga 那個字有顏色。
-N 打開的是瀏覽器或別的程式，關掉它，回 Zotero 重新點兩下。
-K 一定要從 Zotero 裡面打開，這樣畫的線 ZotMax 才讀得到。打開以後按 Ctrl 和 F，輸入 yoga。第一個就在摘要的 Results，跟剛才練習的是同一句。
+B 在 Hsu 下面的「全文」點兩下，PDF 會在 Zotero 裡打開。|按右上角的放大鏡。|輸入 yoga，按 Enter。|往下找到有顏色的 yoga，就在摘要裡。
+S 停在第 1 頁的摘要。第一個 yoga 就是剛才練習的那一句。
+N 打開的是瀏覽器或別的程式，關掉它，回 Zotero 重新點兩下。找不到放大鏡，按 Ctrl＋F（Mac 是 ⌘F）。
+K 一定要從 Zotero 裡面打開，這樣畫的線 ZotMax 才讀得到。打開以後按右上角的放大鏡，輸入 yoga。第一個就在摘要的 Results，跟剛才練習的是同一句。
 A 示範搜尋，停在那一句。
 H 用別的程式開的，請先關掉，再從 Zotero 裡打開。
 --
 T Open the PDF and search for yoga
 W The PDF in Zotero
-B Double-click the PDF under Hsu. It opens inside Zotero.|Press Ctrl and F (⌘ and F on a Mac).|Type yoga and press Enter.
-S You land on page 1, in the abstract, with yoga marked.
-N If it opened in a browser or another program, close that and double-click it in Zotero again.
-K Open the file from inside Zotero. Otherwise ZotMax can’t read your highlight. Press Ctrl and F and type yoga. The first one is in the Results part of the abstract. It’s the sentence we practised with.
+B Double-click Full Text under Hsu. The PDF opens inside Zotero.|Choose the magnifying glass at the top right.|Type yoga and press Enter.|Find the marked yoga in the abstract.
+S You are on page 1, in the abstract. The first yoga is in the sentence we practised with.
+N If it opened in a browser or another program, close that and double-click it in Zotero again. No magnifying glass? Press Ctrl+F (⌘F on a Mac).
+K Open the file from inside Zotero. Otherwise ZotMax can’t read your highlight. Choose the magnifying glass at the top right and type yoga. The first one is in the Results part of the abstract. It’s the sentence we practised with.
 A Search once and stop on that sentence.
 H If another program opened the file, close it and open the PDF from Zotero.
 
@@ -393,35 +393,35 @@ H If text can’t be selected, check that the hand or image tool is not active. 
 [comment] 4 60 sheet do art=lab0 shot=b7 links=pdf
 T 在那條線旁邊寫「瑜伽」
 W Zotero 的 PDF
-B 點左邊欄位裡剛畫的那一條。|按「新增評論」。|打「瑜伽」。
-S 左邊那一條下面出現你打的字。打完就存好了，不用按儲存。
-N 左邊沒有欄位，按 PDF 左上角的側邊欄按鈕把它打開。
+B 點一下剛畫的黃線，旁邊跳出一個小框。|在小框裡打「瑜伽」。
+S 小框裡留著你打的字。打完就存好了，不用按儲存。
+N 小框不見了，再點一次黃線。點不到，就點左邊欄位裡的那一條，按「新增評論」。
 K 開頭那個問題，就是在這裡解決的。文章是英文，一個月後我記得的是中文，所以在旁邊寫下我會想起來的詞。你也可以多寫幾個，像「運動」、「護理師」。這兩個字等一下會跟著一起搬到筆記。
-A 打完「瑜伽」，讓大家看左邊那一條。做完的人可以幫忙旁邊的人。
+A 點黃線，打「瑜伽」，讓大家看到小框。做完的人可以幫忙旁邊的人。
 --
 T Write “yoga” next to the highlight
 W The PDF in Zotero
-B Click the new item in the left panel.|Choose Add comment.|Type yoga, or any word you would search for later.
-S Your word appears under the highlight. It saves by itself.
-N No panel on the left? Open the sidebar with the button at the top left of the PDF.
+B Click the yellow highlight. A small box opens beside it.|Type yoga in the box, or any word you would search for later.
+S Your word stays in the box. It saves by itself.
+N If the box disappears, click the highlight again. Or use the item in the left panel and choose Add comment.
 K This is what solves the problem we started with. I write down the word I’ll remember in a month. My own comments are in Chinese because that’s how I remember things. Use whatever language you’d search in. This word travels to the note along with the highlight.
-A Type the comment and point to the left panel. People who finish can help a neighbour.
+A Click the highlight, type the comment and show the box. People who finish can help a neighbour.
 
 [vault] 5 60 sheet do art=writing0 shot=c1 links=intro
 T 建一個新的筆記庫
 W Obsidian
 B 換到剛才停著的 Obsidian。|找到「建立新的儲存庫」。|按旁邊的「建立」。
 S 跳出填名稱和位置的畫面。
-N 已經在用 Obsidian，就點左下角的筆記庫名稱，選「管理儲存庫」，另外建一個練習用的。
-K 文章畫好了，再來要準備放筆記的地方。請換到 Obsidian。畫面上的「儲存庫」就是筆記庫。我們要建一個新的，不要開舊的，這樣練習不會弄亂你原來的筆記。
+N 上面那個大的「快速開始」先不要按。已經在用 Obsidian，就點左下角的筆記庫名稱，選「管理儲存庫」，另外建一個練習用的。
+K 文章畫好了，再來要準備放筆記的地方。請換到 Obsidian。中間最大的「快速開始」不要按，它會自己幫你決定位置。我們要按下面「建立新的儲存庫」那一列的「建立」，自己選放在哪裡。畫面上的「儲存庫」就是筆記庫。以前有舊的也不要開，這樣練習不會弄亂你原來的筆記。
 A 指「建立新的儲存庫」那一列的按鈕。
 --
 T Create a new vault
 W Obsidian
 B Switch to Obsidian, where we left it.|Find “Create new vault.”|Choose Create.
 S A screen asking for a name and a location.
-N Already using Obsidian? Click the vault name at the lower left, choose Manage vaults and make a separate one for practice.
-K The paper is marked. Now we need somewhere to put the note. Switch to Obsidian and create a new vault. Leave your old one alone, so practice doesn’t get mixed with your real notes.
+N Don’t choose the large Quick start button. Already using Obsidian? Click the vault name at the lower left, choose Manage vaults and make a separate one for practice.
+K The paper is marked. Now we need somewhere to put the note. Switch to Obsidian. Leave the big Quick start button alone, because it picks a place for you. Use Create in the row called Create new vault, so you decide where it goes. Leave any old vault closed too, so practice doesn’t get mixed with your real notes.
 A Point to the button in the “Create new vault” row.
 
 [name] 5 60 sheet do art=writing3 shot=c2 links=intro
@@ -429,7 +429,7 @@ T 取名「研究筆記」，放在「文件」
 W Obsidian
 B 名稱打「研究筆記」。|按「瀏覽」，選「文件」。|按「建立」。
 S Obsidian 打開一個新的、空的筆記庫。
-N 說資料夾已經存在，就換個名字，例如「研究筆記2」。
+N 說資料夾已經存在，就換個名字，例如「研究筆記2」。跳出「偵測到檔案同步服務衝突」，是因為文件放在 OneDrive，練習時按繼續就好。
 K 名稱打「研究筆記」，位置選「文件」。你要放桌面也可以，但請記住放在哪裡，因為等一下 ZotMax 會問你同一個地方。
 A 示範輸入名稱、選位置。提醒大家把位置記下來。
 --
@@ -437,7 +437,7 @@ T Name it Research Notes and keep it in Documents
 W Obsidian
 B Type Research Notes as the name.|Choose Browse and pick Documents.|Choose Create.
 S Obsidian opens a new, empty vault.
-N If it says the folder exists, use another name, such as Research Notes 2.
+N If it says the folder exists, use another name, such as Research Notes 2. A warning about a file sync service means Documents is in OneDrive. For practice, just continue.
 K Type Research Notes and choose Documents. Desktop is fine too. Just remember where you put it, because ZotMax will ask for the same place in a minute.
 A Type the name and choose the location. Remind people to note where it is.
 
@@ -471,7 +471,7 @@ K This is the easiest place to go wrong, so we practise. First choose where you 
 A Choose the folder that goes too deep, read the hint, then choose the right one.
 H Your real path may include OneDrive or a user name. It only has to match the place you chose.
 
-[pick] 5 45 sheet do art=field2 shot=b3 links=setup
+[pick] 5 45 sheet do art=field2 shot=b8 links=setup
 T 回到 Zotero，先點 Hsu
 W Zotero 的文章清單
 B 換回 Zotero。|關掉 PDF 分頁，或點最左邊「我的文獻庫」的分頁。|點 Hsu 這一筆。
@@ -491,17 +491,17 @@ A Go back to the list and select Hsu. Check that everyone has the same one.
 [wizard] 5 75 sheet do art=link0 shot=d2 links=setup
 T 打開 ZotMax 設定精靈
 W Zotero 的文章清單
-B 按清單上方、「新增筆記」右邊的 ZotMax 按鈕。|選單往下找，選「設定精靈…」。
+B 按清單上方、「新增筆記」右邊的 ZotMax 按鈕。|選單拉到最下面，選「設定精靈…」。
 S 跳出「ZotMax 設定精靈」，上面寫第 1 步，共 5 步。
-N 找不到按鈕，按 Ctrl＋Shift＋P（Mac 是 ⇧⌘P），輸入「設定精靈」。還是沒有，回第 {ready} 頁看開關。
+N 看不到最下面，滑鼠停在選單上往下捲。找不到按鈕，按 Ctrl＋Shift＋P（Mac 是 ⇧⌘P），輸入「設定精靈」。還是沒有，回第 {ready} 頁看開關。
 K 剛才跳出來被我們關掉的視窗，現在把它打開。文章清單上面有一排按鈕，「新增筆記」右邊那個就是 ZotMax。按下去選單很長，今天只要找「設定精靈」。以後想改設定，也是從這裡進來。
 A 指按鈕位置，打開精靈。等大家都看到「第 1 步，共 5 步」。
 --
 T Open ZotMax Setup
 W The list in Zotero
-B Choose the ZotMax button above the list, to the right of New Note.|Go down the menu and choose Setup Wizard…
+B Choose the ZotMax button above the list, to the right of New Note.|Go to the bottom of the menu and choose Setup Wizard…
 S A window called ZotMax Setup, showing Step 1 of 5.
-N No button? Press Ctrl+Shift+P (⇧⌘P on a Mac) and type setup. Still nothing? Check the switch on slide {ready}.
+N Can’t see the bottom? Scroll inside the menu. No button? Press Ctrl+Shift+P (⇧⌘P on a Mac) and type setup. Still nothing? Check the switch on slide {ready}.
 K We closed this window earlier. Now we open it. Above the list of papers is a row of buttons, and ZotMax sits to the right of New Note. The menu is long. All we want is Setup Wizard. You can come back here later to change your settings.
 A Point to the button and open the setup. Wait until everyone sees Step 1 of 5.
 
@@ -553,7 +553,7 @@ T Select the Research Notes folder
 W The folder window
 B Choose Documents on the left.|Click Research Notes once. Don’t go inside it.|Choose Select Folder.
 S Setup shows the folder you chose.
-N If your vault is on the Desktop, choose Desktop on the left instead.
+N If your vault is on the Desktop, choose Desktop on the left instead. The buttons in this picture are from a Chinese version of Windows. Yours are in the same places.
 K If you created it in Documents, choose Documents. Click Research Notes once and stop there. The button may say Select Folder or Open, depending on your computer.
 A Stop at the Research Notes level. Walk around and check what people chose.
 H A wrong choice is easy to fix. Choose “Choose Folder…” again.
@@ -597,19 +597,19 @@ T 第 4 步，看清楚篇名再同步
 W 設定精靈，第 4 步
 B 看「你選取的」後面，篇名是不是 Effectiveness 開頭。|按「同步這一篇」。
 S 等一下，下面出現「已寫入 Obsidian」。
-N 寫的是別篇，到清單點 Hsu，再回精靈按「改用目前選取的文獻」。
+N 精靈不見了，是被 Zotero 蓋住，從下面的工作列點回來。寫的是別篇，到清單點 Hsu，再回精靈按「改用目前選取的文獻」。
 K 停一下，先看是哪一篇。這裡只寫篇名，不會寫 Hsu。看到 Effectiveness of Individual-Based 開頭的，就是我們這一篇，再按「同步這一篇」。如果是別篇，精靈可以先放著，到後面的清單點 Hsu，再回來按「改用目前選取的文獻」。按下同步，ZotMax 就把書目、你畫的那句、你寫的「瑜伽」，寫成一則筆記。這裡不會呼叫 AI。
 A 讓大家先念出篇名再按。等多數人看到「已寫入 Obsidian」。
-H 同步失敗就把訊息念給我聽。多半是資料夾選錯，按「上一步」重選。
+H 按完看不到精靈，它只是被 Zotero 蓋住，從工作列切回來。同步失敗就把訊息念給我聽，多半是資料夾選錯，按「上一步」重選。
 --
 T Step 4: check the title, then sync
 W ZotMax Setup, step 4
 B Check that the title after “Selected” starts with Effectiveness.|Choose “Sync This Paper.”
 S After a moment, “Written to Obsidian” appears below.
-N If it names another paper, select Hsu in the list, come back and choose “Use the Item Selected Now.”
+N Setup gone? It is behind Zotero. Bring it back from the taskbar. If it names another paper, select Hsu in the list, come back and choose “Use the Item Selected Now.”
 K Stop and read which paper it is. You only see the title here, not the name Hsu. If it starts with Effectiveness of Individual-Based, choose Sync This Paper. If not, select Hsu in the list behind this window, come back and choose Use the Item Selected Now. ZotMax then writes the reference, your highlighted sentence and your comment into one note. No AI is called.
 A Ask people to read the title before they press. Wait until most see “Written to Obsidian.”
-H If it fails, read the message aloud. Usually the folder is wrong. Go Back and choose it again.
+H If setup disappears after you press the button, it is only behind Zotero. Bring it back from the taskbar. If the sync fails, read the message aloud. Usually the folder is wrong. Go Back and choose it again.
 
 [written] 5 45 sheet do art=link2 shot=d8 links=setup
 T 筆記寫進筆記庫了
@@ -676,21 +676,21 @@ K Now let’s look at the result. A folder called Zotero has appeared on the lef
 A Open the folders one by one and choose the Hsu note.
 
 [line] 6 100 sheet do art=field1 shot=e3 links=read
-T 點頁碼，回到 PDF 那一行
+T 點 p. 開頭的藍字，回到 PDF
 W Obsidian
-B 「我的劃線」有兩個。往下捲，點下面那個，它會展開。|找到黃色那句和「瑜伽」。|點後面的 p. 1。
+B 往下捲，點開下面那個「我的劃線」。|黃色句子下面，就是你寫的「瑜伽」。|點句子後面 p. 開頭的藍字。
 S 跳回 Zotero，停在你畫的那一句。
-N 第一次會問要不要用 Zotero 打開，按同意。筆記裡沒有畫線，回第 {mark} 頁看線是不是畫在 Zotero 裡，再同步一次。
-K 先注意，「我的劃線」有兩個。上面那個是摘要，句子太長會被截短。下面那個收起來的，點開才有整句和你寫的「瑜伽」。中間有一張「下一步」，會叫你產生 AI 筆記，今天不用理它。接著看三件事。那句英文有沒有過來，你寫的「瑜伽」有沒有過來，點 p. 1 能不能回到那一行。三個都有，你就成功了。網路上看到別人的筆記有 AI 寫的重點，你的沒有，那是因為我們今天沒用 AI。
-A 點 p. 1，讓大家看畫面跳回 PDF。
+N 第一次會問要不要用 Zotero 打開，按同意。p. 後面有時沒有數字，照樣可以點。筆記裡沒有畫線，回第 {mark} 頁看線是不是畫在 Zotero 裡，再同步一次。
+K 先注意，「我的劃線」有兩個。上面那個是摘要，句子太長會被截短。下面那個收起來的，點開才有整句和你寫的「瑜伽」。中間有一張「下一步」，會叫你產生 AI 筆記，今天不用理它。接著看三件事。那句英文有沒有過來，你寫的「瑜伽」有沒有過來，點後面 p. 開頭的藍字能不能回到那一行。三個都有，你就成功了。p. 後面有時候是一條橫線，不是數字，因為這份 PDF 沒有標頁碼，點下去一樣會到。英文少了一兩個字母也沒關係，那是 PDF 複製文字時掉的，要引用請以原文為準。網路上看到別人的筆記有 AI 寫的重點，你的沒有，那是因為我們今天沒用 AI。
+A 點 p. 開頭的藍字，讓大家看畫面跳回 PDF。
 --
-T Use the page link to go back to the PDF
+T Use the blue p. link to go back to the PDF
 W Obsidian
-B There are two boxes called 我的劃線 (my highlights). Scroll down and click the lower one to open it.|Find the yellow sentence and your comment.|Choose p. 1 beside it.
+B Scroll down and open the lower box called 我的劃線 (my highlights).|Your comment is below the yellow sentence.|Choose the blue link starting with p. after the sentence.
 S Zotero comes forward and stops at the sentence you highlighted.
 N The first time, agree to open Zotero. No highlight? Check on slide {mark} that you marked it inside Zotero, then sync again.
-K Notice that two boxes have the same name. The upper one is a summary and cuts long sentences short. The lower one is folded. Open it to see the whole sentence and your comment. A card between them, 下一步 (next step), suggests making an AI note. Ignore it today. Now check three things. Did the sentence arrive? Did your comment arrive? Does p. 1 take you back to that line? If all three work, you’ve done it. Other people’s notes may include a summary written by AI. Yours doesn’t, because we didn’t use AI today.
-A Choose p. 1 and let everyone watch the PDF come back.
+K Notice that two boxes have the same name. The upper one is a summary and cuts long sentences short. The lower one is folded. Open it to see the whole sentence and your comment. A card between them, 下一步 (next step), suggests making an AI note. Ignore it today. Now check three things. Did the sentence arrive? Did your comment arrive? Does the blue p. link take you back to that line? If all three work, you’ve done it. You may see a dash after p. instead of a number, because this PDF has no page labels. The link still works. A letter or two may be missing from the sentence. That happens when text is copied from a PDF, so quote from the original. Other people’s notes may include a summary written by AI. Yours doesn’t, because we didn’t use AI today.
+A Choose the blue p. link and let everyone watch the PDF come back.
 
 [question] 6 150 lab play art=writing2 links=paper
 T 讀到這句，~你想問什麼？
@@ -724,10 +724,10 @@ K From now on, write here. The web page was only practice. ZotMax looks after th
 A Scroll down, paste the question and type #yoga.
 H If your programs aren’t installed, download the practice note and take it home.
 
-[again] 6 90 sheet do art=lab3 shot=b6 links=pdf
+[again] 6 90 sheet do art=lab3 shot=b9 links=pdf
 T 回 PDF，再多畫一句
 W Zotero 的 PDF
-B 換回 Zotero，打開 Hsu 的 PDF。|在摘要再選一句你在意的。|按黃色。
+B 換回 Zotero，打開 Hsu 的 PDF。|在摘要再選一句你在意的，做法跟圖上一樣。|按黃色。
 S 左邊的欄位變成兩條。
 N 畫完沒有出現在左邊，看看是不是只選了字，還沒按顏色。
 K 讀文章不會只讀一次。這次多畫一句，隨便哪一句都可以，我想讓你看兩件事。新的線會不會進來？你剛才寫的問題會不會不見？
@@ -735,7 +735,7 @@ A 自己也多畫一句。只求快，不用寫註解。
 --
 T Go back to the PDF and highlight one more
 W The PDF in Zotero
-B Switch to Zotero and open the Hsu PDF.|Select another sentence in the abstract that interests you.|Choose yellow.
+B Switch to Zotero and open the Hsu PDF.|Select another sentence in the abstract, the same way as in the picture.|Choose yellow.
 S The left panel now shows two items.
 N Nothing new on the left? You may have selected the text without choosing a color.
 K Nobody reads a paper only once. Highlight one more sentence. Any sentence will do. I want you to see two things. Does the new one arrive? Is your question still there?
@@ -744,35 +744,35 @@ A Highlight another sentence yourself. Skip the comment this time.
 [resync] 6 150 sheet do art=link3 shot=e1 links=read
 T 再同步一次，選「不呼叫 AI」
 W Zotero 的文章清單
-B 按最左邊「我的文獻庫」的分頁，回到清單，點 Hsu。|按上方的 ZotMax 按鈕，在「5 閱讀與評讀」找到「AI 筆記」。|選「同步但不呼叫 AI」。
+B 按最左邊「我的文獻庫」的分頁，回到清單，點 Hsu。|按上方的 ZotMax 按鈕。|往下找到「AI 筆記」，滑鼠停在上面。|選「同步但不呼叫 AI（沿用既有 AI 筆記）」。
 S 畫面角落跳出同步的訊息，跑完就好了。
-N 找不到，按 Ctrl＋Shift＋P（Mac 是 ⇧⌘P），輸入「不呼叫 AI」。
-K 以後同步都用這個方法，不用再開精靈。選單的名字叫「AI 筆記」，看起來怪怪的。選裡面的「同步但不呼叫 AI」，就不會用到 AI。旁邊還有一個「同步（沒有 AI 筆記才產生）」，那個會去叫 AI，今天不要按。
+N 「AI 筆記」正上方的「同步（沒有 AI 筆記才產生）」不要按。找不到，按 Ctrl＋Shift＋P（Mac 是 ⇧⌘P），輸入「不呼叫 AI」。
+K 以後同步都用這個方法，不用再開精靈。選單的名字叫「AI 筆記」，看起來怪怪的。選裡面的「同步但不呼叫 AI」，就不會用到 AI。它的正上方還有一個「同步（沒有 AI 筆記才產生）」，那個會去叫 AI，今天不要按。
 A 慢慢走一次選單，每一層停一下。
 H 按到別的同步也不用緊張。今天沒有設定金鑰。
 --
 T Sync again and choose Without AI
 W The list in Zotero
-B Choose the My Library tab on the far left to get back to the list, then select Hsu.|Choose the ZotMax button. Under “5 Reading and appraisal,” find “AI notes.”|Choose “Sync Without AI.”
+B Choose the My Library tab on the far left, then select Hsu.|Choose the ZotMax button above the list.|Go down to “AI notes.”|Choose “Sync Without AI (reuse existing AI note).”
 S A sync message appears in the corner. Wait for it to finish.
-N Can’t find it? Press Ctrl+Shift+P (⇧⌘P on a Mac) and type without AI.
-K From now on, sync this way. You don’t need the setup window. The menu is called AI notes, which looks odd. If you choose Sync Without AI inside it, no AI is used. Another command nearby creates an AI note when there isn’t one. Leave that one alone today.
+N Skip the Sync command just above AI notes. Can’t find it? Press Ctrl+Shift+P (⇧⌘P on a Mac) and type without AI.
+K From now on, sync this way. You don’t need the setup window. The menu is called AI notes, which looks odd. If you choose Sync Without AI inside it, no AI is used. The command just above it creates an AI note when there isn’t one. Leave that one alone today.
 A Go through the menu slowly and stop at each level.
 H If someone chose the other sync, don’t worry. No key has been set up today.
 
 [kept] 6 100 sheet do art=return1 shot=e5 links=read
 T 新的線進來，自己的話還在
 W Obsidian，Hsu 那則筆記
-B 換到 Obsidian，看「我的劃線」後面的數字。|再捲到「我的筆記」。
-S 劃線變成 2 條，你的問題一個字都沒少。
+B 換到 Obsidian，看「我的劃線」後面的數字，變成 2。|往下看到剛才多畫的那一句。|再捲到最下面的「我的筆記」。
+S 兩條畫線都在，你的問題一個字都沒少。
 N 還是只有 1 條，確認剛才點的是 Hsu，再照第 {resync} 頁同步一次。
 K 看上面，數字從一變成二。看下面，你的問題還在。以後可以放心，讀到哪裡就畫到哪裡，同步幾次都沒關係。只要記得，自己的話寫在「我的筆記」下面。
 A 先看上面，再看下面，請大家確認自己的問題還在。
 --
 T The new line is in and your words are still there
 W The Hsu note in Obsidian
-B Switch to Obsidian and look at the number after 我的劃線 (my highlights).|Then scroll to 我的筆記 (my notes).
-S There are now 2 highlights, and your question hasn’t changed.
+B Switch to Obsidian. The number after 我的劃線 (my highlights) is now 2.|Below it is the sentence you just added.|Then scroll down to 我的筆記 (my notes).
+S Both highlights are there, and your question hasn’t changed.
 N Still one? Check that Hsu was selected and sync again as on slide {resync}.
 K At the top, the number has gone from one to two. At the bottom, your question is still there. So you can highlight as you read and sync as often as you like. Just keep your own words under 我的筆記, my notes.
 A Show the top, then the bottom. Ask everyone to check their own question.
@@ -783,7 +783,7 @@ W Obsidian
 B 按左上角的放大鏡。|輸入「瑜伽」。|點 Hsu 那一筆。
 S 打開就是你的筆記，問題和頁碼都在。
 N 找不到放大鏡，按 Ctrl＋Shift＋F（Mac 是 ⇧⌘F）。搜不到，回 Zotero 看註解有沒有打「瑜伽」。
-K 回到一開始的問題。現在假裝過了一個月，篇名忘了，作者也忘了，只剩「瑜伽」。按放大鏡，輸入這兩個字。找到了。點進去，先看到自己當時想問什麼，再點 p. 1 回到英文原文。這次不用重搜資料庫。
+K 回到一開始的問題。現在假裝過了一個月，篇名忘了，作者也忘了，只剩「瑜伽」。按放大鏡，輸入這兩個字。找到了。點進去，先看到自己當時想問什麼，再點 p. 開頭的藍字，回到英文原文。這次不用重搜資料庫。
 A 請大家自己搜尋一次。找到的人換一個自己的詞再試試。
 --
 T A month later, all you remember is yoga
@@ -791,7 +791,7 @@ W Obsidian
 B Choose the magnifying glass at the top left.|Type yoga, or the word you wrote.|Choose the Hsu note that doesn’t end in 全文.
 S Your note opens, with the question and the page link.
 N No magnifying glass? Press Ctrl+Shift+F (⇧⌘F on a Mac). No result? Check your comment in Zotero.
-K Back to where we started. Imagine a month has gone by. You’ve lost the title and the author. Only yoga is left. Choose the magnifying glass and type it. There it is. First you see what you wanted to ask, then p. 1 takes you back to the sentence. No need to search the database again.
+K Back to where we started. Imagine a month has gone by. You’ve lost the title and the author. Only yoga is left. Choose the magnifying glass and type it. There it is. First you see what you wanted to ask, then the blue p. link takes you back to the sentence. No need to search the database again.
 A Ask everyone to search. If they find it, let them try another word of their own.
 
 [end] 6 120 hero story art=lab5 links=paper,doi

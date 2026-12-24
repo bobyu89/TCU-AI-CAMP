@@ -130,16 +130,17 @@ Open your browser and go to the Zotero download page. It recognizes Windows or M
 
 **Look at**　Zotero
 
-1. Double-click the Zotero icon to open it.
-2. Look at the left, the middle and the right.
+1. Double-click the Zotero icon. My Library is on the left.
+2. The middle lists the papers you save.
+3. The right shows details of the selected paper.
 
 The first time you open it, the middle is empty, and that’s right. Choose a place on the left, a paper in the middle and read the details on the right. The paper we add later will show up in the middle.
 
-**Expect to see**　My Library is on the left, the list of papers is in the middle and details of the selected paper are on the right. An empty middle is normal.
+**Expect to see**　You can see all three areas. The middle is empty for now, and that’s normal.
 
 **Show the class**　Circle each of the three areas with the mouse.
 
-**If someone gets stuck**　Close any welcome page or sign-in prompt. You don’t need an account today.
+**If someone gets stuck**　Close any welcome page, “upgraded to Zotero 11” message or sign-in prompt. You don’t need an account today.
 
 [Zotero guide](https://www.zotero.org/support/quick_start_guide)
 
@@ -222,7 +223,7 @@ There’s a small gear at the top right. Open it and choose Install Plugin From 
 2. Choose the .xpi file starting with zotero-bridge.
 3. Choose Open.
 
-The file is most likely in Downloads. Select it and choose Open. If Zotero asks whether to install it, agree.
+The file is most likely in Downloads. Select it and choose Open. The window in this picture is from a Chinese version of Windows. Yours will be in your own language, with the buttons in the same places. If Zotero asks whether to install it, agree.
 
 **Expect to see**　The window closes and you’re back at the plugin list. If it asks, agree to install.
 
@@ -272,8 +273,7 @@ Everything is installed, so let’s bring in today’s paper. Choose My Library 
 **Look at**　The small box in Zotero
 
 1. Choose “Copy DOI” below.
-2. Go back to Zotero and paste it in the box.
-3. Press Enter.
+2. Go back to Zotero, paste it in the box and press Enter.
 
 A DOI is like an ID number for a paper. Copy it from the slide, paste it into the box in Zotero and press Enter. Zotero fetches the title, the authors and the year. The title is long, so from now on I just call it Hsu, after the first author. Paste it once. Twice gives you two records.
 
@@ -290,11 +290,12 @@ A DOI is like an ID number for a paper. Copy it from the slide, paste it into th
 **Look at**　Zotero
 
 1. Select Hsu in the middle list.
-2. Look at the details on the right.
+2. On the right, the first author is Hsu.
+3. Further down, the date starts with 2024.
 
 Select Hsu, and the right side shows its details. Check three things. The author is Hsu, the year is 2024 and the title says Nurse Burnout. This is a review that brings together other reviews. You may see a yellow bar about backing up with Zotero syncing. That is Zotero’s own online backup, not the sync we do later, so close it for today.
 
-**Expect to see**　The first author is Hsu, the date is 2024 and the title includes Nurse Burnout.
+**Expect to see**　If all three match, you have the right paper. Nurse Burnout is in the title at the top.
 
 **Show the class**　Read the three items aloud while everyone checks their own screen.
 
@@ -302,17 +303,17 @@ Select Hsu, and the right side shows its details. Check three things. The author
 
 [Full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC11918503/)
 
-## 22　Put the PDF under Hsu　20:20 – 22:05
+## 22　Check that the PDF came with it　20:20 – 22:05
 
 **Look at**　Zotero
 
-1. Open the small arrow beside Hsu. Is there a PDF?
+1. Open the small arrow beside Hsu. “Full Text” is the PDF. If it’s there, you’re done.
 2. If not, right-click Hsu and choose Find Full Text.
 3. Still none? Choose “Get the PDF,” download it from that page and drop it on Hsu.
 
-On some computers the PDF arrives with the DOI. On others you only get the reference. Open the arrow and look. If it’s missing, ask Zotero to find it. If that fails, the paper is open access, so download it from the web page and drop the file on Hsu. We highlight in this PDF, so we wait for everyone here.
+For most of you, the PDF arrives about ten seconds after the DOI. Open the arrow. If you see Full Text, take a short break. If it’s missing, ask Zotero to find it. If that fails, the paper is open access, so download it from the web page and drop the file on Hsu. We highlight in this PDF, so we wait for everyone here.
 
-**Expect to see**　A PDF icon on the line under Hsu.
+**Expect to see**　A line called Full Text under Hsu, with a red PDF icon.
 
 **Show the class**　Show all three ways. Move on when most people can see the PDF.
 
@@ -324,13 +325,14 @@ On some computers the PDF arrives with the DOI. On others you only get the refer
 
 **Look at**　The PDF in Zotero
 
-1. Double-click the PDF under Hsu. It opens inside Zotero.
-2. Press Ctrl and F (⌘ and F on a Mac).
+1. Double-click Full Text under Hsu. The PDF opens inside Zotero.
+2. Choose the magnifying glass at the top right.
 3. Type yoga and press Enter.
+4. Find the marked yoga in the abstract.
 
-Open the file from inside Zotero. Otherwise ZotMax can’t read your highlight. Press Ctrl and F and type yoga. The first one is in the Results part of the abstract. It’s the sentence we practised with.
+Open the file from inside Zotero. Otherwise ZotMax can’t read your highlight. Choose the magnifying glass at the top right and type yoga. The first one is in the Results part of the abstract. It’s the sentence we practised with.
 
-**Expect to see**　You land on page 1, in the abstract, with yoga marked.
+**Expect to see**　You are on page 1, in the abstract. The first yoga is in the sentence we practised with.
 
 **Show the class**　Search once and stop on that sentence.
 
@@ -359,17 +361,16 @@ Hold the mouse button at “The interventions” and drag to “education.” Le
 
 **Look at**　The PDF in Zotero
 
-1. Click the new item in the left panel.
-2. Choose Add comment.
-3. Type yoga, or any word you would search for later.
+1. Click the yellow highlight. A small box opens beside it.
+2. Type yoga in the box, or any word you would search for later.
 
 This is what solves the problem we started with. I write down the word I’ll remember in a month. My own comments are in Chinese because that’s how I remember things. Use whatever language you’d search in. This word travels to the note along with the highlight.
 
-**Expect to see**　Your word appears under the highlight. It saves by itself.
+**Expect to see**　Your word stays in the box. It saves by itself.
 
-**Show the class**　Type the comment and point to the left panel. People who finish can help a neighbour.
+**Show the class**　Click the highlight, type the comment and show the box. People who finish can help a neighbour.
 
-**If someone gets stuck**　No panel on the left? Open the sidebar with the button at the top left of the PDF.
+**If someone gets stuck**　If the box disappears, click the highlight again. Or use the item in the left panel and choose Add comment.
 
 [PDF reader](https://www.zotero.org/support/pdf_reader)
 
@@ -381,13 +382,13 @@ This is what solves the problem we started with. I write down the word I’ll re
 2. Find “Create new vault.”
 3. Choose Create.
 
-The paper is marked. Now we need somewhere to put the note. Switch to Obsidian and create a new vault. Leave your old one alone, so practice doesn’t get mixed with your real notes.
+The paper is marked. Now we need somewhere to put the note. Switch to Obsidian. Leave the big Quick start button alone, because it picks a place for you. Use Create in the row called Create new vault, so you decide where it goes. Leave any old vault closed too, so practice doesn’t get mixed with your real notes.
 
 **Expect to see**　A screen asking for a name and a location.
 
 **Show the class**　Point to the button in the “Create new vault” row.
 
-**If someone gets stuck**　Already using Obsidian? Click the vault name at the lower left, choose Manage vaults and make a separate one for practice.
+**If someone gets stuck**　Don’t choose the large Quick start button. Already using Obsidian? Click the vault name at the lower left, choose Manage vaults and make a separate one for practice.
 
 [Obsidian Help](https://help.obsidian.md/)
 
@@ -405,7 +406,7 @@ Type Research Notes and choose Documents. Desktop is fine too. Just remember whe
 
 **Show the class**　Type the name and choose the location. Remind people to note where it is.
 
-**If someone gets stuck**　If it says the folder exists, use another name, such as Research Notes 2.
+**If someone gets stuck**　If it says the folder exists, use another name, such as Research Notes 2. A warning about a file sync service means Documents is in OneDrive. For practice, just continue.
 
 [Obsidian Help](https://help.obsidian.md/)
 
@@ -458,7 +459,7 @@ Why select Hsu first? Because the setup window tries out the paper you selected.
 **Look at**　The list in Zotero
 
 1. Choose the ZotMax button above the list, to the right of New Note.
-2. Go down the menu and choose Setup Wizard…
+2. Go to the bottom of the menu and choose Setup Wizard…
 
 We closed this window earlier. Now we open it. Above the list of papers is a row of buttons, and ZotMax sits to the right of New Note. The menu is long. All we want is Setup Wizard. You can come back here later to change your settings.
 
@@ -466,7 +467,7 @@ We closed this window earlier. Now we open it. Above the list of papers is a row
 
 **Show the class**　Point to the button and open the setup. Wait until everyone sees Step 1 of 5.
 
-**If someone gets stuck**　No button? Press Ctrl+Shift+P (⇧⌘P on a Mac) and type setup. Still nothing? Check the switch on slide 18.
+**If someone gets stuck**　Can’t see the bottom? Scroll inside the menu. No button? Press Ctrl+Shift+P (⇧⌘P on a Mac) and type setup. Still nothing? Check the switch on slide 18.
 
 [Setup guide](https://github.com/bobyu89/ZotMax/blob/main/docs/guide/setup.md)
 
@@ -569,7 +570,7 @@ Stop and read which paper it is. You only see the title here, not the name Hsu. 
 
 **Show the class**　Ask people to read the title before they press. Wait until most see “Written to Obsidian.”
 
-**If someone gets stuck**　If it fails, read the message aloud. Usually the folder is wrong. Go Back and choose it again.
+**If someone gets stuck**　If setup disappears after you press the button, it is only behind Zotero. Bring it back from the taskbar. If the sync fails, read the message aloud. Usually the folder is wrong. Go Back and choose it again.
 
 [Setup guide](https://github.com/bobyu89/ZotMax/blob/main/docs/guide/setup.md)　[Reading guide](https://github.com/bobyu89/ZotMax/blob/main/docs/guide/5-read.md)
 
@@ -635,19 +636,19 @@ Now let’s look at the result. A folder called Zotero has appeared on the left.
 
 [Reading guide](https://github.com/bobyu89/ZotMax/blob/main/docs/guide/5-read.md)
 
-## 42　Use the page link to go back to the PDF　43:10 – 44:50
+## 42　Use the blue p. link to go back to the PDF　43:10 – 44:50
 
 **Look at**　Obsidian
 
-1. There are two boxes called 我的劃線 (my highlights). Scroll down and click the lower one to open it.
-2. Find the yellow sentence and your comment.
-3. Choose p. 1 beside it.
+1. Scroll down and open the lower box called 我的劃線 (my highlights).
+2. Your comment is below the yellow sentence.
+3. Choose the blue link starting with p. after the sentence.
 
-Notice that two boxes have the same name. The upper one is a summary and cuts long sentences short. The lower one is folded. Open it to see the whole sentence and your comment. A card between them, 下一步 (next step), suggests making an AI note. Ignore it today. Now check three things. Did the sentence arrive? Did your comment arrive? Does p. 1 take you back to that line? If all three work, you’ve done it. Other people’s notes may include a summary written by AI. Yours doesn’t, because we didn’t use AI today.
+Notice that two boxes have the same name. The upper one is a summary and cuts long sentences short. The lower one is folded. Open it to see the whole sentence and your comment. A card between them, 下一步 (next step), suggests making an AI note. Ignore it today. Now check three things. Did the sentence arrive? Did your comment arrive? Does the blue p. link take you back to that line? If all three work, you’ve done it. You may see a dash after p. instead of a number, because this PDF has no page labels. The link still works. A letter or two may be missing from the sentence. That happens when text is copied from a PDF, so quote from the original. Other people’s notes may include a summary written by AI. Yours doesn’t, because we didn’t use AI today.
 
 **Expect to see**　Zotero comes forward and stops at the sentence you highlighted.
 
-**Show the class**　Choose p. 1 and let everyone watch the PDF come back.
+**Show the class**　Choose the blue p. link and let everyone watch the PDF come back.
 
 **If someone gets stuck**　The first time, agree to open Zotero. No highlight? Check on slide 24 that you marked it inside Zotero, then sync again.
 
@@ -686,7 +687,7 @@ From now on, write here. The web page was only practice. ZotMax looks after the 
 **Look at**　The PDF in Zotero
 
 1. Switch to Zotero and open the Hsu PDF.
-2. Select another sentence in the abstract that interests you.
+2. Select another sentence in the abstract, the same way as in the picture.
 3. Choose yellow.
 
 Nobody reads a paper only once. Highlight one more sentence. Any sentence will do. I want you to see two things. Does the new one arrive? Is your question still there?
@@ -703,11 +704,12 @@ Nobody reads a paper only once. Highlight one more sentence. Any sentence will d
 
 **Look at**　The list in Zotero
 
-1. Choose the My Library tab on the far left to get back to the list, then select Hsu.
-2. Choose the ZotMax button. Under “5 Reading and appraisal,” find “AI notes.”
-3. Choose “Sync Without AI.”
+1. Choose the My Library tab on the far left, then select Hsu.
+2. Choose the ZotMax button above the list.
+3. Go down to “AI notes.”
+4. Choose “Sync Without AI (reuse existing AI note).”
 
-From now on, sync this way. You don’t need the setup window. The menu is called AI notes, which looks odd. If you choose Sync Without AI inside it, no AI is used. Another command nearby creates an AI note when there isn’t one. Leave that one alone today.
+From now on, sync this way. You don’t need the setup window. The menu is called AI notes, which looks odd. If you choose Sync Without AI inside it, no AI is used. The command just above it creates an AI note when there isn’t one. Leave that one alone today.
 
 **Expect to see**　A sync message appears in the corner. Wait for it to finish.
 
@@ -721,12 +723,13 @@ From now on, sync this way. You don’t need the setup window. The menu is calle
 
 **Look at**　The Hsu note in Obsidian
 
-1. Switch to Obsidian and look at the number after 我的劃線 (my highlights).
-2. Then scroll to 我的筆記 (my notes).
+1. Switch to Obsidian. The number after 我的劃線 (my highlights) is now 2.
+2. Below it is the sentence you just added.
+3. Then scroll down to 我的筆記 (my notes).
 
 At the top, the number has gone from one to two. At the bottom, your question is still there. So you can highlight as you read and sync as often as you like. Just keep your own words under 我的筆記, my notes.
 
-**Expect to see**　There are now 2 highlights, and your question hasn’t changed.
+**Expect to see**　Both highlights are there, and your question hasn’t changed.
 
 **Show the class**　Show the top, then the bottom. Ask everyone to check their own question.
 
@@ -742,7 +745,7 @@ At the top, the number has gone from one to two. At the bottom, your question is
 2. Type yoga, or the word you wrote.
 3. Choose the Hsu note that doesn’t end in 全文.
 
-Back to where we started. Imagine a month has gone by. You’ve lost the title and the author. Only yoga is left. Choose the magnifying glass and type it. There it is. First you see what you wanted to ask, then p. 1 takes you back to the sentence. No need to search the database again.
+Back to where we started. Imagine a month has gone by. You’ve lost the title and the author. Only yoga is left. Choose the magnifying glass and type it. There it is. First you see what you wanted to ask, then the blue p. link takes you back to the sentence. No need to search the database again.
 
 **Expect to see**　Your note opens, with the question and the page link.
 
