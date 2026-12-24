@@ -10,7 +10,7 @@ const path = require("node:path");
 const { PDFDocument } = require("pdf-lib");
 const PptxGenJS = require("pptxgenjs");
 const { withSite } = require("./browser.cjs");
-const { units } = require("./catalog.cjs");
+const { courses, units } = require("./catalog.cjs");
 
 const only = process.argv[2];
 const printStyle = `
@@ -90,7 +90,7 @@ async function print(page, key, count) {
   await page.emulateMedia({media:"print"});
   await settle(page);
   const issues = await page.evaluate(key => {
-    const elements = document.querySelectorAll(key === "talk" ? "article" : ".sheet");
+    const elements = document.querySelectorAll(".sheet");
     return [...elements].flatMap((sheet,index) => {
       const bottom = sheet.getBoundingClientRect().bottom;
       const footer = sheet.querySelector("footer,.foot");
@@ -174,12 +174,18 @@ withSite(async (browser, root) => {
       const errors = [];
       page.on("pageerror",error => errors.push(error.message));
       await page.goto(url.href,{waitUntil:"load"});
+      if (key === "talk") {
+        await require("./export-forest.cjs")(page,{title:courses.literature.title[+en],out});
+        if (errors.length) throw new Error(title + " " + errors.join(", "));
+        await page.close();
+        continue;
+      }
       const pptx = unit.ppt ? new PptxGenJS() : null;
       if (pptx) {
         pptx.layout = "LAYOUT_WIDE";
         pptx.title = title;
       }
-      const bytes = ["talk","handout"].includes(key)
+      const bytes = key === "handout"
         ? await print(page,key,count)
         : await deck(page,key,unit,title,pptx);
       if (errors.length) throw new Error(title + " " + errors.join(", "));

@@ -11,7 +11,8 @@ async function inspect({key,width}) {
   const problems = [];
   const slides = document.querySelectorAll(talk ? "article" : ".slide");
   const count = TCU.material.pages;
-  if (!native && slides.length !== count) problems.push("page count " + slides.length);
+  const available = talk ? pages.length : slides.length;
+  if (!native && available !== count) problems.push("page count " + available);
   const rect = node => node.getBoundingClientRect();
   const shown = node => node && rect(node).width && node.checkVisibility({visibilityProperty:true});
   const overlap = (a,b) => a.left < b.right - 1 && a.top < b.bottom - 1 && a.right > b.left + 1 && a.bottom > b.top + 1;
@@ -22,14 +23,17 @@ async function inspect({key,width}) {
   const label = el => (el.id || el.classList[0] || el.tagName) + "(" + el.textContent.trim().slice(0,18) + ")";
   const tools = [...document.querySelectorAll("#tcu-tools,.parts,.hud,.nav,#school .mast,#trail,#shell header,#shell footer,main nav")];
   for (let n=1; n<=count; n++) {
-    if (native) TcuClass.go(n);
-    else if (n>1 && !(stars && mobile)) document.querySelector(talk ? "#next" : "[data-next]").click();
+    if (talk) {
+      window.go(n);
+      await Promise.all(Array.from(document.images,i=>i.decode()));
+    } else if (native) TcuClass.go(n);
+    else if (n>1 && !(stars && mobile)) document.querySelector("[data-next]").click();
     await Promise.resolve();
-    const page = native ? document.querySelector(["slides","studio"].includes(key) ? "#book" : "#view") : slides[n-1];
+    const page = talk ? document.querySelector("article.active") : native ? document.querySelector(["slides","studio"].includes(key) ? "#book" : "#view") : slides[n-1];
     if (!page || !shown(page)) { problems.push(n+" missing"); continue; }
     await document.fonts.ready;
     const hits = [];
-    const controls = tools.filter(shown);
+    const controls = (talk ? [...document.querySelectorAll("#tcu-tools")] : tools).filter(shown);
     if (!(stars && mobile) && TCU.page !== n) hits.push("tracked " + TCU.page);
     const dx = document.documentElement.scrollWidth - innerWidth;
     const dy = document.documentElement.scrollHeight - innerHeight;

@@ -1,0 +1,65 @@
+一篇文章，三個工具　／　One Paper, Three Tools
+游明勳 Bob Yu　·　慈濟大學 Tzu Chi University　·　60 分鐘　·　48 頁
+
+【先從這裡開始】
+先解壓縮整個 Forest-Workshop 資料夾，再用瀏覽器開啟 index.html。選中文或英文即可開始。
+若只需要一個離線檔，請帶走 slides/index.html（中文）或 slides/en.html（英文）。
+兩份 HTML 都內含插圖、軟體操作圖、練習包及中英文講稿。練習可離線進行，外部網站、軟體下載和公開文章需要網路。
+
+【上台前】
+1. 電腦接上投影機，選「延伸顯示」。用瀏覽器開啟簡報，按 P 另開講者視窗。把主畫面移到投影幕，講者視窗留在自己電腦。若快顯視窗受阻，可以用 Word 或 PDF 講稿。
+2. 按 F 全螢幕、M 選頁、G 看森林地圖。用左右鍵翻頁。講者視窗可以開始或暫停計時。問號按鈕提供這一頁的協助。
+3. 課前準備 Zotero 10、Obsidian、ZotMax 的 .xpi、公開文章的 PDF 和練習包。網路不穩時先用 HTML 模擬，再回桌面軟體實作。
+4. TCU-Script.docx 可以編輯。TCU-Script.pdf 每頁對應一張投影片。TCU-Script.md 開頭有時間表。PowerPoint 的備忘稿也有相同的講稿。-en 是英文版。
+5. 若用 PowerPoint 或 PDF，課堂練習會顯示完成的範例。請先讓學員在 HTML 或自己的筆記思考，再展示範例。
+
+【上課時看時間】
+00–06 分鐘　01–05　想得起瑜伽，卻忘了文章在哪裡。
+06–18 分鐘　06–14　比較 EndNote 和 Zotero，安裝 Zotero、加入文章並畫線。
+18–30 分鐘　15–24　安裝 Obsidian，建立筆記庫，用 Markdown 寫自己的問題。
+30–37 分鐘　25–31　從忘記讀過什麼、如何記下想法，談到我為什麼做 ZotMax。
+37–41 分鐘　32–34　釐清三個工具各負責什麼，以及資料如何流動。
+41–57 分鐘　35–45　安裝 ZotMax，同步到筆記庫，再回原文核對。AI 是選用練習。
+57–60 分鐘　46–48　用關鍵字找回文章，補一個下一步，下載第一份自己的文獻筆記。
+
+【最後三分鐘】
+讓每個人打開下載的 .md 檔。找得到原句和出處嗎？看得出哪一句是自己的問題嗎？下次打算查什麼？
+練習文字只留在這次開啟的簡報。請在重新整理或關閉前下載。簡報不會直接讀寫 Zotero 或 Obsidian。
+TCU-demo.zip 是雙語練習包，解壓縮後先讀「00-開始使用.txt」。裡面有 RIS 書目和筆記範例，文章全文另由下方連結取得。
+QR code 沿用正式網站。若要直接給學員這一版，請分享本資料夾中的 HTML。
+
+──────────────────────────────────────────────────
+
+START HERE
+Extract the entire Forest-Workshop folder. Open index.html in your browser and select a language.
+For one portable file, keep slides/en.html or slides/index.html. Both include the illustrated exercises, practice kit and scripts. External websites and software downloads need an internet connection.
+
+BEFORE CLASS
+1. Set your displays to Extend. Open the slides and press P. Put the main window on the projector, keeping the presenter view on your computer. Use the Word or PDF script if pop-ups are blocked.
+2. F toggles full screen. M opens the contents. G shows the chapter map. Use the arrow keys to move. Start the timer in presenter view. The question mark offers help for the current slide.
+3. Have Zotero 10, Obsidian, the ZotMax .xpi, the public paper and the practice kit ready. If installation takes longer than planned, demonstrate in HTML and let learners finish setup later.
+4. TCU-Script-en.docx is editable. TCU-Script-en.pdf pairs each slide with a full script and a backup plan. TCU-Script-en.md starts with the running order. The PowerPoint notes contain the same script. File names without -en are in Chinese.
+5. The PDF and PowerPoint show worked examples. Give the class time to try an exercise before showing its answer.
+
+RUNNING ORDER
+00–06 min    01–05    Find the sentence you remember reading last month.
+06–18 min    06–14    Compare EndNote and Zotero. Install Zotero, import the paper and highlight a sentence.
+18–30 min    15–24    Set up Obsidian. Create a vault. Write a question in Markdown.
+30–37 min    25–31    Hear why Bob built ZotMax to keep track of his reading and questions.
+37–41 min    32–34    Follow one highlight through the three tools.
+41–57 min    35–45    Install ZotMax, sync a note and check it against the source. AI is optional.
+57–60 min    46–48    Find the original by keyword, add a next step and save the note.
+
+AT THE END
+Open the saved .md file. Can you find the quote and its source? Which question is yours? What will you check next?
+Practice entries stay only in the open slides. Download the note before reloading or closing. The simulation does not read or write your local library.
+Extract TCU-demo.zip and read 00-Start-here.txt, or use TCU-demo-en.zip for English only. The kit has a RIS record and two sample notes. Download the full paper separately.
+The QR code points to the original course website. Share the included HTML for this edition.
+
+文章與工具　/　PAPER AND SOFTWARE
+Hsu et al. (2024)    https://pmc.ncbi.nlm.nih.gov/articles/PMC11918503/
+DOI                  https://doi.org/10.1155/2024/8544725
+Zotero               https://www.zotero.org/download/
+Obsidian             https://obsidian.md/download
+ZotMax               https://github.com/bobyu89/ZotMax/releases/latest
+ZotMax guide         https://github.com/bobyu89/ZotMax/blob/main/docs/guide/setup.md

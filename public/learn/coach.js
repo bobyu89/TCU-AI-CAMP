@@ -118,7 +118,7 @@
   const ranges = {
     slides: [[12,"message"],[19,"choose"],[22,"layers"],[24,"file"],[33,"explain"],[38,"research"]],
     studio: [[6,"file"],[11,"layers"],[22,"gallery"],[25,"story"],[29,"review"]],
-    talk: [[4,"paper"],[6,"sync"],[8,"retrieve"],[12,"verify"],[14,"retrieve"],[17,"plugin"]],
+    talk: [[5,"retrieve"],[12,"manager"],[14,"paper"],[19,"vault"],[24,"markdown"],[29,"retrieve"],[30,"verify"],[31,"plugin"],[34,"sync"],[37,"plugin"],[39,"vault"],[40,"key"],[41,"paper"],[44,"sync"],[45,"verify"],[48,"retrieve"]],
     tools: [[1,"paper"]],
     robot: [[6,"scope"],[7,"attach"],[16,"scope"],[17,"search"],[18,"attach"],[23,"verify"],[26,"report"],[28,"attach"]],
     handout: [[1,"attach"]],
@@ -237,7 +237,7 @@
     else if (page > 1) row.append(action(t("← 重看前一步","← Review previous step"), () => {
         body.closest("dialog").close();
         if (window.TcuClass) window.TcuClass.go(page-1);
-        else if (key === "talk") document.querySelector("#prev").click();
+        else if (key === "talk") window.go(page-1);
         else if (units[key].kind === "steps") location.hash = "s"+(page-1);
         else if (key === "stars" && innerWidth <= 820) document.querySelectorAll(".slide")[page-2].scrollIntoView();
         else document.querySelector("[data-prev]").click();
