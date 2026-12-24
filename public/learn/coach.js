@@ -120,7 +120,7 @@
     studio: [[6,"file"],[11,"layers"],[22,"gallery"],[25,"story"],[29,"review"]],
     talk: [[4,"retrieve"],[6,"verify"],[9,"vault"],[18,"plugin"],[25,"paper"],[29,"vault"],[31,"plugin"],[35,"vault"],[36,"key"],[41,"sync"],[42,"retrieve"],[43,"verify"],[47,"sync"],[49,"retrieve"],[51,"manager"],[52,"markdown"],[53,"verify"]],
     tools: [[1,"paper"]],
-    robot: [[6,"scope"],[7,"attach"],[16,"scope"],[17,"search"],[18,"attach"],[23,"verify"],[26,"report"],[28,"attach"]],
+    robot: [[5,"agents"],[6,"scope"],[7,"privacy"],[9,"scope"],[11,"attach"],[12,"scope"],[15,"attach"],[17,"search"],[18,"attach"],[19,"verify"],[24,"report"],[25,"attach"],[27,"privacy"],[28,"verify"]],
     handout: [[1,"attach"]],
     online: [[15,"vault"],[24,"markdown"],[33,"manager"],[35,"sync"],[36,"key"],[38,"vault"]],
     workshop: [[4,"vault"],[6,"paper"],[11,"plugin"],[18,"key"],[20,"sync"],[21,"key"],[24,"sync"],[27,"key"],[29,"sync"],[31,"verify"],[47,"backup"],[48,"key"]],

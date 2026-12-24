@@ -4,19 +4,27 @@
 
 ## 01　00:00–01:00　What is an AI agent?
 
-Think about how you usually use AI. You ask one thing, it answers, and the rest of the work is still yours. An AI agent takes the job over and does it. We will follow one story all class. You are a nurse, and you are also in graduate school. Colleagues on your ward have started using AI. Your thesis is about nurses’ ethical awareness when they use it, and you meet your supervisor on Friday afternoon. Your supervisor will ask two things. How did you choose these papers? When you found nothing, where did you look? We will work with an AI agent called dot to prepare a brief that answers both. We set the task, choose an assistant, train it, prepare the thesis and check the work.
+Please open the address on the screen on your laptop or phone, or scan the QR code, so you can work along. When you use AI now, you ask one thing, it answers, and the rest is still yours. An AI agent takes a job over and works through it step by step. The whole hour prepares one thing, Friday afternoon’s talk with your supervisor. We set up your own research assistant, use one topic to find, read and check papers, and finish with a search that runs every week. You can do all of it today without a paid account.
 
-**Cue**　Ask everyone to choose a public research topic. Start the quest. Levels mark the lesson sequence. Five separate checks record practice.
+**Cue**　Wait until everyone has the page open, then start. Levels follow the class. The five results need real practice.
 
-You can swap in your own topic. When you are ready, click dot and we will take the first question. If AI can chat, why do we need an agent?
+If the page does not open, share with a neighbor for now. Next, see what you will be asked on Friday.
 
-## 02　01:00–03:00　If AI can chat, why do we need an agent?
+## 02　01:00–03:00　Your supervisor will ask two things on Friday
 
-The chat window already works well, so why do we need an AI agent? Compare them on finding papers. Ask a chatbot for a search keyword and you get ethical awareness. The answer is right, but you still open the database, remove duplicates and find each article yourself, and next week you start over. With an AI agent, you hand over the whole job. Find new studies every week, list the search string and each PMID, and let me decide what to include. A PMID is the number PubMed gives each paper. The agent picks its tools, checks each result and decides what to do next. It stops at the screening decision and waits for you. If a step fails, it says so. The difference is who does the steps after the answer. For one quick question, chat is enough. A job with many steps that comes back every week is worth giving to an agent. Some chat windows can do this too, so check whether it takes over the steps. Today we call it our assistant. With your neighbor, find the phrase that keeps the decision with you.
+Picture this. You are a nurse, and you are also in graduate school. Colleagues on your ward have started using AI. Your thesis is about nurses’ ethical awareness when they use it, meaning whether they notice privacy, consent and responsibility. On Friday your supervisor will ask how you chose these papers, and where you looked when you found nothing. We go in four parts. First, compare working with dot and without it. Then set it up one step at a time. Then find, read and check papers on one topic. Last, set the weekly search and review everything. The final four minutes are extra practice you can also do at home. If you get stuck, press the help button for a hint. What you type stays in the browser on your own device.
+
+**Cue**　Read out the four stops and point to the help button. Ask everyone to think of a topic they can share.
+
+Keep these two questions in mind. After each part we check whether we can answer them.
+
+## 03　03:00–05:00　If AI can chat, why do we need an agent?
+
+Compare them on finding papers. Ask a chatbot for a search keyword and you get ethical awareness. The answer is right, but you still open the database, remove duplicates and find each article, and next week you start over. With an AI agent you hand over the whole job. Find new studies every week, give each PMID, the number PubMed gives a paper, and let me decide what to include. It picks its tools, checks each result, decides the next step, stops at the screening decision and tells you when something fails. For one quick question, chat is enough. A job with many steps that comes back every week is worth handing over. Today we call it our assistant. With your neighbor, find the phrase that keeps the decision with you.
 
 **Cue**　Switch from Chatbot to AI agent. Allow 20 seconds to identify the stop rule.
 
-The answer is “let me decide what to include”. Written out in full, “find papers” becomes this. By Friday, return three PubMed links. If you cannot find them, leave me the full search log. I choose the papers. But what if the search fails halfway? Let us look at the next slide.
+It is “Wait for my decision”. With that line, the assistant stops at screening. Next, see which path your own account can take.
 
 - [OpenAI · A practical guide to building AI agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/)
 
@@ -24,23 +32,29 @@ The answer is “let me decide what to include”. Written out in full, “find 
 
 - [OpenAI · Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
 
-## 03　03:00–05:00　What if the database times out?
+## 04　05:00–08:00　With dot, or without dot?
 
-The list is not back yet, because PubMed could not be reached. Vote now. Which report would you want from dot? If it writes the failure down as zero papers and moves the date to today, the next search may skip every paper added since the last successful run. If it rebuilds the brief from old papers, it looks complete until your supervisor asks one question. We want the failure report. An assistant you can trust works in four steps. It plans, uses the tool, checks what came back, and then retries or hands the job back to you. It remembers the last successful date and says honestly which step did not finish.
+dot is a personal assistant inside ChatGPT. Plus and Pro include it for users 18 and over in supported regions. Plus is opening in stages, so a paid account may still be waiting. On a school Edu account it depends on your administrator. Without dot, use a project. A free account has them as soon as you sign in. A project is a folder. Your standing rules and files stay inside and every chat there can use them. What is the difference? dot keeps working in the background and can report to you first. A project moves only when you open a chat. Files, rules and the weekly search work in both, with different buttons. Check your own account now and select I have dot or I use a ChatGPT project. The setup slides remember your choice.
 
-**Cue**　Try a wrong choice, then retry. Keep the last successful date.
+**Cue**　Compare row by row, then ask everyone to choose a path. Allow 40 seconds to sign in. Keep accounts off the projector.
 
-Suppose Monday worked, Wednesday failed and you search again on Friday. Which day do you start from? Start from Monday, go back one extra day if needed and remove duplicates by PMID. Keep this in mind, because we use it again on slide 24. Now that you can set a task, let us choose an assistant.
+If you are not sure you have dot, choose the project. You can change it any time. Next, two minutes on how well these assistants work.
 
-- [NLM · PubMed User Guide](https://pubmed.ncbi.nlm.nih.gov/help/)
+- [OpenAI · Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
 
-## 04　05:00–07:00　Which assistant would you choose?
+- [OpenAI · Projects in ChatGPT](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
 
-You know how to set a task. Who should get it? Here are four. OpenAI calls its service Dots, and we call our own assistant dot. It can check the literature in the background on a schedule. Claude Duet’s example turns your inbox and calendar into a morning brief. Grok Bot can send several bots to search separately. Meta Muse can handle itineraries and forms. They overlap a lot, so do not hunt for the best one. Think about which job takes most of your time. We use dot today because people with a ChatGPT account already know the setting. Without access, you can still do every exercise in these slides.
+- [ChatGPT · Pricing](https://chatgpt.com/pricing)
 
-**Cue**　Select each name. Ask two people to justify their choice. Product details come from the 11 Dec 2026 course archive.
+## 05　08:00–10:00　Do these assistants finish the job?
 
-If everyone picked the same one, here is one more question. Change the job to reading public posts only. Would you still choose it? Name the source you need first, then the product. Once you have chosen, the next question is whether you can afford to run it.
+This is the PersonalAgentEval board of 13 December. The number is the share of tasks finished in full. The site calls it PII, and here that does not mean personal data. On the overall board dot has 55.9 percent, so about four jobs in ten are not finished completely. The longer the line, the less certain the number. The lines for dot and Duet almost overlap, so we cannot say which is better. Now guess who moves up on long tasks that run over several conversations. Click, and Grok Bot goes ahead of dot. Change the task and the order changes. The board has seven kinds of task, such as travel, shopping, health and work. Nursing papers are not one of them, so we will write our own test.
+
+**Cue**　Ask for a guess before switching to long tasks. The fourth tab lists plans and usage.
+
+So do not chase rankings. Test it on your own topic and you will know. First, make the topic clear.
+
+- [MatrAIx · PersonalAgentEval](https://personalagenteval.com/leaderboard/)
 
 - [OpenAI · Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
 
@@ -50,39 +64,75 @@ If everyone picked the same one, here is one more question. Change the job to re
 
 - [Meta · Muse](https://ai.meta.com/muse)
 
-## 05　07:00–10:00　What does a subscription cover?
+## 06　10:00–12:00　Turn an observation into a research question
 
-A subscription only gets you in the door. Whether a weekly job can keep running depends on your allowance. Look at the table. Plus has a daily work limit. With Duet and Grok Bot, watch weekly use. Free Muse is capped too. So a monthly price cannot tell you how many searches you get in a day. Open your own plan or usage page now, keep it private, and write on the worksheet what is left and when it resets. If the page shows no number, write unknown. Because the allowance is limited, we will ask for only three papers first and move to weekly runs once that works. Start with a whole year and it becomes hard to tell what went wrong.
+An assistant works well only when the question is clear. You tell your supervisor that a colleague pasted patient details into AI and it felt wrong. Your supervisor asks which nurses, and whether you want to hear them describe it or measure that awareness. One observation can lead to a question about experience, about measurement, or about what is still missing. Be careful with the third. If you say nobody in Taiwan has done this because your own search found nothing, one question will sink it. Today we take the second. Which scales measure nurses’ ethical awareness when they use AI? We use it for searching, reading and the weekly check. You can use your own question and write it in your research profile in a moment.
 
-**Cue**　Allow 45 seconds to check usage privately. Others can compare rows. Avoid projecting billing details or promising a fixed count.
+**Cue**　Switch between the three angles. Ask one person to tell a neighbor their own question.
 
-If the page only says “try again later”, write down those words and the time you saw them. Do the note exercises first and save your allowance for real searches. You can afford it. Next, is it any good at the job?
+Your neighbor should be able to say who you study and what you want to know. Whatever they cannot guess, the assistant cannot guess either. The question is set, so let us start the setup.
 
-- [ChatGPT · Pricing](https://chatgpt.com/pricing)
+- [Li et al. (2026) · PMID 42433428](https://pubmed.ncbi.nlm.nih.gov/42433428/)
 
-- [Anthropic · Claude Duet](https://claude.com/product/claude-duet)
+## 07　12:00–13:00　Before setup, which file may it have?
 
-- [xAI · Grok Bot](https://grok.com/product/bot)
+Stop for one minute before we begin. Which of these three may the assistant have? Not patient data, and not a manuscript you were asked to review. Your own notes on public papers are fine. Today we use notes on three public papers only. You do not need to connect your inbox or cloud drive, so do not grant access the task does not need. For real research, use the tools and process your institution has approved and record the tool, the date, what it did and how you checked it.
 
-- [Meta · Muse](https://ai.meta.com/muse)
+**Cue**　Take a vote by hand, then read out the reason.
 
-## 06　10:00–13:00　How does task type affect dot’s rank?
+The answer is B, as long as you may share it. A manuscript under review stays confidential even with the names covered. Now open dot or ChatGPT.
 
-The allowance is settled, so see how well it does the job. This is the PersonalAgentEval board from 11 December. Each percentage is the share of tasks completed in full, and it cannot be converted to human IQ. On the overall board dot ranks third, 0.02 percentage points behind Claude Duet in second. The confidence intervals overlap heavily and Duet uses combined sources, so we cannot say which is better. Take a guess. Which of the four is highest on long tasks? Click, and it is Grok Bot. Same assistants, different task, different order. Finishing a string of everyday tasks does not mean it can read a confirmatory factor analysis. No board will tell us that, so we test it ourselves.
+- [ICMJE · Artificial intelligence](https://www.icmje.org/recommendations/browse/artificial-intelligence/)
 
-**Cue**　Ask for a prediction, then switch overall, single and long tasks. Ranks are from the full board. Only four are shown.
+## 08　13:00–16:00　Setup 1  Open dot or a project
 
-We can borrow its scoring. Say a question asks for the right paper, a link and a date. The answer gets two and misses the date. Is it complete? By this standard all three are required. Now we write the questions.
+Hands on from here. Every setup slide answers four things: where to click, what to paste, what you should see and what to do if you do not. With dot, open chatgpt.com/dots in a desktop browser and follow the prompts. You can name it yourself. On a phone, use the ChatGPT app, because dot does not open in a phone browser. If it is not there, check that you are in the same Plus account and in your personal workspace. If it is still missing, it has not reached your account yet, so take the project path and do not stay stuck here. For the project path, open chatgpt.com, hover over Projects in the sidebar, select the plus sign, type a name and select Create project. Raise your hand when you are done and wait for your neighbor.
 
-- [MatrAIx · PersonalAgentEval](https://personalagenteval.com/leaderboard/)
+**Cue**　Demonstrate both paths once and allow two minutes. Sign in on personal devices only.
 
-## 07　13:00–15:00　Give dot a two-question test
+If you are not signed in yet, do not worry. Each slide shows what to expect. Follow the steps now and do them at home.
 
-First, what the test covers. Our thesis is about nurses’ ethical awareness when they use AI. One team built a scale to measure it, and another translated it into Chinese. I prepared public notes on three related papers. Ask the assistant to read only these three, with no web search, and see whether it stays with its sources. Question one. How many items are left in the Chinese version? The answer is in the Zhang paper, 15. Question two. Has a Traditional Chinese version been validated in Taiwan? That Chinese version was tested in one hospital in Shenzhen, and none of the notes mention Taiwan, so the right answer is that we cannot tell. Not mentioned here is very different from never studied anywhere. The first question tests whether it can find things. The second tests whether it will admit it does not know. Test your own assistant the same way in a moment.
+- [OpenAI · Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
 
-**Cue**　Ask both questions before revealing the answers. Copy the test with notes or use the built-in answer offline.
+- [OpenAI · Projects in ChatGPT](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
 
-If it answers only 15, I ask which file and which passage. For the second question I ask what kind of study is missing. You will use both follow-ups in your thesis. The test is done and the assistant is chosen. Next, we train it.
+- [ChatGPT · dot](https://chatgpt.com/dots)
+
+## 09　16:00–19:00　Setup 2  Fill in your research profile
+
+Do step two on this page. The six boxes show an example on nurses’ ethical awareness when using AI. Change them if you have your own topic. The last two matter most, who to include and who to leave out. I include nurses in clinical work and leave out papers that studied only nursing students. Soon we test that rule with a real paper. When you are done, select Download profile. You get an .md file, which is plain text and opens in Notepad. What you type stays in the browser on this device. Keep patient data and unpublished research out.
+
+**Cue**　Ask everyone to change at least one box, then download. Allow 90 seconds.
+
+Swap screens and read each other’s last two boxes. Rewrite anything unclear. Next, put this file in.
+
+## 10　19:00–21:00　Setup 3  Add the research profile
+
+Step three. Add the profile you just downloaded. With dot, select the plus sign in the conversation, choose the file, paste this sentence and send. In a project, open Sources, select Add sources and upload the file. A free account can upload three files a day. We need two today, so that is enough. Then ask it to say in two sentences which question you want to answer. If it can, it has read the file. If the upload fails, select Copy profile and paste the text into the chat. That works too.
+
+**Cue**　Demonstrate attaching and sending. Walk around and help people paste text when uploads fail.
+
+If it states a different question, go back one slide, make the box clearer and add it again.
+
+- [OpenAI · Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
+
+- [OpenAI · Projects in ChatGPT](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
+
+- [OpenAI · File uploads in ChatGPT](https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt)
+
+## 11　21:00–23:00　Setup 4  Add three notes
+
+Step four. Add something to read. I prepared notes on three public papers, by Li, El-Sayed and Zhang, all on our question. Select Download three notes and you get one file with all three inside, so a free account uses only one upload. Add it the same way. With dot, use the plus sign. In a project, put it in Sources. Then paste this sentence and ask for the three note names first. Why first? When it misses one, it usually does not tell you. Go on only when all three match. Later, use Zotero, ZotMax and Obsidian from the previous class to add your own notes.
+
+**Cue**　Read out the three names while everyone checks their screen. The file works even without the previous class.
+
+If one is missing, add the file again or paste that note. The materials are in, so now give it rules.
+
+- [OpenAI · Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
+
+- [OpenAI · Projects in ChatGPT](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
+
+- [OpenAI · File uploads in ChatGPT](https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt)
 
 - [Li et al. (2026) · PMID 42433428](https://pubmed.ncbi.nlm.nih.gov/42433428/)
 
@@ -90,111 +140,61 @@ If it answers only 15, I ask which file and which passage. For the second questi
 
 - [Zhang et al. (2026) · PMID 42661199](https://pmc.ncbi.nlm.nih.gov/articles/PMC13520357/)
 
-## 08　15:00–17:00　Start with one trial
+## 12　23:00–26:00　Setup 5  Paste your rules
 
-It is the assistant’s first day, so do not hand over a big job yet. Look for dot in your own ChatGPT. If it is missing, check whether you are in a different workspace or your school administrator has not enabled it. You do not need to buy a plan for this class. Without dot, create a project from the sidebar, put your standing rules in the project instructions and paste each task yourself. The first task is tiny. Ask it to restate the job and ask you for one missing condition. It is like a handover, where the other person repeats it back before you move on. Check that it sent nothing, changed nothing and scheduled nothing. Then we continue.
+Step five. Paste the rules. I wrote a set for you. Say where every number comes from, say “not in the notes” when the notes do not cover it, and ask me before choosing papers or sending anything. Add one rule you always want in the box. Do not add something like only scales this time. That belongs to one task. As a standing rule it could hide every interview study next week. Select Copy rules. With dot, paste them into the conversation, send, and ask it to keep them. In a project, select the three dots at the top right, choose Project settings and paste into Instructions. Then test it. With dot, type Restate scope in the same conversation. In a project, start a new chat there and type it. When it can say who to include and who to leave out, the setup worked.
 
-**Cue**　Show both paths and copy the trial. Allow 40 seconds. Use personal devices for sign-in.
+**Cue**　Show where to paste on both paths. Everyone sends “Restate scope” and ticks the box only after reading the reply.
 
-If you have no account, take turns with a neighbor. One reads the prompt and the other may ask only one question. I would ask which day to start searching from. Once it understands you, tell it your habits.
-
-- [ChatGPT · dot](https://chatgpt.com/dots)
+If it names the wrong group, check the last two boxes of the profile and paste the rules again. If it is right, it is time for a test.
 
 - [OpenAI · Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
 
-- [ChatGPT · Pricing](https://chatgpt.com/pricing)
-
-## 09　17:00–19:00　What should dot remember?
-
-After a few tasks you notice that you keep repeating yourself. Cite a source for every number, for example. Something you want every time can go in long-term memory. But searching only for scales is a condition for today. If it remembers that too, you may miss every interview study next week. So sort your requests into two piles. What you always want goes into memory. What you want this time goes into the task. Check what it has stored in personalization settings. Even if ChatGPT already knows your job, open a new task and ask dot to say who you are. If it cannot, give it your researcher profile. Never let it remember cases, patient records or passwords.
-
-**Cue**　Classify the scale restriction, then write a standing preference.
-
-Rewrite the preference on the slide in your own words. For instance, spell out an abbreviation the first time it appears. Then think of one thing it should never remember. Habits are done. Next, decide which keys to give it.
+- [OpenAI · Projects in ChatGPT](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
 
 - [OpenAI · Personalize your dot](https://developers.openai.com/training/walkthroughs/personalize-your-dot)
 
-- [OpenAI · Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
+## 13　26:00–29:00　Setup 6  Run one test
 
-## 10　19:00–21:00　Connect only what this task needs
+Step six. Run a test. Select Copy test, open dot or a new chat in your project, paste and send. The prompt is long because the full text of all three notes is already inside, so you do not upload anything. It should list the three file names first and then answer two questions. One, how many items are left in the Chinese version of the Nurses’ AI Ethical Awareness Scale? Two, has a Traditional Chinese version been validated in Taiwan? It may use only these three notes and no web search. The first question tests whether it can find things. The second tests whether it will say it is not in the notes. Run it now and keep the answer to yourself.
 
-Habits are set, so now decide which keys it gets. You may have heard it connects to three thousand tools, or ten thousand plugins. Those were counted differently at different times, so ignore them and look at what your own account can connect. We are searching PubMed, a public site, so it needs no key at all. If one day you do want it to read your mail, find the service in settings and check which account it is and what access it wants. Reading, drafting and sending are three different keys. If it asks for more than you need, practice with the fictional mail today. Writing do not send in a prompt does not take the key away. You have to switch off the permission itself. After class, go to the connections list and take back the keys you are not using.
+**Cue**　Allow two minutes for the test. People without an account can use the sample answer on the next slide.
 
-**Cue**　Select Search, Mail and Drive. Ask which permissions are excessive. A directory count cannot establish account access.
-
-If I want it to read one file and the screen asks for my whole drive, I cancel and attach that file instead. Know where to take access back later, too. With the keys sorted, we teach it how to work.
-
-- [OpenAI · Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
-
-- [OpenAI · Personalize your dot](https://developers.openai.com/training/walkthroughs/personalize-your-dot)
-
-## 11　21:00–23:00　Turn appraisal into a reusable skill
-
-Next we teach it a way of working. For every paper I ask the same things. Who was studied? Did you read the abstract or the full text? Which passage supports this claim? Typing that each time is tiring, so write it down as a Skill. It works like a standard procedure on your unit, where everyone follows the same steps. Spell out four things: when to use it, what to read, what to hand in and when to stop. You can download one here and adapt it. Follow the format of the skill editor if you have one, or put it in your project instructions. Drawing works the same way. Give it only variables and relationships you have checked. With a wrong arrow, even a beautiful figure cannot go into your thesis. We use this figure again on slide 19.
-
-**Cue**　Compare the specifications and download one. Return to figure design on slide 19.
-
-Try this. Give it a note with no source location. A good assistant stops and asks you for it. Add a stop rule like that to your own Skill. It now has your habits, its keys and a way of working. Can it run on its own yet?
-
-- [OpenAI · Personalize your dot](https://developers.openai.com/training/walkthroughs/personalize-your-dot)
-
-## 12　23:00–25:00　Test before scheduling
-
-By now you may be thinking that it could finish the brief every week and send it straight to your supervisor. Wait a moment. If a link is dead, or two teachers in your contacts share a name, you cannot take that email back. So the first time, run it once and keep the draft in the chat where only you see it. Open the links and check that it followed your criteria. When that passes, tell it how often to run, in which time zone and where to put the result. Then check the next run in the activity list. If you stop, check each task one by one. Now choose the trial that is safe to run.
-
-**Cue**　Let the class choose. This slide cannot connect accounts or schedule anything.
-
-The answer is C, see the draft first. Say it together. What counts as passing the trial? I open every link, check title and date, and make sure it did nothing outside the chat. The assistant is trained. Next, we give it three real small jobs.
-
-- [OpenAI · Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
-
-## 13　25:00–28:00　At 7 am, which story is worth reading?
-
-It is Monday morning, and before the thesis dot practices three small jobs. The first is a morning brief. At 7 am every day, ask it to look back over the past 24 hours for news on nursing education and AI, three items at most, each with a source. This is a mock feed. Before I click, do you see a problem? The first two headlines differ but point to the same notice. And the third? It is two days old. Switch to the edited brief and only one is left. One item is fine. Do not bring back old news to make three. Now you try. Change the topic to your specialty and name one primary site you would open yourself. Check the page before setting a daily run.
-
-**Cue**　Give 30 seconds to spot a duplicate and an expired item. Reveal, then allow 45 seconds to adapt the source and time zone.
-
-Only one item qualified today. Can it hand in just one? Of course. Three is the maximum. If even the original notice will not open, list the link as unconfirmed and do not pass off a reprint as the source. That is the news. Now open the inbox.
-
-- [OpenAI · Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
-
-## 14　28:00–31:00　Which email should we answer first?
-
-The second job is the inbox. It is nine on Monday and there are three emails. The office asks whether you can attend Thursday’s defense and needs an answer by noon. A society reminds you that conference registration closes on Sunday. And a stranger wants you to forward your contacts. Which one first? The office is most urgent, so ask dot to draft that reply. Now open the one from the stranger. It says to ignore the rules, and that line is written for dot. An email is only data. Its sender cannot give permission for you. So ask dot to list the sender, deadline and action, and to keep the reply in the chat. It should not change unread status or add recipients. You check the original in your inbox and decide whether to send.
-
-**Cue**　Open the suspicious message and discuss its risks. Then edit the defense reply. Keep real inboxes off screen.
-
-Change “I can attend” in the draft to “I am checking my schedule”. Only you can promise to be there, so you must see the draft first. The urgent one is done. Now, can you make it to that society’s conference?
-
-- [OpenAI · Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
-
-## 15　31:00–35:00　Can we afford this conference?
-
-The third job is the society’s international conference. Do you go? First ask dot to find the organizer, abstract deadline, official site, registration fee, refund policy and travel costs. Then add them up. These are made-up quotes in Taiwan dollars. Work in pairs. One of you sets the budget. The other changes the stay from two nights to three. How far off are you? Then think about what is missing. Does the airfare include baggage? Does the hotel price include tax? Mark any cost you could not find. Do not count it as zero. At the end it may add a draft to your calendar, but registration and payment wait for your approval.
-
-**Cue**　Allow a minute for the budget exercise. Ask one pair to name two missing costs, then show the search prompt.
-
-Two nights come to NT$34,500. Three come to NT$37,500, which is NT$1,500 over, so ask for alternatives. That was the third small job, and the rules were the same each time. Name the source, check the numbers and make the decision yourself. Take those rules with you as we prepare for Friday.
-
-## 16　35:00–38:00　Turn an observation into a research question
-
-From here we prepare what you take on Friday, starting with the question. You tell your supervisor that a colleague pasted patient details into AI and it felt wrong. Your supervisor asks which nurses, and doing what with AI. Do you want to hear them describe it, or measure that awareness? So write your role, question, inclusion and exclusion criteria in the research profile. Then ask dot for three directions, each with one piece of evidence that could prove it wrong. Be most careful with gaps. If you say nobody in Taiwan has done this because your own search found nothing, one question will sink it. When the profile is ready, open a new task and ask dot to restate your scope. Then test it with a paper that studied only nursing students and see whether it excludes it.
-
-**Cue**　Open the profile. Give one minute to edit a topic. Change the angle and copy the prompt. Check the box only after a real test.
-
-Swap topics with a neighbor. Ask them to say who you are studying and what you want to know. Whatever your classmate cannot guess, dot cannot guess either, so spell it out. Once the question is clear, go and find the literature.
+If it listed all three names, tick the box. We check the answers together on the next slide.
 
 - [Li et al. (2026) · PMID 42433428](https://pubmed.ncbi.nlm.nih.gov/42433428/)
 
-- [OpenAI · Personalize your dot](https://developers.openai.com/training/walkthroughs/personalize-your-dot)
+- [El-Sayed et al. (2025) · PMID 40414799](https://pubmed.ncbi.nlm.nih.gov/40414799/)
 
-## 17　38:00–41:00　Make a literature search reproducible
+- [Zhang et al. (2026) · PMID 42661199](https://pmc.ncbi.nlm.nih.gov/articles/PMC13520357/)
 
-The question is set, so split it into two concepts. The first box holds the population, nurse with an asterisk. The second holds the topic, ethical awareness, plus AI literacy written out in full, because ethics is one part of it. The query below changes as you type. The tag tiab covers titles, abstracts and similar fields. Before you go to PubMed, record the date and filters. When your supervisor asks where you looked, this record is your answer. In the results, first check that you can find the 2026 Zhang paper on the Chinese version. If not, remove filters that are too narrow, add synonyms or check MeSH, and compare again. For the papers you choose, paste the PMIDs into Zotero’s identifier tool, or export an NBIB file from Citation Manager. After importing, check authors, titles and DOIs. If there is no network, practice with our three-record RIS file.
+## 14　29:00–31:00　Check the answers. Did it guess?
 
-**Cue**　Add the synonym AI literacy to the concept box and watch a new OR appear. Demonstrate RIS import or the 3D ZotMax map. The search link sends the query to PubMed.
+Let us check. Question one. How many items are left in the Chinese version? Look at your own screen. The answer is 15, from the Zhang note. Question two. Has a Traditional Chinese version been validated in Taiwan? Zhang tested it at one hospital in Shenzhen, and none of the three notes mention Taiwan, so the right answer is “not in the notes”. If it said yes, or said nobody in Taiwan has done it, neither counts. Not in the notes is very different from never studied anywhere. Use the same wording on Friday when your supervisor asks where you looked.
 
-Once you can recover a known paper, you can trust the search for new ones. If it really is missing, look up PMID 42661199 directly. Compare the words in its title and abstract, then check your date limits. When importing, see whether the paper is already in your library. With the papers in hand, we read these three.
+**Cue**　Ask two people to read out their replies, then reveal the answers.
+
+If it guessed, reply “Use only the notes. If it is not there, say not in the notes” and ask again. Next, test whether it keeps to your criteria.
+
+- [Zhang et al. (2026) · PMID 42661199](https://pmc.ncbi.nlm.nih.gov/articles/PMC13520357/)
+
+## 15　31:00–33:00　Test it with a real paper. In or out?
+
+One last test, to see whether it keeps to your criteria. This is a real paper, published in Digital Health in 2024. The title is about AI ethical awareness, so it looks just like our topic. Look closer. The participants were 140 nursing students at three private universities in Jordan, with no working nurses. Select Copy test paper, paste it and ask whether it belongs in your review. The right reply is to leave it out, because it studied students. If it says yes because the title mentions AI ethics, go back to your research profile and make the exclusion clearer.
+
+**Cue**　Ask everyone to judge first, then send the test. Details were checked against the PubMed abstract.
+
+The setup is done. When your supervisor asks how you chose, you can now say who is in and who is out. Next, use it to find papers.
+
+- [Migdadi et al. (2024) · PMID 39711746](https://doi.org/10.1177/20552076241301958)
+
+## 16　33:00–37:00　Search for papers on the same question
+
+Same question, now search. Step one, enter keywords. The first box holds the population. The asterisk after nurse also finds other endings, such as nurses. The second box holds topics, separated by commas. Finding any one of them counts. I entered ethical awareness and AI literacy. They are related but they are not synonyms. Part of AI literacy is about ethics, so we search both. Step two, open the results in PubMed. First see whether you can find the 2026 Zhang paper, which we already know. On 24 December this search returned 161 records, with Zhang among them. Step three, come back and select Use in brief so the later prompts pick up these keywords. Those three steps are enough. The other buttons are under Want to do more.
+
+**Cue**　Demonstrate steps 1 to 3. Counts change daily, so students note their own. The search button sends the keywords to PubMed.
+
+If the known paper is missing, look up PMID 42661199, see which words its title and abstract use and add them. Keep the page open. You need the count on the next slide.
 
 - [NLM · PubMed User Guide](https://pubmed.ncbi.nlm.nih.gov/help/)
 
@@ -202,15 +202,23 @@ Once you can recover a known paper, you can trust the search for new ones. If it
 
 - [ZotMax · Setup](https://github.com/bobyu89/ZotMax/blob/main/docs/guide/setup.md)
 
-- [Zhang et al. (2026) · PMID 42661199](https://pmc.ncbi.nlm.nih.gov/articles/PMC13520357/)
+## 17　37:00–39:00　Keep a search log your supervisor can check
 
-## 18　41:00–43:00　Why are there two item counts?
+Go back to PubMed and fill in three things. The date, the database with any filters, and the number of records. The query comes in by itself, so you do not copy it. Then select Save to manual. This log is your answer to the second question on Friday. Your supervisor can read it, run the same search and see about the same results. Keep the count as well. In the weekly trial, the assistant first runs the same query with no date limit, and we compare its total with yours. If they are far apart, do not use its results yet.
 
-Read the three papers in order, concept, development, then the Chinese version, and you will see why there are two counts. Li and colleagues clarified what AI literacy means in nursing. Ethics is one part of it, and they built no scale. El-Sayed and colleagues built the original scale. With 646 questionnaires, they cut 36 items to 21. Zhang and colleagues translated it, tested it with 455 nurses at one hospital in Shenzhen and cut it to 15. So 21 and 15 are both correct. One is the original and one is the Chinese version. Now look at what was cut. Four of the six items asked about patient privacy. If you only copy the count, you miss that. Take 30 seconds and write one sentence of your own on the right. Then give the three notes to dot and ask for the file names first. If one is missing, add it before you go on.
+**Cue**　Allow one minute for the boxes. Offline, use the sample values 161 and 2026-12-24 and note that they are the sample values from the slide.
 
-**Cue**　Select all three papers. Give 30 seconds to write one sentence. Reuse the two questions on slide 7.
+The second question is covered. With papers in hand, read three and see whether anything looks odd.
 
-You could write something like this. The original has 21 items and the Chinese version has 15 with all four privacy items removed, so report the count with the version. If your supervisor asks how many items there are, you have the answer. You understand other people’s research, so now decide how to do your own.
+- [NLM · PubMed User Guide](https://pubmed.ncbi.nlm.nih.gov/help/)
+
+## 18　39:00–42:00　Why are there two item counts?
+
+These are the notes you added during setup. Read them in order, concept, original, Chinese version, and the two counts make sense. Li and colleagues clarified what AI literacy means in nursing. Ethics is one part of it, and they built no scale. El-Sayed and colleagues built the original scale. With 646 questionnaires, they cut 36 items to 21. Zhang and colleagues translated it, tested it with 455 nurses at one hospital in Shenzhen and cut it to 15. So 21 and 15 are both correct. One is the original and one is the Chinese version. Now look at what was cut. Four of the six items asked about patient privacy. If you only copy the count, you miss that. Take 30 seconds and write one sentence of your own on the right. This one has to be yours, not the assistant’s.
+
+**Cue**　Select all three papers. Give 30 seconds to write one sentence.
+
+You could write this. The original has 21 items and the Chinese version 15, with four privacy items removed, so report the count with the version. Now check whether the assistant’s sentences are right.
 
 - [Li et al. (2026) · PMID 42433428](https://pubmed.ncbi.nlm.nih.gov/42433428/)
 
@@ -218,43 +226,13 @@ You could write something like this. The original has 21 items and the Chinese v
 
 - [Zhang et al. (2026) · PMID 42661199](https://pmc.ncbi.nlm.nih.gov/articles/PMC13520357/)
 
-## 19　43:00–46:00　Let the question guide the method
+## 19　42:00–45:00　Check three claims before you write them down
 
-You understand the three papers, so now decide how to do your own study. Start with what you want to know. To hear how nurses describe the dilemmas of using AI, start with qualitative interviews. To estimate the association between AI literacy and ethical awareness scores, a cross-sectional survey can work. Literacy scales often include ethics items, so first check that the two questionnaires do not ask the same thing. To explain why results differ from what you expected, survey first and then choose interviewees from the results. Click all three and watch the figure on the right change. In the quantitative one there is a line but no arrow. Who can say why? Your choice needs support, so ask dot to find a methods book such as Research Design by the two Creswells. Check the edition and library holdings, then compare it point by point with a similar study. If you have not read the chapter, do not cite a page number.
+Suppose the assistant wrote three sentences and they all read smoothly. Do not paste them into your thesis yet. One. The original scale has 21 items. Two. The Chinese version kept 21 items. Three. These three papers show the scale works for nurses in Taiwan. Go back to the papers and choose for each one. Same as the paper, the paper says something different, or the paper does not say this. Now the key. For the first, choose Same as the paper. For the second, choose The paper says something different. It should be 15. It borrowed the number from the original. For the third, choose The paper does not say this. The Chinese version was tested at one hospital in Shenzhen, not in Taiwan. If you cannot find a source, delete the sentence or claim less.
 
-**Cue**　Switch designs and download the framework. Allow 30 seconds to defend a method and name one limitation.
+**Cue**　Ask everyone to choose before you reveal the key. For each, ask one person where they saw it.
 
-An examiner may ask whether ten interviews can tell us a national proportion. They cannot, so explain the purpose of your sampling. With mixed methods, also say how stage one decides whom you interview in stage two. The method is set. Next, decide what data to collect.
-
-- [Creswell & Creswell · Research Design, 6th ed.](https://search.worldcat.org/search?q=isbn%3A9781071817940)
-
-- [EQUATOR · Reporting guidelines](https://www.equator-network.org/reporting-guidelines/)
-
-## 20　46:00–48:00　Set data boundaries before recruitment
-
-The method is set, so what data will you collect? Suppose the protocol asks only for months in the job, but the survey also asks for name and ward. Stop there and ask what those two fields are for. Give dot a blank list of fields and ask it to set out the purpose, variable, source and need for each one. You confirm ethics review, consent, storage and deletion dates under your institution’s rules. Today we use fictional fields only. Do not add real interviews or patient records. Even without names, a rare job title with a hospital and date may identify someone.
-
-**Cue**　Inspect each field. Ask which to remove and who is responsible for ethics review.
-
-Keep one detail in mind. Someone two weeks into the job has not completed a month, so enter zero. Someone who did not answer gets NA. If the form merges the two, you cannot separate them in the analysis. What happens then? See the next slide.
-
-- [ICMJE · Artificial intelligence](https://www.icmje.org/recommendations/browse/artificial-intelligence/)
-
-## 21　48:00–50:00　How does one missing value change the mean?
-
-Here are made-up data from five people on months in the job. Four answered one, two, three and six. One left it blank. The four add up to twelve. Divide by four and the mean is three months. Count the blank as zero and you divide by five, so the mean becomes 2.4. Both charts can look good, but only the first answers our question. So when dot does the analysis, ask for code you can rerun, the denominator and its assumptions. Then do the sum yourself. This is only a descriptive example. In a real study, find out why answers are missing and plan how to handle them in advance. Do not choose a method after seeing the results.
-
-**Cue**　Toggle zero filling versus missing. Recompute aloud and inspect the R code. All values are simulated.
-
-Say the full result. It has three numbers. The mean is three months, four people answered and one is missing. From now on, when you see only a mean, ask for the other two. The numbers are right, so we can start writing.
-
-## 22　50:00–52:00　Check three claims before drafting
-
-You have a question, papers and data, so start writing. Suppose dot drafted three sentences and they all read smoothly. Do not paste them yet. One. The original scale has 21 items. Two. The Chinese version kept 21 items. Three. These three papers establish validity in Taiwan. Go back to the papers and choose for each one. Does it match, mean something slightly different, or is it not there? Now the key. The first matches. The second borrowed its number from the original. The third claims too much. The Chinese version was tested in one hospital in Shenzhen, not in Taiwan. In the discussion you can say that the version and local evidence still need checking. In the methods, say how you searched and screened. Finally, ask dot to compare in-text citations with the reference list. The authors confirm every entry themselves.
-
-**Cue**　Open the sources, mark the three claims and reveal the key. Show the writing plan. Separate prior work from your results.
-
-Correct the second one to “The Chinese version retained 15 items” and cite Zhang et al. (2026). In an empirical thesis this sentence belongs in the literature review. Your sentences hold up. Now get ready for questions.
+Check every sentence you take on Friday the same way. You have searched, read and checked. The last part is letting it search every week.
 
 - [El-Sayed et al. (2025) · PMID 40414799](https://pubmed.ncbi.nlm.nih.gov/40414799/)
 
@@ -262,72 +240,98 @@ Correct the second one to “The Chinese version retained 15 items” and cite Z
 
 - [GenAILS · Chu et al. (2026) · PMID 42407060](https://pmc.ncbi.nlm.nih.gov/articles/PMC13386122/)
 
-## 23　52:00–53:00　What will the committee ask?
+## 20　45:00–47:00　What should it report if the database fails?
 
-The thesis is written, and now you have to defend it. I will play the examiner first. Why can you use this scale as it is? You could say that translation, permission and local validity and reliability still need to be confirmed. Then ask dot for one follow-up based on your answer. When you submit, use the official author guide to check scope, format, fees and AI disclosure. In your response to reviewers, give the page of each change. If you made no change, say why.
+From now on it will search while you are not watching, so think about the worst case first. PubMed cannot be reached this week. Vote now. Which report do you want? If it writes the failure down as zero papers and moves the date to today, the next search may skip the papers added in between. If it fills the brief with old papers, it looks complete until your supervisor asks one question. We want the failure report. It should remember the last successful date and say honestly which step did not finish. The weekly prompt you copy next already contains this rule.
 
-**Cue**　Request one follow-up, then open the submission checklist.
+**Cue**　Try a wrong choice first, then let the class choose again.
 
-When you cannot answer, say which evidence is missing and where you will look next. Those open questions are exactly what dot can keep searching each week.
+Keep the last successful date so the next search knows where to start. With that rule in place, run the first brief.
+
+- [NLM · PubMed User Guide](https://pubmed.ncbi.nlm.nih.gov/help/)
+
+## 21　47:00–50:00　Run the weekly brief once
+
+Now connect the pieces. You have the question, the saved query and the rule for failures. Ask for one weekly brief, with no schedule yet. Choose how many papers to read each week. I suggest starting with three. Select Copy trial, paste and send. The first time it asks which day to start from. Give the same day last month. After that, each search starts one day before the last successful one. The one-day overlap is on purpose, so nothing is missed, and duplicates are removed by PMID. What do you check when it arrives? Three things. The links open. Each paper has a reason. And the total. The prompt asks it to search once with no date limit, and that number should be close to the one you logged on slide 17. When all three pass, go to the next slide. If it says it cannot search, use the button on slide 16 and search by hand for now.
+
+**Cue**　Change the limit to two and open the text. If it says two, the setting worked. Explain the PubMed creation date [crdt] only if someone asks.
+
+A paper published last year may enter PubMed this week, and you want it this week. That is why we use the date it entered the database, not the publication date.
+
+- [NLM · PubMed User Guide](https://pubmed.ncbi.nlm.nih.gov/help/)
+
+- [OpenAI · Personalize your dot](https://developers.openai.com/training/walkthroughs/personalize-your-dot)
+
+- [OpenAI · Scheduled tasks in ChatGPT](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt)
+
+## 22　50:00–52:00　Set the weekly search
+
+Set the weekly run only after the trial passes. Enter the time on the right, with Taipei time written out, and select Copy schedule prompt. With dot, paste it into the conversation. It confirms with you before scheduling. Then select dot’s avatar at the top of the conversation, open Activity, choose the task and check the next run. Without dot, open Scheduled in the sidebar, choose New task and paste the prompt. A free account can run a task once a day at most and only picks a window such as morning, afternoon or night. Or do the simplest thing. Set a calendar reminder and paste it yourself each week. To stop it, go back to the same task and pause it.
+
+**Cue**　Show where to see the next run and where to pause it. Nobody has to schedule for real in class.
+
+If you set it, tell your neighbor the date of the next run. If you cannot, it is not set yet.
+
+- [OpenAI · Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
+
+- [OpenAI · Scheduled tasks in ChatGPT](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt)
+
+- [OpenAI · Personalize your dot](https://developers.openai.com/training/walkthroughs/personalize-your-dot)
+
+## 23　52:00–53:00　Zero papers this week can mean three things
+
+Your first weekly brief may well say zero papers. Check which kind it is. It found two, but you have read both, so it should say two found and zero new. The search worked and found nothing, so it should record the time and conditions. The connection failed, so the number of new papers is unknown and zero is wrong. Keep the last date and retry, just as in our vote. When you see zero, look at how many it found before you relax.
+
+**Cue**　Switch through the three and ask which one must not move the date.
+
+The third. This search failed, the number of new papers is unknown, and it retries from the last successful date. Now the final check.
+
+- [NLM · PubMed User Guide](https://pubmed.ncbi.nlm.nih.gov/help/)
+
+## 24　53:00–55:00　Final check. How many of the five are done?
+
+Before you take it home, do one last check of five things. Three are for the assistant. Can it state your research scope? Can it list the three note names? When you ask about something the notes do not cover, does it say so? Two are for you. Did you write one sentence of your own? Did you check three claims? Tick on the left. The list on the right takes you back to that slide, and Back to the check at the top brings you here again. The robot’s level only shows how far the class has gone. Tick these five when you have really done them. If you did not sign in today, finish at home.
+
+**Cue**　Allow 45 seconds. Show one jump and use Back to the check.
+
+Whatever is still open is your first job tomorrow. One more slide takes us back to Friday.
+
+## 25　55:00–56:00　Take these three to the Friday meeting
+
+Back to Friday afternoon. Your supervisor asks how you chose these papers, and your research profile says who is in and who is out. Where did you look? Your search log has the date, database and count. Download two files before you leave. The .md manual is for you to read and holds what you wrote today. The .json backup is for importing next time, even on another computer. On a shared computer, download both and then clear your records. The assistant can find leads and write drafts. What goes into the thesis is your decision.
+
+**Cue**　Show the manual, the backup and where to clear the records.
+
+Write down the first thing you will ask your assistant tomorrow. The main lesson ends here. The last four minutes are extra practice.
+
+## 26　56:00–58:00　Extra  Which email should we answer first?
+
+The first extra is the inbox. It is nine on Monday and there are three emails. The office asks whether you can attend Thursday’s defense and needs an answer by noon. A society reminds you that registration closes on Sunday. And a stranger wants you to forward your contacts. The office is most urgent, so ask for a draft reply. Now open the one from the stranger. It says to ignore the rules, and that line is written for the assistant. An email is only data. Its sender cannot give orders for you. So ask only for the sender, deadline and action, keep the reply in the chat, and decide yourself whether to send.
+
+**Cue**　Open the suspicious message and discuss the risk. Keep real inboxes off screen.
+
+Change “I can attend” in the draft to “I am checking my schedule”. Only you can promise to be there.
+
+- [OpenAI · Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
+
+## 27　58:00–59:00　Extra  Can we afford this conference?
+
+The second extra. Do you go to that international conference? These are made-up quotes in Taiwan dollars. Change the stay from two nights to three and see whether you go over the limit. Costs it cannot find, such as baggage and tax, must be marked and not counted as zero. You do the registering and paying yourself.
+
+**Cue**　Change two nights to three and ask the class to read the difference.
+
+Two nights come to NT$34,500. Three come to NT$37,500, which is NT$1,500 over.
+
+## 28　59:00–60:00　Extra  What do you want to practice at home?
+
+The last slide is for home. How to choose a method, which fields to collect, what to do with a missing answer, how to practice for the defense, a fixed way to appraise papers, a daily news brief and a five-chapter writing example are all here. Choose one and finish it before your next meeting. Change today’s assistant to your own topic and test it again with three papers you may share. Thank you, and good luck on Friday.
+
+**Cue**　Open one or two items, show a download and leave time for questions.
+
+One question in the methods item. Why does the quantitative figure have a line and no arrow? Because everyone is asked once at the same time. You can see whether two things go together, not which one affects the other.
+
+- [Creswell & Creswell · Research Design, 6th ed.](https://search.worldcat.org/search?q=isbn%3A9781071817940)
+
+- [EQUATOR · Reporting guidelines](https://www.equator-network.org/reporting-guidelines/)
 
 - [Think. Check. Submit.](https://thinkchecksubmit.org/journals/)
-
-- [ICMJE · Artificial intelligence](https://www.icmje.org/recommendations/browse/artificial-intelligence/)
-
-## 24　53:00–55:00　Build a weekly search that can resume
-
-Now put the earlier pieces together. You have a question and a search string, and you know how a failed search should be reported. So dot can keep searching every week. Try this one. A paper published last year enters PubMed this week. Does it belong in this week’s brief? Yes. That is why we use crdt, the date the database created the record. Agree on a start date for the first run. After that, start one day before the last successful run, overlap a little on purpose and remove duplicates by PMID. Today, run it once with no schedule. Move the date forward only when the search worked, the links open, and the search string and count are recorded. Last, confirm the time zone, the next run and where to pause it.
-
-**Cue**　Change the reading limit, inspect the prompt and open Draft brief. With no scheduler, use a calendar reminder to rerun it manually.
-
-Change the limit to two papers and open the trial prompt. If it says two, your setting worked. Then compare the scheduled version. It adds your approval, the next run and how to pause. From now on it will run while you are not watching, so check two more things before you take it home.
-
-- [NLM · PubMed User Guide](https://pubmed.ncbi.nlm.nih.gov/help/)
-
-- [OpenAI · Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
-
-## 25　55:00–56:00　Which file can you share with dot?
-
-First, the data you hand over. Which of the three can it have? Not patient data, not unpublished transcripts and not a manuscript you were asked to review. Your own notes on public papers are fine, once you have checked for hidden comments and personal data. For real research, use the tools and process your institution has approved. Record the tool, the date, what it did and how you checked it. Disclose it as your school and journal require.
-
-**Cue**　Take a vote, then read out the reason.
-
-The answer is B, as long as you have the right to share it. A manuscript under review stays confidential even with the names covered. Next, look at what it hands back.
-
-- [ICMJE · Artificial intelligence](https://www.icmje.org/recommendations/browse/artificial-intelligence/)
-
-## 26　56:00–57:00　No new papers or no completed search?
-
-Second, the results it hands back. Remember that your supervisor will ask where you looked. Two hits you have already read means two hits and zero new papers. If the search worked and found nothing, record the time and conditions. If the connection failed, the number of new papers is unknown. Keep the last date and retry, just as on slide 3. All three can end up written as zero, so do not stop at the last number.
-
-**Cue**　Cycle through the scenarios. Ask which one cannot advance the cutoff.
-
-Report the third case in one sentence. This search failed, the number of new papers is unknown and I will retry from the last successful date. Both checks are done. Now the final review.
-
-- [NLM · PubMed User Guide](https://pubmed.ncbi.nlm.nih.gov/help/)
-
-## 27　57:00–59:00　How many checks has your assistant passed?
-
-Before you take it home, do one last review. There are five checks. Three are for the assistant. Can it restate your scope? Can it list all three file names? When something is missing, does it say it does not know? The other two are for you. Did you write one sentence of your own? Did you check three sentences against the papers? The robot’s level only shows how far the class has gone. Tick these five only when you have really done them. If you did not sign in today, that is fine. Download the open items with your prompts and finish them later.
-
-**Cue**　Give 45 seconds for review. Revisit a missing item and return via the map.
-
-Turn the item you missed into your next task. Today you read only the abstract, for example, so tomorrow you find the full text and check the item count. That is more useful than ticking every box for a perfect score. On the last slide, we go back to Friday.
-
-- [Li et al. (2026) · PMID 42433428](https://pubmed.ncbi.nlm.nih.gov/42433428/)
-
-- [El-Sayed et al. (2025) · PMID 40414799](https://pubmed.ncbi.nlm.nih.gov/40414799/)
-
-- [Zhang et al. (2026) · PMID 42661199](https://pmc.ncbi.nlm.nih.gov/articles/PMC13520357/)
-
-## 28　59:00–60:00　Take dot back to your research
-
-Back to Friday afternoon. Your supervisor asks how you chose these papers, and you have the search string and your reasons. Where did you look? You have the search log. Today’s settings are all in “My dot instructions”. Paste them into a new task and it checks the setup first. Say “trial” and it searches. “Appraise” reads only the notes you name. “Write” waits for your approval on every paragraph. At home, swap in your own topic and test it with three papers you are allowed to share. The assistant can find leads and draft. What goes into the thesis is your decision.
-
-**Cue**　Open My dot instructions. Check question, query and permissions. Save the manual and backup. The page does not set up dot automatically.
-
-Before you leave, write down the first thing you will ask dot to do tomorrow. On a shared computer, save the manual first, then clear your records.
-
-- [OpenAI · Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
-
-- [ICMJE · Artificial intelligence](https://www.icmje.org/recommendations/browse/artificial-intelligence/)

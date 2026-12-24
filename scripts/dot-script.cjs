@@ -13,8 +13,8 @@ module.exports = async function script(browser, projector, en) {
   const number=n=>String(n).padStart(2,"0");
   const span=(a,b)=>number(a)+":00–"+number(b)+":00";
   const speaker=l("講者手冊","Instructor guide");
-  const goal=l(["認識 AI Agent","讀懂任務評比","試跑與核對權限","晨報、信件與差旅","選題到口試與投稿","驗收、安全與排程"],
-    ["Meet the AI agent","Compare task scores","Check permissions","Brief, inbox and travel","Topic to submission","Audit and schedule"]);
+  const goal=l(["看懂今天要準備什麼","選一條路，選好題目","六步設定，試跑一次","用同一題找、讀、核對","每週自動查，最後驗收","信件、差旅與其他練習"],
+    ["See what we prepare","Pick a path and question","Six setup steps, one test","Find, read and check","Weekly search, final check","Inbox, travel and more"]);
   const pages=[];
   const sheet=(caption,content,cl="")=>pages.push(`<section class="sheet ${cl}">
     <header><b>DOT LAB　/　${speaker}</b><span>${esc(caption)}</span></header>
@@ -24,7 +24,7 @@ module.exports = async function script(browser, projector, en) {
   const before=[
     l("先開 HTML，按 S 開啟講者視窗，把它留在自己的螢幕。只投影簡報分頁。到第 1 頁按「開始計時」。","Open the HTML file and press S. Keep the presenter window on your own display. Share just the slide tab. Start the timer on slide 1."),
     l("方向鍵或簡報筆翻頁，F 全螢幕，M 開地圖。音效預設關閉。手機可滑動翻頁。允許彈出視窗，或用這份紙本講稿。","Use arrow keys or a clicker. F toggles fullscreen and M opens the map. Sound starts off. Swipe on phones. Allow the pop-up or keep this script nearby."),
-    l("請備妥四頁講義。沒網路時用內建三篇筆記、虛構信箱和模擬資料。外部搜尋與帳號操作留到課後。","Have the four-page worksheet ready. Offline, use the three sample notes, invented inbox and simulated data. Leave live searches and account actions for later.")
+    l("請備妥四頁講義。有 dot 和沒有 dot 的步驟都要示範。沒網路時用內建三篇筆記和示範數字，搜尋與帳號操作留到課後。","Have the four-page worksheet ready. Demonstrate both the dot and project paths. Offline, use the three sample notes and sample numbers, and leave searches and account steps for later.")
   ];
   sheet(l("控時表","Run of show"),
     `<h1>${esc(title)}</h1><p class="deck">${l("六關 · 28 頁 · 中英文版共用同一時間軸","Six levels · 28 slides · One timeline in both languages")}</p>
@@ -34,7 +34,7 @@ module.exports = async function script(browser, projector, en) {
       return `<div>${sprites[i]}<b>${span(slides[from].start,slides[to].end)}</b><strong>${esc(name)}</strong><span>${goal[i]}</span><b>${number(from+1)}–${number(to+1)}</b></div>`;
     }).join("")}</div>
     <h2>${heading}</h2><ol>${before.map(x=>"<li>"+esc(x)+"</li>").join("")}</ol>
-    <aside>${l("時間不夠時，保留第 7 頁兩題測試、第 18 頁文獻比較與第 22 頁查核。把下載、匯入與排程試跑留到課後。","Short on time? Keep the two questions on slide 7, the comparison on 18 and the claim check on 22. Move downloads, import and scheduling practice after class.")}</aside>`,"intro");
+    <aside>${l("時間不夠時，保留第 8 到 14 頁的設定和試跑、第 18 頁文獻比較與第 19 頁查核。第 26 到 28 頁是加練，可以整段留到課後。","Short on time? Keep the setup and test on slides 8 to 14, the comparison on 18 and the claim check on 19. Slides 26 to 28 are extra practice and can wait until after class.")}</aside>`,"intro");
   function entry(s,i){
     return `<article><div class="metadata"><b>${number(i+1)}</b> ${span(s.start,s.end)}　·　${s.min} ${l("分鐘","min")} <span>LV.${number(s.stage+1)}　${levels[s.stage][0]}</span></div>
       <h2>${esc(s.title)}</h2>
@@ -47,9 +47,9 @@ module.exports = async function script(browser, projector, en) {
   const group=(label,keys)=>`<h2>${label}</h2><div class="links">${keys.map(k=>`<a href="${esc(refs[k][1])}">${esc(refs[k][0])} ↗</a>`).join("")}</div>`;
   sheet(l("來源與更新","Sources and updates"),
     `<h1>${l("授課前再查一次","Recheck before teaching")}</h1>
-    <aside>${l("產品名稱、方案和評比取自 2026-12-11 教材存檔。請在授課當天查核入口、用量和榜單。若無法確認，維持歷史案例的說法。以下連結須連網。","The comparison uses the course archive dated 11 Dec 2026. Check access, plan limits and the leaderboard on the teaching date. Retain the historical framing if unconfirmed. The links below need internet access.")}</aside>
-    ${group(l("產品與評比","Products and benchmark"),["dot","entry","plans","work","duet","grok","muse","eval"])}
-    ${group(l("公開研究與工具","Papers and tools"),["concept","origin","zh","tw","pub","zol","max","methods"])}
+    <aside>${l("dot、專案、排程的步驟和榜單在 2026-12-24 查過官方說明，Duet、Grok 和 Muse 的方案整理於 2026-12-11。上課當天請用自己的帳號再走一次入口和按鈕名稱。以下連結須連網。","Steps for dot, projects and scheduling, and the leaderboard, were checked on 24 Dec 2026. Plans for Duet, Grok and Muse date from 11 Dec 2026. Walk through the buttons with your own account on the teaching day. The links below need internet access.")}</aside>
+    ${group(l("產品與評比","Products and benchmark"),["dot","entry","projects","files","schedule","plans","work","duet","grok","muse","eval"])}
+    ${group(l("公開研究與工具","Papers and tools"),["concept","origin","zh","student","tw","pub","zol","max","methods"])}
     ${group(l("撰寫與投稿","Reporting and submission"),["equator","ethics","journal"])}
     <h2>${l("下課前","Before leaving")}</h2>
     <p>${l("用「課堂成果」下載手冊和備份，再確認檔案能讀取。教室共用電腦請清除課堂紀錄和個人下載。學員不必登入，也能完成本機練習。","Download the manual and backup from Results. Check the files before clearing class records and personal downloads on a shared device. Local practice requires no login.")}</p>`,"references");

@@ -98,7 +98,9 @@ function pack(key,language) {
           const local = sourceFile(attrs.src,file);
           const library = ["slides","studio"].includes(key) && attrs.src.endsWith("/downloads.js") ? read(resolve(dist,"learn/pdf-lib.js"))+"\n" : "";
           node.attrs=node.attrs.filter(a=>a.name!=="src");
-          text(node,safe(library+read(local)));
+          // The dot screenshots travel inside the file as well.
+          const code = attrs.src.endsWith("/shots.js") ? read(local).replace(/"(pixel\/shots\/[^"]+)"/g,(_,path) => js(data(sourceFile(path,file)))) : read(local);
+          text(node,safe(library+code));
         } else if (node.childNodes.length) text(node,adjust(node.childNodes[0].value,key,file,language));
       }
       walk(node);

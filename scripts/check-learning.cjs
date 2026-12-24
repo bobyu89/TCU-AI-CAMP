@@ -142,11 +142,11 @@ async function practice(page,root) {
 
   await go("class/dot-lab.html?class=1&page=18");
   await page.locator("[data-lab=myline]").fill(sample);
-  await open(22);
+  await open(19);
   for (let i=0;i<3;i++) await click('[data-choose="chk'+i+'"][data-ix="'+i+'"]');
   await switchLanguage(page);
-  assert.equal(await page.evaluate(()=>TCU.page),22);
-  await open(27);
+  assert.equal(await page.evaluate(()=>TCU.page),19);
+  await open(24);
   for (const i of [0,1,3]) await click('[data-tick="agent'+i+'"]');
   await open(18);
   assert.equal(await page.locator("[data-lab=myline]").inputValue(),sample);
@@ -561,7 +561,7 @@ async function offlineTest(browser) {
         assert.equal(pdf.getPageCount(),4);
       }
       if (key === "robot") {
-        await page.evaluate(()=>TcuClass.go(17));
+        await page.evaluate(()=>TcuClass.go(16));
         await page.locator("[data-map3d]").click();
         const map = page.frameLocator(".map3d iframe");
         await map.getByText(lang === "zh" ? "Save" : "收文獻",{exact:true}).first().waitFor();

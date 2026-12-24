@@ -38,14 +38,14 @@ aside{border-top:1px solid #514880;margin-top:26px;padding:18px 0 4px;color:#d3c
 <body><main>
 <header><div class="title"><small>DOT LAB　/　60 MIN　/　28 SLIDES</small>
 <h1>用 <em>dot</em> 打造你的<br>研究 <em>AI Agent</em></h1><p lang="en">Build your research AI agent with dot</p></div><div id="robot">${dotSprite(0)}</div></header>
-<nav class="chapters" aria-label="裝備預覽 / Equipment preview">${zh.levels.map(([a],i)=>`<button aria-pressed="${i===0}">${dotSprite(i)}<b>LV.0${i+1}　${['00–05','05–15','15–25','25–35','35–55','55–60'][i]}</b>${a}<span lang="en">${en.levels[i][0]}</span></button>`).join("")}</nav>
+<nav class="chapters" aria-label="裝備預覽 / Equipment preview">${zh.levels.map(([a],i)=>`<button aria-pressed="${i===0}">${dotSprite(i)}<b>LV.0${i+1}　${['00–05','05–12','12–33','33–45','45–56','56–60'][i]}</b>${a}<span lang="en">${en.levels[i][0]}</span></button>`).join("")}</nav>
 ${launch('zh-Hant',['開啟中文簡報','講稿 PDF','講稿 Markdown','學員講義','投影片 PDF','PowerPoint'])}
 ${launch('en',['Start in English','Script PDF','Script Markdown','Worksheet','Slides PDF','PowerPoint'])}
 <aside>
 <p><kbd>S</kbd> 講者視窗　<kbd>F</kbd> 全螢幕　<kbd>M</kbd> 六關地圖　<kbd>←　→</kbd> 翻頁　｜　只分享簡報分頁，講者視窗留在自己的螢幕。</p>
 <p lang="en"><kbd>S</kbd> Presenter　 <kbd>F</kbd> Fullscreen　 <kbd>M</kbd> Map　 <kbd>←　→</kbd> Navigate　 ·　 Share only the slide tab.</p>
-<p>各語言的 practice 資料夾附練習檔。產品與評比資料採 2026-12-11 教材紀錄。</p>
-<p lang="en">Each language folder contains practice files. Product and benchmark data use the 11 Dec 2026 archive.</p>
+<p>各語言的 practice 資料夾附練習檔。dot、專案、排程與評比在 2026-12-24 查過，其他產品的方案整理於 2026-12-11。</p>
+<p lang="en">Each language folder contains practice files. dot, projects, scheduling and the benchmark were checked on 24 Dec 2026. Other product plans date from 11 Dec 2026.</p>
 </aside></main><script>
 const bots=document.querySelectorAll(".chapters button");
 bots.forEach(b=>b.onclick=()=>{
