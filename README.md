@@ -6,7 +6,7 @@ Bob 在慈濟大學的教材，從 [個人網站](https://bobyu89.github.io/pers
 
 [31 頁互動簡報](opening/Opening.html)（[英文版](opening/Opening-en.html)） · [逐頁文案](opening/copy.json)（[英文](opening/copy-en.json)） · [編輯指引](opening/CLAUDE.md)
 
-在 GitHub 檔案頁選 **Download raw file**，用瀏覽器開啟下載的 HTML。按 M 開目錄。講者按 N 看本頁講稿、P 開講者視窗。簡報可離線播放，外部教材連結需網路。網站建置時會把 `Opening.html`、`Opening-en.html` 複製到 `/opening/slides.html`、`/opening/slides-en.html`，從「開場」頁打開。
+在 GitHub 檔案頁選 **Download raw file**，用瀏覽器開啟下載的 HTML。按 M 開目錄。移動滑鼠會出現控制列，按「English」或「中文」換語言，頁碼不變。講者按 N 看本頁講稿、P 開講者視窗。簡報可離線播放，外部教材連結需網路。網站建置時會把 `Opening.html`、`Opening-en.html` 複製到 `/opening/slides.html`、`/opening/slides-en.html`，從「開場」頁打開。
 
 更新文案時，同時修改 `opening/copy.json` 和 `opening/copy-en.json`，在根目錄執行 `node opening/build.cjs` 產生中英文兩個單檔和第 23 頁的題目頁，再執行 `node opening/check.cjs` 檢查投影、手機尺寸和互動。請將文案與重新產生的 HTML 一起提交。
 

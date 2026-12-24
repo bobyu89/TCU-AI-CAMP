@@ -12,7 +12,15 @@ function renderNote(){return heading()+'<p>'+info[i][1]+'</p>'+renderSources()}
 function update(){if(win&&!win.closed){win.document.querySelector('main').innerHTML=renderNote()+'<hr>下一頁　'+(info[i+1]?.[0]||'結束');win.scrollTo(0,0)}}
 function go(j){if(document.activeElement?.closest("section,nav")) document.activeElement.blur();i=Math.min(slides.length-1,Math.max(0,j||0));slides.forEach((s,k)=>s.classList.toggle('on',i===k));if(dialog.open)dialog.close();try{history.replaceState(null,'','#'+(i+1))}catch{}update()}
 function pop(content){ct.innerHTML=content;dialog.showModal();dialog.scrollTop=0}
+// Same slide in the other language. A deck opened from a file may have no neighbour, so it uses the website.
+function otherLang(){
+ const en=document.documentElement.lang==='en'
+ const page=location.protocol==='file:'?'https://tcu-ai-camp.pages.dev/opening/slides'+(en?'':'-en')+'.html'
+  :location.pathname.replace(/(-en)?(\.html)?$/,(m,a,ext='')=>(en?'':'-en')+ext)
+ return page+'#'+(i+1)
+}
 function act(cmd){
+ if(cmd==='lang'){if(win&&!win.closed)win.close();location.href=otherLang()}
  if(cmd==='credentials')showCredentials()
  if(cmd==='import')document.querySelector('#load-copy').click()
  if(cmd==='save')exportDeck()
