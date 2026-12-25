@@ -14,6 +14,7 @@
     "package:dot": "node scripts/package-dot.cjs",
     "check:dot": "node scripts/check-dot.cjs",
     "check:decks": "node scripts/check-decks.cjs",
+    "check:dual": "node scripts/check-dual.cjs",
     "check:learning": "node scripts/check-learning.cjs",
     "predev": "npm run build",
     "build:forest": "node src/data/forest-workshop/build.mjs",
