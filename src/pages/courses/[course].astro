@@ -32,6 +32,8 @@ const focus: Record<string, [string, string]> = {
   assistant: ["研究 AI Agent", "AI agent with dot"],
   obsidian: ["研究筆記課", "Obsidian"],
 };
+// 中英並排播放的簡報代號，Obsidian 課沒有並排版
+const dual = ({ html: "slides", literature: "tools", assistant: "dot" } as Record<string, string>)[id];
 const accent = focus[id];
 const opening: [string,string] = [course.title[0].slice(0,-accent[0].length), course.title[1].slice(0,-accent[1].length)];
 const local = (url: string) => url.startsWith("https:") ? url : base + url;
@@ -51,6 +53,7 @@ const local = (url: string) => url.startsWith("https:") ? url : base + url;
           <div class="guide-actions">
             <a class="btn btn-primary" href={base+first.path} data-resume><Words text={["開始上課 →","Start lesson →"]}/></a>
             {id==="html" && <a hidden data-new-talk data-open="slides" href={base+first.path}><Words text={["開啟 38 頁新課","Open the new 38-slide lesson"]}/></a>}
+            {dual && <a href={base+"dual/?deck="+dual}><Words text={["中英並排播放","Chinese + English side by side"]}/></a>}
             <a href="#map" class="map-link"><Words text={["學習地圖","Learning map"]}/> ↓</a>
           </div>
           <div class="tcu-bookmark" data-tcu-bookmark hidden></div>

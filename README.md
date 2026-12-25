@@ -71,7 +71,7 @@ Obsidian 線上課以 90 分鐘為主，`/workshop/obsidian/#short-agenda` 保�
 | 入口 | `/` | `src/pages/index.astro` |
 | 開場與選課導覽 | `/opening/` | `src/pages/opening.astro` |
 | 開場簡報 | `/opening/slides.html`、`/opening/slides-en.html` | `opening/`，改完要重新產生兩個 HTML |
-| 中英並排播放（開場和前三堂，沒有放在選單上） | `/dual/` | `public/dual/index.html`，直接載入兩種語言的簡報，改簡報不用改它。檢查用 `npm run check:dual` |
+| 中英並排播放（從開場頁和前三堂的課程頁進去） | `/dual/` | `public/dual/index.html`，直接載入兩種語言的簡報，改簡報不用改它。檢查用 `npm run check:dual` |
 | 開場簡報第 23 頁的題目 | `/opening/question.html`、`/opening/question-en.html` | `opening/`，和簡報一起產生 |
 | **Obsidian 研究筆記課** 首頁 | `/workshop/obsidian/` | `src/pages/workshop/obsidian/index.astro` |
 | 線上課投影 | `/workshop/obsidian/online/slides/` | `src/pages/workshop/obsidian/online/slides/index.astro` |
