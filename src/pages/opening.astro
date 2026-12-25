@@ -16,6 +16,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
         <div class="start">
           <a class="talk talk-zh" href={base+opening.slides}>打開開場簡報 →</a>
           <a class="talk talk-en" href={base+opening.slidesEn}>Open the slides →</a>
+          <a class="both" href={base+"dual/?deck=opening"}><Words text={["中英並排播放","Chinese + English side by side"]}/></a>
           <a class="begin" href={base+"courses/html/"}><Words text={["前往第一堂課","Go to lesson one"]}/></a>
         </div>
       </div>
@@ -51,7 +52,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
   .talk { padding: .75rem 1.4rem; background: var(--ink); color: white; text-decoration: none; border-radius: .3rem; }
   :global(html[lang="en"]) .talk-zh, :global(html:not([lang="en"])) .talk-en { display: none; }
   .talk:hover { background: var(--rust); }
-  .begin { padding-block: .6rem; font-weight: 650; text-underline-offset: .35em; }
+  .begin, .both { padding-block: .6rem; font-weight: 650; text-underline-offset: .35em; }
   h2 { margin-block: 2.2rem 1.2rem; font: 700 2rem var(--title); }
   ol { display: grid; grid-template-columns: repeat(2,1fr); gap: 0 4%; padding: 0; list-style: none; }
   li { --rust: var(--accent); }
