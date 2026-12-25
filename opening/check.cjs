@@ -109,6 +109,7 @@ async function check(file, source) {
     for (const site of [desk, touch]) await site.route('**/*', route => {
       const name = new URL(route.request().url()).pathname
       const deck = { '/opening/slides': 'Opening.html', '/opening/slides-en': 'Opening-en.html' }[name.replace(/\.html$/, '')]
+      if (name === '/opening/') return route.fulfill({ body: 'opening', contentType: 'text/html' })
       return deck ? route.fulfill({ path: join(__dirname, deck), contentType: 'text/html' }) : route.abort()
     })
     const isEn = file === 'Opening-en.html'
@@ -127,6 +128,9 @@ async function check(file, source) {
       await lang.evaluate(() => reveal())
       await lang.locator('nav [data-cmd="lang"]').click()
       await lang.waitForURL('http://opening.test/opening/slides' + (isEn ? '-en' : '') + ext + '#17')
+      await lang.evaluate(() => reveal())
+      await lang.locator('nav [data-cmd="exit"]').click()
+      await lang.waitForURL('http://opening.test/opening/')
       await lang.close()
     }
     // The QR code page must show the text that the copy button on slide 23 gives.

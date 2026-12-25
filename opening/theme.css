@@ -49,6 +49,7 @@ nav{position:fixed;bottom:10px;right:15px;display:flex;gap:7px;opacity:0;transit
 dialog{width:min(700px,96vw);border:0;max-height:88vh;margin:auto;padding:30px;font-size:19px;color:#123159;line-height:1.75}dialog::backdrop{background:#09152c99}dialog button{float:right;position:sticky;top:0}dialog p{white-space:pre-line}dialog a{color:#154f81;display:block;overflow-wrap:anywhere}dialog h2{font-size:25px;margin-bottom:20px}dialog h3{font-size:17px;margin-top:22px}dialog li{margin-left:28px}dialog li a{text-decoration:none}
 @media(pointer:coarse){nav{opacity:.85;bottom:1px;right:50%;transform:translateX(50%);white-space:nowrap}nav button{padding:6px 11px;font-size:14px}}
 @media(pointer:coarse) and (max-width:480px){nav{gap:4px;padding:4px}nav button{padding:8px 5px;font-size:13px}}
+@media(pointer:coarse) and (max-width:350px){nav{gap:3px}nav button{padding:8px 3px;font-size:12px}}
 @media(pointer:coarse) and (orientation:landscape){nav:not(.show){opacity:0}}
 @media(prefers-reduced-motion:no-preference){.on .linechart polyline{stroke-dasharray:1500;animation:draw .75s ease-out}@keyframes draw{from{stroke-dashoffset:1500}to{stroke-dashoffset:0}}}
 @page{size:1600px 900px;margin:0}

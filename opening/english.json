@@ -4,7 +4,7 @@
   "目錄": "Contents",
   "來源": "Sources",
   "全螢幕": "Full screen",
-  "關閉": "Close"
+  "關閉": "Close", "離開": "Exit"
  },
  "cover": "<h1><span data-text=\"標題\"></span></h1><p>TCU AI CAMP<br><b>Bob Yu</b></p>",
  "layout": {
