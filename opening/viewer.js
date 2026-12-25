@@ -20,7 +20,10 @@ function otherLang(){
  return page+'#'+(i+1)
 }
 function act(cmd){
- if(cmd==='lang'){if(win&&!win.closed)win.close();location.href=otherLang()}
+ if(cmd==='lang'||cmd==='exit'){
+  if(win&&!win.closed)win.close()
+  location.href=cmd==='lang'?otherLang():location.protocol==='file:'?'https://tcu-ai-camp.pages.dev/opening/':'./'
+ }
  if(cmd==='credentials')showCredentials()
  if(cmd==='import')document.querySelector('#load-copy').click()
  if(cmd==='save')exportDeck()

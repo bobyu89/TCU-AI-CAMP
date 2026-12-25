@@ -1383,7 +1383,8 @@ function renderPage(n){
  ${paper?`<span class="sectionName">${onCover?T('研究筆記實作','Research notes workshop'):chapterTitle(p.chapter)}</span>`:
  `<div class="group" id="tcu-tools"><button data-act="lang" data-tcu-lang class="language">${T('EN','中文')}</button>
  <button data-act="help" data-tcu-help title="${T('我跟不上','Help me catch up')}" aria-label="${T('我跟不上','Help me catch up')}">?</button>
- ${tool('kit',T('下載簡報與教材','Downloads'),'save')}${tool('full',T('全螢幕 (F)','Full screen (F)'),'expand')}</div>`}</header>`
+ ${tool('kit',T('下載簡報與教材','Downloads'),'save')}${tool('full',T('全螢幕 (F)','Full screen (F)'),'expand')}
+ ${TCU.offline?'':`<button data-act="leave" class="language" title="${T('回課程頁','Back to the course page')}">${T('離開','Exit')}</button>`}</div>`}</header>`
  const dots=chapterStart.map((k,j)=>`<button data-act="go" data-v="${k}" title="${chapterTitle(j)}" aria-label="${chapterTitle(j)}" ${j===p.chapter?'aria-current="step"':''}></button>`).join('')
  const author=`<span class="credit">${T('慈濟大學　／　游明勳 Bob','Tzu Chi University　/　Bob Yu')}</span>`
  const smallLinks=p.links.map(k=>source(k)).join('')
@@ -1602,6 +1603,7 @@ function apply(name,v,target){
  case 'guide':controls();return
  case 'manual':manual();return
  case 'motion':notifyUser(document.body.classList.toggle('still')?T('動態已關閉','Motion off'):T('已恢復系統動態偏好','System motion preference restored'));return
+ case 'leave':if(presenting&&!presenting.closed)presenting.close();location.href=TCU.site('courses/literature/');return
  case 'full':(async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{notifyUser(T('請使用瀏覽器的全螢幕功能。','Use your browser’s full-screen control.'))}})();return
  case 'copy':copyText({doi,full:markdown(),short:markdown(false),prompt:promptSets()[state.prompt][1]+'\n\n'+quote}[v]);return
  case 'pack':download(images.pack,'TCU-demo.zip');return
